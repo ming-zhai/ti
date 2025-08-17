@@ -1,0 +1,13 @@
+## Interface: 11200
+## Title: 装备属性 BonusScanner
+## Notes: 扫描您的装备累积属性，并总结他们。
+## Notes-deDE: Durchsucht die Ausrüstung nach Gegenstandboni und zählt diese zusammen.
+## Title-zhCN:|CFFFFFF00[职业]|R|CFF2EFEF7全职业|R装备属性权重计算-依赖
+## Notes-zhCN:|CFFFFFF00BonusScanner|R|N扫描您的装备累积属性，并总结他们。
+## X-Repple: 职业
+## Author: crowley@headshot.de
+## SavedVariables: 
+## OptionalDeps: 
+## Dependencies: 
+BonusScanner.xml
+## Q-CAT-Version: 000100

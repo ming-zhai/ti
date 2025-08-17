@@ -1,0 +1,15 @@
+## Interface:11200
+## Title: Myslash
+## Notes: recording your Slash.
+## Title-zhCN:Myslash 插件命令控制台
+## Notes-zhCN:单体插件快速设置命令的控制台。|N命令：/cj
+## Title-zhCN: |CFF0055FF[插件整合]|R|CFF7FFF7F插件命令控制台|R
+## Notes-zhCN:|CFF0055FFMyslash|R|N单体插件快速设置命令的控制台。|N命令：/cj|N|CFFFF0000必须加载|R
+## X-Repple: 插件整合
+## Author:原六魔包, 1.12 modify by 狗血编剧男
+## Version:1.0
+## X-Repple: 辅助
+## RequiredDeps: Blizzard_AuctionUI
+## SavedVariablesPerCharacter:SlashLibSaved, SlashLibSavedData, Tab_Set
+MySlash.xml
+MySlashList.xml

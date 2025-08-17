@@ -1,0 +1,13 @@
+## Interface: 11200
+## Title: 装备属性权重计算v2
+## Author: Kylosandrax, 2017
+## Dependencies: BonusScanner
+## Notes: Displays ratings for items in tooltips based on stat weights 
+## Title-zhCN:|CFFFFFF00[职业]|R|CFF2EFEF7全职业|R装备属性权重计算
+## Notes-zhCN:|CFFFFFF00VanillaRatingBuster|R|N装备属性权重计算。
+## X-Repple: 职业
+## Version: 0.11
+## Q-CAT-Version: 000300
+
+VanillaRatingBuster.lua
+VanillaRatingBusterWeights.lua

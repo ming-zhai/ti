@@ -1,0 +1,10 @@
+## Interface: 11200
+## Title: S_WhoLoot
+## Notes: tells you who looted a boss when in a raid.
+## Title-zhCN:|CFFEE7600[团长工具]|R谁摸了尸体
+## Notes-zhCN:|CFFEE7600S_WhoLoot|R|N通知团队谁摸了BOSS尸体，建议团长使用。
+## X-Repple: 团队
+## Author: 1.12 modify by 狗血编剧男
+## DefaultState: disabled
+## Dependencies:!Libs
+S_WhoLoot.lua

@@ -1,0 +1,23 @@
+## Interface: 11200
+## Title: Clique
+## Title: Clique - 点击施法助手
+## Author: Cladhaire
+## Notes: Simply powerful click-casting interface
+## SavedVariables: CliqueDB
+## Dependencies: !Libs
+## OptionalDeps: Ace2, DewdropLib
+## DefaultState: disabled
+
+libs\FAIAP.lua
+
+Clique.lua
+Localization.en.lua
+Localization.fr.lua
+Localization.de.lua
+Localization.zh.lua
+Localization.kr.lua
+CliqueOptions.lua
+CliqueUtils.lua
+Clique.xml
+
+Plugins\Plugins.xml

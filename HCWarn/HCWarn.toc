@@ -1,0 +1,11 @@
+## Interface: 11200
+## Title: HCWarn
+## Author: Grylls
+## Notes: Helps prevent accidental flagging and warns when PvP flagged
+## Title-zhCN:|CFF33AAFF[辅助]|RHCPVP标记
+## Notes-zhCN:|CFF33AAFFHCWarn|R|N有了PVP标记时，屏幕上方给出文字提醒。
+## X-Repple: 辅助
+## Version: 6
+## SavedVariables: HCWarn_Settings
+
+HCWarn.lua

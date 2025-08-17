@@ -1,0 +1,8 @@
+## Interface: 11200
+## Title: AQAutoMount
+## Notes: Automatically use a Qiraj Resonating Crystal instead of your normal mount when in Ahn'Qiraj.
+## Title-zhCN:|CFF33AAFF[辅助]|R安其拉自动坐骑
+## Notes-zhCN:|CFF33AAFFAQAutoMount|R|N无论你是什么坐骑，在安其拉自动上虫子坐骑。
+## X-Repple: 辅助
+## SavedVariables: AQAutoMount_Saved
+AQAutoMount.xml

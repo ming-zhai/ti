@@ -1,0 +1,11 @@
+## Interface: 11200
+## Title: BGFlag
+## Notes: Small text display of the status of the Alliance and Horde flags
+## Title-zhCN:|CFFFFA500[战场]|R战场旗帜
+## Notes-zhCN:|CFFFFA500BGFlag|R|N显示联盟和部落旗帜状态。
+## X-Repple: 战场
+## Author: Originaly by Thamos of Dalaran
+## SavedVariables: BGFlagConfig, BGFlagTimesRun
+## Dependencies:
+## OptionalDeps: 
+BGFlag.xml

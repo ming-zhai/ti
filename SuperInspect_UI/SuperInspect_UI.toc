@@ -1,0 +1,18 @@
+## Interface: 11200
+## Title: SuperInspect_UI
+## Notes: This is the UI that is loaded when SuperInspect loads.
+## Title-zhCN:|CFFDD66DD[界面]|R缓存目标装备详情
+## Notes-zhCN:|CFFDD66DDSuperInspect_UI|R|N缓存目标装备属性加成、荣誉数据等等，即使你远离目标也可以进行查看。
+## X-Repple: 界面
+## Author: Chester
+## Dependencies: SuperInspect
+## LoadOnDemand: 1
+..\..\FrameXML\Fonts.xml
+..\..\FrameXML\UIPanelTemplates.xml
+..\..\FrameXML\CharacterFrameTemplates.xml
+..\..\FrameXML\ItemButtonTemplate.xml
+..\..\FrameXML\HonorFrameTemplates.xml
+..\..\FrameXML\GameTooltipTemplate.xml
+..\..\FrameXML\MoneyFrame.xml
+
+SuperInspect_UI.xml

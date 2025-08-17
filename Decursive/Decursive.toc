@@ -1,0 +1,20 @@
+## Interface: 11200
+## Title: 一键驱散Decursive
+## DefaultState: enabled
+## Notes: Simple status ailment cleaning mod. Cleans party, raid party, and pets.
+## Title-zhCN:|CFF33AAFF[辅助]|R一键驱散
+## Notes-zhCN:|CFF33AAFFDecursive|R|N一键驱散不良效果。
+## X-Repple: 辅助
+## SavedVariablesPerCharacter: Dcr_Saved, DCR_REMOTE_DEBUG
+## Version 1.9.8.4
+## Author:Archarodim (Originally coded by Quu)
+## eMail: Archarodim _(AT)_ Teaser _(DOT)_ FR
+## URL: http://www.2072productions.com/?to=decursive.php
+Libs\AceLibrary\AceLibrary.lua
+Libs\Compost-2.0\Compost-2.0.lua
+localization.lua
+localization.cn.lua
+Decursive.lua
+Decursive.xml
+
+## Q-CAT-Version: 100

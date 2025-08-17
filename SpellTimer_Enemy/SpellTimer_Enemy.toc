@@ -1,0 +1,11 @@
+## Interface: 11200
+## Title: Spell Timer Enemy v1.12
+## Notes: Dispaly some timer with progress bar to remind user how long the target's spells will remains.
+## Title-zhCN:|CFF33AAFF[辅助]|R法术计时器[目标施法]
+## Notes-zhCN:|CFF33AAFFSpellTimer_Enemy|R|N显示目标部分的施法进度和获得Buff的时间,并以进度条来表示.
+## X-Repple: 辅助
+## Q-CAT-Version: 000100
+## Dependencies: SpellTimer
+## SavedVariables: EnemyConfig
+## LoadOnDemand: 1
+SpellTimer_Enemy.xml

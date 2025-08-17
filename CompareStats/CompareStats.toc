@@ -1,0 +1,12 @@
+## Interface: 11200
+## Title: 装备属性对比CompareStats
+## Notes: Determine the overall stat changes a piece of equipment will have before equiping it.
+## Notes-ruRU: Сравнивает надетые на вас предметы с другими, удобно выводя информацию об получаемых параметрах или теряемых.
+## Title-zhCN:|CFFDD66DD[界面]|R装备属性统计的属性对比
+## Notes-zhCN:|CFFDD66DDCompareStats|R|N直接直观的显示和你身上的装备差异。
+## X-Repple: 界面
+## Author: Dialos (Earthen Ring)
+## Version: 1.1
+## Dependencies: BonusScanner
+CompareStats.xml
+## Q-CAT-Version: 100

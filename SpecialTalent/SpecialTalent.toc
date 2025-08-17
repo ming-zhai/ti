@@ -1,0 +1,8 @@
+## Interface: 11200
+## Title: SpecialTalent
+## Notes: Needed to load SpecialTalentUI, an improved talent frame.
+## Title-zhCNitle: |CFFDD66DD[界面]|R天赋模拟器
+## Notes-zhCN: |CFFDD66DDSpecialTalent|R替换默认天赋加点器，自带模拟器。
+## SavedVariables: 
+## First created: Apr 2006
+SpecialTalent.lua

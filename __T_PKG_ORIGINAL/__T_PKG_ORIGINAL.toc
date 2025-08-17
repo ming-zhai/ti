@@ -1,0 +1,7 @@
+## Interface: 11200
+## Title: 原始界面整合包
+## Notes: 龟壳识别专用，无任何功能，游戏内无论开启关闭，都没有作用
+## Version: 240409
+## DefaultState: disabled
+
+## X-Turtle-Shell-Version: 1712659322

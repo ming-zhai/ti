@@ -1,0 +1,14 @@
+## Interface: 11200
+## Title: Warmup
+## Notes: Tracks how long between loadup events
+## Title-zhCN:|CFF0055FF[插件整合]|R|CFF7FFF7F插件负载监视|R
+## Notes-zhCN:|CFF0055FFWarmup|R|N显示所有插件的内存占用，滚轮上下查看。|N|CFFFF0000必须加载|R
+## X-Repple: 插件整合
+## Author: Tekkub Stoutwrithe
+## X-Category: Development Tools
+## X-RelSite-WoWI: 4939
+## X-RelSite-Curse: 3792
+## X-WoWIPortal: tekkub
+## X-AceForum: 669
+## SavedVariables: WarmupSV
+Warmup.xml
