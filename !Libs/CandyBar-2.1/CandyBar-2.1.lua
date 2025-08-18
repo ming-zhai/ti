@@ -4,7 +4,8 @@ Revision: $Rev: 15772 $
 Author: Ammo (wouter@muze.nl), improved by Dorann
 Website: http://www.wowace.com/
 Documentation: http://www.wowace.com/
-Description: 计时条库
+SVN: svn://svn.wowace.com/root/trunk/CandyBar/CandyBar-2.0
+Description: A timer bars library（计时条库）
 Dependencies: AceLibrary, AceOO-2.0, PaintChips-2.0, (optional) Compost-2.0
 ]]
 

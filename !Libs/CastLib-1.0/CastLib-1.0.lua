@@ -198,7 +198,9 @@ function CastLib:CastSpell(spellId, spellbookTabNum)
 	end
 	CastLibTip:SetSpell(spellId, spellbookTabNum)
 	local spellName, rank = GetSpellName(spellId, spellbookTabNum)
-	_,_,rank = string.find(rank,"(%d+)")
+	if rank then
+		_,_,rank = string.find(rank,"(%d+)")
+	end
 	self.Channel = spellName
 	self.Rank = rank
 	if ( SpellIsTargeting() ) then

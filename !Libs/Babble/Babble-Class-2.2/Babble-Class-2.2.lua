@@ -5,9 +5,13 @@ Author(s): ckknight (ckknight@gmail.com)
 Website: http://ckknight.wowinterface.com/
 Documentation: http://wiki.wowace.com/index.php/Babble-Class-2.2
 SVN: http://svn.wowace.com/root/trunk/Babble-2.2/Babble-Class-2.2
-Description: 职业本地化库
+Description: A library to provide localizations for classes.
 Dependencies: AceLibrary, AceLocale-2.2
 ]]
+
+-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+-- https://github.com/NineTears/Libs-Turtle-zhCN
+-- Last update: 2024-02-29
 
 local MAJOR_VERSION = "Babble-Class-2.2"
 local MINOR_VERSION = tonumber(string.sub("$Revision: 14410 $", 12, -3))
@@ -37,6 +41,71 @@ BabbleClass:RegisterTranslations("enUS", function()
 		["Paladin"] = true,
 		["Shaman"] = true,
 		["Rogue"] = true,
+		["WARLOCK"] = true,
+		["WARRIOR"] = true,
+		["HUNTER"] = true,
+		["MAGE"] = true,
+		["PRIEST"] = true,
+		["DRUID"] = true,
+		["PALADIN"] = true,
+		["SHAMAN"] = true,
+		["ROGUE"] = true,
+	}
+end)
+
+BabbleClass:RegisterTranslations("ruRU", function()
+	return {
+		["Warlock"] = "Чернокнижник",
+		["Warrior"] = "Воин",
+		["Hunter"] = "Охотник",
+		["Mage"] = "Маг",
+		["Priest"] = "Жрец",
+		["Druid"] = "Друид",
+		["Paladin"] = "Паладин",
+		["Shaman"] = "Шаман",
+		["Rogue"] = "Разбойник",
+	}
+end)
+
+BabbleClass:RegisterTranslations("esES", function()
+	return {
+		["Warlock"] = "Brujo",
+		["Warrior"] = "Guerrero",
+		["Hunter"] = "Cazador",
+		["Mage"] = "Mago",
+		["Priest"] = "Sacerdote",
+		["Druid"] = "Druida",
+		["Paladin"] = "Paladín",
+		["Shaman"] = "Chamán",
+		["Rogue"] = "Pícaro",
+	}
+end)
+
+BabbleClass:RegisterTranslations("deDE", function()
+	return {
+		["Warlock"] = "Hexenmeister",
+		["Warrior"] = "Krieger",
+		["Hunter"] = "Jäger",
+		["Mage"] = "Magier",
+		["Priest"] = "Priester",
+		["Druid"] = "Druide",
+		["Paladin"] = "Paladin",
+		["Shaman"] = "Schamane",
+		["Rogue"] = "Schurke",
+	}
+end)
+
+BabbleClass:RegisterTranslations("frFR", function()
+	return {
+		["Warlock"] = "D\195\169moniste",
+		["Warrior"] = "Guerrier",
+		["Hunter"] = "Chasseur",
+		["Mage"] = "Mage",
+		["Priest"] = "Pr\195\170tre",
+		["Druid"] = "Druide",
+		["Paladin"] = "Paladin",
+		["Shaman"] = "Chaman",
+		["Rogue"] = "Voleur",
 	}
 end)
 
@@ -51,6 +120,43 @@ BabbleClass:RegisterTranslations("zhCN", function()
 		["Paladin"] = "圣骑士",
 		["Shaman"] = "萨满祭司",
 		["Rogue"] = "盗贼",
+		["WARLOCK"] = "术士",
+		["WARRIOR"] = "战士",
+		["HUNTER"] = "猎人",
+		["MAGE"] = "法师",
+		["PRIEST"] = "牧师",
+		["DRUID"] = "德鲁伊",
+		["PALADIN"] = "圣骑士",
+		["SHAMAN"] = "萨满祭司",
+		["ROGUE"] = "盗贼",
+	}
+end)
+
+BabbleClass:RegisterTranslations("zhTW", function()
+	return {
+		["Warlock"] = "術士",
+		["Warrior"] = "戰士",
+		["Hunter"] = "獵人",
+		["Mage"] = "法師",
+		["Priest"] = "牧師",
+		["Druid"] = "德魯伊",
+		["Paladin"] = "聖騎士",
+		["Shaman"] = "薩滿",
+		["Rogue"] = "盜賊",
+	}
+end)
+
+BabbleClass:RegisterTranslations("koKR", function()
+	return {
+		["Warlock"] = "흑마법사",
+		["Warrior"] = "전사",
+		["Hunter"] = "사냥꾼",
+		["Mage"] = "마법사",
+		["Priest"] = "사제",
+		["Druid"] = "드루이드",
+		["Paladin"] = "성기사",
+		["Shaman"] = "주술사",
+		["Rogue"] = "도적",
 	}
 end)
 

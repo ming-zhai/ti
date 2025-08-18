@@ -9,8 +9,12 @@ Description: 技能、天赋树本地库
 Dependencies: AceLibrary, AceLocale-2.2
 ]]
 
+-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+-- https://github.com/NineTears/Libs-Turtle-zhCN
+-- Last update: 2024-02-29
+
 local MAJOR_VERSION = "Babble-SpellTree-2.2"
-local MINOR_VERSION = tonumber(string.sub("$Revision: 14410 $", 12, -3))
+local MINOR_VERSION = tonumber(string.sub("$Revision: 14420 $", 12, -3))
 
 if not AceLibrary then error(MAJOR_VERSION .. " requires AceLibrary") end
 
@@ -32,6 +36,7 @@ BabbleSpellTree:RegisterTranslations("enUS", function()
 		["Balance"] = true,
 		["Feral Combat"] = true,
 		["Restoration"] = true,
+		["Nature"] = true,
 		-- Hunter
 		["Beast Mastery"] = true,
 		["Marksmanship"] = true,
@@ -73,6 +78,7 @@ BabbleSpellTree:RegisterTranslations("zhCN", function()
 		["Balance"] = "平衡",
 		["Feral Combat"] = "野性战斗",
 		["Restoration"] = "恢复",
+		["Nature"] = "自然",
 		-- Hunter
 		["Beast Mastery"] = "野兽掌握",
 		["Marksmanship"] = "射击",
