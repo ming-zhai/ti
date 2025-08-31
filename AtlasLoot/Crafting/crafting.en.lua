@@ -249,6 +249,7 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ 15049, "INV_Shoulder_18", "=q3=蓝龙鳞片护肩", "=ds=#s3#, #a3#" },
 		{ 15048, "INV_Chest_Chain_04", "=q3=蓝龙鳞片胸甲", "=ds=#s5#, #a3#" },
 		{ 20295, "INV_Pants_Mail_15", "=q3=蓝龙鳞片护腿", "=ds=#s11#, #a3#" },
+		{ 65015, "INV_Boots_Chain_06", "=q3=蓝色龙鳞长靴", "=ds=#s9#, #a3#" },
 	};
 
 	BlackDragonM = {
@@ -378,7 +379,8 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s17575", "inv_potion_20", "=q1=强效冰霜防护药水", "=ds=#sr# =so1=290 =so2=305 =so3=325 =so4=345" },
 		{ "s17576", "inv_potion_22", "=q1=强效自然防护药水", "=ds=#sr# =so1=290 =so2=305 =so3=325 =so4=345" },
 		{ "s17578", "inv_potion_23", "=q1=强效暗影防护药水", "=ds=#sr# =so1=290 =so2=305 =so3=325 =so4=345" },
-		{ "s24368", "inv_potion_80", "=q1=特效巨魔之血药剂", "=ds=#sr# =so1=290 =so2=305 =so3=325 =so4=345" },
+		{ "s17579", "inv_potion_09", "=q1=超级神圣防护药水", "=ds=#sr# =so1=290 =so2=305 =so3=325 =so4=345" },
+		{ "s24368", "inv_potion_80", "=q1=特效巨魔之血药水", "=ds=#sr# =so1=290 =so2=305 =so3=325 =so4=345" },
 		{ "s17580", "inv_potion_76", "=q1=特效法力药水", "=ds=#sr# =so1=295 =so2=310 =so3=330 =so4=350" },
 		{ "s25146", "spell_fire_fire", "=q1=配方：转化元素火焰", "=ds=#sr# =so1=300 =so2=301 =so3=305 =so4=310" },
 		{ "s22732", "inv_potion_47", "=q1=特效活力药水", "=ds=#sr# =so1=300 =so2=310 =so3=320 =so4=330" },
@@ -485,7 +487,6 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "e13794", "Spell_Holy_GreaterHeal", "=ds=附魔披风 - 抗性", "=ds=#sr# =so1=205 =so2=225 =so3=245 =so4=265" },
 		{ "e13822", "Spell_Holy_GreaterHeal", "=ds=附魔护腕 - 智力", "=ds=#sr# =so1=210 =so2=230 =so3=250 =so4=270" },
 		{ "e13815", "Spell_Holy_GreaterHeal", "=ds=附魔手套 - 敏捷", "=ds=#sr# =so1=210 =so2=230 =so3=250 =so4=270" },
-		
 	};
 
 	EnchantingExpert2 = {
@@ -584,7 +585,207 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "e46601", "Spell_Holy_GreaterHeal", "=ds=附魔手套 - 奥术能量", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
 		{ "e46602", "Spell_Holy_GreaterHeal", "=ds=附魔手套 - 自然能量", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
 		{ "e46086", "Spell_Holy_GreaterHeal", "=ds=附魔手套 - 极效力量", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
-		{ "e57518", "inv_misc_gem_pearl_04", "=ds=永恒梦境碎片", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
+		{ "e57518", "inv_misc_gem_pearl_04", "=q5=永恒梦境碎片", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
+	};
+
+	EnchantingCloak1 = {
+		{ "e57117", "Spell_Holy_GreaterHeal", "=ds=附魔披风 - 强效奥术抗性", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
+		{ "e25084", "Spell_Holy_GreaterHeal", "=ds=公式：附魔披风 - 狡诈", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e25083", "Spell_Holy_GreaterHeal", "=ds=公式：附魔披风 - 潜行", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e25082", "Spell_Holy_GreaterHeal", "=ds=公式：附魔披风 - 强效自然防护", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e25081", "Spell_Holy_GreaterHeal", "=ds=公式：附魔披风 - 强效火焰防护", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e25086", "Spell_Holy_GreaterHeal", "=ds=公式：附魔披风 - 躲闪", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e20015", "Spell_Holy_GreaterHeal", "=ds=公式：附魔披风 - 超强防御", "=ds=#sr# =so1=285 =so2=305 =so3=325 =so4=345" },
+		{ "e20014", "Spell_Holy_GreaterHeal", "=ds=公式：附魔披风 - 强效抗性", "=ds=#sr# =so1=265 =so2=285 =so3=305 =so4=325" },
+		{ "e13882", "Spell_Holy_GreaterHeal", "=ds=公式：附魔披风 - 次级敏捷", "=ds=#sr# =so1=225 =so2=245 =so3=265 =so4=285" },
+		{ "e13794", "Spell_Holy_GreaterHeal", "=ds=附魔披风 - 抗性", "=ds=#sr# =so1=205 =so2=225 =so3=245 =so4=265" },
+		{ "e13746", "Spell_Holy_GreaterHeal", "=ds=附魔披风 - 强效防御", "=ds=#sr# =so1=205 =so2=225 =so3=245 =so4=265" },
+		{ "e13657", "Spell_Holy_GreaterHeal", "=ds=附魔披风 - 火焰抗性", "=ds=#sr# =so1=175 =so2=195 =so3=215 =so4=235" },
+		{ "e13635", "Spell_Holy_GreaterHeal", "=ds=附魔披风 - 防御", "=ds=#sr# =so1=155 =so2=175 =so3=195 =so4=215" },
+		{ "e13522", "Spell_Holy_GreaterHeal", "=ds=公式：附魔披风 - 抵抗次级暗影", "=ds=#sr# =so1=135 =so2=160 =so3=180 =so4=200" },
+		{ "e7861", "Spell_Holy_GreaterHeal", "=ds=附魔披风 - 次级火焰抗性", "=ds=#sr# =so1=125 =so2=150 =so3=170 =so4=190" },
+		{ "e13421", "Spell_Holy_GreaterHeal", "=ds=附魔披风 - 次级防护", "=ds=#sr# =so1=115 =so2=140 =so3=160 =so4=180" },
+		{ "e13419", "Spell_Holy_GreaterHeal", "=ds=公式：附魔披风 - 初级敏捷", "=ds=#sr# =so1=110 =so2=135 =so3=155 =so4=175" },
+		{ "e7771", "Spell_Holy_GreaterHeal", "=ds=公式：附魔披风 - 初级防护", "=ds=#sr# =so1=70 =so2=110 =so3=130 =so4=150" },
+		{ "e7454", "Spell_Holy_GreaterHeal", "=ds=附魔披风 - 初级抗性", "=ds=#sr# =so1=45 =so2=95 =so3=115 =so4=135" },
+	};
+
+	EnchantingChest1 = {
+		{ "e57119", "Spell_Holy_GreaterHeal", "=ds=附魔宝箱 - 强大法力", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
+		{ "e20025", "Spell_Holy_GreaterHeal", "=ds=公式：附魔胸甲 - 强效属性", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e20028", "Spell_Holy_GreaterHeal", "=ds=公式：附魔胸甲 - 极效法力", "=ds=#sr# =so1=290 =so2=310 =so3=330 =so4=350" },
+		{ "e20026", "Spell_Holy_GreaterHeal", "=ds=公式：附魔胸甲 - 极效生命", "=ds=#sr# =so1=275 =so2=295 =so3=315 =so4=335" },
+		{ "e13941", "Spell_Holy_GreaterHeal", "=ds=附魔胸甲 - 状态", "=ds=#sr# =so1=245 =so2=265 =so3=285 =so4=305" },
+		{ "e13917", "Spell_Holy_GreaterHeal", "=ds=附魔胸甲 - 超强法力", "=ds=#sr# =so1=230 =so2=250 =so3=270 =so4=290" },
+		{ "e13858", "Spell_Holy_GreaterHeal", "=ds=附魔胸甲 - 超强生命", "=ds=#sr# =so1=220 =so2=240 =so3=260 =so4=280" },
+		{ "e13700", "Spell_Holy_GreaterHeal", "=ds=附魔胸甲 - 次级状态", "=ds=#sr# =so1=200 =so2=220 =so3=240 =so4=260" },
+		{ "e13663", "Spell_Holy_GreaterHeal", "=ds=附魔胸甲 - 强效法力", "=ds=#sr# =so1=185 =so2=205 =so3=225 =so4=245" },
+		{ "e13640", "Spell_Holy_GreaterHeal", "=ds=附魔胸甲 - 强效生命", "=ds=#sr# =so1=160 =so2=180 =so3=200 =so4=220" },
+		{ "e13626", "Spell_Holy_GreaterHeal", "=ds=附魔胸甲 - 初级属性", "=ds=#sr# =so1=150 =so2=175 =so3=195 =so4=215" },
+		{ "e13607", "Spell_Holy_GreaterHeal", "=ds=附魔胸甲 - 法力", "=ds=#sr# =so1=145 =so2=170 =so3=190 =so4=210" },
+		{ "e13538", "Spell_Holy_GreaterHeal", "=ds=附魔胸甲 - 次级吸收", "=ds=#sr# =so1=140 =so2=165 =so3=185 =so4=205" },
+		{ "e7857", "Spell_Holy_GreaterHeal", "=ds=附魔胸甲 - 生命", "=ds=#sr# =so1=120 =so2=145 =so3=165 =so4=185" },
+		{ "e7776", "Spell_Holy_GreaterHeal", "=ds=公式：附魔胸甲 - 次级法力", "=ds=#sr# =so1=80 =so2=115 =so3=135 =so4=155" },
+		{ "e7748", "Spell_Holy_GreaterHeal", "=ds=附魔胸甲 - 次级生命", "=ds=#sr# =so1=60 =so2=105 =so3=125 =so4=145" },
+		{ "e7426", "Spell_Holy_GreaterHeal", "=ds=附魔胸甲 - 初级吸收", "=ds=#sr# =so1=40 =so2=90 =so3=110 =so4=130" },
+		{ "e7443", "Spell_Holy_GreaterHeal", "=ds=公式：附魔胸甲 - 初级法力", "=ds=#sr# =so1=20 =so2=80 =so3=100 =so4=120" },
+		{ "e7420", "Spell_Holy_GreaterHeal", "=ds=附魔胸甲 - 初级生命", "=ds=#sr# =so1=15 =so2=70 =so3=90 =so4=110" },
+	};
+
+	EnchantingBracer1 = {
+		{ "e57144", "Spell_Holy_GreaterHeal", "=ds=公式：附魔护腕 - 强效偏斜", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
+		{ "e57028", "Spell_Holy_GreaterHeal", "=ds=附魔护腕 - 法术强度", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
+		{ "e57030", "Spell_Holy_GreaterHeal", "=ds=附魔护腕 - 强效敏捷", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
+		{ "e20011", "Spell_Holy_GreaterHeal", "=ds=公式：附魔护腕 - 超强耐力", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e23802", "Spell_Holy_GreaterHeal", "=ds=附魔护腕 - 治疗能力", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e20010", "Spell_Holy_GreaterHeal", "=ds=公式：附魔护腕 - 超强力量", "=ds=#sr# =so1=295 =so2=315 =so3=335 =so4=355" },
+		{ "e23801", "Spell_Holy_GreaterHeal", "=ds=公式：附魔护腕 - 法力回复", "=ds=#sr# =so1=290 =so2=310 =so3=330 =so4=350" },
+		{ "e20009", "Spell_Holy_GreaterHeal", "=ds=公式：附魔护腕 - 超强精神", "=ds=#sr# =so1=270 =so2=290 =so3=310 =so4=330" },
+		{ "e20008", "Spell_Holy_GreaterHeal", "=ds=公式：附魔护腕 - 强效智力", "=ds=#sr# =so1=255 =so2=275 =so3=295 =so4=315" },
+		{ "e13945", "Spell_Holy_GreaterHeal", "=ds=公式：附魔护腕 - 强效耐力", "=ds=#sr# =so1=245 =so2=265 =so3=285 =so4=305" },
+		{ "e13939", "Spell_Holy_GreaterHeal", "=ds=附魔护腕 - 强效力量", "=ds=#sr# =so1=240 =so2=260 =so3=280 =so4=300" },
+		{ "e13931", "Spell_Holy_GreaterHeal", "=ds=公式：附魔护腕 - 偏斜", "=ds=#sr# =so1=235 =so2=255 =so3=275 =so4=295" },
+		{ "e13846", "Spell_Holy_GreaterHeal", "=ds=公式：附魔护腕 - 强效精神", "=ds=#sr# =so1=220 =so2=240 =so3=260 =so4=280" },
+		{ "e13822", "Spell_Holy_GreaterHeal", "=ds=附魔护腕 - 智力", "=ds=#sr# =so1=210 =so2=230 =so3=250 =so4=270" },
+		{ "e57146", "Spell_Holy_GreaterHeal", "=ds=公式：附魔护腕 - 吸血鬼", "=ds=#sr# =so1=185 =so2=205 =so3=225 =so4=245" },
+		{ "e13661", "Spell_Holy_GreaterHeal", "=ds=附魔护腕 - 力量", "=ds=#sr# =so1=180 =so2=200 =so3=220 =so4=240" },
+		{ "e13648", "Spell_Holy_GreaterHeal", "=ds=附魔护腕 - 耐力", "=ds=#sr# =so1=170 =so2=190 =so3=210 =so4=230" },
+		{ "e13646", "Spell_Holy_GreaterHeal", "=ds=公式：附魔护腕 - 次级偏斜", "=ds=#sr# =so1=170 =so2=190 =so3=210 =so4=230" },
+		{ "e13642", "Spell_Holy_GreaterHeal", "=ds=附魔护腕 - 精神", "=ds=#sr# =so1=165 =so2=185 =so3=205 =so4=225" },
+		{ "e13622", "Spell_Holy_GreaterHeal", "=ds=附魔护腕 - 次级智力", "=ds=#sr# =so1=150 =so2=175 =so3=195 =so4=215" },
+		{ "e13536", "Spell_Holy_GreaterHeal", "=ds=公式：附魔护腕 - 次级力量", "=ds=#sr# =so1=140 =so2=165 =so3=185 =so4=205" },
+		{ "e13501", "Spell_Holy_GreaterHeal", "=ds=附魔护腕 - 次级耐力", "=ds=#sr# =so1=130 =so2=155 =so3=175 =so4=195" },
+		{ "e7859", "Spell_Holy_GreaterHeal", "=ds=公式：附魔护腕 - 次级精神", "=ds=#sr# =so1=120 =so2=145 =so3=165 =so4=185" },
+		{ "e7782", "Spell_Holy_GreaterHeal", "=ds=公式：附魔护腕 - 初级力量", "=ds=#sr# =so1=80 =so2=115 =so3=135 =so4=155" },
+		{ "e7779", "Spell_Holy_GreaterHeal", "=ds=附魔护腕 - 初级敏捷", "=ds=#sr# =so1=80 =so2=115 =so3=135 =so4=155" },
+		{ "e7766", "Spell_Holy_GreaterHeal", "=ds=公式：附魔护腕 - 初级精神", "=ds=#sr# =so1=60 =so2=105 =so3=125 =so4=145" },
+		{ "e7457", "Spell_Holy_GreaterHeal", "=ds=附魔护腕 - 初级耐力", "=ds=#sr# =so1=50 =so2=100 =so3=120 =so4=140" },
+		{ "e7428", "Spell_Holy_GreaterHeal", "=ds=附魔护腕 - 初级偏斜", "=ds=#sr# =so1=1 =so2=80 =so3=100 =so4=120" },
+		{ "e7418", "Spell_Holy_GreaterHeal", "=ds=附魔护腕 - 初级生命", "=ds=#sr# =so1=1 =so2=70 =so3=90 =so4=110" },
+	};
+
+	EnchantingGlove1 = {
+		{ "e46086", "Spell_Holy_GreaterHeal", "=ds=公式：附魔手套 - 强力力量", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
+		{ "e46602", "Spell_Holy_GreaterHeal", "=ds=附魔手套 - 自然之力", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
+		{ "e46601", "Spell_Holy_GreaterHeal", "=ds=附魔手套 - 奥术能量", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
+		{ "e25072", "Spell_Holy_GreaterHeal", "=ds=公式：附魔手套 - 威胁", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e25080", "Spell_Holy_GreaterHeal", "=ds=公式：附魔手套 - 超强敏捷", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e25073", "Spell_Holy_GreaterHeal", "=ds=公式：附魔手套 - 暗影能量", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e25079", "Spell_Holy_GreaterHeal", "=ds=公式：附魔手套 - 治疗能量", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e25074", "Spell_Holy_GreaterHeal", "=ds=公式：附魔手套 - 冰霜能量", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e25078", "Spell_Holy_GreaterHeal", "=ds=公式：附魔手套 - 火焰能量", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e20013", "Spell_Holy_GreaterHeal", "=ds=公式：附魔手套 - 强效力量", "=ds=#sr# =so1=295 =so2=315 =so3=335 =so4=355" },
+		{ "e20012", "Spell_Holy_GreaterHeal", "=ds=公式：附魔手套 - 强效敏捷", "=ds=#sr# =so1=270 =so2=290 =so3=310 =so4=330" },
+		{ "e13947", "Spell_Holy_GreaterHeal", "=ds=附魔手套 - 骑乘", "=ds=#sr# =so1=250 =so2=270 =so3=290 =so4=310" },
+		{ "e13948", "Spell_Holy_GreaterHeal", "=ds=附魔手套 - 初级加速", "=ds=#sr# =so1=250 =so2=270 =so3=290 =so4=310" },
+		{ "e13887", "Spell_Holy_GreaterHeal", "=ds=附魔手套 - 力量", "=ds=#sr# =so1=225 =so2=245 =so3=265 =so4=285" },
+		{ "e13868", "Spell_Holy_GreaterHeal", "=ds=公式：附魔手套 - 高级草药学", "=ds=#sr# =so1=225 =so2=245 =so3=265 =so4=285" },
+		{ "e13841", "Spell_Holy_GreaterHeal", "=ds=公式：附魔手套 - 高级采矿", "=ds=#sr# =so1=215 =so2=235 =so3=255 =so4=275" },
+		{ "e13815", "Spell_Holy_GreaterHeal", "=ds=附魔手套 - 敏捷", "=ds=#sr# =so1=210 =so2=230 =so3=250 =so4=270" },
+		{ "e13698", "Spell_Holy_GreaterHeal", "=ds=公式：附魔手套 - 剥皮", "=ds=#sr# =so1=200 =so2=220 =so3=240 =so4=260" },
+		{ "e13612", "Spell_Holy_GreaterHeal", "=ds=公式：附魔手套 - 采矿", "=ds=#sr# =so1=145 =so2=170 =so3=190 =so4=210" },
+		{ "e13617", "Spell_Holy_GreaterHeal", "=ds=公式：附魔手套 - 采药", "=ds=#sr# =so1=145 =so2=170 =so3=190 =so4=210" },
+		{ "e13620", "Spell_Holy_GreaterHeal", "=ds=公式：附魔手套 - 钓鱼", "=ds=#sr# =so1=145 =so2=170 =so3=190 =so4=210" },
+	};
+
+	EnchantingBoots1 = {
+		{ "e57148", "Spell_Holy_GreaterHeal", "=ds=公式：附魔靴子 - 吸血鬼", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
+		{ "e57127", "Spell_Holy_GreaterHeal", "=ds=附魔靴子 - 超强耐力", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
+		{ "e57142", "Spell_Holy_GreaterHeal", "=ds=公式：附魔靴子 - 强效精神", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
+		{ "e20023", "Spell_Holy_GreaterHeal", "=ds=公式：附魔靴子 - 强效敏捷", "=ds=#sr# =so1=295 =so2=315 =so3=335 =so4=355" },
+		{ "e20024", "Spell_Holy_GreaterHeal", "=ds=公式：附魔靴子 - 精神", "=ds=#sr# =so1=275 =so2=295 =so3=315 =so4=335" },
+		{ "e20020", "Spell_Holy_GreaterHeal", "=ds=公式：附魔靴子 - 强效耐力", "=ds=#sr# =so1=260 =so2=280 =so3=300 =so4=320" },
+		{ "e13935", "Spell_Holy_GreaterHeal", "=ds=附魔靴子 - 敏捷", "=ds=#sr# =so1=235 =so2=255 =so3=275 =so4=295" },
+		{ "e13890", "Spell_Holy_GreaterHeal", "=ds=附魔靴子 - 初级速度", "=ds=#sr# =so1=225 =so2=245 =so3=265 =so4=285" },
+		{ "e13836", "Spell_Holy_GreaterHeal", "=ds=附魔靴子 - 耐力", "=ds=#sr# =so1=215 =so2=235 =so3=255 =so4=275" },
+		{ "e13687", "Spell_Holy_GreaterHeal", "=ds=公式：附魔靴子 - 次级精神", "=ds=#sr# =so1=190 =so2=210 =so3=230 =so4=250" },
+		{ "e13644", "Spell_Holy_GreaterHeal", "=ds=附魔靴子 - 次级耐力", "=ds=#sr# =so1=170 =so2=190 =so3=210 =so4=230" },
+		{ "e13637", "Spell_Holy_GreaterHeal", "=ds=附魔靴子 - 次级敏捷", "=ds=#sr# =so1=160 =so2=180 =so3=200 =so4=220" },
+		{ "e7863", "Spell_Holy_GreaterHeal", "=ds=公式：附魔靴子 - 次级耐力", "=ds=#sr# =so1=125 =so2=150 =so3=170 =so4=190" },
+		{ "e7867", "Spell_Holy_GreaterHeal", "=ds=公式：附魔靴子 - 初级敏捷", "=ds=#sr# =so1=125 =so2=150 =so3=170 =so4=190" },
+	};
+
+	Enchanting2HWeapon1 = {
+		{ "e20035", "Spell_Holy_GreaterHeal", "=ds=公式：附魔双手武器 - 极效精神", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e20036", "Spell_Holy_GreaterHeal", "=ds=公式：附魔双手武器 - 极效智力", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e20030", "Spell_Holy_GreaterHeal", "=ds=附魔双手武器 - 超强冲击", "=ds=#sr# =so1=295 =so2=315 =so3=335 =so4=355" },
+		{ "e27837", "Spell_Holy_GreaterHeal", "=ds=公式：附魔双手武器 - 敏捷", "=ds=#sr# =so1=290 =so2=310 =so3=330 =so4=350" },
+		{ "e13937", "Spell_Holy_GreaterHeal", "=ds=附魔双手武器 - 强效冲击", "=ds=#sr# =so1=240 =so2=260 =so3=280 =so4=300" },
+		{ "e13695", "Spell_Holy_GreaterHeal", "=ds=附魔双手武器 - 冲击", "=ds=#sr# =so1=200 =so2=220 =so3=240 =so4=260" },
+		{ "e13529", "Spell_Holy_GreaterHeal", "=ds=附魔双手武器 - 次级冲击", "=ds=#sr# =so1=145 =so2=170 =so3=190 =so4=210" },
+		{ "e13380", "Spell_Holy_GreaterHeal", "=ds=附魔双手武器 - 次级精神", "=ds=#sr# =so1=110 =so2=135 =so3=155 =so4=175" },
+		{ "e7745", "Spell_Holy_GreaterHeal", "=ds=附魔双手武器 - 初级冲击", "=ds=#sr# =so1=100 =so2=130 =so3=150 =so4=170" },
+		{ "e7793", "Spell_Holy_GreaterHeal", "=ds=附魔双手武器 - 次级智力", "=ds=#sr# =so1=100 =so2=130 =so3=150 =so4=170" },
+	};
+
+	EnchantingWeapon1 = {
+		{ "e20031", "Spell_Holy_GreaterHeal", "=ds=公式：附魔武器 - 超强打击", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e22749", "Spell_Holy_GreaterHeal", "=ds=公式：附魔武器 - 法术能量", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e23803", "Spell_Holy_GreaterHeal", "=ds=公式：附魔武器 - 强效精神", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e23804", "Spell_Holy_GreaterHeal", "=ds=公式：附魔武器 - 强效智力", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e20032", "Spell_Holy_GreaterHeal", "=ds=附魔武器 - 生命偷取", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e22750", "Spell_Holy_GreaterHeal", "=ds=公式：附魔武器 - 治疗能量", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e20034", "Spell_Holy_GreaterHeal", "=ds=公式：附魔武器 - 十字军", "=ds=#sr# =so1=300 =so2=320 =so3=340 =so4=360" },
+		{ "e20033", "Spell_Holy_GreaterHeal", "=ds=附魔武器 - 邪恶武器", "=ds=#sr# =so1=295 =so2=315 =so3=335 =so4=355" },
+		{ "e23799", "Spell_Holy_GreaterHeal", "=ds=公式：附魔武器 - 力量", "=ds=#sr# =so1=290 =so2=310 =so3=330 =so4=350" },
+		{ "e23800", "Spell_Holy_GreaterHeal", "=ds=公式：附魔武器 - 敏捷", "=ds=#sr# =so1=290 =so2=310 =so3=330 =so4=350" },
+		{ "e20029", "Spell_Holy_GreaterHeal", "=ds=公式：附魔武器 - 冰寒", "=ds=#sr# =so1=285 =so2=305 =so3=325 =so4=345" },
+		{ "e13898", "Spell_Holy_GreaterHeal", "=ds=公式：附魔武器 - 灼热武器", "=ds=#sr# =so1=265 =so2=285 =so3=305 =so4=325" },
+		{ "e13943", "Spell_Holy_GreaterHeal", "=ds=附魔武器 - 强效攻击", "=ds=#sr# =so1=245 =so2=265 =so3=285 =so4=305" },
+		{ "e13915", "Spell_Holy_GreaterHeal", "=ds=公式：附魔武器 - 屠魔", "=ds=#sr# =so1=230 =so2=250 =so3=270 =so4=290" },
+		{ "e13693", "Spell_Holy_GreaterHeal", "=ds=附魔武器 - 攻击", "=ds=#sr# =so1=195 =so2=215 =so3=235 =so4=255" },
+		{ "e21931", "Spell_Holy_GreaterHeal", "=ds=公式：附魔武器 - 寒冬之力", "=ds=#sr# =so1=190 =so2=210 =so3=230 =so4=250" },
+		{ "e13655", "Spell_Holy_GreaterHeal", "=ds=公式：附魔武器 - 次级元素杀手", "=ds=#sr# =so1=175 =so2=195 =so3=215 =so4=235" },
+		{ "e13653", "Spell_Holy_GreaterHeal", "=ds=公式：附魔武器 - 次级屠兽", "=ds=#sr# =so1=175 =so2=195 =so3=215 =so4=235" },
+		{ "e13503", "Spell_Holy_GreaterHeal", "=ds=附魔武器 - 次级攻击", "=ds=#sr# =so1=140 =so2=165 =so3=185 =so4=205" },
+		{ "e7788", "Spell_Holy_GreaterHeal", "=ds=附魔武器 - 初级攻击", "=ds=#sr# =so1=90 =so2=120 =so3=140 =so4=160" },
+		{ "e7786", "Spell_Holy_GreaterHeal", "=ds=附魔武器 - 初级屠兽", "=ds=#sr# =so1=90 =so2=120 =so3=140 =so4=160" },
+	};
+
+	EnchantingShield1 = {
+		{ "e20016", "Spell_Holy_GreaterHeal", "=ds=公式：附魔盾牌 - 超强精神", "=ds=#sr# =so1=280 =so2=300 =so3=320 =so4=340" },
+		{ "e20017", "Spell_Holy_GreaterHeal", "=ds=公式：附魔盾牌 - 强效耐力", "=ds=#sr# =so1=265 =so2=285 =so3=305 =so4=325" },
+		{ "e13933", "Spell_Holy_GreaterHeal", "=ds=公式：附魔盾牌 - 冰霜反射", "=ds=#sr# =so1=235 =so2=255 =so3=275 =so4=295" },
+		{ "e13905", "Spell_Holy_GreaterHeal", "=ds=附魔盾牌 - 强效精神", "=ds=#sr# =so1=230 =so2=250 =so3=270 =so4=290" },
+		{ "e13817", "Spell_Holy_GreaterHeal", "=ds=公式：附魔盾牌 - 耐力", "=ds=#sr# =so1=210 =so2=230 =so3=250 =so4=270" },
+		{ "e13689", "Spell_Holy_GreaterHeal", "=ds=附魔盾牌 - 次级格挡", "=ds=#sr# =so1=195 =so2=215 =so3=235 =so4=255" },
+		{ "e13659", "Spell_Holy_GreaterHeal", "=ds=附魔盾牌 - 精神", "=ds=#sr# =so1=180 =so2=200 =so3=220 =so4=240" },
+		{ "e13631", "Spell_Holy_GreaterHeal", "=ds=附魔盾牌 - 次级耐力", "=ds=#sr# =so1=155 =so2=175 =so3=195 =so4=215" },
+		{ "e13485", "Spell_Holy_GreaterHeal", "=ds=附魔盾牌 - 次级精神", "=ds=#sr# =so1=130 =so2=155 =so3=175 =so4=195" },
+		{ "e13464", "Spell_Holy_GreaterHeal", "=ds=公式：附魔盾牌 - 次级防护", "=ds=#sr# =so1=115 =so2=140 =so3=160 =so4=180" },
+		{ "e13378", "Spell_Holy_GreaterHeal", "=ds=附魔盾牌 - 初级耐力", "=ds=#sr# =so1=105 =so2=130 =so3=150 =so4=170" },
+	};
+
+	EnchantingMisc1 = {
+		{ "e7421", "inv_staff_goldfeathered_01", "=q1=符文铜棒", "=ds=#sr# =so1=1 =so2=5 =so3=7 =so4=10" },
+		{ "e7795", "INV_Staff_01", "=q1=符文银棒", "=ds=#sr# =so1=100 =so2=130 =so3=150 =so4=170" },
+		{ "e13628", "INV_Staff_10", "=q1=符文金棒", "=ds=#sr# =so1=150 =so2=175 =so3=195 =so4=215" },
+		{ "e13702", "INV_Staff_11", "=q1=符文真银棒", "=ds=#sr# =so1=200 =so2=220 =so3=240 =so4=260" },
+		{ "e20051", "INV_Wand_09", "=q1=公式：符文奥金棒", "=ds=#sr# =so1=290 =so2=310 =so3=330 =so4=350" },
+		{ 0, "", "", "" },
+		{ "e14293", "INV_Staff_02", "=q2=次级魔法杖", "=ds=#sr# =so1=10 =so2=75 =so3=95 =so4=115" },
+		{ "e14807", "INV_Staff_07", "=q2=强效魔法杖", "=ds=#sr# =so1=70 =so2=110 =so3=130 =so4=150" },
+		{ "e14809", "INV_Staff_02", "=q2=次级秘法魔杖", "=ds=#sr# =so1=155 =so2=175 =so3=195 =so4=215" },
+		{ "e14810", "INV_Wand_07", "=q2=强效秘法杖", "=ds=#sr# =so1=175 =so2=195 =so3=215 =so4=235" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ "e25124", "INV_Poison_MindNumbing", "=q1=公式：初级巫师之油", "=ds=#sr# =so1=45 =so2=55 =so3=65 =so4=75" },
+		{ "e25125", "INV_Potion_98", "=q1=公式：初级法力之油", "=ds=#sr# =so1=150 =so2=160 =so3=170 =so4=180" },
+		{ "e25126", "INV_Potion_103", "=q1=公式：次级巫师之油", "=ds=#sr# =so1=200 =so2=210 =so3=220 =so4=230" },
+		{ "e25127", "INV_Potion_99", "=q1=公式：次级法力之油", "=ds=#sr# =so1=250 =so2=260 =so3=270 =so4=280" },
+		{ "e25128", "INV_Potion_104", "=q1=公式：巫师之油", "=ds=#sr# =so1=275 =so2=285 =so3=295 =so4=305" },
+		{ "e25130", "INV_Potion_100", "=q1=公式：卓越法力之油", "=ds=#sr# =so1=300 =so2=310 =so3=320 =so4=330" },
+		{ "e25129", "INV_Potion_105", "=q1=公式：卓越巫师之油", "=ds=#sr# =so1=300 =so2=310 =so3=320 =so4=330" },
+		{ 0, "", "", "" },
+		{ "e17181", "INV_Misc_Rune_05", "=q1=魔化皮", "=ds=#sr# =so1=250 =so2=250 =so3=255 =so4=260" },
+		{ "e17180", "INV_Ingot_Eternium", "=q1=魔化瑟银锭", "=ds=#sr# =so1=250 =so2=250 =so3=255 =so4=260" },
+		{ 0, "", "", "" },
+		{ "e15596", "INV_Misc_Gem_Bloodstone_01", "=q3=公式：浓烟山脉之心", "=ds=#sr# =so1=265 =so2=285 =so3=305 =so4=325" },
+		{ 0, "", "", "" },
+		{ "e57518", "inv_misc_gem_pearl_04", "=q5=公式：永恒梦境碎片", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
 	};
 
 ---------------------
@@ -603,6 +804,7 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s3320", "inv_stone_grindingstone_01", "=q1=劣质砂轮", "=ds=#sr# =so1=25 =so2=45 =so3=65 =so4=85" },
 		{ "s2739", "inv_sword_26", "=q1=铜质短剑", "=ds=#sr# =so1=25 =so2=65 =so3=85 =so4=105" },
 		{ "s57163", "INV_Misc_Buckle_01", "=q2=铜皮带扣", "=ds=#sr# =so1=25 =so2=65 =so3=85 =so4=105" },
+		{ "s46663", "inv_gauntlets_11", "=q1=铜指虎", "=ds=#sr# =so1=30 =so2=60 =so3=62 =so4=65" },
 		{ "s9983", "inv_sword_21", "=q1=铜质双刃刀", "=ds=#sr# =so1=30 =so2=70 =so3=90 =so4=110" },
 		{ "s8880", "inv_weapon_shortblade_14", "=q1=铜质匕首", "=ds=#sr# =so1=30 =so2=70 =so3=90 =so4=110" },
 		{ "s2661", "inv_belt_02", "=q1=铜质链甲腰带", "=ds=#sr# =so1=35 =so2=75 =so3=95 =so4=115" },
@@ -617,6 +819,8 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s2666", "inv_belt_03", "=q2=铜质符文腰带", "=ds=#sr# =so1=70 =so2=110 =so3=130 =so4=150" },
 		{ "s3294", "inv_throwingaxe_01", "=q2=厚重的战斧", "=ds=#sr# =so1=70 =so2=110 =so3=130 =so4=150" },
 		{ "s3326", "inv_stone_grindingstone_02", "=q1=粗制砂轮", "=ds=#sr# =so1=75 =so2=75 =so3=87 =so4=100" },
+		{ "s46664", "inv_misc_monsterclaw_01", "=q2=锋利之爪", "=ds=#sr# =so1=75 =so2=90 =so3=95 =so4=100" },
+		{ "s45063", "inv_shield_09", "=q2=爆炸护盾", "=ds=#sr# =so1=75 =so2=100 =so3=120 =so4=140" },
 	};
 
 	SmithingJourneyman1 = {
@@ -636,6 +840,7 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s3328", "inv_shoulder_05", "=q2=劣质青铜护肩", "=ds=#sr# =so1=110 =so2=140 =so3=155 =so4=170" },
 		{ "s6517", "inv_weapon_shortblade_05", "=q2=珍珠匕首", "=ds=#sr# =so1=110 =so2=140 =so3=155 =so4=170" },
 		{ "s2741", "inv_axe_17", "=q1=青铜斧", "=ds=#sr# =so1=115 =so2=145 =so3=160 =so4=175" },
+		{ "s46665", "inv_gauntlets_11", "=q2=青铜荣耀者", "=ds=#sr# =so1=120 =so2=140 =so3=145 =so4=150" },
 		{ "s2742", "inv_sword_04", "=q1=青铜短剑", "=ds=#sr# =so1=120 =so2=150 =so3=165 =so4=180" },
 		{ "s2672", "inv_bracer_07", "=q2=青铜花纹护腕", "=ds=#sr# =so1=120 =so2=150 =so3=165 =so4=180" },
 		{ "s2674", "inv_stone_sharpeningstone_03", "=q1=重磨刀石", "=ds=#sr# =so1=125 =so2=125 =so3=132 =so4=140" },
@@ -649,10 +854,10 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s3331", "inv_boots_01", "=q2=镀银青铜战靴", "=ds=#sr# =so1=130 =so2=160 =so3=175 =so4=190" },
 		{ "s2673", "inv_chest_chain_09", "=q2=镀银青铜胸甲", "=ds=#sr# =so1=130 =so2=160 =so3=175 =so4=190" },
 		{ "s9987", "inv_axe_21", "=q1=青铜战斧", "=ds=#sr# =so1=135 =so2=165 =so3=180 =so4=195" },
-		{ "s3333", "inv_gauntlets_05", "=q2=镀银青铜护手", "=ds=#sr# =so1=135 =so2=165 =so3=180 =so4=195" },
 	};
 
 	SmithingJourneyman2 = {
+		{ "s3333", "inv_gauntlets_05", "=q2=镀银青铜护手", "=ds=#sr# =so1=135 =so2=165 =so3=180 =so4=195" },
 		{ "s57169", "INV_Misc_Buckle_03", "=q2=铁质皮带", "=ds=#sr# =so1=140 =so2=170 =so3=185 =so4=200" },
 		{ "s6518", "inv_hammer_05", "=q2=彩虹之锤", "=ds=#sr# =so1=140 =so2=170 =so3=185 =so4=200" },
 		{ "s3334", "inv_boots_01", "=q2=绿铁战靴", "=ds=#sr# =so1=145 =so2=175 =so3=190 =so4=205" },
@@ -949,6 +1154,7 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s9065", "inv_bracer_04", "=q1=轻皮护腕", "=ds=#sr# =so1=70 =so2=100 =so3=115 =so4=130" },
 		{ "s3759", "inv_pants_02", "=q2=雕花皮短裤", "=ds=#sr# =so1=75 =so2=105 =so3=120 =so4=135" },
 		{ "s2164", "inv_gauntlets_05", "=q2=优质皮手套", "=ds=#sr# =so1=75 =so2=105 =so3=120 =so4=135" },
+		{ "s45069", "INV_Boots_06", "=q2=山猫步靴", "=ds=#sr# =so1=75 =so2=? =so3=? =so4=?" },
 	};
 
 	LeatherJourneyman1 = {
@@ -1087,6 +1293,7 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s19049", "inv_gauntlets_31", "=q2=邪恶皮甲护手", "=ds=#sr# =so1=260 =so2=280 =so3=290 =so4=300" },
 		{ "s19051", "inv_chest_chain_15", "=q2=重型蝎壳外衣", "=ds=#sr# =so1=265 =so2=285 =so3=295 =so4=305" },
 		{ "s19052", "inv_bracer_07", "=q2=邪恶皮甲护腕", "=ds=#sr# =so1=265 =so2=285 =so3=295 =so4=305" },
+		{ "s57008", "inv_chest_leather_07", "=q3=大地护胸", "=ds=#sr# =so1=265 =so2=? =so3=? =so4=?" },
 		{ "s19055", "inv_gauntlets_31", "=q2=符文皮甲护手", "=ds=#sr# =so1=270 =so2=290 =so3=300 =so4=310" },
 		{ "s47015", "inv_gauntlets_09", "=q2=首领手套 ", "=ds=#sr# =so1=270 =so2=285 =so3=290 =so4=295" },
 		{ "s47017", "inv_helmet_04", "=q2=首领头饰", "=ds=#sr# =so1=270 =so2=290 =so3=291 =so4=295" },
@@ -1096,10 +1303,10 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s19065", "inv_bracer_11", "=q2=符文皮甲护腕", "=ds=#sr# =so1=275 =so2=295 =so3=305 =so4=315" },
 		{ "s47018", "inv_pants_04", "=q2=首领短裤", "=ds=#sr# =so1=280 =so2=290 =so3=291 =so4=295" },
 		{ "s47016", "inv_shoulder_09", "=q2=首领护肩", "=ds=#sr# =so1=280 =so2=285 =so3=290 =so4=295" },
-		{ "s19070", "inv_belt_03", "=q2=重型蝎壳腰带", "=ds=#sr# =so1=280 =so2=300 =so3=310 =so4=320" },
 	};
 
 	LeatherArtisan2 = {
+		{ "s19070", "inv_belt_03", "=q2=重型蝎壳腰带", "=ds=#sr# =so1=280 =so2=300 =so3=310 =so4=320" },
 		{ "s19072", "inv_belt_03", "=q2=符文皮甲腰带", "=ds=#sr# =so1=280 =so2=300 =so3=310 =so4=320" },
 		{ "s19071", "inv_misc_bandage_13", "=q2=邪恶皮甲头环", "=ds=#sr# =so1=280 =so2=300 =so3=310 =so4=320" },
 		{ "s47019", "inv_chest_plate08", "=q3=首领马甲", "=ds=#sr# =so1=285 =so2=290 =so3=291 =so4=295" },
@@ -1129,10 +1336,10 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s24122", "inv_gauntlets_31", "=q3=原始蝙蝠皮手套", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
 		{ "s24121", "inv_chest_leather_03", "=q3=原始蝙蝠皮外套", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
 		{ "s24849", "inv_bracer_12", "=q3=沙行者护腕", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
-		{ "s24851", "inv_chest_plate07", "=q3=沙行者胸甲", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },	
 	};
 
 	LeatherArtisan3 = {
+		{ "s24851", "inv_chest_plate07", "=q3=沙行者胸甲", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },	
 		{ "s57022", "inv_chest_leather_04", "=q3=半人马战甲", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
 		{ "s24850", "inv_gauntlets_11", "=q3=沙行者护手", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
 		{ "s24846", "inv_bracer_05", "=q3=飞火护腕", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
@@ -1164,6 +1371,7 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s24655", "inv_gauntlets_12", "=q3=绿色龙鳞护手", "=ds=#sr# =so1=280 =so2=300 =so3=310 =so4=320" },
 		{ "s19077", "inv_chest_chain_04", "=q3=蓝龙鳞片胸甲", "=ds=#sr# =so1=285 =so2=305 =so3=315 =so4=325" },
 		{ "s19085", "inv_chest_plate06", "=q3=黑色龙鳞胸甲", "=ds=#sr# =so1=290 =so2=310 =so3=320 =so4=330" },
+		{ "s54001", "inv_boots_chain_06", "=q3=蓝色龙鳞长靴", "=ds=#sr# =so1=290 =so2=315 =so3=325 =so4=335" },
 		{ "s19089", "inv_shoulder_18", "=q3=蓝龙鳞片护肩", "=ds=#sr# =so1=295 =so2=315 =so3=325 =so4=335" },
 		{ "s46655", "inv_boots_chain_13", "=q3=红色龙鳞长靴", "=ds=#sr# =so1=295 =so2=300 =so3=300 =so4=300" },
 		{ "s46653", "inv_pants_mail_09", "=q3=红色龙鳞护腿", "=ds=#sr# =so1=295 =so2=300 =so3=300 =so4=300" },
@@ -1262,6 +1470,10 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s2964", "inv_fabric_wool_03", "=q1=毛布卷", "=ds=#sr# =so1=75 =so2=90 =so3=97 =so4=105" },
 		{ "s12046", "inv_pants_11", "=q1=简易的褶裙", "=ds=#sr# =so1=75 =so2=100 =so3=117 =so4=135" },
 		{ "s2402", "inv_misc_cape_10", "=q2=毛纺斗篷", "=ds=#sr# =so1=75 =so2=100 =so3=117 =so4=135" },
+	};
+
+	TailoringApprentice2 = {
+		{ "s45066", "inv_gauntlets_19", "=q2=玛纳瑟斯特手套", "=ds=#sr# =so1=75 =so2=150 =so3=167 =so4=185" },
 	};
 
 	TailoringJourneyman1 = {
@@ -1511,7 +1723,7 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s45459", "inv_pants_14", "=q4=梦境织物裙裤", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
 		{ "s45461", "inv_bracer_06", "=q4=梦境织物护腕", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
 		{ "s45463", "inv_gauntlets_23", "=q4=梦境织物手套", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
-		{ "s45457", "INV_Shoulder_05", "=q4=梦境织物手套", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
+		{ "s45457", "INV_Shoulder_05", "=q4=梦境织物披肩", "=ds=#sr# =so1=300 =so2=300 =so3=300 =so4=300" },
 	};
 
 -----------------
@@ -1532,9 +1744,9 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s3929", "inv_misc_dust_02", "=q1=粗制火药粉", "=ds=#sr# =so1=75 =so2=85 =so3=90 =so4=95" },
 		{ "s3930", "inv_ammo_bullet_02", "=q1=精制重弹丸", "=ds=#sr# =so1=75 =so2=85 =so3=90 =so4=95" },
 		{ "s3931", "inv_misc_bomb_06", "=q1=劣质炸药", "=ds=#sr# =so1=75 =so2=90 =so3=97 =so4=105" },
-		{ "s3928", "inv_crate_01", "=q1=Mechanical Squirrel", "=ds=#sr# =so1=75 =so2=105 =so3=120 =so4=135" },
+		{ "s45057", "inv_misc_bomb_06", "=q1=不稳定的采矿炸药", "=ds=#sr# =so1=75 =so2=90 =so3=97 =so4=105" },
+		{ "s3928", "inv_crate_01", "=q1=机械松鼠", "=ds=#sr# =so1=75 =so2=105 =so3=120 =so4=135" },
 	};
-
 	EngineeringJourneyman1 = {
 		{ "s3932", "inv_crate_06", "=q1=活动假人", "=ds=#sr# =so1=85 =so2=115 =so3=130 =so4=145" },
 		{ "s3973", "inv_ingot_04", "=q1=银触媒", "=ds=#sr# =so1=90 =so2=110 =so3=125 =so4=140" },
@@ -1567,7 +1779,6 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s3953", "inv_gizmo_bronzeframework_01", "=q1=青铜框架", "=ds=#sr# =so1=145 =so2=145 =so3=170 =so4=195" },
 		{ "s3954", "inv_weapon_rifle_06", "=q2=夜视步枪", "=ds=#sr# =so1=145 =so2=170 =so3=182 =so4=195" },
 	};
-	
 	EngineeringJourneyman2 = {	
 		{ "s9271", "inv_misc_food_26", "=q1=水下诱鱼器", "=ds=#sr# =so1=150 =so2=150 =so3=160 =so4=170" },
 		{ "s23067", "spell_ice_magicdamage", "=q1=蓝色焰火", "=ds=#sr# =so1=150 =so2=150 =so3=162 =so4=175" },
@@ -1577,7 +1788,6 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s3955", "spell_nature_polymorph", "=q1=自爆绵羊", "=ds=#sr# =so1=150 =so2=175 =so3=187 =so4=200" },
 		{ "s3956", "inv_helmet_47", "=q2=绿色护目镜", "=ds=#sr# =so1=150 =so2=175 =so3=187 =so4=200" },
 	};
-
 	EngineeringExpert1 = {
 		{ "s3957", "inv_gizmo_01", "=q1=寒冰偏斜器", "=ds=#sr# =so1=155 =so2=175 =so3=185 =so4=195" },
 		{ "s3958", "inv_spear_05", "=q1=铁棒", "=ds=#sr# =so1=160 =so2=160 =so3=170 =so4=180" },
@@ -1610,7 +1820,6 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s3969", "inv_misc_head_dragon_01", "=q1=机械幼龙", "=ds=#sr# =so1=200 =so2=220 =so3=230 =so4=240" },
 		{ "s12594", "inv_helmet_47", "=q2=火焰护目镜", "=ds=#sr# =so1=205 =so2=225 =so3=235 =so4=245" },
 	};
-
 	EngineeringExpert2 = {
 		{ "s12595", "inv_weapon_rifle_07", "=q2=秘银火枪", "=ds=#sr# =so1=205 =so2=225 =so3=235 =so4=245" },
 		{ "s12596", "inv_ammo_bullet_01", "=q2=高速秘银弹头", "=ds=#sr# =so1=210 =so2=210 =so3=230 =so4=250" },
@@ -1626,7 +1835,6 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s12616", "inv_misc_cape_11", "=q2=降落伞披风", "=ds=#sr# =so1=225 =so2=245 =so3=255 =so4=265" },
 		{ "s12615", "inv_helmet_47", "=q2=法术能量护目镜超级版", "=ds=#sr# =so1=225 =so2=245 =so3=255 =so4=265" },
 	};
-
 	EngineeringArtisan1 = {
 		{ "s12617", "inv_helmet_49", "=q2=潜水头盔", "=ds=#sr# =so1=230 =so2=250 =so3=260 =so4=270" },
 		{ "s12618", "inv_helmet_47", "=q2=玫瑰色护目镜", "=ds=#sr# =so1=230 =so2=250 =so3=260 =so4=270" },
@@ -1659,7 +1867,6 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s19799", "inv_misc_bomb_05", "=q1=黑铁炸弹", "=ds=#sr# =so1=285 =so2=305 =so3=315 =so4=325" },
 		{ "s19815", "inv_gizmo_07", "=q1=精密奥金转换器", "=ds=#sr# =so1=285 =so2=305 =so3=315 =so4=325" },
 	};
-
 	EngineeringArtisan2 = {
 		{ "s19800", "inv_ammo_bullet_03", "=q2=瑟银弹", "=ds=#sr# =so1=285 =so2=305 =so3=315 =so4=325" },
 		{ "s19825", "inv_helmet_47", "=q2=高级技师护目镜", "=ds=#sr# =so1=290 =so2=310 =so3=320 =so4=330" },
@@ -1825,6 +2032,274 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ 19726, "inv_misc_herb_09", "=q2=血藤", "=ds=#sr# =so1=-- =so2=-- =so3=-- =so4=--" },
 	};
 
+-------------------
+-- Jewelcrafting --
+-------------------
+
+		JewelcraftingApprentice1 = {
+			{ "s29728", "INV_Misc_Bandage_08", "=q1=劣质砂纸", "=ds=#sr# =so1=1 =so2=21 =so3=25 =so4=30" },
+			{ "s29730", "BTNCopperring01", "=q1=劣质的铜戒指", "=ds=#sr# =so1=1 =so2=21 =so3=30 =so4=40" },
+			{ "s29732", "INV_Bracer_03", "=q1=铜手镯", "=ds=#sr# =so1=1 =so2=21 =so3=33 =so4=45" },
+			{ "s41001", "INV_Jewelry_Ring_12", "=q2=明亮的铜戒指", "=ds=#sr# =so1=15 =so2=35 =so3=45 =so4=55" },
+			{ "s41003", "INV_Jewelry_Ring_18", "=q2=孔雀石戒指", "=ds=#sr# =so1=20 =so2=40 =so3=47 =so4=55" },
+			{ "s41249", "INV_Jewelry_Ring_07", "=q2=笨重的铜戒指", "=ds=#sr# =so1=25 =so2=25 =so3=45 =so4=65" },
+			{ "s41005", "INV_Jewelry_Ring_13", "=q2=坚硬的铜戒指", "=ds=#sr# =so1=25 =so2=45 =so3=52 =so4=60" },
+			{ "s41031", "INV_Ore_Tin_01", "=q1=劣质的宝石串", "=ds=#sr# =so1=35 =so2=45 =so3=50 =so4=55" },
+			{ "s41007", "INV_Jewelry_Ring_06", "=q2=镶饰的铜戒指", "=ds=#sr# =so1=35 =so2=55 =so3=62 =so4=70" },
+			{ "s41009", "INV_Staff_07", "=q1=铜杖", "=ds=#sr# =so1=45 =so2=60 =so3=67 =so4=75" },
+			{ "s41011", "INV_Bracer_09", "=q2=硬化铜手镯", "=ds=#sr# =so1=50 =so2=70 =so3=75 =so4=80" },
+			{ "s41013", "INV_Jewelry_Ring_19", "=q2=小型强固戒指", "=ds=#sr# =so1=50 =so2=70 =so3=77 =so4=85" },
+			{ "s41015", "INV_Jewelry_Ring_02", "=q2=虎纹戒指", "=ds=#sr# =so1=50 =so2=70 =so3=77 =so4=85" },
+			{ "s41231", "INV_Jewelry_Ring_27", "=q2=小型巨魔血戒", "=ds=#sr# =so1=50 =so2=70 =so3=80 =so4=90" },
+			{ "s41017", "INV_Staff_10", "=q2=小珍珠法杖", "=ds=#sr# =so1=55 =so2=75 =so3=82 =so4=90" },
+			{ "s41019", "INV_Jewelry_Ring_03", "=q2=琥珀指环", "=ds=#sr# =so1=60 =so2=80 =so3=87 =so4=95" },
+			{ "s41021", "INV_Jewelry_Ring_07", "=q2=碧蓝戒指", "=ds=#sr# =so1=60 =so2=80 =so3=87 =so4=95" },
+			{ "s41023", "INV_Jewelry_Necklace_01", "=q2=亮铜项链", "=ds=#sr# =so1=65 =so2=85 =so3=92 =so4=100" },
+			{ "s41025", "INV_Jewelry_Ring_04", "=q2=柔光戒指", "=ds=#sr# =so1=65 =so2=85 =so3=92 =so4=100" },
+			{ "s41027", "INV_Jewelry_Ring_33", "=q2=缀玉戒指", "=ds=#sr# =so1=70 =so2=90 =so3=95 =so4=100" },
+			{ "s41029", "INV_Misc_Bandage_10", "=q1=粗糙砂纸", "=ds=#sr# =so1=70 =so2=90 =so3=95 =so4=100" },
+			{ "s41560", "INV_Jewelry_Ring_03", "=q2=乌木戒指", "=ds=#sr# =so1=75 =so2=95 =so3=105 =so4=115" },
+			{ "s41033", "INV_Jewelry_Necklace_08", "=q2=奢华宝石项链", "=ds=#sr# =so1=80 =so2=100 =so3=110 =so4=120" },
+		};
+		JewelcraftingJourneyman1 = {
+			{ "s41321", "INV_Belt_32", "=q2=闪光项链", "=ds=#sr# =so1=80 =so2=100 =so3=110 =so4=120" },
+			{ "s41035", "INV_Jewelry_Necklace_02", "=q2=琥珀石吊坠", "=ds=#sr# =so1=80 =so2=105 =so3=115 =so4=125" },
+			{ "s41587", "INV_Bracer_12", "=q2=暗草护腕", "=ds=#sr# =so1=80 =so2=160 =so3=170 =so4=180" },
+			{ "s41037", "INV_Jewelry_Necklace_16", "=q2=深海项链", "=ds=#sr# =so1=85 =so2=105 =so3=115 =so4=125" },
+			{ "s41562", "INV_Jewelry_Ring_05", "=q2=王之决断", "=ds=#sr# =so1=85 =so2=105 =so3=115 =so4=125" },
+			{ "s41732", "INV_Misc_Orb_04", "=q2=影月宝珠", "=ds=#sr# =so1=85 =so2=105 =so3=115 =so4=125" },
+			{ "s41746", "INV_Misc_ShadowEgg", "=q2=影铸之眼", "=ds=#sr# =so1=85 =so2=105 =so3=115 =so4=125" },
+			{ "s41039", "INV_Jewelry_Ring_26", "=q1=粗糙青铜戒指", "=ds=#sr# =so1=90 =so2=100 =so3=107 =so4=115" },
+			{ "s41041", "INV_Jewelry_Ring_22", "=q2=闪亮青铜戒指", "=ds=#sr# =so1=90 =so2=105 =so3=112 =so4=120" },
+			{ "s41043", "INV_Misc_Orb_01", "=q2=琥珀宝珠", "=ds=#sr# =so1=95 =so2=110 =so3=120 =so4=130" },
+			{ "s41045", "INV_Staff_08", "=q2=硬化青铜法杖", "=ds=#sr# =so1=100 =so2=120 =so3=130 =so4=140" },
+			{ "s41047", "INV_Jewelry_Ring_01", "=q2=岩石戒指", "=ds=#sr# =so1=100 =so2=120 =so3=130 =so4=140" },
+			{ "s41564", "INV_Jewelry_Ring_16", "=q2=暗影宝珠", "=ds=#sr# =so1=100 =so2=120 =so3=130 =so4=140" },
+			{ "s41581", "INV_Staff_13", "=q2=蛇盘之杖", "=ds=#sr# =so1=100 =so2=120 =so3=130 =so4=140" },
+			{ "s41323", "INV_Jewelry_Necklace_22", "=q2=石之护符", "=ds=#sr# =so1=100 =so2=125 =so3=135 =so4=145" },
+			{ "s41049", "INV_Bracer_01", "=q1=青铜手镯", "=ds=#sr# =so1=105 =so2=120 =so3=132 =so4=145" },
+			{ "s41051", "INV_Belt_29", "=q2=暗影石戒指", "=ds=#sr# =so1=105 =so2=125 =so3=135 =so4=145" },
+			{ "s41726", "INV_Bracer_19", "=q2=刺花护腕", "=ds=#sr# =so1=105 =so2=125 =so3=135 =so4=145" },
+			{ "s41740", "INV_Crown_01", "=q2=雾林头冠", "=ds=#sr# =so1=105 =so2=135 =so3=145 =so4=155" },
+			{ "s41053", "INV_Mace_08", "=q2=青铜权杖", "=ds=#sr# =so1=110 =so2=130 =so3=140 =so4=150" },
+			{ "s41325", "INV_Jewelry_Necklace_15", "=q2=火焰勋章", "=ds=#sr# =so1=110 =so2=130 =so3=140 =so4=150" },
+			{ "s41566", "INV_Jewelry_Ring_22", "=q2=海洋之怒", "=ds=#sr# =so1=115 =so2=120 =so3=130 =so4=140" },
+			{ "s41337", "INV_Bracer_19", "=q2=曙光护腕", "=ds=#sr# =so1=115 =so2=135 =so3=142 =so4=150" },
+			{ "s41734", "INV_Misc_Gem_Pearl_02", "=q3=牙爪圣物", "=ds=#sr# =so1=120 =so2=140 =so3=150 =so4=160" },
+			{ "s41055", "BTNBlackPendant", "=q2=午夜吊坠", "=ds=#sr# =so1=120 =so2=145 =so3=155 =so4=165" },
+			{ "s41067", "INV_Jewelry_Ring_01", "=q1=劣质银戒指", "=ds=#sr# =so1=125 =so2=135 =so3=145 =so4=155" },
+			{ "s41065", "INV_Stone_08", "=q1=粗糙的宝石串", "=ds=#sr# =so1=125 =so2=140 =so3=142 =so4=145" },
+			{ "s41057", "INV_Crown_01", "=q2=玛瑙头冠", "=ds=#sr# =so1=125 =so2=145 =so3=155 =so4=165" },
+			{ "s41061", "INV_Belt_31", "=q2=禁锢徽记", "=ds=#sr# =so1=125 =so2=145 =so3=155 =so4=165" },
+		};
+		JewelcraftingJourneyman2 = {
+			{ "s41063", "INV_Bracer_14", "=q2=魔化手镯", "=ds=#sr# =so1=125 =so2=145 =so3=155 =so4=165" },
+			{ "s41776", "INV_Jewelry_Ring_24", "=q2=午夜之戒", "=ds=#sr# =so1=125 =so2=145 =so3=155 =so4=165" },
+			{ "s41059", "INV_Staff_15", "=q2=月光法杖", "=ds=#sr# =so1=125 =so2=150 =so3=160 =so4=170" },
+			{ "s41568", "INV_Jewelry_Ring_10", "=q2=闪耀月亮石指环", "=ds=#sr# =so1=130 =so2=150 =so3=160 =so4=170" },
+			{ "s41760", "INV_Misc_Gem_Emerald_02", "=q2=璀璨玛瑙", "=ds=#sr# =so1=135 =so2=135 =so3=137 =so4=140" },
+			{ "s41069", "INV_Jewelry_Talisman_06", "=q2=银质勋章", "=ds=#sr# =so1=135 =so2=150 =so3=160 =so4=170" },
+			{ "s41071", "BTNLancelot_Ring", "=q3=纯银戒指", "=ds=#sr# =so1=135 =so2=155 =so3=165 =so4=175" },
+			{ "s41327", "INV_Jewelry_Necklace_07", "=q2=闪光的银项链", "=ds=#sr# =so1=135 =so2=155 =so3=165 =so4=175" },
+			{ "s41339", "INV_Crown_02", "=q2=抑制头环", "=ds=#sr# =so1=135 =so2=155 =so3=165 =so4=175" },
+			{ "s41748", "INV_QirajIdol_Life", "=q3=守护图腾", "=ds=#sr# =so1=135 =so2=155 =so3=165 =so4=175" },
+			{ "s41583", "INV_Staff_18", "=q3=法拉基祭祀图腾", "=ds=#sr# =so1=140 =so2=160 =so3=170 =so4=180" },
+			{ "s41728", "INV_Bracer_09", "=q3=黑石铁夹", "=ds=#sr# =so1=140 =so2=160 =so3=170 =so4=180" },
+			{ "s41570", "INV_Jewelry_Ring_26", "=q2=翼爪戒指", "=ds=#sr# =so1=145 =so2=165 =so3=175 =so4=185" },
+			{ "s41742", "INV_Crown_01", "=q3=猛毒尖冠", "=ds=#sr# =so1=145 =so2=165 =so3=175 =so4=185" },
+			{ "s41201", "INV_Misc_Bandage_18", "=q1=厚重砂纸", "=ds=#sr# =so1=150 =so2=150 =so3=155 =so4=160" },
+			{ "s41203", "INV_Stone_13", "=q1=厚重的宝石串", "=ds=#sr# =so1=150 =so2=150 =so3=152 =so4=155" },
+			{ "s41627", "INV_Misc_Gem_Diamond_02", "=q2=原始水晶石", "=ds=#sr# =so1=150 =so2=155 =so3=157 =so4=160" },
+			{ "s41607", "INV_Misc_Gem_Crystal_02", "=q2=闪亮水玉", "=ds=#sr# =so1=150 =so2=155 =so3=157 =so4=160" },
+			{ "s41081", "INV_Jewelry_Ring_27", "=q1=粗糙的铁戒指", "=ds=#sr# =so1=150 =so2=165 =so3=170 =so4=175" },
+			{ "s41083", "INV_Jewelry_Ring_03", "=q1=粗糙的金戒指", "=ds=#sr# =so1=150 =so2=165 =so3=170 =so4=175" },
+		};
+		JewelcraftingExpert1 = {
+			{ "s41205", "INV_Bracer_10", "=q2=金焰水晶手镯", "=ds=#sr# =so1=155 =so2=155 =so3=160 =so4=165" },
+			{ "s41207", "INV_Jewelry_Ring_31", "=q2=石英头环", "=ds=#sr# =so1=155 =so2=175 =so3=185 =so4=195" },
+			{ "s41275", "INV_Jewelry_Necklace_06", "=q3=黄玉坠饰", "=ds=#sr# =so1=160 =so2=160 =so3=180 =so4=200" },
+			{ "s41572", "INV_Jewelry_Ring_47", "=q2=半人马头环", "=ds=#sr# =so1=160 =so2=180 =so3=190 =so4=200" },
+			{ "s41331", "INV_Jewelry_Amulet_05", "=q2=宝石项圈", "=ds=#sr# =so1=160 =so2=180 =so3=190 =so4=200" },
+			{ "s41736", "INV_Wand_05", "=q2=地狱灾祸手杖", "=ds=#sr# =so1=160 =so2=180 =so3=190 =so4=200" },
+			{ "s41329", "BTNTurtlePendant", "=q2=乌龟戒指", "=ds=#sr# =so1=160 =so2=185 =so3=195 =so4=205" },
+			{ "s41283", "BTNEnchantedNecklace", "=q2=星界护符", "=ds=#sr# =so1=??? =so2=175 =so3=192 =so4=210" },
+			{ "s41209", "INV_Wand_04", "=q2=绽放翡翠之杖", "=ds=#sr# =so1=165 =so2=185 =so3=195 =so4=205" },
+			{ "s41333", "INV_Jewelry_Amulet_03", "=q2=金色徽记护符", "=ds=#sr# =so1=170 =so2=180 =so3=190 =so4=200" },
+			{ "s41730", "INV_Bracer_09", "=q2=修道院灰烬支柱", "=ds=#sr# =so1=170 =so2=185 =so3=195 =so4=205" },
+			{ "s41211", "INV_Jewelry_Ring_12", "=q2=翡翠和谐头环", "=ds=#sr# =so1=170 =so2=190 =so3=197 =so4=205" },
+			{ "s41585", "INV_Staff_12", "=q2=古代法老智慧之杖", "=ds=#sr# =so1=170 =so2=190 =so3=200 =so4=210" },
+			{ "s41574", "INV_Jewelry_Ring_32", "=q3=食人魔白骨指环", "=ds=#sr# =so1=170 =so2=200 =so3=210 =so4=220" },
+			{ "s41219", "INV_Jewelry_Ring_12", "=q1=劣质秘银戒指", "=ds=#sr# =so1=175 =so2=175 =so3=177 =so4=180" },
+			{ "s41629", "INV_Misc_Gem_Stone_01", "=q2=圆润翡翠", "=ds=#sr# =so1=175 =so2=180 =so3=182 =so4=185" },
+			{ "s41623", "INV_Misc_Gem_Crystal_03", "=q2=无暇月亮石", "=ds=#sr# =so1=175 =so2=180 =so3=182 =so4=185" },
+			{ "s41752", "INV_Misc_Gem_Pearl_01", "=q2=黑曜石胸针", "=ds=#sr# =so1=175 =so2=190 =so3=197 =so4=205" },
+			{ "s41213", "INV_Helmet_19", "=q2=黄金石英头冠", "=ds=#sr# =so1=175 =so2=195 =so3=202 =so4=210" },
+			{ "s41215", "BTNHL_Holy_Grail", "=q2=黄金酒杯", "=ds=#sr# =so1=175 =so2=195 =so3=202 =so4=210" },
+			{ "s41217", "INV_Jewelry_Necklace_06", "=q3=强能黄水晶吊坠", "=ds=#sr# =so1=175 =so2=195 =so3=202 =so4=210" },
+			{ "s41556", "INV_Jewelry_Talisman_10", "=q2=精致秘银护符", "=ds=#sr# =so1=180 =so2=200 =so3=210 =so4=220" },
+			{ "s41221", "INV_Jewelry_Ring_22", "=q2=烈日黄玉戒指", "=ds=#sr# =so1=185 =so2=200 =so3=210 =so4=220" },
+			{ "s41750", "INV_Misc_Gem_Pearl_06", "=q2=泛光月亮石胸针", "=ds=#sr# =so1=185 =so2=200 =so3=207 =so4=215" },
+			{ "s41589", "INV_Jewelry_Ring_07", "=q2=水晶耳环", "=ds=#sr# =so1=185 =so2=205 =so3=215 =so4=225" },
+			{ "s41263", "INV_Jewelry_Ring_29", "=q2=深海的凝视", "=ds=#sr# =so1=190 =so2=190 =so3=210 =so4=230" },
+			{ "s41223", "INV_Belt_19", "=q2=闪光的金项链", "=ds=#sr# =so1=190 =so2=205 =so3=215 =so4=225" },
+			{ "s41225", "INV_Jewelry_Ring_20", "=q2=铁花戒指", "=ds=#sr# =so1=190 =so2=205 =so3=215 =so4=225" },
+			{ "s41541", "INV_Jewelry_Ring_28", "=q2=闪亮青绿石戒指", "=ds=#sr# =so1=190 =so2=210 =so3=220 =so4=230" },
+			{ "s41579", "INV_Jewelry_Ring_12", "=q2=水手的陨落", "=ds=#sr# =so1=190 =so2=210 =so3=220 =so4=230" },
+		};
+		JewelcraftingExpert2 = {
+			{ "s41285", "INV_Ingot_08", "=q2=闪亮月亮石板", "=ds=#sr# =so1=195 =so2=195 =so3=217 =so4=240" },
+			{ "s41229", "INV_Misc_Bandage_17", "=q1=坚固砂纸", "=ds=#sr# =so1=200 =so2=200 =so3=205 =so4=210" },
+			{ "s41233", "INV_Jewelry_Ring_07", "=q1=劣质真银戒指", "=ds=#sr# =so1=200 =so2=200 =so3=205 =so4=210" },
+			{ "s41237", "INV_Stone_07", "=q1=精致的宝石串", "=ds=#sr# =so1=200 =so2=200 =so3=205 =so4=210" },
+			{ "s41601", "INV_Misc_Gem_Opal_02", "=q2=尖锐黄水晶", "=ds=#sr# =so1=200 =so2=205 =so3=207 =so4=210" },
+			{ "s41603", "INV_Misc_Gem_Ruby_01", "=q2=明亮灰烬石", "=ds=#sr# =so1=200 =so2=205 =so3=207 =so4=210" },
+			{ "s41605", "INV_Misc_Gem_Ruby_02", "=q2=炽热红宝石", "=ds=#sr# =so1=200 =so2=205 =so3=207 =so4=210" },
+			{ "s41631", "INV_Misc_Gem_Crystal_03", "=q2=幻光宝玉", "=ds=#sr# =so1=200 =so2=205 =so3=205 =so4=205" },
+			{ "s41738", "INV_Misc_Orb_01", "=q2=海洋之根", "=ds=#sr# =so1=200 =so2=215 =so3=225 =so4=235" },
+			{ "s41227", "INV_Staff_07", "=q2=华丽的秘银权杖", "=ds=#sr# =so1=200 =so2=220 =so3=230 =so4=240" },
+			{ "s41546", "INV_Belt_27", "=q2=迷人的黄玉项链", "=ds=#sr# =so1=200 =so2=220 =so3=230 =so4=240" },
+			{ "s41548", "INV_Bracer_19", "=q2=精致的金手镯", "=ds=#sr# =so1=200 =so2=220 =so3=230 =so4=240" },
+			{ "s41550", "INV_Wand_05", "=q2=海洋之心", "=ds=#sr# =so1=200 =so2=220 =so3=230 =so4=240" },
+			{ "s41744", "INV_Jewelry_Ring_03", "=q2=血火头饰", "=ds=#sr# =so1=200 =so2=220 =so3=230 =so4=240" },
+			{ "s41754", "INV_Misc_Gem_Pearl_04", "=q2=烟熏胸针", "=ds=#sr# =so1=200 =so2=220 =so3=230 =so4=240" },
+			{ "s41552", "INV_Staff_11", "=q2=加列拉之杖", "=ds=#sr# =so1=200 =so2=225 =so3=235 =so4=245" },
+			{ "s41558", "INV_Misc_Gem_Sapphire_02", "=q2=德莱尼水晶魔棒", "=ds=#sr# =so1=200 =so2=225 =so3=235 =so4=245" },
+			{ "s41718", "INV_Bracer_14", "=q3=华丽秘银手镯", "=ds=#sr# =so1=200 =so2=225 =so3=237 =so4=250" },
+			{ "s41756", "INV_Misc_Gem_Sapphire_03", "=q2=天青石胸针", "=ds=#sr# =so1=205 =so2=220 =so3=227 =so4=235" },
+			{ "s41239", "INV_Belt_31", "=q2=强效禁锢徽记", "=ds=#sr# =so1=210 =so2=230 =so3=240 =so4=250" },
+			{ "s41786", "INV_Helmet_06", "=q2=精致秘银头冠", "=ds=#sr# =so1=210 =so2=230 =so3=240 =so4=250" },
+			{ "s41554", "INV_Jewelry_Ring_Emerald", "=q3=金玉戒指", "=ds=#sr# =so1=210 =so2=235 =so3=245 =so4=255" },
+			{ "s41352", "INV_Staff_13", "=q3=纯白反射镜", "=ds=#sr# =so1=210 =so2=235 =so3=245 =so4=255" },
+			{ "s41307", "INV_Wand_11", "=q3=宝石商的羊皮纸", "=ds=#sr# =so1=??? =so2=235 =so3=245 =so4=255" },
+			{ "s41235", "INV_Jewelry_Necklace_03", "=q2=青绿石坠饰", "=ds=#sr# =so1=215 =so2=215 =so3=225 =so4=235" },
+			{ "s41241", "INV_Staff_32", "=q2=皇家宝石法杖", "=ds=#sr# =so1=215 =so2=235 =so3=245 =so4=255" },
+			{ "s41277", "INV_Jewelry_Necklace_07", "=q2=星形护符", "=ds=#sr# =so1=220 =so2=220 =so3=240 =so4=260" },
+			{ "s41243", "INV_Misc_Orb_05", "=q2=灰烬石指环", "=ds=#sr# =so1=220 =so2=240 =so3=250 =so4=260" },
+			{ "s41245", "BTNIrongRingUPG2", "=q2=符文真银戒指", "=ds=#sr# =so1=220 =so2=240 =so3=250 =so4=260" },
+			{ "s41633", "INV_Misc_Gem_Ruby_02", "=q2=燃星宝石", "=ds=#sr# =so1=225 =so2=225 =so3=227 =so4=230" },
+		};
+		JewelcraftingExpert3 = {
+			{ "s41085", "INV_Jewelry_Ring_25", "=q2=灰烬石镶嵌指环", "=ds=#sr# =so1=225 =so2=240 =so3=247 =so4=255" },
+			{ "s41281", "INV_Jewelry_Talisman_05", "=q3=符文护符", "=ds=#sr# =so1=230 =so2=230 =so3=252 =so4=275" },
+			{ "s41716", "INV_Jewelry_Ring_03", "=q3=高雅之冠", "=ds=#sr# =so1=230 =so2=260 =so3=270 =so4=280" },
+			{ "s41784", "INV_Jewelry_Ring_Jade", "=q4=魔法禁锢徽记", "=ds=#sr# =so1=230 =so2=260 =so3=275 =so4=290" },
+			{ "s41305", "INV_Wand_09", "=q2=黄金权杖", "=ds=#sr# =so1=??? =so2=260 =so3=270 =so4=280" },
+			{ "s41635", "INV_Misc_Gem_Opal_01", "=q2=闪耀白玉", "=ds=#sr# =so1=235 =so2=235 =so3=237 =so4=240" },
+			{ "s41770", "INV_Stone_14", "=q1=致密的宝石串", "=ds=#sr# =so1=235 =so2=240 =so3=240 =so4=240" },
+			{ "s41087", "BTNring02", "=q1=劣质瑟银戒指", "=ds=#sr# =so1=235 =so2=245 =so3=250 =so4=255" },
+			{ "s41720", "INV_Staff_32", "=q3=皇家曙光权杖", "=ds=#sr# =so1=240 =so2=260 =so3=275 =so4=290" },
+			{ "s41724", "Spell_Shadow_GrimWard", "=q3=封印雕饰", "=ds=#sr# =so1=245 =so2=245 =so3=265 =so4=285" },
+			{ "s41089", "BTNEmptyAmulet", "=q2=秘银黑石项链", "=ds=#sr# =so1=245 =so2=265 =so3=275 =so4=285" },
+			{ "s41261", "INV_Jewelry_Amulet_05", "=q2=旭日皇冠", "=ds=#sr# =so1=250 =so2=250 =so3=270 =so4=290" },
+			{ "s41091", "INV_Misc_LeatherScrap_08", "=q1=致密砂纸", "=ds=#sr# =so1=250 =so2=260 =so3=265 =so4=270" },
+			{ "s41714", "INV_Bracer_19", "=q3=白玉手镯", "=ds=#sr# =so1=250 =so2=280 =so3=290 =so4=300" },
+			{ "s41637", "INV_Misc_Gem_Emerald_01", "=q2=优雅翡翠", "=ds=#sr# =so1=??? =so2=250 =so3=252 =so4=255" },
+			{ "s41639", "INV_Misc_Gem_Sapphire_02", "=q2=辉煌蓝宝石", "=ds=#sr# =so1=??? =so2=250 =so3=252 =so4=255" },
+		};
+		JewelcraftingArtisan1 = {
+			{ "s41093", "INV_Jewelry_Ring_10", "=q2=明亮瑟银微光", "=ds=#sr# =so1=255 =so2=270 =so3=277 =so4=285" },
+			{ "s41348", "INV_Bracer_10", "=q2=水晶火焰护腕", "=ds=#sr# =so1=255 =so2=275 =so3=285 =so4=295" },
+			{ "s41265", "INV_Jewelry_Ring_31", "=q2=星形瑟银指环", "=ds=#sr# =so1=260 =so2=260 =so3=275 =so4=290" },
+			{ "s41611", "INV_Misc_Gem_01", "=q2=幽影墨玉", "=ds=#sr# =so1=260 =so2=265 =so3=267 =so4=270" },
+			{ "s41095", "INV_Ore_Arcanite_02", "=q2=铭文圣典", "=ds=#sr# =so1=260 =so2=280 =so3=287 =so4=295" },
+			{ "s41350", "INV_Jewelry_Ring_19", "=q2=灰烬堕落戒指", "=ds=#sr# =so1=260 =so2=280 =so3=290 =so4=300" },
+			{ "s41251", "INV_Jewelry_Ring_29", "=q2=天蓝星火", "=ds=#sr# =so1=265 =so2=265 =so3=285 =so4=305" },
+			{ "s41273", "INV_Jewelry_Necklace_16", "=q2=棱光护符", "=ds=#sr# =so1=265 =so2=265 =so3=285 =so4=305" },
+			{ "s41774", "INV_Jewelry_Necklace_07", "=q2=织法者坠饰", "=ds=#sr# =so1=265 =so2=275 =so3=285 =so4=295" },
+			{ "s41097", "INV_Staff_13", "=q2=法纹魔棒", "=ds=#sr# =so1=265 =so2=285 =so3=292 =so4=300" },
+			{ "s41099", "INV_Misc_Orb_01", "=q2=水银环", "=ds=#sr# =so1=265 =so2=285 =so3=292 =so4=300" },
+			{ "s41762", "INV_Misc_Gem_03", "=q2=深沉白玉", "=ds=#sr# =so1=270 =so2=270 =so3=272 =so4=275" },
+			{ "s41311", "INV_Bracer_03", "=q2=星型宝石盒", "=ds=#sr# =so1=??? =so2=270 =so3=280 =so4=290" },
+			{ "s41315", "INV_Jewelry_Necklace_11", "=q2=月光咒符", "=ds=#sr# =so1=??? =so2=275 =so3=285 =so4=295" },
+			{ "s41641", "INV_Misc_Gem_Topaz_01", "=q2=不稳定的奥术宝石", "=ds=#sr# =so1=??? =so2=275 =so3=277 =so4=280" },
+			{ "s41356", "INV_Misc_Book_09", "=q3=宝石纲要", "=ds=#sr# =so1=275 =so2=275 =so3=297 =so4=320" },
+			{ "s41279", "INV_Jewelry_Necklace_Banshee", "=q2=虚空之心咒符", "=ds=#sr# =so1=280 =so2=280 =so3=300 =so4=320" },
+			{ "s41101", "INV_Bracer_13", "=q2=水晶护腕", "=ds=#sr# =so1=280 =so2=285 =so3=297 =so4=310" },
+			{ "s41103", "INV_Helmet_53", "=q2=缥缈的霜花皇冠", "=ds=#sr# =so1=280 =so2=285 =so3=297 =so4=310" },
+			{ "s41105", "INV_Jewelry_Amulet_04", "=q2=奥术光辉吊坠", "=ds=#sr# =so1=280 =so2=300 =so3=305 =so4=310" },
+			{ "s41313", "INV_Wand_07", "=q2=深红护卫法杖", "=ds=#sr# =so1=??? =so2=290 =so3=300 =so4=310" },
+			{ "s41643", "INV_Misc_Gem_Sapphire_02", "=q2=辉光蓝宝石", "=ds=#sr# =so1=??? =so2=290 =so3=292 =so4=295" },
+			{ "s41309", "BTNEyeRing", "=q2=星形红玉戒指", "=ds=#sr# =so1=??? =so2=300 =so3=310 =so4=320" },
+			{ "s41287", "INV_Jewelry_Talisman_05", "=q2=雷云魔印", "=ds=#sr# =so1=290 =so2=310 =so3=325 =so4=340" },
+			{ "s41708", "INV_Jewelry_Ring_21", "=q3=白玉头饰", "=ds=#sr# =so1=290 =so2=320 =so3=330 =so4=340" },
+			{ "s41712", "BTNHarbingerRing", "=q3=黑铁徽记之戒", "=ds=#sr# =so1=290 =so2=320 =so3=330 =so4=340" },
+			{ "s41722", "INV_Jewelry_Necklace_06", "=q4=幻彩吊坠", "=ds=#sr# =so1=300 =so2=300 =so3=307 =so4=315" },
+			{ "s41253", "INV_Jewelry_Ring_37", "=q2=翡翠帝王石", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
+			{ "s41257", "INV_Staff_28", "=q2=奥秘之杖", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
+			{ "s41700", "INV_Bracer_13", "=q4=灰烬宝石护腕", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
+		};
+		JewelcraftingArtisan2 = {
+			{ "s41706", "INV_Crown_02", "=q4=精致钻石宝冠", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
+			{ "s41764", "INV_Misc_Gem_Topaz_02", "=q3=苏生黄玉", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
+			{ "s41768", "INV_Misc_Gem_Topaz_03", "=q3=柔韧奥术石", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
+			{ "s41798", "INV_Misc_Gem_03", "=q3=破碎守护者的护符", "=ds=#sr# =so1=300 =so2=320 =so3=325 =so4=330" },
+			{ "s41804", "INV_Bracer_13", "=q3=光亮护腕", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
+			{ "s41806", "INV_Crown_01", "=q3=辉煌女王的皇冠", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
+			{ "s41802", "INV_Staff_20", "=q3=魔导力量之杖", "=ds=#sr# =so1=300 =so2=325 =so3=335 =so4=345" },
+			{ "s41808", "INV_Bracer_03", "=q4=精制钻石手镯", "=ds=#sr# =so1=300 =so2=325 =so3=332 =so4=340" },
+			{ "s41778", "INV_Bracer_01", "=q2=雷云护腕", "=ds=#sr# =so1=??? =so2=310 =so3=320 =so4=330" },
+			{ "s41303", "INV_Jewelry_Ring_08", "=q2=无尽珠宝头饰", "=ds=#sr# =so1=??? =so2=315 =so3=322 =so4=330" },
+			{ "s41317", "INV_Jewelry_Ring_24", "=q3=微光白玉坠饰", "=ds=#sr# =so1=??? =so2=320 =so3=330 =so4=340" },
+			{ "s41271", "INV_Jewelry_Ring_Gold", "=q1=纯金戒指", "=ds=#sr# =so1=??? =so2=325 =so3=335 =so4=345" },
+		};
+		JewelcraftingArtisan3 = {
+		};
+		JewelcraftingGemology1 = {
+			{ "s41621", "INV_Stone_03", "=q2=魔化翡翠", "=ds=#sr# =so1=250 =so2=255 =so3=257 =so4=260" },
+			{ "s41625", "INV_Misc_Gem_Diamond_01", "=q2=绚丽宝钻", "=ds=#sr# =so1=270 =so2=275 =so3=277 =so4=280" },
+			{ "s41609", "INV_Misc_Gem_Bloodstone_01", "=q3=艾泽拉斯红玉", "=ds=#sr# =so1=275 =so2=280 =so3=282 =so4=285" },
+			{ "s41617", "INV_Stone_01", "=q2=淬火艾泽拉斯钻石", "=ds=#sr# =so1=275 =so2=280 =so3=282 =so4=285" },
+			{ "s41613", "INV_Misc_Gem_02", "=q3=漆黑曜石", "=ds=#sr# =so1=285 =so2=290 =so3=292 =so4=295" },
+			{ "s41615", "INV_Misc_Gem_Sapphire_01", "=q3=奥术翡翠", "=ds=#sr# =so1=295 =so2=300 =so3=302 =so4=305" },
+			{ "s41619", "INV_Misc_Gem_Topaz_02", "=q3=惊艳帝王石", "=ds=#sr# =so1=300 =so2=310 =so3=315 =so4=320" },
+			{ "s41821", "INV_Misc_Gem_Topaz_02", "=q3=华丽山地宝石", "=ds=#sr# =so1=300 =so2=330 =so3=345 =so4=360" },
+		};
+		JewelcraftingGoldsmithing1 = {
+			{ "s41782", "INV_Jewelry_Ring_Truesight", "=q4=黄金符文戒指", "=ds=#sr# =so1=285 =so2=310 =so3=320 =so4=330" },
+			{ "s41780", "INV_Jewelry_Ring_Saphire", "=q3=雷云徽记", "=ds=#sr# =so1=290 =so2=310 =so3=320 =so4=330" },
+			{ "s41710", "INV_Jewelry_Ring_DragonPaw", "=q3=蓝玉头饰", "=ds=#sr# =so1=290 =so2=320 =so3=330 =so4=340" },
+			{ "s41790", "INV_Jewelry_Ring_DragonPaw", "=q4=激发潜能之戒", "=ds=#sr# =so1=290 =so2=320 =so3=330 =so4=340" },
+			{ "s41255", "INV_Jewelry_Ring_35", "=q3=光辉蓝宝石", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
+			{ "s41696", "INV_Jewelry_Ring_42", "=q4=闪烁的钻戒", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
+			{ "s41698", "INV_Misc_Gem_Ruby_03", "=q4=熔火升华之冠", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
+			{ "s41702", "INV_Belt_29", "=q4=支配之龙印", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
+			{ "s41704", "INV_Jewelry_Amulet_01", "=q4=守御护符", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
+			{ "s41788", "INV_Jewelry_Ring_Gold", "=q4=光芒之怒头饰", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
+			{ "s41267", "BTNGoldMysticRing", "=q4=毁灭红玉指环", "=ds=#sr# =so1=300 =so2=330 =so3=350 =so4=370" },
+			{ "s41269", "BTNRingOfInfiniteGems", "=q4=镶嵌宝石之戒", "=ds=#sr# =so1=300 =so2=330 =so3=350 =so4=370" },
+			{ "s41792", "INV_Staff_11", "=q4=支配之权杖", "=ds=#sr# =so1=300 =so2=330 =so3=340 =so4=350" },
+			{ "s41796", "INV_Jewelry_Trinket_VampiricGrail", "=q4=忘却的圣杯", "=ds=#sr# =so1=300 =so2=330 =so3=340 =so4=350" },
+			{ "s41800", "inv_staff_14", "=q4=粗野的聚焦手杖", "=ds=#sr# =so1=300 =so2=330 =so3=340 =so4=350" },
+		};
+		JewelcraftingGemstones1 = {
+			{ "s41760", "INV_Misc_Gem_Emerald_02", "=q2=璀璨玛瑙", "=ds=#sr# =so1=135 =so2=135 =so3=137 =so4=140" },
+			{ "s41627", "INV_Misc_Gem_Diamond_02", "=q2=原始水晶石", "=ds=#sr# =so1=150 =so2=155 =so3=157 =so4=160" },
+			{ "s41607", "INV_Misc_Gem_Crystal_02", "=q2=闪亮水玉", "=ds=#sr# =so1=150 =so2=155 =so3=157 =so4=160" },
+			{ "s41629", "INV_Misc_Gem_Stone_01", "=q2=圆润翡翠", "=ds=#sr# =so1=175 =so2=180 =so3=182 =so4=185" },
+			{ "s41601", "INV_Misc_Gem_Opal_02", "=q2=尖锐黄水晶", "=ds=#sr# =so1=200 =so2=205 =so3=207 =so4=210" },
+			{ "s41603", "INV_Misc_Gem_Ruby_01", "=q2=明亮灰烬石", "=ds=#sr# =so1=200 =so2=205 =so3=207 =so4=210" },
+			{ "s41605", "INV_Misc_Gem_Ruby_02", "=q2=炽热红宝石", "=ds=#sr# =so1=200 =so2=205 =so3=207 =so4=210" },
+			{ "s41631", "INV_Misc_Gem_Crystal_03", "=q2=幻光宝玉", "=ds=#sr# =so1=200 =so2=205 =so3=205 =so4=205" },
+			{ "s41241", "INV_Staff_32", "=q2=皇家宝石法杖", "=ds=#sr# =so1=215 =so2=235 =so3=245 =so4=255" },
+			{ "s41633", "INV_Misc_Gem_Ruby_02", "=q2=燃星宝石", "=ds=#sr# =so1=225 =so2=225 =so3=227 =so4=230" },
+			{ "s41635", "INV_Misc_Gem_Opal_01", "=q2=闪耀白玉", "=ds=#sr# =so1=235 =so2=235 =so3=237 =so4=240" },
+			{ "s41637", "INV_Misc_Gem_Emerald_01", "=q2=优雅翡翠", "=ds=#sr# =so1=??? =so2=250 =so3=252 =so4=255" },
+			{ "s41639", "INV_Misc_Gem_Sapphire_02", "=q2=辉煌蓝宝石", "=ds=#sr# =so1=??? =so2=250 =so3=252 =so4=255" },
+			{ "s41611", "INV_Misc_Gem_01", "=q2=幽影墨玉", "=ds=#sr# =so1=260 =so2=265 =so3=267 =so4=270" },
+			{ "s41762", "INV_Misc_Gem_03", "=q2=深沉白玉", "=ds=#sr# =so1=270 =so2=270 =so3=272 =so4=275" },
+			{ "s41625", "INV_Misc_Gem_Diamond_01", "=q2=绚丽宝钻", "=ds=#sr# =so1=270 =so2=275 =so3=277 =so4=280" },
+			{ "s41641", "INV_Misc_Gem_Topaz_01", "=q2=不稳定的奥术宝石", "=ds=#sr# =so1=??? =so2=275 =so3=277 =so4=280" },
+			{ "s41643", "INV_Misc_Gem_Sapphire_02", "=q2=辉光蓝宝石", "=ds=#sr# =so1=??? =so2=290 =so3=292 =so4=295" },
+			{ "s41764", "INV_Misc_Gem_Topaz_02", "=q3=苏生黄玉", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
+			{ "s41768", "INV_Misc_Gem_Topaz_03", "=q3=柔韧奥术石", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340" },
+			{ "s41621", "INV_Stone_03", "=q2=魔化翡翠", "=ds=#sr# =so1=250 =so2=255 =so3=257 =so4=260" },
+			{ "s41609", "INV_Misc_Gem_Bloodstone_01", "=q3=艾泽拉斯红玉", "=ds=#sr# =so1=275 =so2=280 =so3=282 =so4=285" },
+			{ "s41617", "INV_Stone_01", "=q2=淬火艾泽拉斯钻石", "=ds=#sr# =so1=275 =so2=280 =so3=282 =so4=285" },
+			{ "s41613", "INV_Misc_Gem_02", "=q3=漆黑曜石", "=ds=#sr# =so1=285 =so2=290 =so3=292 =so4=295" },
+			{ "s41615", "INV_Misc_Gem_Sapphire_01", "=q3=奥术翡翠", "=ds=#sr# =so1=295 =so2=300 =so3=302 =so4=305" },
+			{ "s41619", "INV_Misc_Gem_Topaz_02", "=q3=惊艳帝王石", "=ds=#sr# =so1=300 =so2=310 =so3=315 =so4=320" },
+			{ "s41821", "INV_Misc_Gem_Topaz_02", "=q3=华丽山地宝石", "=ds=#sr# =so1=300 =so2=330 =so3=345 =so4=360" },
+		};
 
 -------------
 -- Cooking --
@@ -1845,6 +2320,7 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ "s6413", "inv_misc_food_10", "=q1=蝎肉大餐", "=ds=#sr# =so1=20 =so2=60 =so3=80 =so4=100" },
 		{ "s2795", "inv_misc_food_48", "=q1=啤酒烤猪排", "=ds=#sr# =so1=25 =so2=60 =so3=80 =so4=100" },
 		{ "s21144", "inv_drink_04", "=q1=蛋奶酒", "=ds=#sr# =so1=35 =so2=75 =so3=95 =so4=115" },
+		{ "s45054", "inv_drink_04", "=q1=海上秋葵浓汤", "=ds=#sr# =so1=35 =so2=75 =so3=95 =so4=115" },
 		{ "s6414", "inv_misc_food_60", "=q1=烤科多肉", "=ds=#sr# =so1=35 =so2=75 =so3=95 =so4=115" },
 		{ "s8607", "inv_misc_food_13", "=q1=熏熊肉", "=ds=#sr# =so1=40 =so2=80 =so3=100 =so4=120" },
 		{ "s6499", "inv_misc_shell_02", "=q1=水煮蚌肉", "=ds=#sr# =so1=50 =so2=90 =so3=110 =so4=130" },
@@ -2040,6 +2516,5 @@ AtlasLoot_Data["AtlasLootCrafting"] = {
 		{ 0, "", "", "" },
 		{ "s46068", "inv_misc_bandage_07", "=q1=清洁布", "=q6=Requires 50 Survival" },
 	};
-
 }
 

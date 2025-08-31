@@ -1,320 +1,398 @@
 
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("High Priestess Mar'li", "Zul'Gurub")
+local BC = AceLibrary("Babble-Class-2.2")
+local bbspawnofmarli = AceLibrary("Babble-Boss-2.2")["Spawn of Mar'li"]
 
-
-----------------------------
---      Localization      --
-----------------------------
+module.revision = 30078
+module.enabletrigger = module.translatedName
+module.toggleoptions = {"webs", "charge", "drain", "phase", "spider", "volley", "bosskill"}
 
 L:RegisterTranslations("enUS", function() return {
-	--汉显端汉化，wind
-	spawn_name = "Spawn of Mar'li",
-	
 	cmd = "Marli",
-
-	spiders_trigger = "Aid me my brood!",
-	drainlifeyoustart_trigger = "You are afflicted by Drain Life\.",
-	drainlifeotherstart_trigger = "(.+) is afflicted by Drain Life\.",
-	drainlifeyouend_trigger = "Drain Life fades from you\.",
-	drainlifeotherend_trigger = "Drain Life fades from (.+)\.",
-	pbv = "Poison Bolt Volley",
-	pbvafflicts_trigger = "afflicted by Poison Bolt Volley",
-	pbvhits_trigger = "High Priestess Mar'li 's Poison Bolt Volley hits",
-	pbvresist_trigger = "High Priestess Mar'li 's Poison Bolt Volley was resisted(.+)",
-	pbvimmune_trigger = "High Priestess Mar'li 's Poison Bolt Volley fail(.+) immune",
-	you = "你",
-	drainlife = "Drain Life",
-	spiders_message = "蜘蛛刷新!",
-	drainlife_message = "吸取生命! 打断/驱散它!",
-	trollphase = "巨魔阶段",
-	trollphase_trigger = "The brood shall not fall",
-	spiderphase = "蜘蛛阶段",
-	spiderphase_trigger1 = "Draw me to your web mistress Shadra",
-	spiderphase_trigger2 = "Shadra, make of me your avatar",
-
-	spider_cmd = "spider",
-	spider_name = "蜘蛛警报",
-	spider_desc = "蜘蛛刷新警报",
-
-	volley_cmd = "volley",
-	volley_name = "毒箭之雨警报",
-	volley_desc = "毒箭之雨警报\n\n（免责声明：此计时可能有约2秒的误差）",
-
+	
+	webs_cmd = "webs",
+    webs_name = "包围之网警报",
+    webs_desc = "包围之网时进行警告",
+	
+	charge_cmd = "charge",
+    charge_name = "冲锋警报",
+    charge_desc = "冲锋时进行警告",
+	
 	drain_cmd = "drain",
-	drain_name = "吸取生命警报",
-	drain_desc = "吸取生命警报",
+    drain_name = "吸取生命警报",
+    drain_desc = "吸取生命时进行警告",
 	
 	phase_cmd = "phase",
-	phase_name = "BOSS阶段通知",
-	phase_desc = "BOSS阶段通知",
-} end )
+    phase_name = "阶段变化警报",
+    phase_desc = "阶段变化时进行警告",
+	
+	spider_cmd = "spider",
+    spider_name = "蜘蛛增援警报",
+    spider_desc = "蜘蛛增援时进行警告",
 
+	volley_cmd = "volley",
+    volley_name = "毒箭之雨警报",
+    volley_desc = "毒箭之雨时进行警告",
+	
+	
+	trigger_engage = "Draw me to your web mistress Shadra. Unleash your venom!",--CHAT_MSG_MONSTER_YELL
+	trigger_bossDead = "High Priestess Mar'li dies.",--CHAT_MSG_COMBAT_HOSTILE_DEATH
+	--trigger_addDead = "Spawn of Mar'li dies.",--CHAT_MSG_COMBAT_HOSTILE_DEATH
+	
+	trigger_websOther = "(.+) is afflicted by Enveloping Webs.", --CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE
+	trigger_websYou = "You are afflicted by Enveloping Webs.",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    bar_websCd = "包围之网冷却",
+	
+	trigger_charge = "High Priestess Mar'li's Charge",--CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+    bar_chargeCd = "冲锋冷却",
+	
+	--if registering CHAT_MSG_SPELL_PERIODIC_CREATURE_DAMAGE then will Warlock's...
+	trigger_drainLifeOther = "(.+) is afflicted by Drain Life.",--CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE
+	trigger_drainLifeYou = "You are afflicted by Drain Life.",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_drainLifeFade = "Drain Life fades from (.+)",--CHAT_MSG_SPELL_AURA_GONE_SELF // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_OTHER
+    bar_drainLife = "吸取生命",
+    msg_drainLife = "吸取生命 - 打断/驱散！",
+	
+	trigger_spiderPhase = "Shadra, make of me your avatar!",--CHAT_MSG_MONSTER_YELL
+    bar_spiderPhaseTimer = "下一次巨魔阶段",
+	
+	--no trigger for Troll Phase
+    bar_trollPhaseTimer = "下一次蜘蛛阶段",
+	
+	--no trigger for adds spawn
+    bar_addsCd = "蜘蛛增援刷新",
+    msg_addsDead = "/4 蜘蛛已死",
+    msg_spidersSpawn = "杀死蜘蛛增援！",
+	
+	trigger_poisonVolley = "afflicted by Poison Bolt Volley.",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE
+    bar_poisonVolleyCd = "毒箭之雨冷却",
+} end )
 
 L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
-	spawn_name = "玛尔里的爪牙",
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+    cmd = "Marli",
 	
-	cmd = "Marli",
-
-	spiders_trigger = "Aid me my brood!",
-	drainlifeyoustart_trigger = "你受到了吸取生命效果的影响。",
-	drainlifeotherstart_trigger = "(.+)受到了吸取生命效果的影响。",
-	drainlifeyouend_trigger = "吸取生命效果从你身上消失了。",
-	drainlifeotherend_trigger = "吸取生命效果从(.+)身上消失。",
-	pbv = "毒箭之雨",
-	pbvafflicts_trigger = "受到了毒箭之雨效果",
-	pbvhits_trigger = "High Priestess Mar'li的毒箭之雨击中",
-	pbvresist_trigger = "High Priestess Mar'li的毒箭之雨被(.+)抵抗了。",
-	pbvimmune_trigger = "High Priestess Mar'li的毒箭之雨施放失败。(.+)对此免疫。",
-	you = "你",
-	drainlife = "吸取生命",
-	spiders_message = "蜘蛛刷新!",
-	drainlife_message = "吸取生命! 打断/驱散它!",
-	trollphase = "巨魔阶段",
-	trollphase_trigger = "The brood shall not fall",
-	spiderphase = "蜘蛛阶段",
-	spiderphase_trigger1 = "Draw me to your web mistress Shadra",
-	spiderphase_trigger2 = "Shadra, make of me your avatar",
-
-	spider_cmd = "spider",
-	spider_name = "蜘蛛警报",
-	spider_desc = "蜘蛛刷新警报",
-
-	volley_cmd = "volley",
-	volley_name = "毒箭之雨警报",
-	volley_desc = "毒箭之雨警报\n\n（免责声明：此计时可能有约2秒的误差）",
-
+	webs_cmd = "webs",
+    webs_name = "包围之网警报",
+    webs_desc = "包围之网时进行警告",
+	
+	charge_cmd = "charge",
+    charge_name = "冲锋警报",
+    charge_desc = "冲锋时进行警告",
+	
 	drain_cmd = "drain",
-	drain_name = "吸取生命警报",
-	drain_desc = "吸取生命警报",
+    drain_name = "吸取生命警报",
+    drain_desc = "吸取生命时进行警告",
 	
 	phase_cmd = "phase",
-	phase_name = "BOSS阶段通知",
-	phase_desc = "BOSS阶段通知",
+    phase_name = "阶段变化警报",
+    phase_desc = "阶段变化时进行警告",
+	
+	spider_cmd = "spider",
+    spider_name = "蜘蛛增援警报",
+    spider_desc = "蜘蛛增援时进行警告",
+
+	volley_cmd = "volley",
+    volley_name = "毒箭之雨警报",
+    volley_desc = "毒箭之雨时进行警告",
+	
+	
+	trigger_engage = "Draw me to your web mistress Shadra. Unleash your venom!",--CHAT_MSG_MONSTER_YELL
+	trigger_bossDead = "High Priestess Mar'li dies.",--CHAT_MSG_COMBAT_HOSTILE_DEATH
+	--trigger_addDead = "Spawn of Mar'li dies.",--CHAT_MSG_COMBAT_HOSTILE_DEATH
+	
+	trigger_websOther = "(.+) is afflicted by Enveloping Webs.", --CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE
+	trigger_websYou = "You are afflicted by Enveloping Webs.",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    bar_websCd = "包围之网冷却",
+	
+	trigger_charge = "High Priestess Mar'li's Charge",--CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+    bar_chargeCd = "冲锋冷却",
+	
+	--if registering CHAT_MSG_SPELL_PERIODIC_CREATURE_DAMAGE then will Warlock's...
+	trigger_drainLifeOther = "(.+) is afflicted by Drain Life.",--CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE
+	trigger_drainLifeYou = "You are afflicted by Drain Life.",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_drainLifeFade = "Drain Life fades from (.+)",--CHAT_MSG_SPELL_AURA_GONE_SELF // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_OTHER
+    bar_drainLife = "吸取生命",
+    msg_drainLife = "吸取生命 - 打断/驱散！",
+	
+	trigger_spiderPhase = "Shadra, make of me your avatar!",--CHAT_MSG_MONSTER_YELL
+    bar_spiderPhaseTimer = "下一次巨魔阶段",
+	
+	--no trigger for Troll Phase
+    bar_trollPhaseTimer = "下一次蜘蛛阶段",
+	
+	--no trigger for adds spawn
+    bar_addsCd = "蜘蛛增援刷新",
+    msg_addsDead = "/4 蜘蛛已死",
+    msg_spidersSpawn = "杀死蜘蛛增援！",
+	
+	trigger_poisonVolley = "afflicted by Poison Bolt Volley.",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE
+    bar_poisonVolleyCd = "毒箭之雨冷却",
 } end )
 
-L:RegisterTranslations("esES", function() return {
-	spawn_name = "Engendro de Mar'li",
-
-	--cmd = "Marli",
-
-	spiders_trigger = "Aid me my brood!",
-	drainlifeyoustart_trigger = "Sufres de Drenar vida\.",
-	drainlifeotherstart_trigger = "(.+) sufre de Drenar vida\.",
-	drainlifeyouend_trigger = "Drenar vida acaba de disiparse\.",
-	drainlifeotherend_trigger = "Drenar vida desaparece de (.+)\.",
-	pbv = "Lluvia de descarga de veneno",
-	pbvafflicts_trigger = "afligido por Lluvia de descarga de veneno",
-	pbvhits_trigger = "Lluvia de descarga de veneno de Suma sacerdotisa Mar'li golpea",
-	pbvresist_trigger = "Resistido (.+) Lluvia de descarga de veneno de Suma sacerdotisa Mar'li",
-	pbvimmune_trigger = "Lluvia de descarga de veneno de Suma sacerdotisa Mar'li falla(.+) inmune",
-	you = "tu",
-	drainlife = "Drenar vida",
-	spiders_message = "¡Aparecen las arañas!",
-	drainlife_message = "¡Drenar vida! Interrúmpelo/disípalo!",
-	trollphase = "Fase de Trol",
-	trollphase_trigger = "The brood shall not fall",
-	spiderphase = "Fase de Araña",
-	spiderphase_trigger1 = "Draw me to your web mistress Shadra",
-	spiderphase_trigger2 = "Shadra, make of me your avatar",
-
-	--spider_cmd = "spider",
-	spider_name = "Alerta de Araña",
-	spider_desc = "Avisa cuando aparenzcan las arañas",
-
-	--volley_cmd = "volley",
-	volley_name = "Alerta de Lluvia de descarga de veneno",
-	volley_desc = "Avisa para Lluvia de descarga de veneno\n\n(Descargo de responsabilidad: la barra tiene un error de \194\1772 segundos)",
-
-	--drain_cmd = "drain",
-	drain_name = "Alerta de Drenar vida",
-	drain_desc = "Avisa para Drenar vida",
-
-	--phase_cmd = "phase",
-	phase_name = "Alerta de Fase",
-	phase_desc = "Anuncia los cambios de fase del jefe",
-} end )
-
-L:RegisterTranslations("deDE", function() return {
-	spawn_name = "Spawn of Mar'li",
-
-	--cmd = "Marli",
-
-	spiders_trigger = "Aid me my brood!",
-	drainlifeyoustart_trigger = "Ihr seid von Blutsauger betroffen\.",
-	drainlifeotherstart_trigger = "(.+) ist von Blutsauger betroffen\.",
-	drainlifeyouend_trigger = "\'Blutsauger\' schwindet von Euch\.",
-	drainlifeotherend_trigger = "Blutsauger schwindet von (.+)\.",
-	pbv = "Giftblitzsalve",
-	pbvafflicts_trigger = "von Giftblitzsalve betroffen",
-	pbvhits_trigger = "Giftblitzsalve(.+) Naturschaden\.",
-	pbvresist_trigger = "Giftblitzsalve(.+) widerstanden",
-	pbvimmune_trigger = "Giftblitzsalve(.+) immun",
-	you = "Euch",
-	drainlife = "Blutsauger",
-	spiders_message = "Spinnen erscheinen!",
-	drainlife_message = "Blutsauger! Unterbreche sie/entferne magie!",
-	trollphase = "Troll-Phase",
-	trollphase_trigger = "The brood shall not fall",
-	spiderphase = "Spinnen-Phase",
-	spiderphase_trigger1 = "Draw me to your web mistress Shadra",
-	spiderphase_trigger2 = "Shadra, make of me your avatar",
-
-	--spider_cmd = "spider",
-	spider_name = "Alarm f\195\188r Spinnen",
-	spider_desc = "Warnung wenn Spinnen erscheinen",
-
-	--volley_cmd = "volley",
-	volley_name = "Alarm f\195\188r Giftblitzsalve",
-	volley_desc = "Warnen vor Giftblitzsalve\n\n(Dementi: Dieser Balken hat eine \194\1772 Sekunden Fehler)",
-
-	--drain_cmd = "drain",
-	drain_name = "Alarm f\195\188r Blutsauger",
-	drain_desc = "Warnen vor Blutsauger",
-
-	--phase_cmd = "phase",
-	phase_name = "Phasen-Benachrichtigung",
-	phase_desc = "Verk\195\188ndet den Phasenwechsel des Bosses",
-} end )
-
-
----------------------------------
---      	Variables 		   --
----------------------------------
-
--- module variables
-module.revision = 20004 -- To be overridden by the module!
-module.enabletrigger = module.translatedName -- string or table {boss, add1, add2}
-module.wipemobs = { L["spawn_name"] } -- adds which will be considered in CheckForEngage
-module.toggleoptions = {"phase", "spider", "drain", "volley", "bosskill"}
-
-
--- locals
 local timer = {
-	charge = 10,
-	teleport = 30,
+	websFirstCd = 5,
+	websCd = {10,20},--saw 11,19 
+	
+	chargeCd = {10,20},--to be confirmed, saw 18, first one is very random, saw 6
+	drainLife = 7,
+	trollPhase = 35,
+	spiderPhase = 35,
+	
+	spiderAddCd = 20, --sometimes 1, sometimes 4 o.0?, spawn after spider phase is random? saw 5 and 20
+	
+	poisonVolleyFirstCd = 15,
+	poisonVolleyCd = {10,19},--saw 10,19
 }
 local icon = {
-	charge = "Spell_Frost_FrostShock",
-	teleport = "Spell_Arcane_Blink",
+	webs = "Spell_Nature_EarthBind",
+	charge = "ability_warrior_charge",
+	drainLife = "spell_shadow_lifedrain02",
+	trollPhase = "inv_misc_head_troll_02",
+	spiderPhase = "inv_misc_monsterspidercarapace_01",
+	spiderAdd = "inv_egg_04",
+	poisonVolley = "spell_nature_corrosivebreath",
+}
+local color = {
+	websCd = "Blue",
+	chargeCd = "Red",
+	drainLife = "Red",
+	trollPhase = "White",
+	spiderPhase = "White",
+	spiderAdd = "Black",
+	poisonVolley = "Green",
 }
 local syncName = {
-	drain = "MarliDrainStart"..module.revision,
+	webs = "MarliWebs"..module.revision,
+	charge = "MarliCharge"..module.revision,
+	
+	drainStart = "MarliDrainStart"..module.revision,
 	drainOver = "MarliDrainEnd"..module.revision,
+	
 	trollPhase = "MarliTrollPhase"..module.revision,
 	spiderPhase = "MarliSpiderPhase"..module.revision,
-	spiders = "MarliSpiders"..module.revision,
-	volley = "MarliVolley"..module.revision,
+	
+	spidersSpawn = "MarliSpiders"..module.revision,
+	poisonVolley = "MarliVolley"..module.revision,
 }
 
+local addsDead = 0
 
-------------------------------
---      Initialization      --
-------------------------------
-
---module:RegisterYellEngage(L["start_trigger"])
-
--- called after module is enabled
 function module:OnEnable()
-	self:RegisterEvent("CHAT_MSG_MONSTER_YELL")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_PARTY", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_OTHER", "Event")
-
-	self:ThrottleSync(5, syncName.drain)
+	--self:RegisterEvent("CHAT_MSG_SAY", "Event")--Debug
+	
+	self:RegisterEvent("CHAT_MSG_MONSTER_YELL")--trigger_engage, trigger_spiderSpawn
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Event")--trigger_websYou, trigger_poisonVolley
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "Event")--trigger_websOther, trigger_poisonVolley
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "Event")--trigger_websOther, trigger_poisonVolley
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE", "Event")--trigger_charge
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE", "Event")--trigger_charge
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE", "Event")--trigger_charge
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF", "Event")--trigger_drainLifeFade
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_PARTY", "Event")--trigger_drainLifeFade
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_OTHER", "Event")--trigger_drainLifeFade
+	
+	
+	self:ThrottleSync(3, syncName.webs)
+	self:ThrottleSync(3, syncName.charge)
+	self:ThrottleSync(5, syncName.drainStart)
 	self:ThrottleSync(5, syncName.drainOver)
 	self:ThrottleSync(5, syncName.trollPhase)
 	self:ThrottleSync(5, syncName.spiderPhase)
-	self:ThrottleSync(5, syncName.spiders)
-	self:ThrottleSync(11, syncName.volley)
+	self:ThrottleSync(15, syncName.spidersSpawn)
+	self:ThrottleSync(9, syncName.poisonVolley)
 end
 
--- called after module is enabled and after each wipe
 function module:OnSetup()
+	self:RegisterEvent("CHAT_MSG_COMBAT_HOSTILE_DEATH")
 end
 
--- called after boss is engaged
 function module:OnEngage()
+	if self.db.profile.phase then
+		self:TrollPhase()
+	end
+	
+	if self.db.profile.volley then
+		self:Bar(L["bar_poisonVolleyCd"], timer.poisonVolleyFirstCd, icon.poisonVolley, true, color.poisonVolley)
+	end
+	
+	if self.db.profile.spider then
+		self:Bar(L["bar_addsCd"], timer.spiderAddCd, icon.spiderAdd, true, color.spiderAdd)
+	end
+	
+	addsDead = 0
+	watchForSpawn = nil
 end
 
--- called after boss is disengaged (wipe(retreat) or victory)
 function module:OnDisengage()
+	self:CancelScheduledEvent("EnableSpiderAddCheck")
+	self:CancelScheduledEvent("MarliSpiderAddCheck")
 end
-
-
-------------------------------
---      Event Handlers	    --
-------------------------------
 
 function module:CHAT_MSG_MONSTER_YELL(msg)
-	if string.find(msg, L["spiders_trigger"]) then
-		self:Sync(syncName.spiders)
-	elseif string.find(msg, L["trollphase_trigger"]) then
-		self:Sync(syncName.trollPhase)
-	elseif string.find(msg, L["spiderphase_trigger1"]) or string.find(msg, L["spiderphase_trigger2"]) then
+	if msg == L["trigger_engage"] then
+		module:SendEngageSync()
+
+	elseif string.find(msg, L["trigger_spiderPhase"]) then
 		self:Sync(syncName.spiderPhase)
 	end
 end
 
-function module:Event(msg)
-	local _,_,drainlifeotherstart,_ = string.find(msg, L["drainlifeotherstart_trigger"])
-	local _,_,drainlifeotherend,_ = string.find(msg, L["drainlifeotherend_trigger"])
-	if string.find(msg, L["pbvafflicts_trigger"]) or string.find(msg, L["pbvhits_trigger"]) or msg == L["pbvresist_trigger"] or msg == L["pbvimmune_trigger"] then
-		self:Sync(syncName.volley)
-	elseif string.find(msg, L["drainlife"]) then
-		if msg == L["drainlifeyoustart_trigger"] then
-			self:Sync(syncName.drain)
-		elseif msg == L["drainlifeyouend_trigger"] then
-			self:Sync(syncName.drainOver)
-		elseif drainlifeotherstart and (UnitIsInRaidByName(drainlifeotherstart) or UnitIsPetByName(drainlifeotherstart)) then
-			self:Sync(syncName.drain)
-		elseif drainlifeotherend and drainlifeotherend ~= L["you"] and (UnitIsInRaidByName(drainlifeotherstart) or UnitIsPetByName(drainlifeotherstart)) then
-			self:Sync(syncName.drainOver)
+function module:CHAT_MSG_COMBAT_HOSTILE_DEATH(msg)
+	if msg == L["trigger_bossDead"] then
+		self:SendBossDeathSync()
+	
+	elseif msg == string.format(UNITDIESOTHER, bbspawnofmarli) then
+		if addsDead < 4 then
+			addsDead = addsDead + 1
+			self:Message(addsDead..L["msg_addsDead"], "Positive", false, nil, false)
+		else
+			self:ScheduleRepeatingEvent("MarliSpiderAddCheck", self.SpiderAddCheck, 0.5, self)
 		end
 	end
 end
 
+function module:SpiderAddCheck()
+	if UnitName("target") == bbspawnofmarli and not UnitIsDeadOrGhost("target") and UnitExists("target") then
+		self:CancelScheduledEvent("MarliSpiderAddCheck")
+		if (IsRaidLeader() or IsRaidOfficer()) then
+			SetRaidTarget("target",8)
+		end
+		self:Sync(syncName.spidersSpawn)
+	else
+		for i = 1,GetNumRaidMembers() do
+			if UnitName("Raid"..i.."target") == bbspawnofmarli and not UnitIsDeadOrGhost("Raid"..i.."target") and UnitExists("Raid"..i.."target") then
+				self:CancelScheduledEvent("MarliSpiderAddCheck")
+				if (IsRaidLeader() or IsRaidOfficer()) then
+					SetRaidTarget("Raid"..i.."target",8)
+				end
+				self:Sync(syncName.spidersSpawn)
+				break
+			end
+		end
+	end
+end
 
-------------------------------
---      Synchronization	    --
-------------------------------
+function module:Event(msg)
+	if msg == L["trigger_websYou"] then
+		self:Sync(syncName.webs)
+	elseif string.find(msg, L["trigger_websOther"]) then
+		self:Sync(syncName.webs)
+	
+	elseif string.find(msg, L["trigger_charge"]) then
+		self:Sync(syncName.charge)
+	
+	elseif msg == L["trigger_drainLifeYou"] then
+		self:Sync(syncName.drainStart)
+	elseif string.find(msg, L["trigger_drainLifeOther"]) then
+		self:Sync(syncName.drainStart)
+	elseif string.find(msg, L["trigger_drainLifeFade"]) then
+		self:Sync(syncName.drainOver)
+	
+	elseif string.find(msg, L["trigger_poisonVolley"]) then
+		self:Sync(syncName.poisonVolley)
+	end
+end
+
 
 function module:BigWigs_RecvSync(sync, rest, nick)
-	if sync == syncName.spiders and self.db.profile.spider then
-		self:Message(L["spiders_message"], "Attention")
-	elseif sync == syncName.trollPhase and self.db.profile.phase then
-		self:Message(L["trollphase"], "Attention")
-	elseif sync == syncName.spiderPhase then
-		if self.db.profile.phase then
-			self:Message(L["spiderphase"], "Attention")
-		end
-		if self.db.profile.drain then
-			self:RemoveBar(L["drainlife"])
-		end
-		if self.db.profile.volley then
-			self:RemoveBar(L["pbv"])
-		end
-	elseif sync == syncName.volley and self.db.profile.volley then
-		self:Bar(L["pbv"], 13, "Spell_Nature_CorrosiveBreath")
-	elseif sync == syncName.drain and self.db.profile.drain then
-		self:Bar(L["drainlife"], 7, "Spell_Shadow_LifeDrain02")
-		self:Message(L["drainlife_message"], "Attention")
+	if sync == syncName.webs and self.db.profile.webs then
+		self:Webs()
+	elseif sync == syncName.charge and self.db.profile.charge then
+		self:Charge()
+	elseif sync == syncName.drainStart and self.db.profile.drain then
+		self:DrainStart()
 	elseif sync == syncName.drainOver and self.db.profile.drain then
-		self:RemoveBar(L["drainlife"])
+		self:DrainOver()
+	elseif sync == syncName.spiderPhase and self.db.profile.phase then
+		self:SpiderPhase()
+	elseif sync == syncName.trollPhase and self.db.profile.phase then
+		self:TrollPhase()
+	elseif sync == syncName.spidersSpawn and self.db.profile.spider then
+		self:SpidersSpawn()
+	elseif sync == syncName.poisonVolley and self.db.profile.volley then
+		self:PoisonVolley()
 	end
 end
 
-------------------------------
---      Sync Handlers	    --
-------------------------------
 
+function module:Webs()
+	self:RemoveBar(L["bar_websCd"])
+	self:IntervalBar(L["bar_websCd"], timer.websCd[1], timer.websCd[2], icon.webs, true, color.websCd)
+	if UnitClass("Player") == BC["Paladin"] then
+		self:WarningSign(icon.webs, 0.7)
+		self:Sound("Info")
+	end
+end
+
+function module:Charge()
+	self:RemoveBar(L["bar_chargeCd"])
+	self:IntervalBar(L["bar_chargeCd"], timer.chargeCd[1], timer.chargeCd[2], icon.charge, true, color.chargeCd)
+end
+
+function module:DrainStart()
+	self:Bar(L["bar_drainLife"], timer.drainLife, icon.drainLife, true, color.drainLife)
+	self:Message(L["msg_drainLife"], "Attention", false, nil, false)
+	
+	if UnitClass("Player") == BC["Rogue"] or UnitClass("Player") == BC["Warrior"] or UnitClass("Player") == BC["Paladin"] or UnitClass("Player") == BC["Priest"] or UnitClass("Player") == BC["Shaman"] or UnitClass("Player") == BC["Mage"] then
+		self:WarningSign(icon.drainLife, timer.drainLife)
+		self:Sound("Beware")
+	end
+end
+
+function module:DrainOver()
+	self:RemoveBar(L["bar_drainLife"])
+	self:RemoveWarningSign(icon.drainLife)
+end
+
+function module:SpiderPhase()
+	self:RemoveBar(L["bar_drainLife"])
+	self:RemoveBar(L["bar_poisonVolleyCd"])
+	self:RemoveBar(L["bar_trollPhaseTimer"])
+	
+	self:Bar(L["bar_spiderPhaseTimer"], timer.spiderPhase, icon.spiderPhase, true, color.spiderPhase)
+	
+	if self.db.profile.webs then
+		self:Bar(L["bar_websCd"], timer.websFirstCd, icon.webs, true, color.webs)
+	end
+	
+	self:DelayedSync(timer.spiderPhase, syncName.trollPhase)
+end
+
+function module:SendTrollPhaseSync()
+	self:Sync(syncName.trollPhase)
+end
+
+function module:TrollPhase()
+	self:CancelDelayedSync(syncName.trollPhase)
+	self:RemoveBar(L["bar_websCd"])
+	self:RemoveBar(L["bar_chargeCd"])
+	self:RemoveBar(L["bar_spiderPhaseTimer"])
+	
+	self:Bar(L["bar_trollPhaseTimer"], timer.trollPhase, icon.trollPhase, true, color.trollPhase)
+end
+
+function module:SpidersSpawn()
+	self:CancelScheduledEvent("EnableSpiderAddCheck")
+	self:CancelScheduledEvent("MarliSpiderAddCheck")
+	self:Message(L["msg_spidersSpawn"], "Attention", false, nil, false)
+	self:Sound("BikeHorn")
+	
+	self:ScheduleEvent("EnableSpiderAddCheck", self.EnableSpiderAddCheck, timer.spiderAddCd - 5, self)
+end
+
+function module:EnableSpiderAddCheck()
+	self:ScheduleRepeatingEvent("MarliSpiderAddCheck", self.SpiderAddCheck, 0.5, self)
+end
+
+function module:PoisonVolley()
+	self:IntervalBar(L["bar_poisonVolleyCd"], timer.poisonVolleyCd[1], timer.poisonVolleyCd[2], icon.poisonVolley, true, color.poisonVolley)
+	if UnitClass("Player") == BC["Shaman"] then
+		self:WarningSign(icon.poisonVolley, 0.7)
+		self:Sound("Info")
+	end
+end

@@ -11,44 +11,22 @@ local module, L = BigWigs:ModuleDeclaration("Wushoolay", "Zul'Gurub")
 ----------------------------
 
 L:RegisterTranslations("enUS", function() return {
-	--汉显端汉化，wind
 	cmd = "Wushoolay",
 
 	chainlightning_trigger = "Wushoolay begins to cast Chain Lightning\.",
-	chainlightning_bar = "闪电链(可打断)",
-	chainlightning_message = "闪电链! 打断他!",
+    chainlightning_bar = "闪电链",
+    chainlightning_message = "闪电链！打断它！",
 	lightningcloud_trigger = "You are afflicted by Lightning Cloud\.",
-	lightningcloud_message = "走出落雷之云!",
+    lightningcloud_message = "离开闪电云！",
 
 	chainlightning_cmd = "chainlightning",
-	chainlightning_name = "闪电链警报",
-	chainlightning_desc = "闪电链警报.",
-	
+    chainlightning_name = "闪电链警报",
+    chainlightning_desc = "当Boss施放闪电链时进行警告",
+
 	lightningcloud_cmd = "lightningcloud",
-	lightningcloud_name = "落雷之云警报",
-	lightningcloud_desc = "落雷之云警报.",
+    lightningcloud_name = "闪电云警告",
+    lightningcloud_desc = "当你站在闪电云中时进行警告",
 } end )
-
-
-L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
-	cmd = "Wushoolay",
-
-	chainlightning_trigger = "乌苏雷开始施放闪电链。",
-	chainlightning_bar = "闪电链(可打断)",
-	chainlightning_message = "闪电链! 打断他!",
-	lightningcloud_trigger = "你受到了落雷之云效果的影响。",
-	lightningcloud_message = "走出落雷之云!",
-
-	chainlightning_cmd = "chainlightning",
-	chainlightning_name = "闪电链警报",
-	chainlightning_desc = "闪电链警报.",
-	
-	lightningcloud_cmd = "lightningcloud",
-	lightningcloud_name = "落雷之云警报",
-	lightningcloud_desc = "落雷之云警报.",
-} end )
-
 
 L:RegisterTranslations("deDE", function() return {
 	cmd = "Wushoolay",
@@ -84,6 +62,26 @@ L:RegisterTranslations("esES", function() return {
 	--lightningcloud_cmd = "lightningcloud",
 	lightningcloud_name = "Alerta de Nube de relámpagos",
 	lightningcloud_desc = "Avisa cuando estás en el Nube de relámpagos.",
+} end )
+
+L:RegisterTranslations("zhCN", function() return {
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+    cmd = "Wushoolay",
+
+	chainlightning_trigger = "Wushoolay begins to cast Chain Lightning\.",
+    chainlightning_bar = "闪电链",
+    chainlightning_message = "闪电链！打断它！",
+	lightningcloud_trigger = "You are afflicted by Lightning Cloud\.",
+    lightningcloud_message = "离开闪电云！",
+
+	chainlightning_cmd = "chainlightning",
+    chainlightning_name = "闪电链警报",
+    chainlightning_desc = "当Boss施放闪电链时进行警告",
+
+	lightningcloud_cmd = "lightningcloud",
+    lightningcloud_name = "闪电云警告",
+    lightningcloud_desc = "当你站在闪电云中时进行警告",
 } end )
 ---------------------------------
 --      	Variables 		   --

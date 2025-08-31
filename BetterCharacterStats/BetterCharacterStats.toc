@@ -1,10 +1,9 @@
 ## Interface: 11200
-## Title: BetterCharacterStats
-## Notes: BetterCharacterStats
-## Title-zhCN:|CFF33AAFF[辅助]|R角色面板属性统计
-## Notes-zhCN:|CFF33AAFFBetterCharacterStats|R|N一款简单的角色三维属性的统计插件。
-## X-Repple: 辅助
-## Author: moh, 汉化by Qcat, 1.12 modify by 狗血编剧男
-## Version: 1.11
+## Title:|CFF00FF00[|r|CFFDD66DD界面|r|CFF00FF00] 角色面板属性统计
+## Notes:一款简单的角色三维属性的统计插件
+## Title-zhCN:|CFF00FF00[|r|CFFDD66DD界面|r|CFF00FF00] 角色面板属性统计
+## Notes-zhCN:一款简单的角色三维属性的统计插件
+## Author: moh, Qcat, 狗血编剧男, Sunelegy, 薄言织虹
+## Version: 1.2
 ## SavedVariablesPerCharacter: BCSConfig
 BetterCharacterStats.xml

@@ -43,7 +43,11 @@ function SC_BuffScanner_ScanAllInspect( bonus, unit )
 	for i,e in pairs(STATCOMPARE_EFFECTS) do
 		if(SC_BuffScanner_bonuses[e.effect]) then
 			if(bonus[e.effect]) then
-				bonus[e.effect] = bonus[e.effect] + SC_BuffScanner_bonuses[e.effect];
+				if e.effect == "HASTE" then
+					bonus[e.effect] = ((bonus[e.effect] / 100 + 1) * (SC_BuffScanner_bonuses[e.effect] / 100 + 1) - 1 ) * 100
+				else
+					bonus[e.effect] = bonus[e.effect] + SC_BuffScanner_bonuses[e.effect];
+				end
 			else
 				bonus[e.effect] = SC_BuffScanner_bonuses[e.effect];
 			end
@@ -79,11 +83,21 @@ end;
 function SC_BuffScanner_AddValue(effect, value, v1, v2, v3, v4)
 	local i,e;
 	if(type(effect) == "string") then
-		if(SC_BuffScanner_bonuses[effect]) then
-			SC_BuffScanner_bonuses[effect] = SC_BuffScanner_bonuses[effect] + value;
-		else
-			SC_BuffScanner_bonuses[effect] = value;
+		if effect ~= "HASTE" then 
+			if(SC_BuffScanner_bonuses[effect]) then
+				SC_BuffScanner_bonuses[effect] = SC_BuffScanner_bonuses[effect] + value;
+			else
+				SC_BuffScanner_bonuses[effect] = value;
+			end
+		else 
+			if(SC_BuffScanner_bonuses[effect]) then
+				SC_BuffScanner_bonuses[effect] = ((SC_BuffScanner_bonuses[effect] /100 +1 ) * (value / 100 + 1) - 1)*100;
+			else
+				SC_BuffScanner_bonuses[effect] = value;
+			end
 		end
+
+
 	else 
 	-- list of effects
 		if(type(value) == "table") then

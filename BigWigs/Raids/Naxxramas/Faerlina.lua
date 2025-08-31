@@ -1,329 +1,488 @@
-
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("Grand Widow Faerlina", "Naxxramas")
+local BC = AceLibrary("Babble-Class-2.2")
 
-
-----------------------------
---      Localization      --
-----------------------------
+module.revision = 30090
+module.enabletrigger = module.translatedName
+module.toggleoptions = {"mc", "sounds", "bigicon", "raidSilence", "poison", "silence", "enrage", "rain", "bosskill"}
 
 L:RegisterTranslations("enUS", function() return {
-	--汉显端汉化，wind
 	cmd = "Faerlina",
 
-	silence_cmd = "silence",
-	silence_name = "沉默警报",
-	silence_desc = "沉默的警报",
+    silence_cmd = "silence",
+    silence_name = "沉默警报",
+    silence_desc = "沉默出现时进行警告",
 
-	enrage_cmd = "enrage",
-	enrage_name = "激怒警报",
-	enrage_desc = "激怒的警报",
+    bigicon_cmd = "bigicon",
+    bigicon_name = "大型图标心控和激怒警报",
+    bigicon_desc = "当牧师需要心控或首领激怒时用大型图标进行警报",
 
-	starttrigger1 = "Kneel before me, worm!",
-	starttrigger2 = "Slay them in the master's name!",
-	starttrigger3 = "You cannot hide from me!",
-	starttrigger4 = "Run while you still can!",
+    sounds_cmd = "sounds",
+    sounds_name = "声音心控和激怒警报",
+    sounds_desc = "当牧师需要心控或首领激怒时用声音进行警报",
 
-	silencetrigger = "Grand Widow Faerlina is afflicted by Widow's Embrace.", -- EDITED it affects her too.
-	enragetrigger = "Grand Widow Faerlina gains Enrage.",
-	enragefade = "Enrage fades from Grand Widow Faerlina.",
+    mc_cmd = "mc",
+    mc_name = "心控计时条",
+    mc_desc = "崇拜者心控的计时条",
 
-	startwarn = "黑女巫法琳娜激怒结束, 60秒后再次激怒!",
-	enragewarn15sec = "15秒后激怒!",
-	enragewarn = "激怒!",
-	enrageremovewarn = "激怒消失! %d秒后下一次激怒!", -- added
-	silencewarn = "沉默! 激怒推迟!",
-	silencewarnnodelay = "沉默!",
-	silencewarn5sec = "5 秒沉默结束",
+    enrage_cmd = "enrage",
+    enrage_name = "激怒警报",
+    enrage_desc = "激怒出现时进行警告",
 
-	enragebar = "激怒(伤害,攻速提高)",
-	silencebar = "沉默",
+    rain_cmd = "rain",
+    rain_name = "火焰之雨警报",
+    rain_desc = "当你站在火焰之雨中时进行警告",
 
-	rain_cmd = "rain",
-	rain_name = "火焰之雨警报",
-	rain_desc = "当你受到火焰之雨时警报",
-	rain_trigger = "You are afflicted by Rain of Fire",
-	rain_run_trigger = "You suffer (%d+) (.+) from " .. module.translatedName .. " 's Rain of Fire.",
-	rain_warn = "远离火雨!",
+    raidSilence_cmd = "raidSilence",
+    raidSilence_name = "团队成员沉默警报",
+    raidSilence_desc = "团队成员被沉默时进行警告",
+
+    poison_cmd = "poison",
+    poison_name = "毒性箭雨警报",
+    poison_desc = "萨满的毒性箭雨警报",
+	
+	trigger_start1 = "Kneel before me, worm!",
+	trigger_start2 = "Slay them in the master's name!",
+	trigger_start3 = "You cannot hide from me!",
+	trigger_start4 = "Run while you still can!",
+
+	trigger_rain = "You are afflicted by Rain of Fire.",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_rainFade = "Rain of Fire fades from you.", --CHAT_MSG_SPELL_AURA_GONE_SELF
+	
+	trigger_poison = "is afflicted by Poison Bolt Volley",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE
+	
+	trigger_raidSilence = "afflicted by Silence.",--CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE
+    bar_raidSilence = "团队成员沉默",
+	
+	trigger_mcGain = "(.+) gains Mind Control.",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_BUFFS // CHAT_MSG_SPELL_PERIODIC_PARTY_BUFFS
+	trigger_mcGainYou = "You gain Mind Control.",--CHAT_MSG_SPELL_PERIODIC_SELF_BUFFS
+	--trigger_mcGain = "Naxxramas Worshipper is afflicted by Mind Control",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE
+    mc_bar = " 心控",
+	
+	trigger_worshipperDies = "Naxxramas Worshipper dies.",--CHAT_MSG_COMBAT_FRIENDLY_DEATH
+
+	trigger_mcFade = "Mind Control fades from (.+).",--CHAT_MSG_SPELL_AURA_GONE_OTHER // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_SELF
+	--trigger_mcFade = "Naxxramas Worshipper begins to perform Widow's Embrace",--CHAT_MSG_SPELL_FRIENDLYPLAYER_BUFF
+	--trigger_mcSuccess = "Widow's Embrace fades from Naxxramas Worshipper.",--CHAT_MSG_SPELL_AURA_GONE_OTHER
+	--trigger_embrace = "Grand Widow Faerlina gains Widow's Embrace.",--CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+    msg_silencedHalf = "激怒前被沉默！下次在30秒后",
+    msg_silenceZero = "被沉默得太早！激怒没有延迟",
+    bar_silence = "首领被沉默",
+	
+	trigger_enrage = "Grand Widow Faerlina gains Enrage.",--CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+    msg_enrageGain = "激怒！",
+    bar_enrageGain = "首领激怒！",
+	
+	trigger_enrageFade = "Enrage fades from Grand Widow Faerlina.",--CHAT_MSG_SPELL_AURA_GONE_OTHER
+    msg_silencedEnrageFull = "激怒被沉默！下次在61秒后",
+	
+    msg_enrageSoon = "10秒后激怒",
+	
+    bar_enrageCD = "激怒冷却",
+	
+	trigger_dispel = "(.+) casts Dispel Magic on Naxxramas Worshipper.",--CHAT_MSG_SPELL_FRIENDLYPLAYER_BUFF
+    msg_dispelCast = " 驱散了一个纳克萨玛斯信奉者！不要驱散心控！",
+    you = "you",
 } end )
-
 
 L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
-	cmd = "Faerlina",
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+    cmd = "Faerlina",
 
-	silence_cmd = "silence",
-	silence_name = "沉默警报",
-	silence_desc = "沉默的警报",
+    silence_cmd = "silence",
+    silence_name = "沉默警报",
+    silence_desc = "沉默出现时进行警告",
 
-	enrage_cmd = "enrage",
-	enrage_name = "激怒警报",
-	enrage_desc = "激怒的警报",
+    bigicon_cmd = "bigicon",
+    bigicon_name = "心灵控制和激怒大图标警报",
+    bigicon_desc = "当牧师必须进行心灵控制和Boss进入激怒时显示大图标警报",
 
-	starttrigger1 = "跪下求饶吧，懦夫！",
-	starttrigger2 = "以主人之名，杀了他们！",
-	starttrigger3 = "休想从我面前逃掉！",
-	starttrigger4 = "逃啊！有本事就逃啊！",
+    sounds_cmd = "sounds",
+    sounds_name = "心灵控制和激怒声音警报",
+    sounds_desc = "当牧师必须进行心灵控制和Boss进入激怒时发出声音警报",
+    
+    mc_cmd = "mc",
+    mc_name = "心灵控制计时条",
+    mc_desc = "信徒心灵控制的计时条",
+    
+    enrage_cmd = "enrage",
+    enrage_name = "激怒警报",
+    enrage_desc = "激怒出现时进行警告",
 
-	silencetrigger = "黑女巫法琳娜受到了黑女巫的拥抱效果的影响。", -- EDITED it affects her too.
-	enragetrigger = "黑女巫法琳娜获得了激怒的效果。",
-	enragefade = "激怒效果从黑女巫法琳娜身上消失。",
+    rain_cmd = "rain",
+    rain_name = "火焰之雨警报",
+    rain_desc = "当你站在火焰之雨中时进行警告",
+    
+    raidSilence_cmd = "raidSilence",
+    raidSilence_name = "团队成员沉默警报",
+    raidSilence_desc = "当团队成员被沉默时进行警告",
 
-	startwarn = "黑女巫法琳娜激怒结束, 60秒后再次激怒!",
-	enragewarn15sec = "15秒后激怒!",
-	enragewarn = "激怒!",
-	enrageremovewarn = "激怒消失! %d秒后下一次激怒!", -- added
-	silencewarn = "沉默! 激怒推迟!",
-	silencewarnnodelay = "沉默!",
-	silencewarn5sec = "5 秒沉默结束",
+    poison_cmd = "poison",
+    poison_name = "毒箭之雨警报",
+    poison_desc = "对萨满进行毒箭之雨的警告",
+    
+	trigger_start1 = "跪下求饶吧，懦夫！",
+	trigger_start2 = "以主人之名杀掉他们！",
+	trigger_start3 = "休想从我面前逃掉！",
+	trigger_start4 = "逃啊！有本事就逃啊！",
 
-	enragebar = "激怒(伤害,攻速提高)",
-	silencebar = "沉默",
+    trigger_rain = "你受到了火焰之雨效果的影响。",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE --string find cause could be a partial absorb
+    
+    trigger_poison = "受到了毒箭之雨效果的影响。",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE
+    
+    trigger_raidSilence = "受到了沉默效果的影响。",--CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE
+    bar_raidSilence = "团队成员沉默",
+    
+    trigger_mcGain = "(.+)受到了精神控制效果的影响。",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_BUFFS // CHAT_MSG_SPELL_PERIODIC_PARTY_BUFFS
+    trigger_mcGainYou = "你获得了精神控制的效果。",--CHAT_MSG_SPELL_PERIODIC_SELF_BUFFS
+    --trigger_mcGain = "Naxxramas Worshipper is afflicted by Mind Control",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE
+    mc_bar = "精神控制",
+    
+    trigger_worshipperDies = "纳克萨玛斯信奉者死亡了。",--CHAT_MSG_COMBAT_FRIENDLY_DEATH
 
-	rain_cmd = "rain",
-	rain_name = "火焰之雨警报",
-	rain_desc = "当你受到火焰之雨时警报",
-	rain_trigger = "你受到了火焰之雨效果的影响",
-	rain_run_trigger = "你受到(%d+)点(.+)伤害（" .. module.translatedName .. "的火焰之雨）。",
-	rain_warn = "远离火雨!",
+    trigger_mcFade = "精神控制效果从(.+)身上消失了。",--CHAT_MSG_SPELL_AURA_GONE_OTHER // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_SELF
+    --trigger_mcFade = "Naxxramas Worshipper begins to perform Widow's Embrace",--CHAT_MSG_SPELL_FRIENDLYPLAYER_BUFF
+    --trigger_mcSuccess = "Widow's Embrace fades from Naxxramas Worshipper.",--CHAT_MSG_SPELL_AURA_GONE_OTHER
+    --trigger_embrace = "Grand Widow Faerlina gains Widow's Embrace.",--CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+    msg_silencedHalf = "在激怒前沉默！下一个沉默在30秒后",
+    msg_silenceZero = "过早沉默！激怒无延迟",
+    bar_silence = "Boss沉默",
+    
+    trigger_enrage = "黑女巫法琳娜获得了激怒的效果。",--CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+    msg_enrageGain = "激怒！",
+    bar_enrageGain = "Boss激怒！",
+    
+    trigger_enrageFade = "激怒效果从黑女巫法琳娜身上消失了。",--CHAT_MSG_SPELL_AURA_GONE_OTHER
+    msg_silencedEnrageFull = "激怒被沉默！下一个激怒在61秒后",
+    
+    msg_enrageSoon = "激怒将在10秒后到来",
+    
+    bar_enrageCD = "激怒冷却",
+    
+    trigger_dispel = "(.+) casts Dispel Magic on Naxxramas Worshipper.",--CHAT_MSG_SPELL_FRIENDLYPLAYER_BUFF
+    msg_dispelCast = "驱散了一个信徒！请勿驱散心灵控制！",
+    you = "你",
 } end )
 
-
-L:RegisterTranslations("esES", function() return {
-	--cmd = "Faerlina",
-
-	--silence_cmd = "silence",
-	silence_name = "Alerta de Silencio",
-	silence_desc = "Avisa para silencio",
-
-	--enrage_cmd = "enrage",
-	enrage_name = "Alerta de Enfurecer",
-	enrage_desc = "Avisa para Enfurecer",
-
-	starttrigger1 = "¡MUERE... o arrodíllate ante mí!",
-	starttrigger2 = "¡Matadlos en el nombre del maestro!",
-	starttrigger3 = "¡No puedes esconderte de mí!",
-	starttrigger4 = "¡Corred mientras podáis!",
-
-	silencetrigger = "Grand Viuda Faerlina sufre de Abrazo de la viuda.", -- EDITED it affects her too.
-	enragetrigger = "Grand Viuda Faerlina gana Enfurecer.",
-	enragefade = "Enfurecer desaparece de Grand Viuda Faerlina.",
-
-	startwarn = "¡Entrando en combate con Gran Viuda Faerlina, 60 segundos hasta enfurecer!",
-	enragewarn15sec = "¡15 segundos hasta enfurecer!",
-	enragewarn = "¡Enfurecer!",
-	enrageremovewarn = "¡Desaparece Enfurecer! %d segundos hasta el próximo!", -- added
-	silencewarn = "¡Silencio! Demora Enfurecer!",
-	silencewarnnodelay = "¡Silencio!",
-	silencewarn5sec = "Silencio desaparece en 5 secgundos",
-
-	enragebar = "Enfurecer",
-	silencebar = "Silencio",
-
-	--rain_cmd = "rain",
-	rain_name = "Alerta de Lluvia de Fuego",
-	rain_desc = "Avisa si estás en Lluvia de Fuego",
-	rain_trigger = "Sufres de Lluvia de Fuego",
-	rain_run_trigger = "Sufres (%d+) de daño (.+) de Lluvia de Fuego de " .. module.translatedName .. ".",
-	rain_warn = "¡Muévate del FUEGO!",
-} end )
----------------------------------
---      	Variables 		   --
----------------------------------
-
--- module variables
-module.revision = 20011 -- To be overridden by the module!
-module.enabletrigger = module.translatedName -- string or table {boss, add1, add2}
---module.wipemobs = { L["add_name"] } -- adds which will be considered in CheckForEngage
-module.toggleoptions = {"silence", "enrage", "rain", "bosskill"}
-
-
--- locals
 local timer = {
-	firstEnrage = 60,
-	enrage = 61,
+	silencedEnrage = 61,
+	silencedWithoutEnrage = 30,
+	
 	silence = 30,
-	rainTick = 2,
-	rainDuration = 10,
+	raidSilence = 8,
+	mc = 60,
 }
 local icon = {
 	enrage = "Spell_Shadow_UnholyFrenzy",
 	silence = "Spell_Holy_Silence",
 	rain = "Spell_Shadow_RainOfFire",
+	poison = "spell_nature_poisoncleansingtotem",
+	mc = "spell_shadow_shadowworddominate",
 }
 local syncName = {
 	enrage = "FaerlinaEnrage"..module.revision,
-	silence = "FaerlinaSilence"..module.revision,
+	enrageFade = "FaerlinaEnrageFade"..module.revision,
+	raidSilence = "FaerlinaRaidSilence"..module.revision,
+	poison = "FaerlinaPoison"..module.revision,
+	mc = "FaerlinaMc"..module.revision,
+	mcEnd = "FaerlinaMcEnd"..module.revision,
+	worshipperDies = "FaerlinaWorshipperDies"..module.revision,
+	dispel = "FaerlinaDispel"..module.revision,
 }
 
-local timeEnrageStarted = 0
-local isEnraged = false
+local bwWorshipperDiesTime = 0
+local bwFaerlinaMcEndTime = 0
+local bwFaerlinaEnragedFadedTime = 0
+local bwFaerlinaIsEnraged = false
+local delayedEnrage = nil
 
+module:RegisterYellEngage(L["trigger_start1"])
+module:RegisterYellEngage(L["trigger_start2"])
+module:RegisterYellEngage(L["trigger_start3"])
+module:RegisterYellEngage(L["trigger_start4"])
 
-------------------------------
---      Initialization      --
-------------------------------
-
-module:RegisterYellEngage(L["starttrigger1"])
-module:RegisterYellEngage(L["starttrigger2"])
-module:RegisterYellEngage(L["starttrigger3"])
-module:RegisterYellEngage(L["starttrigger4"])
-
--- called after module is enabled
 function module:OnEnable()
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_DAMAGE")
-
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE",        "CheckRain")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE",            "CheckRain")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_FRIENDLYPLAYER_DAMAGE",  "CheckRain")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE",              "CheckRain")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE",     "CheckRain")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE",               "CheckRain")
-	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF")
-
+	--self:RegisterEvent("CHAT_MSG_SAY", "Event")--Debug
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Event")--trigger_rain, trigger_raidSilence
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "Event")--trigger_poison, trigger_raidSilence
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "Event")--trigger_poison, trigger_raidSilence
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_BUFFS", "Event")--trigger_mcGain
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_BUFFS", "Event")--trigger_mcGain
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_BUFFS", "Event")--trigger_mcGainYou
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_OTHER", "Event")--trigger_mcFade, trigger_enrageFade
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_PARTY", "Event")--trigger_mcFade
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF", "Event")--trigger_mcFade, trigger_rainFade
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS", "Event")--trigger_enrage
+	self:RegisterEvent("CHAT_MSG_SPELL_FRIENDLYPLAYER_BUFF", "Event")--trigger_dispel
+	
 	self:ThrottleSync(5, syncName.enrage)
-	self:ThrottleSync(5, syncName.silence)
+	self:ThrottleSync(5, syncName.enrageFade)
+	self:ThrottleSync(5, syncName.raidSilence)
+	self:ThrottleSync(5, syncName.poison)
+	self:ThrottleSync(2, syncName.mc)
+	self:ThrottleSync(2, syncName.mcEnd)
+	self:ThrottleSync(1, syncName.worshipperDies)
+	self:ThrottleSync(1, syncName.dispel)
 end
 
--- called after module is enabled and after each wipe
 function module:OnSetup()
 	self.started = nil
-	timeEnrageStarted = 0
-	isEnraged = false
+	self:RegisterEvent("CHAT_MSG_COMBAT_FRIENDLY_DEATH")--trigger_worshipperDies
 end
 
--- called after boss is engaged
 function module:OnEngage()
-	self:Message(L["startwarn"], "Orange")
+	bwWorshipperDiesTime = 0
+	bwFaerlinaMcEndTime = 0
+	bwFaerlinaEnragedFadedTime = GetTime()
+	bwFaerlinaIsEnraged = false
+	delayedEnrage = nil
+	
 	if self.db.profile.enrage then
-		self:DelayedMessage(timer.firstEnrage - 15, L["enragewarn15sec"], "Important")
-		self:Bar(L["enragebar"], timer.firstEnrage, icon.enrage)
+		self:DelayedMessage(timer.silencedEnrage - 11, L["msg_enrageSoon"], "Urgent", nil, nil)
+		self:Bar(L["bar_enrageCD"], timer.silencedEnrage - 1, icon.enrage, true, "red")
 	end
-	timeEnrageStarted = GetTime()
+	
+	if UnitClass("player") == BC["Priest"] and self.db.profile.bigicon then
+		self:DelayedWarningSign(timer.silencedEnrage - 12, icon.mc, 0.7)
+	end
+	if UnitClass("player") == BC["Priest"] and self.db.profile.sounds then
+		self:DelayedSound(timer.silencedEnrage - 12, "Info")
+	end
 end
 
--- called after boss is disengaged (wipe(retreat) or victory)
 function module:OnDisengage()
 end
 
+function module:CHAT_MSG_COMBAT_FRIENDLY_DEATH(msg)
+	--DEFAULT_CHAT_FRAME:AddMessage("CHAT_MSG_COMBAT_FRIENDLY_DEATH: "..msg)
+	BigWigs:CheckForBossDeath(msg, self) -- don't forget this, we are overriding the default functionality
 
-------------------------------
---      Initialization      --
-------------------------------
+	if msg == L["trigger_worshipperDies"] then
+		self:Sync(syncName.worshipperDies)
+	end
+end
 
-function module:CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS( msg )
-	if msg == L["enragetrigger"] then
+function module:Event(msg)
+	if msg == L["trigger_rain"] and self.db.profile.rain then
+		self:Rain()
+		
+	elseif msg == L["trigger_rainFade"] and self.db.profile.rain then
+		self:RainFade()
+		
+	
+	elseif string.find(msg, L["trigger_poison"]) then
+		self:Sync(syncName.poison)
+	elseif string.find(msg, L["trigger_raidSilence"]) then
+		self:Sync(syncName.raidSilence)
+	
+	elseif msg == L["trigger_mcGainYou"] then
+		self:Sync(syncName.mc.." "..UnitName("Player"))
+	elseif string.find(msg, L["trigger_mcGain"]) then
+		local _,_, mcGainPriest, _ = string.find(msg, L["trigger_mcGain"])
+		self:Sync(syncName.mc.." "..mcGainPriest)
+	elseif string.find(msg, L["trigger_mcFade"]) then
+		local _,_, mcEndPriest, _ = string.find(msg, L["trigger_mcFade"])
+		if mcEndPriest == L["you"] then mcEndPriest = UnitName("Player") end
+		self:Sync(syncName.mcEnd.." "..mcEndPriest)
+	
+	elseif string.find(msg, L["trigger_enrage"]) then
 		self:Sync(syncName.enrage)
+	elseif msg == L["trigger_enrageFade"] then
+		self:Sync(syncName.enrageFade)
+	
+	elseif string.find(msg, L["trigger_dispel"]) then
+		local _,_, dispeller, _ = string.find(msg, L["trigger_dispel"])
+		self:Sync(syncName.dispel.." "..dispeller)
 	end
 end
 
-function module:CHAT_MSG_SPELL_PERIODIC_CREATURE_DAMAGE( msg )
-	if msg == L["silencetrigger"] then
-		self:Sync(syncName.silence)
-	end
-end
 
--- untested
-function module:CheckRain(msg)
-	if string.find(msg, L["rain_run_trigger"]) then
-		if self.db.profile.rain then
-			-- I found no better way to trigger this, it will autohide after 2s which is the time between Rain of Fire ticks
-			self:WarningSign(icon.rain, timer.rainTick)
-		end
-	elseif (string.find(msg, L["rain_trigger"])) then
-		if self.db.profile.rain then
-			-- this will not trigger, but I will leave it in case they fix this combatlog event/message
-			self:Message(L["rain_warn"], "Attention", true, "Alarm")
-			self:WarningSign(icon.rain, timer.rainDuration)
-			--self:DelayedBar(timer.rainDuration, L["barNextRain"], timer.nextRain - timer.rainDuration, icon.rain) -- variance too high
-		end
-	end
-end
-function module:CHAT_MSG_SPELL_AURA_GONE_SELF(msg)
-	if string.find(msg, "Rain of Fire") then
-		-- this will not trigger, but I will leave it in case they fix this combatlog event/message
-		self:RemoveWarningSign(icon.rain)
-	end
-end
-
-------------------------------
---      Synchronization	    --
-------------------------------
 
 function module:BigWigs_RecvSync(sync, rest, nick)
-	if sync == syncName.enrage then
+	if sync == syncName.poison and self.db.profile.poison then
+		self:Poison()
+	elseif sync == syncName.raidSilence and self.db.profile.raidSilence then
+		self:RaidSilence()
+	elseif sync == syncName.mc and rest and self.db.profile.mc then
+		self:Mc(rest)
+	elseif sync == syncName.mcEnd and rest and self.db.profile.mc then
+		self:McEnd(rest)
+	elseif sync == syncName.enrage then
 		self:Enrage()
-	elseif sync == syncName.silence then
-		self:Silence()
+	elseif sync == syncName.enrageFade then
+		self:EnrageFade()
+	elseif sync == syncName.worshipperDies then
+		self:WorshipperDies()
+	elseif sync == syncName.dispel then
+		self:Dispel(rest)
 	end
 end
 
-------------------------------
---      Sync Handlers	    --
-------------------------------
+
+function module:Rain()
+	self:WarningSign(icon.rain, 10)
+	self:Sound("Info")
+end
+
+function module:RainFade()
+	self:RemoveWarningSign(icon.rain)
+end
+
+
+function module:Poison()
+	if UnitClass("player") == BC["Shaman"] then
+		self:WarningSign(icon.poison, 0.7)
+	end
+end
+
+function module:RaidSilence()
+	self:Bar(L["bar_raidSilence"], timer.raidSilence, icon.silence, true, "blue")
+end
+
+function module:Mc(rest)
+	self:Bar(rest..L["mc_bar"], timer.mc, icon.mc, true, "black")
+end
+
+function module:McEnd(rest)
+	self:RemoveBar(rest..L["mc_bar"])
+	
+	bwFaerlinaMcEndTime = GetTime()
+	self:CheckForSuccess()
+end
+
+function module:WorshipperDies()
+	bwWorshipperDiesTime = GetTime()
+	self:CheckForSuccess()
+end
+
+function module:CheckForSuccess()
+	--enraged was removed, so don't go through with the code
+	if (bwFaerlinaEnragedFadedTime + 5) > GetTime() then return end
+	
+	--confirm mcFade and worshipperDies within 1sec of each other -> high chance of it being a successful silence
+	if ((abs(bwWorshipperDiesTime - bwFaerlinaMcEndTime)) < 1) and bwFaerlinaIsEnraged == false then
+		self:Embrace()
+	end
+end
+
+function module:Embrace()
+	--Already did a silence before enrage that was ORE THAN 30, LESS THAN 60sec after silence -->> time to enrage is 30sec
+	if delayedEnrage == true and GetTime() < (bwFaerlinaEnragedFadedTime + 30) then
+		bwFaerlinaEnragedFadedTime = GetTime()
+		delayedEnrage = true
+		
+		self:RemoveBar(L["bar_enrageGain"])
+		self:RemoveBar(L["bar_silence"])
+		self:RemoveBar(L["bar_enrageCD"])
+		self:CancelDelayedMessage(L["msg_enrageSoon"])
+		self:CancelDelayedWarningSign(icon.mc)
+		self:CancelDelayedSound("Info")
+		
+		if self.db.profile.silence then
+			self:Bar(L["bar_silence"], timer.silence, icon.silence, true, "white")
+			self:Message(L["msg_silencedHalf"], "Urgent")
+		end
+		
+		if self.db.profile.enrage then
+			self:Bar(L["bar_enrageCD"], timer.silencedWithoutEnrage, icon.enrage, true, "red")
+			self:DelayedMessage(timer.silencedWithoutEnrage - 10, L["msg_enrageSoon"], "Urgent", nil, nil)
+		end
+		if UnitClass("player") == BC["Priest"] and self.db.profile.bigicon then
+			self:DelayedWarningSign(timer.silencedWithoutEnrage - 10, icon.mc, 0.7)
+		end
+		if UnitClass("player") == BC["Priest"] and self.db.profile.sounds then
+			self:DelayedSound(timer.silencedWithoutEnrage - 10, "Info")
+		end
+		
+	--WAY Too Soon, LESS THAN 30sec after silence -->> time to enrage is not changed
+	elseif (GetTime() < (bwFaerlinaEnragedFadedTime + 30)) then
+		self:RemoveBar(L["bar_enrageGain"])
+		self:RemoveBar(L["bar_silence"])
+		if self.db.profile.silence then
+			self:Bar(L["bar_silence"], timer.silence, icon.silence, true, "white")
+			self:Message(L["msg_silenceZero"], "Urgent")
+		end
+
+	
+	--Too Soon but still silences, MORE THAN 30, LESS THAN 60sec after silence -->> time to enrage is 30sec
+	elseif (GetTime() < (bwFaerlinaEnragedFadedTime + 60)) then 
+		bwFaerlinaEnragedFadedTime = GetTime()
+		delayedEnrage = true
+		self:RemoveBar(L["bar_enrageGain"])
+		self:RemoveBar(L["bar_silence"])
+		self:RemoveBar(L["bar_enrageCD"])
+		self:CancelDelayedMessage(L["msg_enrageSoon"])
+		self:CancelDelayedWarningSign(icon.mc)
+		self:CancelDelayedSound("Info")
+		
+		if self.db.profile.silence then
+			self:Bar(L["bar_silence"], timer.silence, icon.silence, true, "white")
+			self:Message(L["msg_silencedHalf"], "Urgent")
+		end
+		
+		if self.db.profile.enrage then
+			self:Bar(L["bar_enrageCD"], timer.silencedWithoutEnrage, icon.enrage, true, "red")
+			self:DelayedMessage(timer.silencedWithoutEnrage - 10, L["msg_enrageSoon"], "Urgent", nil, nil)
+		end
+		if UnitClass("player") == BC["Priest"] and self.db.profile.bigicon then
+			self:DelayedWarningSign(timer.silencedWithoutEnrage - 10, icon.mc, 0.7)
+		end
+		if UnitClass("player") == BC["Priest"] and self.db.profile.sounds then
+			self:DelayedSound(timer.silencedWithoutEnrage - 10, "Info")
+		end
+	end
+end
 
 function module:Enrage()
+	self:RemoveBar(L["bar_silence"])
+	self:RemoveBar(L["bar_enrageCD"])
+	self:CancelDelayedMessage(L["msg_enrageSoon"])
+	self:CancelDelayedWarningSign(icon.mc)
+	self:CancelDelayedSound("Info")
+	
+	bwFaerlinaIsEnraged = true
+	delayedEnrage = false
+	
 	if self.db.profile.enrage then
-		self:Message(L["enragewarn"], "Urgent")
+		self:Message(L["msg_enrageGain"], nil, nil, false)
+		self:Bar(L["bar_enrageGain"], timer.silencedEnrage, icon.enrage, true, "red")
+		
+		if (UnitClass("player") == BC["Warrior"] or UnitClass("player") == BC["Priest"]) and self.db.profile.bigicon then
+			self:WarningSign(icon.enrage, 0.7)
+		end
+		if (UnitClass("player") == BC["Warrior"] or UnitClass("player") == BC["Priest"]) and self.db.profile.sounds then
+			self:Sound("Info")
+		end
 	end
-	self:RemoveBar(L["enragebar"])
-	self:CancelDelayedMessage(L["enragewarn15sec"])
-	if self.db.profile.enrage then
-		self:Bar(L["enragebar"], timer.enrage, icon.enrage)
-		self:DelayedMessage(timer.enrage - 15, L["enragewarn15sec"], "Important")
-	end
-	timeEnrageStarted = GetTime()
-	isEnraged = true
 end
 
--- a sneak
-function spamSacrifice()
-	if isEnraged then
-		CastPetAction(2)
-	end
-end
-
-function module:Silence()
-	if not isEnraged then -- preemptive, 30s silence
-		--[[ The enrage timer should only be reset if it's less than 30sec
-		to her next enrage, because if you silence her when there's 30+
-		sec to the enrage, it won't actually stop her from enraging. ]]
-
-		local currentTime = GetTime()
-
-		if self.db.profile.silence then
-			if (timeEnrageStarted + 30) < currentTime then
-				self:Message(L["silencewarnnodelay"], "Urgent")
-			else
-				self:Message(L["silencewarn"], "Urgent")
-			end
-			self:Bar(L["silencebar"], timer.silence, icon.silence)
-			self:DelayedMessage(timer.silence -5, L["silencewarn5sec"], "Urgent")
-		end
-		if (timeEnrageStarted + 30) < currentTime then
-			if self.db.profile.enrage then
-				-- We SHOULD reset the enrage timer, since it's more than 30
-				-- sec since enrage started. This is only visuals ofcourse.
-				self:RemoveBar(L["enragebar"])
-				self:CancelDelayedMessage(L["enragewarn15sec"])
-				self:DelayedMessage(timer.silence - 15, L["enragewarn15sec"], "Important")
-				self:Bar(L["enragebar"], timer.silence, icon.enrage)
-			end
-			timeEnrageStarted = currentTime
-		end
-
-	else -- Reactive enrage removed
-		if self.db.profile.enrage then
-			self:Message(string.format(L["enrageremovewarn"], timer.enrage), "Urgent")
-	end
+function module:EnrageFade()
+	bwFaerlinaEnragedFadedTime = GetTime()
+	bwFaerlinaIsEnraged = false
+	delayedEnrage = false
+	
+	--Silence DURING an enrage, -->> time to enrage is 60(61)sec
+	self:RemoveBar(L["bar_enrageGain"])
+	self:RemoveBar(L["bar_enrageCD"])
+	
 	if self.db.profile.silence then
-		self:Bar(L["silencebar"], timer.silence, icon.silence)
-		self:DelayedMessage(timer.silence -5, L["silencewarn5sec"], "Urgent")
+		self:Bar(L["bar_silence"], timer.silence, icon.silence, true, "white")
+		self:Message(L["msg_silencedEnrageFull"], "Urgent")
 	end
-	isEnraged = nil
+	
+	if self.db.profile.enrage then
+		self:Bar(L["bar_enrageCD"], timer.silencedEnrage, icon.enrage, true, "red")
+		self:DelayedMessage(timer.silencedEnrage - 10, L["msg_enrageSoon"], "Urgent", nil, nil)
 	end
+	if UnitClass("player") == BC["Priest"] and self.db.profile.bigicon then
+		self:DelayedWarningSign(timer.silencedEnrage - 10, icon.mc, 0.7)
+	end
+	if UnitClass("player") == BC["Priest"] and self.db.profile.sounds then
+		self:DelayedSound(timer.silencedEnrage - 10, "Info")
+	end
+end
+
+function module:Dispel(rest)
+	self:Message(rest..L["msg_dispelCast"], "Urgent")
 end

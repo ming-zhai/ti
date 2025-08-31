@@ -37,6 +37,9 @@ AtlasLootWBBossButtons = {
 	CowKing = {
 		"CowKing";
 	};
+	Clackora = {
+		"Clackora";
+	};
 	RareSpawns = {
 		"";
 		"";
@@ -106,6 +109,7 @@ AtlasLoot_Data["AtlasLootWBItems"] = {
 		{ 51789, "inv_helmet_13", "=q4=凄凉灵环", "=ds=#s1#, #a1#", "4%" },
 		{ 51781, "inv_shoulder_02", "=q4=腐败徽记披肩",  "=ds=#s3#, #a1#", "4%" },
 		{ 51784, "inv_belt_22", "=q4=远古力量腰带", "=ds=#s10#, #a1#", "4%" },
+		{ 0, "", "", "", "" },
 		{ 51788, "inv_helmet_30", "=q4=被遗忘的面孔", "=ds=#s1#, #a2#", "4%" },
 		{ 51787, "inv_shoulder_05", "=q4=悟性护肩", "=ds=#s3#, #a2#", "4%" },
 		{ 51783, "inv_bracer_07", "=q4=暗影皮护腕", "=ds=#s8#, #a2#", "4%" },
@@ -123,12 +127,10 @@ AtlasLoot_Data["AtlasLootWBItems"] = {
 		{ 51774, "inv_boots_plate_05", "=q4=黑暗掠夺者马靴", "=ds=#s12#, #a4#", "4%" },
 	};
 	Nerubian = {
-		{ 51738, "inv_chest_leather_05", "=q4=Tunnel Field Carapace", "=ds=#s5#, #a2#", "20%" },
+		{ 51738, "inv_chest_leather_05", "=q4=地穴恶魔胸甲", "=ds=#s5#, #a2#", "20%" },
 		{ 51737, "inv_chest_cloth_02", "=q4=永秋礼服", "=ds=#s5#, #a2#", "20%" },
-		{ 51736, "inv_chest_cloth_39", "=q4=Plauge-Infected Robe", "=ds=#s5#, #a1#", "20%" },
-		{ 0, "", "", "", "" },
+		{ 51736, "inv_chest_cloth_39", "=q4=瘟疫感染长袍", "=ds=#s5#, #a1#", "20%" },
 		{ 51735, "inv_wand_01", "=q4=食腐虫领主之牙", "=ds=#w12#", "20%" },
-		{ 0, "", "", "", "" },
 		{ 51740, "inv_helmet_06", "=q4=阴影蔓延王冠", "=ds=#s1#, #a1#", "20%" },
 		{ 0, "", "", "", "" },
 		{ 51734, "inv_misc_cape_21", "=q4=哀思披肩", "=ds=#s4#", "20%" },
@@ -136,6 +138,8 @@ AtlasLoot_Data["AtlasLootWBItems"] = {
 		{ 51732, "inv_misc_cape_11", "=q4=绝望丝绸披肩", "=ds=#s4#", "20%" },
 		{ 51731, "inv_misc_cape_01", "=q4=剧毒斗篷", "=ds=#s4#", "20%" },
 		{ 51730, "inv_misc_cape_18", "=q4=蛛魔丝质披风", "=ds=#s4#", "20%" },
+		{ 0, "", "", "", "" },
+		{ 0, "", "", "", "" },
 		{ 0, "", "", "", "" },
 		{ 0, "", "", "", "" },
 		{ 12717, "inv_scroll_05", "=q4=设计图：狮心头盔", "=ds=#sr# =so1=300 =so2=320 =so3=330 =so4=340", "5%" },
@@ -163,7 +167,7 @@ AtlasLoot_Data["AtlasLootWBItems"] = {
 		{ 20599, "INV_Weapon_Crossbow_11", "=q4=抛光铁木强弩", "=ds=#w3#", "4.763%" },
 		{ 20628, "INV_Helmet_43", "=q4=异常生长之帽", "=ds=#s1#, #a2#", "4.76%" },
 		{ 20626, "INV_Bracer_07", "=q4=黑色树皮护腕", "=ds=#s8#, #a1#", "4.76%" },
-		{ 20630, "INV_Gauntlets_29", "=q4=Gauntlets of the Shining Light", "=ds=#s9#, #a4#", "4.76%" },
+		{ 20630, "INV_Gauntlets_29", "=q4=光亮护手", "=ds=#s9#, #a4#", "4.76%" },
 		{ 20625, "INV_Belt_15", "=q4=黑暗沼泽腰带", "=ds=#s10#, #a1#", "4.76%" },
 		{ 20627, "INV_Pants_Leather_11", "=q4=黑暗之心短裤", "=ds=#s11#, #a2#", "4.76%" },
 		{ 20629, "INV_Boots_Chain_08", "=q4=恶毒护足", "=ds=#s12#, #a3#", "4.76%" },
@@ -183,29 +187,20 @@ AtlasLoot_Data["AtlasLootWBItems"] = {
 		{ 83480, "inv_misc_book_07", "=q4=不败真理典籍", "=ds=#h4#, #s15#", "17%" },
 		{ 83481, "inv_mace_08", "=q4=安全装置触发钥匙", "=ds=#h4#, #s15#", "17%" },
 		{ 83482, "inv_wand_06", "=q4=遇险信号脉冲器", "=ds=#h4#, #s15#", "17%" },
-		{ 0,"","","" },
-		{ 83530, "inv_helmet_63", "=q4=薄雾面纱头巾", "=ds=#s1#, #a1#", "17%" },
-		{ 0,"","","" },
-		{ 83531, "inv_belt_17", "=q4=风力聚集束带", "=ds=#s10#, #a2#", "17%" },
+		{ 83483, "inv_helmet_03", "=q4=神圣正义之冠", "=ds=#s1#, #a4#", "17%" },
+		{ 83484, "inv_jewelry_necklace_14", "=q4=沙漠之风护符", "=ds=#s2#", "17%" },
 		{ 83532, "inv_bracer_07", "=q4=新月护腕", "=ds=#s8#, #a2#", "17%" },
 		{ 0,"","","" },
-		{ 0,"","","" },
+		{ 83530, "inv_helmet_63", "=q4=薄雾面纱头巾", "=ds=#s1#, #a1#", "17%" },
+		{ 83531, "inv_belt_17", "=q4=风力聚集束带", "=ds=#s10#, #a2#", "17%" },
 		{ 83487, "inv_sword_01", "=q4=堕星之刃", "=ds=#h3#, #w10#", "17%" },
-		{ 0,"","","" },
-		{ 0,"","","" },
-		{ 0,"","","" },
-		{ 0,"","","" },
-		{ 83484, "inv_jewelry_necklace_14", "=q4=沙漠之风护符", "=ds=#s2#", "17%" },
 		{ 83486, "inv_misc_cape_07", "=q4=沙漠追猎者披风", "=ds=#s4#", "17%" },
-		{ 0,"","","" },
-		{ 0,"","","" },
 		{ 83488, "inv_boots_chain_02", "=q4=奥丹姆建筑践踏者", "=ds=#s12#, #a3#", "17%" },
-		{ 0,"","","" },
-		{ 83483, "inv_helmet_03", "=q4=神圣正义之冠", "=ds=#s1#, #a4#", "17%" },
 		{ 83485, "inv_gauntlets_16", "=q4=创造者手套", "=ds=#s9#, #a4#", "17%" },
 		{ 0,"","","" },
 		{ 0,"","","" },
 		{ 83235, "inv_misc_pocketwatch_03", "=q4=远古锁定装置", "", "100%" },
+		{ 0,"","","" },
 		{ 17962, "INV_Misc_Bag_10_Blue","=q2=黑色宝石袋","=ds=#m23# =q2=#e33#", "100%" },
 	};
 	Concavius = {
@@ -241,31 +236,52 @@ AtlasLoot_Data["AtlasLootWBItems"] = {
 		{ 20520, "spell_shadow_sealofkings", "=q2=黑暗符文", "Group 3", "[2-4] 20%" },
 	};
 	CowKing = {
-		{ 60486, "inv_misc_fish_02", "=q4=There Is No Cow Level", "There Is No Cow Level", "25%" },
+		{ 60486, "inv_misc_fish_02", "=q4=没有奶牛关", "There Is No Cow Level", "25%" },
 		{ 0, "", "", "", "" },
-		{ 60487, "INV_Misc_Cape_20", "=q4=There Is No Cow Level", "There Is No Cow Level", "50%" },
-		{ 60488, "INV_Misc_Cape_20", "=q4=There Is No Cow Level", "There Is No Cow Level", "50%" },
-		{ 60489, "INV_Helmet_28", "=q4=There Is No Cow Level", "There Is No Cow Level", "50%" },
-		{ 60490, "INV_Helmet_28", "=q4=There Is No Cow Level", "There Is No Cow Level", "50%" },
+		{ 60487, "INV_Misc_Cape_20", "=q4=没有奶牛关", "There Is No Cow Level", "50%" },
+		{ 60488, "INV_Misc_Cape_20", "=q4=没有奶牛关", "There Is No Cow Level", "50%" },
+		{ 60489, "INV_Helmet_28", "=q4=没有奶牛关", "There Is No Cow Level", "50%" },
+		{ 60490, "INV_Helmet_28", "=q4=没有奶牛关", "There Is No Cow Level", "50%" },
 		{ 0, "", "", "", "" },
-		{ 4144, "inv_misc_book_07", "=q1=There Is No Cow Level", "There Is No Cow Level", "??%" },
+		{ 4144, "inv_misc_book_07", "=q1=没有奶牛关", "There Is No Cow Level", "??%" },
 		{ 0, "", "", "", "" },
-		{ 60485, "spell_shadow_curseoftounges", "=q0=There Is No Cow Level", "There Is No Cow Level", "100%" },
-		{ 60491, "inv_misc_orb_05", "=q0=There Is No Cow Level", "There Is No Cow Level", "100%" },
+		{ 60485, "spell_shadow_curseoftounges", "=q0=没有奶牛关", "There Is No Cow Level", "100%" },
+		{ 60491, "inv_misc_orb_05", "=q0=没有奶牛关", "There Is No Cow Level", "100%" },
 		{ 0, "", "", "", "" },
-		{ 51261, "inv_misc_bell_01", "=q1=There Is No Cow Level", "There Is No Cow Level", "100%" },
+		{ 51261, "inv_misc_bell_01", "=q1=没有奶牛关", "There Is No Cow Level", "100%" },
 	};
+	Clackora = {
+		{ 55494, "inv_misc_birdbeck_02", "=q4=深渊之钳", "=ds=#h3#, #w13#" },
+		{ 55495, "inv_spear_04", "=q4=赞达拉捕食者之刃", "=ds=#h2#, #w7#" },
+		{ 55504, "INV_Generic_Anchor", "=q4=破浪者之锚", "=ds=#h2#, #w6#" },
+		{ 0, "", "", "", "" },
+		{ 55498, "inv_misc_shell_03", "=q4=深海贝壳", "=ds=#w8#" },
+		{ 0, "", "", "", "" },
+		{ 55502, "INV_Pants_12", "=q4=冰板护腿", "=ds=#s11#, #a2#" },
+		{ 55499, "INV_Belt_35", "=q4=原始鱼人鳞片腰带", "=ds=#s10#, #a3#" },
+		{ 55500, "INV_Bracer_17", "=q4=藤壶臂甲", "=ds=#s8#, #a4#" },
+		{ 0, "", "", "", "" },
+		{ 55496, "INV_Jewelry_Necklace_25", "=q4=多彩珍珠项链", "=ds=#s2#" },
+		{ 55503, "INV_Jewelry_Ring_38", "=q4=寒霜之环", "=ds=#s13#" },
+		{ 55501, "INV_Ore_Arcanite_02", "=q4=无尽峡谷之球", "=ds=#s14#" },
+		{ 0, "", "", "", "" },
+		{ 55497, "INV_QirajIdol_Night", "=q4=潮汐神像", "=ds=#e16# =q13=#c1#" },
+	 };
 	KKazzak = {
 		{ 18546, "INV_Helmet_18", "=q4=恶魔颅壳", "=ds=#s1#, #a3#", "20%" },
-		{ 17111, "INV_Jewelry_Talisman_01", "=q4=火焰之怒", "=ds=#s2#", "20%" },
+		{ 17112, "INV_Hammer_05", "=q4=苍穹击碎者", "=ds=#h3#, #w6#", "20%" },
 		{ 18204, "INV_Misc_Cape_07", "=q4=艾斯卡达尔的毛皮", "=ds=#s4#", "20%" },
+		{ 18543, "INV_Jewelry_Ring_20", "=q4=混乱之戒", "=ds=#s13#", "20%" },
+		{ 19133, "INV_Pants_06", "=q4=魔能护腿", "=ds=#s11#, #a1#", "20%" },
+		{ 0, "", "", "", "" },
+		{ 17111, "INV_Jewelry_Talisman_01", "=q4=火焰之怒", "=ds=#s2#", "20%" },
 		{ 19135, "INV_Bracer_07", "=q4=黑光护腕", "=ds=#s8#, #a1#", "20%" },
 		{ 18544, "INV_Gauntlets_22", "=q4=厄运皮护手", "=ds=#s9#, #a2#", "20%" },
 		{ 19134, "INV_Belt_16", "=q4=末日守卫腰带", "=ds=#s10#, #a2#", "20%" },
-		{ 19133, "INV_Pants_06", "=q4=魔能护腿", "=ds=#s11#, #a1#", "20%" },
-		{ 18543, "INV_Jewelry_Ring_20", "=q4=混乱之戒", "=ds=#s13#", "20%" },
-		{ 17112, "INV_Hammer_05", "=q4=苍穹击碎者", "=ds=#h3#, #w6#", "20%" },
 		{ 17113, "INV_Staff_Goldfeathered_01", "=q4=琥珀封印", "=ds=#w9#", "20%" },
+		{ 0, "", "", "", "" },
+		{ 0, "", "", "", "" },
+		{ 0, "", "", "", "" },
 		{ 0, "", "", "", "" },
 		{ 18665, "Spell_Shadow_UnholyFrenzy", "=q4=暗影之眼", "=ds=#s14#", "100%" },
 		{ 18608, "INV_Staff_30", "=q4=祈福", "=q1=#m4# =ds=#w9# =q9=#c5#" },
@@ -341,7 +357,7 @@ AtlasLoot_Data["AtlasLootWBItems"] = {
 	DLethon = {
 		{ 20628, "INV_Helmet_43", "=q4=异常生长之帽", "=ds=#s1#, #a2#", "14%" },
 		{ 20626, "INV_Bracer_07", "=q4=黑色树皮护腕", "=ds=#s8#, #a1#", "14%" },
-		{ 20630, "INV_Gauntlets_29", "=q4=Gauntlets of the Shining Light", "=ds=#s9#, #a4#", "14%" },
+		{ 20630, "INV_Gauntlets_29", "=q4=光亮护手", "=ds=#s9#, #a4#", "14%" },
 		{ 20625, "INV_Belt_15", "=q4=黑暗沼泽腰带", "=ds=#s10#, #a1#", "14%" },
 		{ 20627, "INV_Pants_Leather_11", "=q4=黑暗之心短裤", "=ds=#s11#, #a2#", "14%" },
 		{ 20629, "INV_Boots_Chain_08", "=q4=恶毒护足", "=ds=#s12#, #a3#", "14%" },
@@ -420,6 +436,10 @@ AtlasLoot_Data["AtlasLootWBItems"] = {
 		{ 18202, "INV_Misc_MonsterClaw_04", "=q4=艾斯卡达尔的左爪", "=ds=#h4#, #w13#", "10%" },
 		{ 18542, "INV_Sword_41", "=q4=台风", "=ds=#h2#, #w10#", "10%" },
 		{ 0, "", "", "", "" },
+		{ 0, "", "", "", "" },
+		{ 0, "", "", "", "" },
+		{ 0, "", "", "", "" },
+		{ 0, "", "", "", "" },
 		{ 18704, "INV_Misc_Bandage_04", "=q4=成年蓝龙的肌腱", "=ds=#m3#", "100%" },
 		{ 18714, "INV_Misc_Quiver_03", "=q4=龙筋箭袋", "=q1=#m4# =ds=#m12# #e9# =q14=#c2#" },
 		{ 0, "", "", "", "" },
@@ -431,7 +451,7 @@ AtlasLoot_Data["AtlasLootWBItems"] = {
 	};
 	Tarangos = {
 		{ 81360, "INV_Weapon_ShortBlade_10", "=q3=塔拉纳斯之爪", "=ds=#w4#", "25%" },
-		{ 81361, "INV_Shoulder_23", "=q3=Dampener's Pauldron's", "=ds=#a2#", "25%" },
+		{ 81361, "INV_Shoulder_23", "=q3=减震护肩", "=ds=#a2#", "25%" },
 		{ 81362, "INV_Boots_Plate_06", "=q3=蓝鳞铁靴", "=ds=#a4#", "25%" },
 		{ 81364, "INV_Misc_MonsterScales_09", "=q3=玛里苟斯的鳞片", "=ds=#s14#", "25%" },
 		{ 0, "", "", "", "" },
@@ -442,13 +462,15 @@ AtlasLoot_Data["AtlasLootWBItems"] = {
 		{ 81366, "INV_MISC_DESECRATED_PLATESHOULDER", "=q3=黑石氏族披肩", "=ds=#a4#, #s3#", "25%" },
 		{ 81367, "INV_Jewelry_Ring_23", "=q3=旧部落之环", "=ds=#s13#", "25%" },
 		{ 81368, "INV_Bracer_07", "=q3=黑铐腕甲", "=ds=#a3#, #s8#", "25%" },
-		{ 81369, "INV_Sword_20", "=q4=Sword of the Blademaster", "=ds=#w10#", "0.5%" },
+		{ 0, "", "", "", "" },
+		{ 81369, "INV_Sword_20", "=q4=剑圣之剑", "=ds=#w10#", "0.5%" },
 	};
 	Xalvic = {
 		{ 81370, "INV_Boots_04", "=q3=腐蚀者轻靴", "=ds=#a1#", "25%" },
 		{ 81371, "INV_Chest_Leather_06", "=q3=扭曲马甲", "=ds=#a3#", "25%" },
 		{ 81372, "INV_Misc_MonsterClaw_01", "=q3=黑色爪子", "=ds=#w13#", "25%" },
 		{ 81373, "INV_Misc_Cape_06", "=q3=萨特披风", "=ds=#a1#", "25%" },
+		{ 0, "", "", "", "" },
 		{ 81374, "INV_Jewelry_Necklace_13", "=q4=狡猾者项链", "=ds=#s2#", "0.5%" },
 	};
 	Mallon = {
@@ -456,6 +478,7 @@ AtlasLoot_Data["AtlasLootWBItems"] = {
 		{ 81376, "INV_Belt_12", "=q3=月光腰带", "=ds=#a4#", "25%" },
 		{ 81377, "INV_Helmet_06", "=q3=月华王冠", "=ds=#a1#", "25%" },
 		{ 81378, "INV_Gauntlets_04", "=q3=晚星手套", "=ds=#a2#", "25%" },
+		{ 0, "", "", "", "" },
 		{ 81379, "INV_Jewelry_Ring_29", "=q4=月光碎片", "=ds=#s13#", "0.5%" },
 	};
 	Grugthok = {
@@ -463,6 +486,7 @@ AtlasLoot_Data["AtlasLootWBItems"] = {
 		{ 81381, "INV_Staff_07", "=q3=伊瑟尔迪恩之杖", "=ds=#s15#", "25%" },
 		{ 81382, "INV_Jewelry_Necklace_19", "=q3=戈杜尼珠串", "=ds=#s2#", "25%" },
 		{ 81383, "INV_Mace_11", "=q3=食人魔权杖", "=ds=#w6#", "25%" },
+		{ 0, "", "", "", "" },
 		{ 81384, "INV_Belt_12", "=q4=格鲁格索克腰带", "=ds=#a2#", "0.5%" },
 	};
 	WanderingKnight = {
@@ -472,17 +496,19 @@ AtlasLoot_Data["AtlasLootWBItems"] = {
 		{ 83260, "INV_Chest_Chain_09", "=q3=步兵胸甲", "=ds=#a3#", "25%" },
 	};
 	CrusaderLarsarius = {
-		{ 60437, "INV_Helmet_03", "=q4=正义十字军头盔", "=ds=#a4#", "0.2%" },
 		{ 83261, "INV_Misc_Book_09", "=q3=最初的圣典", "=ds=#s15#", "25%" },
 		{ 83262, "INV_Hammer_17", "=q3=血色游荡者之锤", "=ds=#w6#", "25%" },
 		{ 83263, "INV_Bracer_10", "=q3=法官的护腕", "=ds=#a2#", "25%" },
 		{ 83264, "INV_Jewelry_Ring_23", "=q3=牺牲之戒", "=ds=#s13#", "25%" },
+		{ 0, "", "", "", "" },
+		{ 60437, "INV_Helmet_03", "=q4=正义十字军头盔", "=ds=#a4#", "0.2%" },
 	};
 	Zareth = {
 		{ 83265, "INV_Misc_Bandana_03", "=q3=恶魔猎手眼罩", "=ds=#a2#", "25%" },
 		{ 83266, "INV_Boots_Fabric_01", "=q3=恶魔追踪者凉鞋", "=ds=#a1#", "25%" },
-		{ 83267, "INV_Bracer_02", "=q3=Bracers of Demonic Hunt", "=ds=#a3#", "25%" },
+		{ 83267, "INV_Bracer_02", "=q3=恶魔猎手护腕", "=ds=#a3#", "25%" },
 		{ 83268, "INV_Jewelry_Ring_48Naxxramas", "=q3=恶魔观察者指环", "=ds=#s13#", "25%" },
+		{ 0, "", "", "", "" },
 		{ 83269, "INV_Spear_08", "=q4=恐怖刀刃长戟", "=ds=#w10#", "0.5%" },
 	};
 	Jalakar = {
@@ -490,14 +516,16 @@ AtlasLoot_Data["AtlasLootWBItems"] = {
 		{ 51024, "INV_Misc_Idol_02", "=q3=被诅咒的雕像", "=ds=#s14#", "25%" },
 		{ 51025, "Ability_Ambush", "=q3=邪枝先知长裙", "=ds=#a1#", "25%" },
 		{ 83273, "INV_Belt_06", "=q3=危急搭扣", "=ds=#a3#", "25%" },
+		{ 0, "", "", "", "" },
 		{ 83274, "INV_Jewelry_Necklace_19", "=q4=奇异巫毒项圈", "=ds=#s2#", "0.5%" },
 	};
 	Ashbeard = {
-		{ 83275, "INV_Misc_Spyglass_02", "=q4=灰须的幸运望远镜", "=ds=#s14#", "0.5%" },
 		{ 83276, "INV_Helmet_44", "=q3=峡谷勘探员之镜", "=ds=#a1#", "25%" },
 		{ 83277, "INV_Misc_Cape_02", "=q3=黑铁冒险者披风", "=ds=#a1#", "25%" },
 		{ 83278, "INV_Shoulder_22", "=q3=灰烬探险者护肩", "=ds=#a2#", "25%" },
 		{ 83279, "Spell_Fire_Fire", "=q3=永焰火把", "=ds=#w6#", "25%" },
+		{ 0, "", "", "", "" },
+		{ 83275, "INV_Misc_Spyglass_02", "=q4=灰须的幸运望远镜", "=ds=#s14#", "0.5%" },
 	};
 	AdmiralBareanWestwind = {
 		{ 60383, "inv_staff_08", "=q3=舰队司令权杖", "=ds=#w9#", "17%" },
@@ -506,6 +534,7 @@ AtlasLoot_Data["AtlasLootWBItems"] = {
 		{ 60386, "inv_belt_04", "=q3=诺森德远征腰带", "=ds=#a1#, #s10#", "17%" },
 		{ 60387, "inv_ore_arcanite_02", "=q3=西瓦西斯冰原碎片", "=ds=#h4#", "17%" },
 		{ 60388, "inv_bracer_19", "=q3=水手镣铐", "=ds=#a3#, #s8#", "17%" },
+		{ 0, "", "", "", "" },
 		{ 60389, "inv_jewelry_ring_04", "=q4=寒星指环", "=ds=#s13#", "15%" },
 		{ 60390, "inv_chest_leather_10", "=q4=血色海军上衣", "=ds=#a2#, #s5#", "15%" },
 	};
@@ -594,7 +623,6 @@ AtlasLoot_Data["AtlasLootWBItems"] = {
 	};
 	MargontheMighty = {
 		{ 61531, "INV_Misc_Gem_Pearl_01", "=q3=发光的黑珍珠", "=ds=#s14#", "33%" },
-		{ 0, "", "", "", "" },
 		{ 61532, "INV_Hammer_16", "=q3=巨人重锤", "=ds=#h2#, #w6#", "33%" },
 		{ 61534, "INV_Spear_04", "=q3=渔夫的鱼叉", "=ds=#h2#, #w7#", "33%" },
 		{ 0, "", "", "", "" },
@@ -638,9 +666,16 @@ AtlasLoot_Data["AtlasLootWBItems"] = {
 		{ 84507, "INV_Fishingpole_02", "=q2=巴克斯基费舍尔", "=ds=#w14#", "100%" },
 	};
 	ShadeflayerGoliath = {
-		{ 61707, "INV_Bracer_01", "=q1=暗影猎手部族护腕", "=ds=#m3#" },
+		{ 61546, "INV_Pants_01", "=q2=堕落骑士护腿", "=ds=#s11#, #a4#", "30%" },
+		{ 61548, "INV_Banner_01", "=q2=巫医面具", "=ds=#s1#, #a1#", "30%" },
+		{ 0, "", "", "", "" },
+		{ 61545, "INV_Jewelry_Ring_39", "=q3=暗影猎手印记", "=ds=#s13#", "20%" },
+		{ 61547, "INV_QirajIdol_Death", "=q3=邪恶魔力图腾", "=ds=#s16#, #e17# =q15=#c7#", "20%" },
 	};
 	M0L1Y = {
-		{ 0, "", "", "", "" },
+		{ 41297, "INV_Boots_01", "=q2=腐蚀马靴", "=ds=#s12#, #a2#", "30%" },
+		{ 41295, "INV_Pick_01", "=q2=失落的挖掘镐", "=ds=#h2#, #w1#", "30%" },
+		{ 41296, "INV_Shoulder_26", "=q3=潮湿的肩甲", "=ds=#s3#, #a4#", "30%" },
+		{ 41298, "Spell_Frost_FireResistanceTotem", "=q3=超载加热线圈", "=ds=#s14#", "10%" },
 	};
 };

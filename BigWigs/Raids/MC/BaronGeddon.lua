@@ -1,451 +1,333 @@
 
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("Baron Geddon", "Molten Core")
+local BC = AceLibrary("Babble-Class-2.2")
+local bbbarongeddon = AceLibrary("Babble-Boss-2.2")["Baron Geddon"]
 
-module.revision = 20004 -- To be overridden by the module!
-module.enabletrigger = module.translatedName -- string or table {boss, add1, add2}
-module.wipemobs = nil
-module.toggleoptions = {"inferno", "service", "bomb", "mana", "announce", "icon", "bosskill"}
+module.revision = 30075
+module.enabletrigger = module.translatedName
+module.toggleoptions = {"bomb", "inferno", "armageddon", "ignite", "icon", "bosskill"}
+module.zonename = {
+	AceLibrary("AceLocale-2.2"):new("BigWigs")["Molten Core"],
+	AceLibrary("Babble-Zone-2.2")["Molten Core"],
+}
 
+L:RegisterTranslations("enUS", function() return {
+    cmd = "Baron",
 
----------------------------------
---      Module specific Locals --
----------------------------------
+    bomb_cmd = "bomb",
+    bomb_name = "活化炸弹警报",
+    bomb_desc = "活化炸弹出现时进行警告",
+
+    inferno_cmd = "inferno",
+    inferno_name = "地狱火警报",
+    inferno_desc = "地狱火出现时进行警告",
+
+    armageddon_cmd = "armageddon",
+    armageddon_name = "末日决战警报",
+    armageddon_desc = "末日决战出现时进行警告",
+
+    ignite_cmd = "ignite",
+    ignite_name = "点燃法力警报",
+    ignite_desc = "点燃法力出现时进行警告",
+
+    icon_cmd = "icon",
+    icon_name = "炸弹目标团队图标",
+    icon_desc = "在成为炸弹的玩家上标记团队图标。（需要助理或更高权限）",
+	
+	
+	trigger_bombYou = "You are afflicted by Living Bomb.", --CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_bombOther = "(.+) is afflicted by Living Bomb.", --CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE
+	trigger_bombFade = "Living Bomb fades from (.+).", --CHAT_MSG_SPELL_AURA_GONE_SELF // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_OTHER
+    bar_bomb = " 炸弹！",
+    msg_bomb = " 是炸弹！",
+	
+	trigger_inferno = "Baron Geddon gains Inferno.", --CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+	trigger_infernoFade = "Inferno fades from Baron Geddon.", --CHAT_MSG_SPELL_AURA_GONE_OTHER
+    bar_infernoCd = "地狱火冷却",
+    bar_infernoSoon = "即将地狱火...",
+    bar_infernoChannel = "地狱火！",
+	
+	trigger_infernoYou = "Baron Geddon's Inferno hits you for", --CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE
+    msg_infernoYou = "远离地狱火！",
+	
+	trigger_armageddon = "Baron Geddon is afflicted by Armageddon.", --CHAT_MSG_SPELL_PERIODIC_CREATURE_DAMAGE
+    bar_armageddon = "末日决战！",
+    msg_armageddon = "末日决战 - 杀死迦顿男爵！",
+	
+	trigger_ignite = "afflicted by Ignite Mana", --CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE
+	trigger_ignite2 = "Ignite Mana was resisted", --CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+    bar_igniteCd = "点燃法力冷却",
+    msg_ignite = "点燃法力 - 驱散！(仅限有法力值的职业)",
+    you = "you",
+} end)
+
+L:RegisterTranslations("zhCN", function() return {
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+    cmd = "Baron",
+
+    bomb_cmd = "bomb",
+    bomb_name = "活化炸弹警报",
+    bomb_desc = "活化炸弹出现时进行警告",
+
+    inferno_cmd = "inferno",
+    inferno_name = "地狱火警报",
+    inferno_desc = "地狱火出现时进行警告",
+
+    armageddon_cmd = "armageddon",
+    armageddon_name = "末日决战警报",
+    armageddon_desc = "末日决战出现时进行警告",
+
+    ignite_cmd = "ignite",
+    ignite_name = "点燃法力警报",
+    ignite_desc = "点燃法力出现时进行警告",
+
+    icon_cmd = "icon",
+    icon_name = "炸弹目标团队图标",
+    icon_desc = "在成为炸弹的玩家上标记团队图标。（需要助理或更高权限）",
+	
+	
+	trigger_bombYou = "你受到了活化炸弹效果的影响。", --CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_bombOther = "(.*)受到了活化炸弹效果的影响。", --CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE
+	trigger_bombFade = "活化炸弹效果从(.*)身上消失。", --CHAT_MSG_SPELL_AURA_GONE_SELF // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_OTHER
+    bar_bomb = " 炸弹！",
+    msg_bomb = " 是炸弹！",
+	
+	trigger_inferno = "迦顿男爵获得了地狱火的效果。", --CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+	trigger_infernoFade = "地狱火效果从迦顿男爵身上消失。", --CHAT_MSG_SPELL_AURA_GONE_OTHER
+    bar_infernoCd = "地狱火冷却",
+    bar_infernoSoon = "即将地狱火...",
+    bar_infernoChannel = "地狱火！",
+	
+	trigger_infernoYou = "迦顿男爵的地狱火击中你造成", --CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE
+    msg_infernoYou = "远离地狱火！",
+	
+	trigger_armageddon = "Baron Geddon is afflicted by Armageddon.", --CHAT_MSG_SPELL_PERIODIC_CREATURE_DAMAGE
+    bar_armageddon = "末日决战！",
+    msg_armageddon = "末日决战 - 杀死迦顿男爵！",
+	
+	trigger_ignite = "受到了点燃法力效果的影响", --CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE
+	trigger_ignite2 = "点燃法力被抵抗了", --CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+    bar_igniteCd = "点燃法力冷却",
+    msg_ignite = "点燃法力 - 驱散！(仅限有法力值的职业)",
+    you = "你",
+} end)
 
 local timer = {
 	bomb = 8,
-	inferno = 8,
-	earliestNextInferno = 18,
-	latestNextInferno = 24,
-	earliestFirstIgnite = 10,
-	latestFirstIgnite = 15,
-	earliestIgnite = 20,
-	latestIgnite = 30,
-	service = 8,
+	
+	infernoFirstCd = 18, --{18,24}, saw 21, 23.679
+	infernoFirstSoon = 6,
+	infernoChannel = 8,
+	infernoCd = 10, --{10,16}, saw 11.766, 13.2
+	infernoSoon = 6,
+	
+	
+	armageddon = 8,
+	
+	firstIgniteCd = {10,15}, --saw 12.918
+	igniteCd = {20,30}, --saw 27.381
 }
 local icon = {
-	bomb = "Inv_Enchant_EssenceAstralSmall",
+	bomb = "inv_enchant_essenceastralsmall",
 	inferno = "Spell_Fire_Incinerate",
+	armageddon = "Spell_Fire_SelfDestruct",
 	ignite = "Spell_Fire_Incinerate",
-	service = "Spell_Fire_SelfDestruct",
+}
+local color = {
+	bomb = "Cyan",
+	
+	infernoCd = "Black",
+	infernoSoon = "Orange",
+	infernoChannel = "Red",
+	
+	armageddon = "White",
+	ignite = "Blue",
 }
 local syncName = {
 	bomb = "GeddonBomb"..module.revision,
-	bombStop = "GeddonBombStop"..module.revision,
+	bombFade = "GeddonBombStop"..module.revision,
+	
 	inferno = "GeddonInferno"..module.revision,
-	ignite = "GeddonManaIgnite"..module.revision,
-	service = "GeddonService"..module.revision,
+	infernoFade = "GeddonInfernoFade"..module.revision,
+	
+	armageddon = "Geddonarmageddon"..module.revision,
+	ignite = "Geddonignite"..module.revision,
 }
 
-local firstinferno = true
-local firstignite = true
-
-----------------------------
---      Localization      --
-----------------------------
-
-L:RegisterTranslations("enUS", function() return {
-	--汉显端汉化，wind
-	inferno_trigger = "Baron Geddon gains Inferno\.",
-	service_trigger = "performs one last service for Ragnaros",
-	ignitemana_trigger = "afflicted by Ignite Mana",
-	bombyou_trigger = "You are afflicted by Living Bomb.",
-	bombother_trigger = "(.*) is afflicted by Living Bomb.",
-	bombyouend_trigger = "Living Bomb fades from you.",
-	bombotherend_trigger = "Living Bomb fades from (.*).",
-	ignitemana_trigger1 = "afflicted by Ignite Mana",
-	ignitemana_trigger2 = "Ignite Mana was resisted",
-	deathyou_trigger = "You die.",
-	deathother_trigger = "(.*) dies",
-
-	bomb_message_you = "你是炸弹人!",
-	bomb_message_youscreen = "你是炸弹人!",
-	bomb_message_other = "%s 是炸弹人!",
-
-	bomb_bar = "炸弹人: %s",
-	bomb_bar1 = "炸弹人: %s",
-	inferno_bar = "下次地狱火(近战AOE火伤)",
-	inferno_channel = "地狱火施放中(近战AOE火伤)",
-	nextinferno_message = "3 秒后地狱火!",
-	service_bar = "最后服务",
-	nextbomb_bar = "下个炸弹人(跑出人群)",
-	ignite_bar = "可能点燃法力",
-
-	service_message = "最后服务! 男爵在8秒后爆炸!",
-	inferno_message = "地狱火8秒!",
-	ignite_message = "现在驱散!",
-
-	cmd = "Baron",
-
-	service_cmd = "service",
-	service_name = "最后服务计时条",
-	service_desc = "迦顿的最后服务计时器.",
-
-	inferno_cmd = "inferno",
-	inferno_name = "地狱火警报",
-	inferno_desc = "迦顿男爵的地狱火计时器.",
-
-	bombtimer_cmd = "bombtimer",
-	bombtimer_name = "活化炸弹时间",
-	bombtimer_desc = "显示一个8秒的条，炸弹的目标.",
-
-	bomb_cmd = "bomb",
-	bomb_name = "活化炸弹警报",
-	bomb_desc = "当玩家是炸弹时警告",
-	
-	mana_cmd = "manaignite",
-	mana_name = "法力引燃警报",
-	mana_desc = "显示点燃法力计时器并宣布驱散它",
-
-	icon_cmd = "icon",
-	icon_name = "团队炸弹图标",
-	icon_desc = "把骷髅图标放在炸弹的人身上. (需要是团长或有A)",
-
-	announce_cmd = "whispers",
-	announce_name = "密语炸弹人玩家",
-	announce_desc = "发送一个密语的玩家被活体炸弹. (需要是团长或有A)",
-} end)
-
-
-L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
-	inferno_trigger = "迦顿男爵获得了地狱火的效果。",
-	service_trigger = "performs one last service for Ragnaros",
-	ignitemana_trigger = "受到了点燃法力效果的影响",
-	bombyou_trigger = "你受到了活化炸弹效果的影响。",
-	bombother_trigger = "(.*)受到了活化炸弹效果的影响。",
-	bombyouend_trigger = "活化炸弹效果从你身上消失了。",
-	bombotherend_trigger = "活化炸弹效果从(.*)身上消失。",
-	ignitemana_trigger1 = "受到了点燃法力效果的影响。",
-	ignitemana_trigger2 = "点燃法力被抵抗了",
-	deathyou_trigger = "你死了。",
-	deathother_trigger = "(.*)死亡了。",
-
-	bomb_message_you = "你是炸弹人!",
-	bomb_message_youscreen = "你是炸弹人!",
-	bomb_message_other = "%s 是炸弹人!",
-
-	bomb_bar = "炸弹人: %s",
-	bomb_bar1 = "炸弹人: %s",
-	inferno_bar = "下次地狱火(近战AOE火伤)",
-	inferno_channel = "地狱火施放中(近战AOE火伤)",
-	nextinferno_message = "3 秒后地狱火!",
-	service_bar = "最后服务",
-	nextbomb_bar = "下个炸弹人(跑出人群)",
-	ignite_bar = "可能点燃法力",
-
-	service_message = "最后服务! 男爵在8秒后爆炸!",
-	inferno_message = "地狱火8秒!",
-	ignite_message = "现在驱散!",
-
-	cmd = "Baron",
-
-	service_cmd = "service",
-	service_name = "最后服务计时条",
-	service_desc = "迦顿的最后服务计时器.",
-
-	inferno_cmd = "inferno",
-	inferno_name = "地狱火警报",
-	inferno_desc = "迦顿男爵的地狱火计时器.",
-
-	bombtimer_cmd = "bombtimer",
-	bombtimer_name = "活化炸弹时间",
-	bombtimer_desc = "显示一个8秒的条，炸弹的目标.",
-
-	bomb_cmd = "bomb",
-	bomb_name = "活化炸弹警报",
-	bomb_desc = "当玩家是炸弹时警告",
-	
-	mana_cmd = "manaignite",
-	mana_name = "法力引燃警报",
-	mana_desc = "显示点燃法力计时器并宣布驱散它",
-
-	icon_cmd = "icon",
-	icon_name = "团队炸弹图标",
-	icon_desc = "把骷髅图标放在炸弹的人身上. (需要是团长或有A)",
-
-	announce_cmd = "whispers",
-	announce_name = "密语炸弹人玩家",
-	announce_desc = "发送一个密语的玩家被活体炸弹. (需要是团长或有A)",
-} end)
-
-L:RegisterTranslations("esES", function() return {
-	inferno_trigger = "Barón Geddon gana Inferno\.",
-	service_trigger = "lleva a cabo un último servicio para Ragnaros",
-	ignitemana_trigger = "sufre de Ignición de maná",
-	bombyou_trigger = "Sufres de Bomba viviente.",
-	bombother_trigger = "(.*) sufre de Bomba viviente.",
-	bombyouend_trigger = "Bomba viviente acaba de disiparse.",
-	bombotherend_trigger = "Bomba viviente desaparece de (.*).",
-	ignitemana_trigger1 = "sufre de Ignición de maná",
-	ignitemana_trigger2 = "Resistido Ignición de maná de Barón Geddon",
-	deathyou_trigger = "Has muerto.",
-	deathother_trigger = "(.*) ha muerto",
-
-	bomb_message_you = "¡Eres la bomba!",
-	bomb_message_youscreen = "¡Eres la bomba!",
-	bomb_message_other = "¡%s es la bomba!",
-
-	bomb_bar = "Bomba viviente: %s",
-	bomb_bar1 = "Bomba viviente: %s",
-	inferno_bar = "Próximo Inferno",
-	inferno_channel = "Inferno",
-	nextinferno_message = "¡3 segundos hasta Inferno!",
-	service_bar = "Último Servicio",
-	nextbomb_bar = "Próximo Bomba viviente",
-	ignite_bar = "Ignición de maná Posible",
-
-	service_message = "¡Último servicio! Barón Geddon se explota en 8 segundos!",
-	inferno_message = "¡Inferno por 8 segundos!",
-	ignite_message = "¡Disipa AHORA!",
-
-	--cmd = "Baron",
-
-	--service_cmd = "service",
-	service_name = "Alerta de Último servicio",
-	service_desc = "Barra temporizadora para el último servicio de Barón Geddon.",
-
-	--inferno_cmd = "inferno",
-	inferno_name = "Alerta de Inferno",
-	inferno_desc = "Barra temporizadora para el Inferno de Barón Geddon.",
-
-	--bombtimer_cmd = "bombtimer",
-	bombtimer_name = "Temporizador de Bomba viviente",
-	bombtimer_desc = "Muestra una barra de 8 segundos cuando se explote la bomba.",
-
-	--bomb_cmd = "bomb",
-	bomb_name = "Alerta de Bomba viviente",
-	bomb_desc = "Avisa cuando jugadores sean la bomba",
-
-	--mana_cmd = "manaignite",
-	mana_name = "Alerta de Ignición de maná",
-	mana_desc = "Muestra temporizadores para Ignición de maná y anuncia para disiparlo",
-
-	--icon_cmd = "icon",
-	icon_name = "Marcar la bomba",
-	icon_desc = "Marca con un icono el jugador quien tiene la bomba. (Requiere asistente o líder)",
-
-	--announce_cmd = "whispers",
-	announce_name = "Susurrar a los objetivos de la Bomba",
-	announce_desc = "Susurra a los jugadores quien tienen la Bomba viviente. (Require asistente o líder)",
-} end)
-
-L:RegisterTranslations("deDE", function() return {
-	inferno_trigger = "Baron Geddon bekommt \'Inferno",
-	service_trigger = "performs one last service for Ragnaros",
-	ignitemana_trigger = "von Mana entz\195\188nden betroffen",
-	bombyou_trigger = "Ihr seid von Lebende Bombe betroffen.",
-	bombother_trigger = "(.*) ist von Lebende Bombe betroffen.",
-	bombyouend_trigger = "'Lebende Bombe\' schwindet von Euch.",
-	bombotherend_trigger = "Lebende Bombe schwindet von (.*).",
-	ignitemana_trigger1 = "von Mana entz\195\188nden betroffen",
-	ignitemana_trigger2 = "Mana entz\195\188nden(.+)widerstanden",
-	deathyou_trigger = "Ihr sterbt.",
-	deathother_trigger = "(.*) stirbt",
-
-	bomb_message_you = "Du bist die Bombe!",
-	bomb_message_youscreen = "Du bist die Bombe!",
-	bomb_message_other = "%s ist die Bombe!",
-
-	bomb_bar = "Lebende Bombe: %s",
-	bomb_bar1 = "Lebende Bombe: %s",
-	inferno_bar = "N\195\164chstes Inferno",
-	inferno_channel = "Inferno",
-	nextinferno_message = "3 Sekunden bis Inferno!",
-	service_bar = "Letzter Dienst.",
-	nextbomb_bar = "N\195\164chste Lebende Bombe",
-	ignite_bar = "Mögliches Mana entz\195\188nden",
-
-	service_message = "Letzter Dienst! Baron Geddon explodiert in 8 Sekunden!",
-	inferno_message = "Inferno 8 Sekunden lang!",
-	ignite_message = "Entferne Magie JETZT!",
-
-	cmd = "Baron",
-
-	service_cmd = "service",
-	service_name = "Alarm f\195\188r Letzten Dienst",
-	service_desc = "Timer Balken f\195\188r Baron Geddons Letzten Dienst.",
-
-	inferno_cmd = "inferno",
-	inferno_name = "Alarm f\195\188r Inferno",
-	inferno_desc = "Timer Balken f\195\188r Baron Geddons Inferno.",
-
-	bombtimer_cmd = "bombtimer",
-	bombtimer_name = "Timer f\195\188r Lebende Bombe",
-	bombtimer_desc = "Zeigt einen 8 Sekunden Timer f\195\188r die Explosion der Lebenden Bombe an.",
-
-	bomb_cmd = "bomb",
-	bomb_name = "Alarm f\195\188r Lebende Bombe",
-	bomb_desc = "Warnen, wenn andere Spieler die Bombe sind.",
-
-	mana_cmd = "mana",
-	mana_name = "Alarm f\195\188r Mana entz\195\188nden",
-	mana_desc = "Zeige Timer f\195\188r Mana entz\195\188nden und verk\195\188nde Magie entfernen",
-
-	icon_cmd = "icon",
-	icon_name = "Schlachtzugssymbole auf die Bombe",
-	icon_desc = "Markiert den Spieler, der die Bombe ist.\n\n(Ben\195\182tigt Schlachtzugleiter oder Assistent).",
-
-	announce_cmd = "whispers",
-	announce_name = "Der Bombe fl\195\188stern",
-	announce_desc = "Dem Spieler fl\195\188stern, wenn er die Bombe ist.\n\n(Ben\195\182tigt Schlachtzugleiter oder Assistent).",
-} end)
-
-
-------------------------------
---      Initialization      --
-------------------------------
-
--- called after module is enabled
 function module:OnEnable()
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS")
-	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_PARTY", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_OTHER", "Event")
-	--self:RegisterEvent("CHAT_MSG_COMBAT_FRIENDLY_DEATH", "Event")
-	self:RegisterEvent("CHAT_MSG_MONSTER_EMOTE")
+	--self:RegisterEvent("CHAT_MSG_SAY", "Event") --Debug
+		
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Event") --trigger_bombYou, trigger_ignite
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "Event") --trigger_bombOther, trigger_ignite
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "Event") --trigger_bombOther, trigger_ignite
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS", "Event") --trigger_inferno
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF", "Event") --trigger_bombFade
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_PARTY", "Event") --trigger_bombFade
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_OTHER", "Event") --trigger_bombFade, trigger_infernoFade
+
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE", "Event") --trigger_infernoYou
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_DAMAGE", "Event") --trigger_armageddon
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE", "Event") --trigger_ignite2
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE", "Event") --trigger_ignite2
+
 
 	self:ThrottleSync(5, syncName.bomb)
-	self:ThrottleSync(3, syncName.bombStop)
-	self:ThrottleSync(4, syncName.service)
+	self:ThrottleSync(3, syncName.bombFade)
+	
+	self:ThrottleSync(5, syncName.inferno)
+	self:ThrottleSync(5, syncName.infernoFade)
+	
+	self:ThrottleSync(4, syncName.armageddon)
 	self:ThrottleSync(4, syncName.ignite)
-	self:ThrottleSync(29, syncName.inferno)
 end
 
--- called after module is enabled and after each wipe
 function module:OnSetup()
 	self.started = nil
-	firstinferno = true
-	firstignite = true
-
-	bombt = 0
 end
 
--- called after boss is engaged
 function module:OnEngage()
-	self:Inferno()
-	self:ManaIgnite()
+	if self.db.profile.inferno then
+		self:Bar(L["bar_infernoCd"], timer.infernoFirstCd, icon.inferno, true, color.infernoCd)
+		self:DelayedBar(timer.infernoFirstCd, L["bar_infernoSoon"], timer.infernoFirstSoon, icon.inferno, true, color.infernoSoon)
+	end
+	
+	if self.db.profile.ignite then
+		self:IntervalBar(L["bar_igniteCd"], timer.firstIgniteCd[1], timer.firstIgniteCd[2], icon.ignite, true, color.ignite)
+	end
 end
 
--- called after boss is disengaged (wipe(retreat) or victory)
 function module:OnDisengage()
 end
 
-------------------------------
---      Event Handlers      --
-------------------------------
-
 function module:Event(msg)
-	local _,_, bombother, mcverb = string.find(msg, L["bombother_trigger"])
-	local _,_, bombotherend, mcverb = string.find(msg, L["bombotherend_trigger"])
-	--local _,_, bombotherdeath,mctype = string.find(msg, L["deathother_trigger"])
-	if string.find(msg, L["bombyou_trigger"]) then
-		self:Sync(syncName.bomb)
-		if self.db.profile.bomb then
-			self:Bar(string.format(L["bomb_bar1"], UnitName("player")), timer.bomb, icon.bomb)
-			self:Message(L["bomb_message_youscreen"], "Attention", "RunAway")
-			self:WarningSign("Spell_Shadow_MindBomb", timer.bomb)
-		end
-		if self.db.profile.icon then
-			self:Icon(UnitName("player"))
-		end
-	elseif string.find(msg, L["bombyouend_trigger"]) then
-		self:RemoveBar(string.format(L["bomb_bar1"], UnitName("player")))
-		self:Sync(syncName.bombStop)
-	elseif string.find(msg, L["deathyou_trigger"]) then
-		self:RemoveBar(string.format(L["bomb_bar1"], UnitName("player")))
-	elseif bombother then
-		bombt = bombother
-		self:Sync(syncName.bomb)
-		if self.db.profile.bomb then
-			self:Bar(string.format(L["bomb_bar"], bombother), timer.bomb, icon.bomb)
-			self:Message(string.format(L["bomb_message_other"], bombother), "Attention")
-		end
-		if self.db.profile.icon then
-			self:Icon(bombother)
-		end
-		if self.db.profile.announce then
-			self:TriggerEvent("BigWigs_SendTell", bombother, L["bomb_message_you"])
-		end
-	elseif bombotherend then
-		self:RemoveBar(string.format(L["bomb_bar"], bombotherend))
-		--elseif string.find(msg, L["deathother_trigger"]) then
-		--	self:RemoveBar(string.format(L["bomb_bar"], bombotherdeath))
-	elseif (string.find(msg, L["ignitemana_trigger1"]) or string.find(msg, L["ignitemana_trigger2"])) then
+	if msg == L["trigger_bombYou"] then
+		self:Sync(syncName.bomb .. " " .. UnitName("Player"))
+	
+	elseif string.find(msg, L["trigger_bombOther"]) then
+		local _,_, bombPlayer,_ = string.find(msg, L["trigger_bombOther"])
+		self:Sync(syncName.bomb .. " " .. bombPlayer)
+		
+	elseif string.find(msg, L["trigger_bombFade"]) then
+		local _,_, bombFadePlayer,_ = string.find(msg, L["trigger_bombFade"])
+		if bombFadePlayer == L["you"] then bombFadePlayer = UnitName("Player") end
+		self:Sync(syncName.bombFade .. " " .. bombFadePlayer)
+		
+		
+	elseif msg == L["trigger_inferno"] then
+		self:Sync(syncName.inferno)
+	
+	elseif msg == L["trigger_infernoFade"] then
+		self:Sync(syncName.infernoFade)
+	
+	elseif string.find(msg, L["trigger_infernoYou"]) and self.db.profile.inferno then
+		self:InfernoYou()
+		
+	elseif msg == L["trigger_armageddon"] then
+		self:Sync(syncName.armageddon)
+		
+	elseif string.find(msg, L["trigger_ignite"]) or string.find(msg, L["trigger_ignite2"]) then
 		self:Sync(syncName.ignite)
 	end
 end
 
-function module:CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS(msg)
-	if string.find(msg, L["inferno_trigger"]) then
-		BigWigs:DebugMessage("inferno trigger")
-		self:Sync(syncName.inferno)
-	end
-end
-
-function module:CHAT_MSG_MONSTER_EMOTE(msg)
-	if string.find(msg, L["service_trigger"]) and self.db.profile.service then
-		self:Sync(syncName.service)
-	end
-end
-
-
-------------------------------
---      Synchronization	    --
-------------------------------
 
 function module:BigWigs_RecvSync(sync, rest, nick)
-	if sync == syncName.bomb then
-	elseif sync == syncName.inferno then
+	if sync == syncName.bomb and rest and self.db.profile.bomb then
+		self:Bomb(rest)
+	elseif sync == syncName.bombFade and rest and self.db.profile.bomb then
+		self:BombFade(rest)
+	
+	elseif sync == syncName.inferno and self.db.profile.inferno then
 		self:Inferno()
-	elseif sync == syncName.ignite then
-		self:ManaIgnite()
-	elseif sync == syncName.bombStop and self.db.profile.bomb then
-		self:RemoveBar(string.format(L["bomb_bar"], bombt))
-	elseif sync == syncName.service and self.db.profile.service then
-		self:Bar(L["service_bar"], timer.service, icon.service)
-		self:Message(L["service_message"], "Important")
+	elseif sync == syncName.infernoFade and self.db.profile.inferno then
+		self:InfernoFade()
+	
+	elseif sync == syncName.armageddon and self.db.profile.armageddon then
+		self:Armageddon()
+	
+	elseif sync == syncName.ignite and self.db.profile.ignite then
+		self:Ignite()
 	end
 end
 
-------------------------------
---      Sync Handlers	    --
-------------------------------
+
+function module:Bomb(rest)
+	self:Bar(rest..L["bar_bomb"], timer.bomb, icon.bomb, true, color.bomb)
+	self:Message(rest..L["msg_bomb"], "Urgent", false, nil, false)
+	
+	if rest == UnitName("Player") then
+		SendChatMessage(UnitName("Player").." 是炸弹！","SAY")
+		self:WarningSign(icon.bomb, timer.bomb)
+		self:Sound("RunAway")
+	end
+	
+	if self.db.profile.icon and (IsRaidLeader() or IsRaidOfficer()) then
+		for i=1,GetNumRaidMembers() do
+			if UnitName("raid"..i) == rest then
+				SetRaidTarget("raid"..i, 8)
+			end
+		end
+	end
+end
+
+function module:BombFade(rest)
+	self:RemoveBar(rest..L["bar_bomb"])
+	
+	if self.db.profile.icon and (IsRaidLeader() or IsRaidOfficer()) then
+		for i=1,GetNumRaidMembers() do
+			if UnitName("raid"..i) == rest then
+				SetRaidTarget("raid"..i, 0)
+			end
+		end
+	end
+end
 
 function module:Inferno()
-	--self:DelayedSync(timer.nextInferno, syncName.inferno)
-
-	if self.db.profile.inferno then
-		self:RemoveBar(L["inferno_bar"])
-		if firstinferno then
-			self:IntervalBar(L["inferno_bar"], timer.earliestNextInferno, timer.latestNextInferno, icon.inferno)
-			firstinferno = false
-		else
-			self:Message(L["inferno_message"], "Important")
-			self:Bar(L["inferno_channel"], timer.inferno, icon.inferno)
-			self:DelayedIntervalBar(timer.inferno, L["inferno_bar"], timer.earliestNextInferno - timer.inferno, timer.latestNextInferno - timer.inferno, icon.inferno)
-		end
-
-		self:DelayedMessage(timer.earliestNextInferno - 5, L["nextinferno_message"], "Urgent", nil, nil, true)
-	end
-
-	firstinferno = false
+	self:RemoveBar(L["bar_infernoCd"])
+	self:CancelDelayedBar(L["bar_infernoSoon"])
+	self:RemoveBar(L["bar_infernoSoon"])
+	
+	self:Bar(L["bar_infernoChannel"], timer.infernoChannel, icon.inferno, true, color.infernoChannel)
 end
 
-function module:ManaIgnite()
-	if self.db.profile.mana then
-		if not firstignite then
-			self:Message(L["ignite_message"], "Important")
-			self:IntervalBar(L["ignite_bar"], timer.earliestIgnite, timer.latestIgnite, icon.ignite)
-		else
-			self:IntervalBar(L["ignite_bar"], timer.earliestFirstIgnite, timer.latestFirstIgnite, icon.ignite)
-		end
-		firstignite = false
+function module:InfernoFade()
+	self:RemoveBar(L["bar_infernoChannel"])
+	
+	self:Bar(L["bar_infernoCd"], timer.infernoCd, icon.inferno, true, color.infernoCd)
+	self:DelayedBar(timer.infernoCd, L["bar_infernoSoon"], timer.infernoSoon, icon.inferno, true, color.infernoSoon)
+end
+
+function module:InfernoYou()
+	if UnitName("Target") == bbbarongeddon and UnitName("TargetTarget") == UnitName("Player") then return end
+	
+	self:Message(L["msg_infernoYou"], "Personal", false, nil, false)
+	self:Sound("Info")
+	self:WarningSign(icon.inferno, 0.7)
+end
+
+function module:Armageddon()
+	self:RemoveBar(L["bar_infernoCd"])
+	self:CancelDelayedBar(L["bar_infernoSoon"])
+	self:RemoveBar(L["bar_infernoSoon"])
+	self:RemoveBar(L["bar_infernoChannel"])
+	self:RemoveBar(L["bar_igniteCd"])
+	
+	self:Bar(L["bar_armageddon"], timer.armageddon, icon.armageddon, true, color.armageddon)
+	self:Message(L["msg_armageddon"], "Important", false, nil, false)
+	self:Sound("Beware")
+end
+
+function module:Ignite()
+	self:IntervalBar(L["bar_igniteCd"], timer.igniteCd[1], timer.igniteCd[2], icon.ignite, true, color.ignite)
+
+	if UnitClass("Player") == BC["Paladin"] or UnitClass("Player") == BC["Priest"] then
+		self:WarningSign(icon.ignite, 0.7)
+		self:Sound("Info")
+		self:Message(L["msg_ignite"], "Important", false, nil, false)
 	end
 end

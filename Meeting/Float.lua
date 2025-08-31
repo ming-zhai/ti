@@ -1,7 +1,7 @@
 local floatFrame = Meeting.GUI.CreateButton({
     name = "MettingFloatFrame",
     width = 100,
-    height = 34,
+    height = 20,
     text = "集合石 0/0",
     type = Meeting.GUI.BUTTON_TYPE.NORMAL,
     anchor = {
@@ -12,7 +12,7 @@ local floatFrame = Meeting.GUI.CreateButton({
         Meeting:Toggle()
     end
 })
-Meeting.GUI.SetBackground(floatFrame, Meeting.GUI.Theme.Brown, Meeting.GUI.Theme.White)
+Meeting.GUI.SetBackground(floatFrame, Meeting.GUI.Theme.Black)
 floatFrame:SetFrameStrata("DIALOG")
 floatFrame:SetPoint("TOP", 0, -20)
 floatFrame:SetScript("OnEnter", function()

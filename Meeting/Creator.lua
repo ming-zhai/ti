@@ -139,7 +139,7 @@ commentFrame:SetPoint("TOPLEFT", commentButton, "TOPLEFT", 0, 0)
 commentFrame:SetMultiLine(true)
 commentFrame:SetJustifyV("TOP")
 commentFrame:SetJustifyH("LEFT")
-commentFrame:SetMaxBytes(128)
+commentFrame:SetMaxBytes(200)
 commentFrame:SetAutoFocus(false)
 commentFrame:SetFontObject("ChatFontNormal")
 commentFrame._focus = false

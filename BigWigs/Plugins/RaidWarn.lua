@@ -36,12 +36,13 @@ L:RegisterTranslations("enUS", function() return {
 
 	["Options for RaidWarning."] = true,
 
-	--汉显端汉化，wind
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
 	["RaidWarning"] = "团队警报",
 
-	["raidwarn"] = "团队警报",
-	["broadcast"] = "广播",
-	["whisper"] = "密语",
+	--["raidwarn"] = "团队警报",
+	--["broadcast"] = "广播",
+	--["whisper"] = "密语",
 	["showwhispers"] = "显示密语",
 	["useraidchannel"] = "使用团队聊天",
 
@@ -61,34 +62,6 @@ L:RegisterTranslations("enUS", function() return {
 
 	["Options for RaidWarning."] = "团队警告设置",
 } end )
-
-
-L:RegisterTranslations("zhCN", function() return {
-	["RaidWarning"] = "团队警报",
-
-	["raidwarn"] = "团队警报",
-	["broadcast"] = "广播",
-	["whisper"] = "密语",
-	["showwhispers"] = "显示密语",
-	["useraidchannel"] = "使用团队聊天",
-
-	["Broadcast over RaidWarning"] = "通过团队通知频道发送警报信息",
-	["Broadcast"] = "广播",
-	["Toggle broadcasting over Raidwarning."] = "切换是否通过团队通知频道发送信息",
-
-	["Whisper"] = "密语",
-	["Whisper warnings"] = "密语警报",
-	["Toggle whispering warnings to players."] = "切换是否通过密语向玩家发送信息",
-
-	["Show whispers"] = "显示密语",
-	["Toggle showing whispers sent by BigWigs locally."] = "切换显示由BigWigs本地发送的密语。",
-
-	["Use Raidchannel"] = "使用团队聊天",
-	["Toggle using the raid channel instead of the raid warning channel for boss messages."] = "切换是否使用团队聊天来代替团队警告频道来播放BOSS信息",
-
-	["Options for RaidWarning."] = "团队警告设置",
-} end )
-
 
 L:RegisterTranslations("esES", function() return {
 	["RaidWarning"] = "Advertencia de la Banda",
@@ -134,6 +107,33 @@ L:RegisterTranslations("koKR", function() return {
 
 } end )
 
+L:RegisterTranslations("zhCN", function() return {
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+	["RaidWarning"] = "团队警报",
+
+	["raidwarn"] = "团队警报",
+	["broadcast"] = "广播",
+	["whisper"] = "密语",
+	["showwhispers"] = "显示密语",
+	["useraidchannel"] = "使用团队聊天",
+
+	["Broadcast over RaidWarning"] = "通过团队警告频道发送信息",
+	["Broadcast"] = "广播",
+	["Toggle broadcasting over Raidwarning."] = "切换是否通过团队警告频道发送信息",
+
+	["Whisper"] = "密语",
+	["Whisper warnings"] = "密语警报",
+	["Toggle whispering warnings to players."] = "切换是否通过密语向玩家发送信息",
+
+	["Show whispers"] = "显示密语",
+	["Toggle showing whispers sent by BigWigs locally."] = "切换显示由BigWigs本地发送的密语。",
+
+	["Use Raidchannel"] = "使用团队聊天",
+	["Toggle using the raid channel instead of the raid warning channel for boss messages."] = "切换是否使用团队聊天来代替团队警告频道来播放Boss的信息",
+
+	["Options for RaidWarning."] = "团队警告设置",
+} end )
 
 L:RegisterTranslations("zhTW", function() return {
 	["RaidWarning"] = "團隊警報",

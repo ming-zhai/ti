@@ -1,339 +1,196 @@
 
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("The Bug Family", "Ahn'Qiraj")
+local BC = AceLibrary("Babble-Class-2.2")
 
 local kri = AceLibrary("Babble-Boss-2.2")["Lord Kri"]
 local yauj = AceLibrary("Babble-Boss-2.2")["Princess Yauj"]
 local vem = AceLibrary("Babble-Boss-2.2")["Vem"]
 
-----------------------------
---      Localization      --
-----------------------------
+module.revision = 30077
+module.enabletrigger = {kri, yauj, vem}
+module.toggleoptions = {"panic", "volley", "heal", "enrage", "vapors", "deathspecials", "bosskill"}
 
 L:RegisterTranslations("enUS", function() return {
-	--汉显端汉化，wind
-	cmd = "BugFamily",
+    cmd = "BugFamily",
+
+    panic_cmd = "panic",
+    panic_name = "恐惧",
+    panic_desc = "警告亚尔基公主的恐慌技能。",
+
+    volley_cmd = "volley",
+    volley_name = "毒性箭雨",
+    volley_desc = "警告克里勋爵的毒性箭雨。",
+
+    heal_cmd = "heal",
+    heal_name = "强效治疗",
+    heal_desc = "警告亚尔基公主的治疗。",
+
+    enrage_cmd = "enrage",
+    enrage_name = "激怒",
+    enrage_desc = "激怒计时器。",
+
+    vapors_cmd = "vapors",
+    vapors_name = "毒云警报",
+    vapors_desc = "警告你是否站在毒性蒸汽中。",
+
+    deathspecials_cmd = "deathspecials",
+    deathspecials_name = "死亡特效",
+    deathspecials_desc = "让人们知道哪个Boss被杀死以及他们具有的特殊能力。",
+
+
+    trigger_panic = "afflicted by Panic",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    trigger_panicResist = "Panic was resisted",--CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE
+    trigger_panicImmune = "Panic fails",--CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    bar_panic = "恐慌 CD",
+
+    trigger_volleyHit = "Toxic Volley hits",--CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE
+    trigger_volleyAfflicted = "afflicted by Toxic Volley",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    trigger_volleyResist = "Toxic Volley was resisted",--CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE
+    trigger_volleyImmune = "Toxic Volley fail",--CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    bar_volley = "毒性箭雨",
+
+    trigger_heal = "Princess Yauj begins to cast Great Heal.",--CHAT_MSG_SPELL_CREATURE_VS_CREATURE_BUFF
+    bar_heal = "强效治疗",
+    msg_heal = "亚尔基正在施放治疗 - 打断它！",
 	
-	healtrigger = "Princess Yauj begins to cast Great Heal\.",
-	healbar = "强效治疗术!打断它!",
-	healwarn = "施放强效治疗术!快打断!",
-	attack_trigger1 = "Princess Yauj attacks",
-	attack_trigger2 = "Princess Yauj misses",
-	attack_trigger3 = "Princess Yauj hits",
-	attack_trigger4 = "Princess Yauj crits",
-	panic_bar = "群体恐慌(注意反恐)",
-	first_panic_bar = "可能恐慌(注意反恐)",
-	panic_message = "恐惧 3 秒!",
-	toxicvolleyhit_trigger = "Toxic Volley hits",
-	toxicvolleyafflicted_trigger = "afflicted by Toxic Volley\.",
-	toxicvolleyresist_trigger = "Toxic Volley was resisted",
-	toxicvolleyimmune_trigger = "Toxic Volley fail(.+) immune",
-	toxicvolley_bar = "毒性箭雨(群体自然伤+DOT)",
-	toxicvolley_message = "毒性箭雨 3 秒!",
+	trigger_attack1 = "Princess Yauj attacks", --CHAT_MSG_COMBAT_CREATURE_VS_SELF_MISSES // CHAT_MSG_COMBAT_CREATURE_VS_PARTY_MISSES // CHAT_MSG_COMBAT_CREATURE_VS_CREATURE_MISSES
+	trigger_attack2 = "Princess Yauj misses", --CHAT_MSG_COMBAT_CREATURE_VS_SELF_MISSES // CHAT_MSG_COMBAT_CREATURE_VS_PARTY_MISSES // CHAT_MSG_COMBAT_CREATURE_VS_CREATURE_MISSES
+	trigger_attack3 = "Princess Yauj hits", --CHAT_MSG_COMBAT_CREATURE_VS_SELF_HITS // CHAT_MSG_COMBAT_CREATURE_VS_PARTY_HITS // CHAT_MSG_COMBAT_CREATURE_VS_CREATURE_HITS
+	trigger_attack4 = "Princess Yauj crits", --CHAT_MSG_COMBAT_CREATURE_VS_SELF_HITS // CHAT_MSG_COMBAT_CREATURE_VS_PARTY_HITS // CHAT_MSG_COMBAT_CREATURE_VS_CREATURE_HITS
+	trigger_kick1 = "Kick hits Princess Yauj", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_kick2 = "Kick crits Princess Yauj", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_kick3 = "Kick was blocked by Princess Yauj", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_pummel1 = "Pummel hits Princess Yauj", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_pummel2 = "Pummel crits Princess Yauj", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_pummel3 = "Pummel was blocked by Princess Yauj", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_shieldBash1 = "Shield Bash hits Princess Yauj", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_shieldBash2 = "Shield Bash crits Princess Yauj", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_shieldBash3 = "Shield Bash was blocked by Princess Yauj", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_earthShock1 = "Earth Shock hits Princess Yauj", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_earthShock2 = "Earth Shock crits Princess Yauj", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	
+    trigger_enrage = "%s goes into a berserker rage!",--CHAT_MSG_MONSTER_EMOTE (not confirmed)
+    bar_enrage = "激怒",
+    msg_enrage60 = "60秒后激怒！",
+    msg_enrage10 = "10秒后激怒！",
+    msg_enrage = "激怒了！",
 
-	panic_trigger = "afflicted by Panic%.",
-	panicresist_trigger = "Panic was resisted",
-	panicimmune_trigger = "Panic fail(.+) immune",
+    trigger_toxicVapors = "You are afflicted by Toxic Vapors.",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    trigger_toxicVaporsFade = "Toxic Vapors fades from you.",--CHAT_MSG_SPELL_AURA_GONE_SELF
+    msg_toxicVapors = "远离毒云！",
 
-	toxicvaporsyou_trigger = "You are afflicted by Toxic Vapors\.",
-	toxicvaporsother_trigger = "(.+) is afflicted by Toxic Vapors\.",
-
-	toxicvaporsyou_trigger2 = "You suffer (%d+) (.+) from Lord Kri's Toxic Vapors.",
-	toxicvaporsother_trigger2 = "(.+) suffers (%d+) (.+) from Lord Kri's Toxic Vapors.",
-
-	toxicvapors_message = "远离毒云!",
-	enrage_bar = "狂怒(攻速+攻击增强)",
-	warn5minutes = "狂怒 5 分钟!",
-	warn3minutes = "狂怒 3 分钟!",
-	warn90seconds = "狂怒 90 秒!",
-	warn60seconds = "狂怒 60 秒!",
-	warn30seconds = "狂怒 30 秒!",
-	warn10seconds = "狂怒 10 秒!",
-	kridead_message = "克里勋爵死亡! 毒性箭雨刷新!",
-	yaujdead_message = "亚尔基公主死亡! 杀死小怪!",
-	vemdead_message = "维姆死亡!",
-	vemdeadcontkri_message = "维姆死亡! 克里勋爵狂怒!",
-	vemdeadcontyauj_message = "维姆死亡! 亚尔基公主狂怒!",
-	vemdeadcontboth_message = "维姆死亡! 克里勋爵和亚尔基公主狂怒!",
-	enrage_trigger = "%s goes into a berserker rage!",
-	enrage_warning = "狂怒!",
-
-	panic_cmd = "panic",
-	panic_name = "恐慌",
-	panic_desc = "亚尔基公主的恐慌.",
-
-	toxicvolley_cmd = "toxicvolley",
-	toxicvolley_name = "毒性箭雨",
-	toxicvolley_desc = "克里勋爵的毒性箭雨.",
-
-	heal_cmd = "heal",
-	heal_name = "强效治疗术",
-	heal_desc = "亚尔基公主的强效治疗术.",
-
-	announce_cmd = "announce",
-	announce_name = "毒云",
-	announce_desc = "密语中毒云的玩家.\n\n(需要A或L)",
-
-	deathspecials_cmd = "deathspecials",
-	deathspecials_name = "boss特技",
-	deathspecials_desc = "让人们知道哪个boss被杀了，他们有什么特别的能力.",
-
-	enrage_cmd = "enrage",
-	enrage_name = "狂怒",
-	enrage_desc = "激怒计时.",
+    msg_kriDead = "克里勋爵死了 - 毒云！",
+    msg_yaujDead = "亚尔基公主死了 - 杀死幼虫！",
+    msg_vemDead = "维姆死了 - 激怒！",
 } end )
 
 L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
-	cmd = "BugFamily",
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+    cmd = "BugFamily",
+
+    panic_cmd = "panic",
+    panic_name = "恐惧",
+    panic_desc = "警告亚尔基公主的恐慌技能。",
+
+    volley_cmd = "volley",
+    volley_name = "毒性箭雨",
+    volley_desc = "警告克里勋爵的毒性箭雨。",
+
+    heal_cmd = "heal",
+    heal_name = "强效治疗",
+    heal_desc = "警告亚尔基公主的治疗。",
+
+    enrage_cmd = "enrage",
+    enrage_name = "激怒",
+    enrage_desc = "激怒计时器。",
+
+    vapors_cmd = "vapors",
+    vapors_name = "毒云警报",
+    vapors_desc = "警告你是否站在毒性蒸汽中。",
+
+    deathspecials_cmd = "deathspecials",
+    deathspecials_name = "死亡特效",
+    deathspecials_desc = "让人们知道哪个Boss被杀死以及他们具有的特殊能力。",
+
+
+    trigger_panic = "受到了恐慌效果的影响。",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    trigger_panicResist = "恐慌被抵抗了。",--CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE
+    trigger_panicImmune = "恐慌施放失败。(.+)对此免疫。",--CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    bar_panic = "恐慌 CD",
+
+    trigger_volleyHit = "毒性箭雨击中",--CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE
+    trigger_volleyAfflicted = "受到了毒性箭雨效果的影响。",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    trigger_volleyResist = "毒性箭雨被抵抗了",--CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE
+    trigger_volleyImmune = "毒性箭雨施放失败",--CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    bar_volley = "毒性箭雨",
+
+    trigger_heal = "亚尔基公主开始施放强效治疗术。",--CHAT_MSG_SPELL_CREATURE_VS_CREATURE_BUFF
+    bar_heal = "强效治疗",
+    msg_heal = "亚尔基正在施放治疗 - 打断它！",
 	
-	healtrigger = "亚尔基公主开始施放强效治疗术。",
-	healbar = "强效治疗术!打断它!",
-	healwarn = "施放强效治疗术!快打断!",
-	attack_trigger1 = "亚尔基公主发起攻击",
-	attack_trigger2 = "亚尔基公主没有击中",
-	attack_trigger3 = "亚尔基公主击中",
-	attack_trigger4 = "亚尔基公主的致命一击",
-	panic_bar = "群体恐慌(注意反恐)",
-	first_panic_bar = "可能恐慌(注意反恐)",
-	panic_message = "恐惧 3 秒!",
-	toxicvolleyhit_trigger = "毒性箭雨击中",
-	toxicvolleyafflicted_trigger = "受到了毒性箭雨效果的影响。",
-	toxicvolleyresist_trigger = "毒性箭雨被抵抗了",
-	toxicvolleyimmune_trigger = "毒性箭雨施放失败。(.+)对此免疫。",
-	toxicvolley_bar = "毒性箭雨(群体自然伤+DOT)",
-	toxicvolley_message = "毒性箭雨 3 秒!",
-
-	panic_trigger = "受到了恐慌效果的影响。",
-	panicresist_trigger = "亚尔基公主的恐慌被抵抗了。",
-	panicimmune_trigger = "亚尔基公主的恐慌施放失败。(.+)对此免疫。",
+	trigger_attack1 = "亚尔基公主发起攻击", --CHAT_MSG_COMBAT_CREATURE_VS_SELF_MISSES // CHAT_MSG_COMBAT_CREATURE_VS_PARTY_MISSES // CHAT_MSG_COMBAT_CREATURE_VS_CREATURE_MISSES
+	trigger_attack2 = "亚尔基公主没有击中", --CHAT_MSG_COMBAT_CREATURE_VS_SELF_MISSES // CHAT_MSG_COMBAT_CREATURE_VS_PARTY_MISSES // CHAT_MSG_COMBAT_CREATURE_VS_CREATURE_MISSES
+	trigger_attack3 = "亚尔基公主击中", --CHAT_MSG_COMBAT_CREATURE_VS_SELF_HITS // CHAT_MSG_COMBAT_CREATURE_VS_PARTY_HITS // CHAT_MSG_COMBAT_CREATURE_VS_CREATURE_HITS
+	trigger_attack4 = "亚尔基公主的致命一击", --CHAT_MSG_COMBAT_CREATURE_VS_SELF_HITS // CHAT_MSG_COMBAT_CREATURE_VS_PARTY_HITS // CHAT_MSG_COMBAT_CREATURE_VS_CREATURE_HITS
+	trigger_kick1 = "脚踢击中亚尔基公主", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_kick2 = "脚踢对亚尔基公主", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_kick3 = "脚踢被亚尔基公主", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_pummel1 = "拳击击中亚尔基公主", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_pummel2 = "拳击对亚尔基公主", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_pummel3 = "拳击被亚尔基公主", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_shieldBash1 = "盾击击中亚尔基公主", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_shieldBash2 = "盾击对亚尔基公主", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_shieldBash3 = "盾击被亚尔基公主", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_earthShock1 = "地震术击中亚尔基公主", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
+	trigger_earthShock2 = "地震术致命一击对亚尔基公主", --CHAT_MSG_SPELL_SELF_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE
 	
-    toxicvaporsyou_trigger = "你受到了毒性箭雨效果的影响。",
-	toxicvaporsother_trigger = "(.+)受到了毒性箭雨效果的影响。",
-	
-	toxicvaporsyou_trigger2 = "你受到(%d+)点(.+)（毒性云雾的毒性蒸汽）。",
-	toxicvaporsother_trigger2 = "毒性云雾的毒性蒸汽使(.+)受到了(%d+)点(.+)。",
+    trigger_enrage = "%s进入了狂暴状态！",--CHAT_MSG_MONSTER_EMOTE (not confirmed)
+    bar_enrage = "狂暴",
+    msg_enrage60 = "60秒后狂暴！",
+    msg_enrage10 = "10秒后狂暴！",
+    msg_enrage = "狂暴了！",
 
-	toxicvapors_message = "远离毒云!",
-	enrage_bar = "狂怒(攻速+攻击增强)",
-	warn5minutes = "狂怒 5 分钟!",
-	warn3minutes = "狂怒 3 分钟!",
-	warn90seconds = "狂怒 90 秒!",
-	warn60seconds = "狂怒 60 秒!",
-	warn30seconds = "狂怒 30 秒!",
-	warn10seconds = "狂怒 10 秒!",
-	kridead_message = "克里勋爵死亡! 毒性箭雨刷新!",
-	yaujdead_message = "亚尔基公主死亡! 杀死小怪!",
-	vemdead_message = "维姆死亡!",
-	vemdeadcontkri_message = "维姆死亡! 克里勋爵狂怒!",
-	vemdeadcontyauj_message = "维姆死亡! 亚尔基公主狂怒!",
-	vemdeadcontboth_message = "维姆死亡! 克里勋爵和亚尔基公主狂怒!",
-	enrage_trigger = "%s 进入了狂暴状态！",
-	enrage_warning = "狂怒!",
+    trigger_toxicVapors = "你受到(%d+)点自然伤害（克里勋爵的毒性蒸汽）。",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+   trigger_toxicVaporsFade = "毒性蒸汽效果从你身上消失了。",--CHAT_MSG_SPELL_AURA_GONE_SELF
+    msg_toxicVapors = "远离毒云！",
 
-	panic_cmd = "panic",
-	panic_name = "恐慌",
-	panic_desc = "亚尔基公主的恐慌.",
-
-	toxicvolley_cmd = "toxicvolley",
-	toxicvolley_name = "毒性箭雨",
-	toxicvolley_desc = "克里勋爵的毒性箭雨.",
-
-	heal_cmd = "heal",
-	heal_name = "强效治疗术",
-	heal_desc = "亚尔基公主的强效治疗术.",
-
-	announce_cmd = "announce",
-	announce_name = "毒云",
-	announce_desc = "密语中毒云的玩家.\n\n(需要A或L)",
-
-	deathspecials_cmd = "deathspecials",
-	deathspecials_name = "boss特技",
-	deathspecials_desc = "让人们知道哪个boss被杀了，他们有什么特别的能力.",
-
-	enrage_cmd = "enrage",
-	enrage_name = "狂怒",
-	enrage_desc = "激怒计时.",
+    msg_kriDead = "克里勋爵死了 - 毒云！",
+    msg_yaujDead = "亚尔基公主死了 - 杀死幼虫！",
+    msg_vemDead = "维姆死了 - 复仇！",
 } end )
 
-
-L:RegisterTranslations("esES", function() return {
-	--cmd = "BugFamily",
-
-	healtrigger = "Princesa Yauj comienza a lanzar Gran sanación\.",
-	healbar = "Gran sanación",
-	healwarn = "¡Se lanza sanación!",
-	attack_trigger1 = "Princesa Yauj ataca",
-	attack_trigger2 = "Princess Yauj falla",
-	attack_trigger3 = "Princess Yauj golpea",
-	attack_trigger4 = "Princess Yauj golpe crítico",
-	panic_bar = "Pánico",
-	first_panic_bar = "Pánico Posible",
-	panic_message = "¡Miedo en 3 Segundos!",
-	toxicvolleyhit_trigger = "Salva tóxica golpea",
-	toxicvolleyafflicted_trigger = "sufre de Salva tóxica\.",
-	toxicvolleyresist_trigger = "Resistido Salva tóxica",
-	toxicvolleyimmune_trigger = "Salva tóxica falla(.+) inmune",
-	toxicvolley_bar = "Salva tóxica",
-	toxicvolley_message = "¡Salva tóxica en 3 segundos!",
-
-	panic_trigger = "sufre de Pánico%.",
-	panicresist_trigger = "Resistido Pánico",
-	panicimmune_trigger = "Pánico falla(.+) inmune",
-
-	toxicvaporsyou_trigger = "Sufres de Vapores tóxicos\.",
-	toxicvaporsother_trigger = "(.+) sufre de Vapores tóxicos\.",
-
-	toxicvaporsyou_trigger2 = "Sufres (%d+) de daño (.+) de los Vapores tóxicos de Lord Kri.",
-	toxicvaporsother_trigger2 = "(.+) sufre (%d+) de daño (.+) de los Vapores tóxicos de Lord Kri.",
-
-	toxicvapors_message = "¡Muévate del Nube de veneno!",
-	enrage_bar = "Enfurecer",
-	warn5minutes = "¡Enfurecer en 5 minutos!",
-	warn3minutes = "¡Enfurecer en 3 minutos!",
-	warn90seconds = "¡Enfurecer en 90 segundos!",
-	warn60seconds = "¡Enfurecer en 60 segundos!",
-	warn30seconds = "¡Enfurecer en 30 segundos!!",
-	warn10seconds = "¡Enfurecer en 10 segundos!",
-	kridead_message = "¡Lord Kri está muerto! Aparece el Nube de veneno!",
-	yaujdead_message = "¡Princesa Yauj está muerta! Matan los spawns!",
-	vemdead_message = "¡Vem está muerto!",
-	vemdeadcontkri_message = "¡Vem está muerto! Lord Kri está enfurecido!",
-	vemdeadcontyauj_message = "¡Vem está muerto! Princesa Yauj está enfurecida!",
-	vemdeadcontboth_message = "¡Vem está muerto! Lord Kri y Princesa Yauj están enfurecidos!",
-	enrage_trigger = "¡%s se enfurece!",
-	enrage_warning = "¡Efurecido!",
-
-	--panic_cmd = "panic",
-	panic_name = "Miedo",
-	panic_desc = "Avisa para Pánico de Princesa Yauj.",
-
-	--toxicvolley_cmd = "toxicvolley",
-	toxicvolley_name = "Salva tóxica",
-	toxicvolley_desc = "Avisa para Salva tóxica de Lord Kri.",
-
-	--heal_cmd = "heal",
-	heal_name = "Gran sanación",
-	heal_desc = "Anuncia la sanación de Princesa Yauj.",
-
-	--announce_cmd = "announce",
-	announce_name = "Nube de veneno",
-	announce_desc = "Susurra a los jugadores que están en el Nube de veneno.\n\n(Require asistente o líder)",
-
-	--deathspecials_cmd = "deathspecials",
-	deathspecials_name = "Especiales del Muerte",
-	deathspecials_desc = "Avisa cual jefe está muerto y sus habilidades.",
-
-	--enrage_cmd = "enrage",
-	enrage_name = "Enfurecer",
-	enrage_desc = "Temporizador para Enfurecer.",
-} end )
-
-L:RegisterTranslations("deDE", function() return {
-	cmd = "BugFamily",
-
-	healtrigger = "Prinzessin Yauj beginnt Großes Heilen zu wirken.",
-	healbar = "Gro\195\159e Heilung",
-	healwarn = "Wirkt Heilung!",
-	attack_trigger1 = "Prinzessin Yauj greift an",
-	attack_trigger2 = "Prinzessin Yauj verfehlt",
-	attack_trigger3 = "Prinzessin Yauj trifft",
-	attack_trigger4 = "Prinzessin Yauj trifft (.+) kritisch",
-	panic_bar = "Furcht",
-	first_panic_bar = "Mögliche Furcht (+/- 3s)",
-	panic_message = "Furcht in 3 Sekunden!",
-	toxicvolleyhit_trigger = "Toxische Salve trifft",
-	toxicvolleyafflicted_trigger = "von Toxische Salve betroffen",
-	toxicvolleyresist_trigger = "Toxische Salve(.+) widerstanden",
-	toxicvolleyimmune_trigger = "Toxische Salve(.+) Ein Fehlschlag(.+) immun",
-	toxicvolley_bar = "Toxische Salve",
-	toxicvolley_message = "Toxische Salve in 3 Sekunden!",
-	panic_trigger = "von Furcht betroffen",
-	panicresist_trigger = "Furcht(.+) widerstanden",
-	panicimmune_trigger = "Furcht(.+) immun",
-	toxicvaporsyou_trigger = "Ihr seid von Toxische Dämpfe betroffen.",
-	toxicvaporsother_trigger = "(.+) ist von Toxische Dämpfe betroffen.",
-	toxicvapors_message = "Beweg dich aus der Giftwolke raus!",
-	enrage_bar = "Raserei",
-	warn5minutes = "Raserei in 5 Minuten!",
-	warn3minutes = "Raserei in 3 Minuten!",
-	warn90seconds = "Raserei in 90 Sekunden!",
-	warn60seconds = "Raserei in 60 Sekunden!",
-	warn30seconds = "Raserei in 30 Sekunden!",
-	warn10seconds = "Raserei in 10 Sekunden!",
-	kridead_message = "Lord Kri ist tot! Giftwolke hat sich gebildet!",
-	yaujdead_message = "Prinzessin Yauj ist tot! T\195\182te die kleinen K\195\164fer!",
-	vemdead_message = "Vem ist tot!",
-	vemdeadcontkri_message = "Vem ist tot! Lord Kri verf\195\164llt in Raserei!",
-	vemdeadcontyauj_message = "Vem ist tot! Prinzessin Yauj verf\195\164llt in Raserei!",
-	vemdeadcontboth_message = "Vem ist tot! Lord Kri & Prinzessin Yauj verfallen in Raserei!",
-	enrage_trigger = "%s goes into a berserker rage!",
-	enrage_warning = "Raserei!",
-
-	panic_cmd = "panic",
-	panic_name = "Furcht",
-	panic_desc = "Warnung f\195\188r Prinzessin Yaujs Furcht.",
-
-	toxicvolley_cmd = "toxicvolley",
-	toxicvolley_name = "Toxische Salve",
-	toxicvolley_desc = "Warnung f\195\188r Lord Kris Toxische Salve.",
-
-	heal_cmd = "heal",
-	heal_name = "Gro\195\159e Heilung",
-	heal_desc = "Verk\195\188ndet Prinzessin Yaujs Heilungen.",
-
-	announce_cmd = "announce",
-	announce_name = "Giftwolke",
-	announce_desc = "Fl\195\188stert Spielern, dass sie in der Giftwolke stehen.\n\n(Ben\195\182tigt Schlachtzugleiter oder Assistent)",
-
-	deathspecials_cmd = "deathspecials",
-	deathspecials_name = "Spezielle Todeseffekte",
-	deathspecials_desc = "Informiert Spieler, welcher Boss bereits get\195\182tet wurde und welche Spezialf\195\164higkeiten sie haben.",
-
-	enrage_cmd = "enrage",
-	enrage_name = "Raserei",
-	enrage_desc = "Zeit, bis der Boss in Raserei verf\195\164llt.",
-} end )
-
-
----------------------------------
---      	Variables 		   --
----------------------------------
-
--- module variables
-module.revision = 20007 -- To be overridden by the module!
-module.enabletrigger = {kri, yauj, vem} -- string or table {boss, add1, add2}
---module.wipemobs = { L["add_name"] } -- adds which will be considered in CheckForEngage
-module.toggleoptions = {"panic", "toxicvolley", "heal", "announce", "deathspecials", "enrage", "bosskill"}
-
-
--- locals
 local timer = {
 	earliestFirstPanic = 10,
 	latestFirstPanic = 20,
 	panic = 20,
+	
 	earliestFirstVolley = 8,
 	latestFirstVolley = 10,
 	earliestVolley = 8,
 	latestVolley = 14,
-	enrage = 900,
+	
 	heal = 2,
+	enrage = 900,
 }
--- first panic seems to be random (15-20s)
 local icon = {
 	panic = "Spell_Shadow_DeathScream",
 	volley = "Spell_Nature_Corrosivebreath",
-	enrage = "Spell_Shadow_UnholyFrenzy",
 	heal = "Spell_Holy_Heal",
+	enrage = "Spell_Shadow_UnholyFrenzy",
+	toxicVapors = "Spell_Nature_AbolishMagic",
+}
+local color = {
+	panic = "White",
+	volley = "Green",
+	heal = "Yellow",
+	enrage = "Black",
 }
 local syncName = {
+	panic = "BugTrioYaujPanic"..module.revision,
 	volley = "BugTrioKriVolley"..module.revision,
 	heal = "BugTrioYaujHealStart"..module.revision,
 	healStop = "BugTrioYaujHealStop"..module.revision,
-	panic = "BugTrioYaujPanic"..module.revision,
 	enrage = "BugTrioEnraged"..module.revision,
 	kriDead = "BugTrioKriDead"..module.revision,
 	yaujDead = "BugTrioYaujDead"..module.revision,
@@ -341,95 +198,79 @@ local syncName = {
 	allDead = "BugTrioAllDead"..module.revision,
 }
 
-local kridead = nil
-local vemdead = nil
-local yaujdead = nil
-local healtime = 0
-local castingheal = false
+local kriDead = nil
+local yaujDead = nil
+local vemDead = nil
+local castingHeal = false
 
---[[
-16:56 pull
-17:11 fear 15
-]]
-
-------------------------------
---      Initialization      --
-------------------------------
-
--- called after module is enabled
 function module:OnEnable()
-	self:RegisterEvent("CHAT_MSG_MONSTER_EMOTE")
-	self:RegisterEvent("CHAT_MSG_COMBAT_CREATURE_VS_SELF_HITS", "Melee")
-	self:RegisterEvent("CHAT_MSG_COMBAT_CREATURE_VS_SELF_MISSES", "Melee")
-	self:RegisterEvent("CHAT_MSG_COMBAT_CREATURE_VS_PARTY_HITS", "Melee")
-	self:RegisterEvent("CHAT_MSG_COMBAT_CREATURE_VS_PARTY_MISSES", "Melee")
-	self:RegisterEvent("CHAT_MSG_COMBAT_CREATURE_VS_CREATURE_HITS", "Melee")
-	self:RegisterEvent("CHAT_MSG_COMBAT_CREATURE_VS_CREATURE_MISSES", "Melee")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_BUFF")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Spells")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "Spells")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "Spells")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE", "Spells")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE", "Spells")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE", "Spells")
-
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_BUFF", "Event")--trigger_heal
+	
+	self:RegisterEvent("CHAT_MSG_COMBAT_CREATURE_VS_SELF_MISSES", "Event")--trigger_attack1, trigger_attack2
+	self:RegisterEvent("CHAT_MSG_COMBAT_CREATURE_VS_PARTY_MISSES", "Event")--trigger_attack1, trigger_attack2
+	self:RegisterEvent("CHAT_MSG_COMBAT_CREATURE_VS_CREATURE_MISSES", "Event")--trigger_attack1, trigger_attack2
+	
+	self:RegisterEvent("CHAT_MSG_COMBAT_CREATURE_VS_SELF_HITS", "Event")--trigger_attack3, trigger_attack4
+	self:RegisterEvent("CHAT_MSG_COMBAT_CREATURE_VS_PARTY_HITS", "Event")--trigger_attack3, trigger_attack4
+	self:RegisterEvent("CHAT_MSG_COMBAT_CREATURE_VS_CREATURE_HITS", "Event")--trigger_attack3, trigger_attack4
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_SELF_DAMAGE", "Event")--trigger_kick1,2,3, trigger_pummel1,2,3, trigger_shieldBash1,2,3, trigger_earthShock1,2
+	self:RegisterEvent("CHAT_MSG_SPELL_PARTY_DAMAGE", "Event")--trigger_kick1,2,3, trigger_pummel1,2,3, trigger_shieldBash1,2,3, trigger_earthShock1,2
+	self:RegisterEvent("CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE", "Event")--trigger_kick1,2,3, trigger_pummel1,2,3, trigger_shieldBash1,2,3, trigger_earthShock1,2
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE", "Event")--trigger_volleyHit
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE", "Event")--trigger_volleyHit, trigger_volleyResist, trigger_volleyImmune, trigger_panicResist, trigger_panicImmune
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE", "Event")--trigger_volleyHit, trigger_volleyResist, trigger_volleyImmune, trigger_panicResist, trigger_panicImmune
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Event")--trigger_panic, trigger_panicImmune, trigger_volleyImmune, trigger_toxicVapors
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "Event")--trigger_volleyAfflicted, trigger_panic
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "Event")--trigger_volleyAfflicted, trigger_panic
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF", "Event")--trigger_toxicVaporsFade
+	
+	self:RegisterEvent("CHAT_MSG_MONSTER_EMOTE", "Event")--trigger_enrage
+	
+	
+	self:ThrottleSync(5, syncName.panic)
 	self:ThrottleSync(5, syncName.volley)
 	self:ThrottleSync(5, syncName.heal)
 	self:ThrottleSync(5, syncName.healStop)
-	self:ThrottleSync(5, syncName.panic)
 	self:ThrottleSync(5, syncName.enrage)
+	
 	self:ThrottleSync(5, syncName.kriDead)
 	self:ThrottleSync(5, syncName.yaujDead)
 	self:ThrottleSync(5, syncName.vemDead)
 	self:ThrottleSync(5, syncName.allDead)
 end
 
--- called after module is enabled and after each wipe
 function module:OnSetup()
 	self.started = nil
-	kridead = nil
-	vemdead = nil
-	yaujdead = nil
-	healtime = 0
-	castingheal = false
-
+	
 	self:RegisterEvent("CHAT_MSG_COMBAT_HOSTILE_DEATH")
 end
 
--- called after boss is engaged
 function module:OnEngage()
+	kriDead = nil
+	vemDead = nil
+	yaujDead = nil
+	castingHeal = false
+	
 	if self.db.profile.panic then
-		self:IntervalBar(L["first_panic_bar"], timer.earliestFirstPanic, timer.latestFirstPanic, icon.panic, true, "white")
-		--self:DelayedMessage(timer.firstPanic - 3, L["panic_message"], "Urgent", true, "Alarm")
+		self:IntervalBar(L["bar_panic"], timer.earliestFirstPanic, timer.latestFirstPanic, icon.panic, true, color.panic)
 	end
-	if self.db.profile.toxicvolley then
-		self:IntervalBar(L["toxicvolley_bar"], timer.earliestFirstVolley, timer.latestFirstVolley, icon.volley, true, "green")
-		self:DelayedMessage(timer.earliestFirstVolley - 3, L["toxicvolley_message"], "Urgent")
+	
+	if self.db.profile.volley then
+		self:IntervalBar(L["bar_volley"], timer.earliestFirstVolley, timer.latestFirstVolley, icon.volley, true, color.volley)
 	end
+	
 	if self.db.profile.enrage then
-		self:Bar(L["enrage_bar"], timer.enrage, icon.enrage, true, "red")
-		self:DelayedMessage(timer.enrage - 5 * 60, L["warn5minutes"], "Attention", nil, nil, true)
-		self:DelayedMessage(timer.enrage - 3 * 60, L["warn3minutes"], "Attention", nil, nil, true)
-		self:DelayedMessage(timer.enrage - 90, L["warn90seconds"], "Attention", nil, nil, true)
-		self:DelayedMessage(timer.enrage - 60, L["warn60seconds"], "Attention", nil, nil, true)
-		self:DelayedMessage(timer.enrage - 30, L["warn30seconds"], "Attention", nil, nil, true)
-		self:DelayedMessage(timer.enrage - 10, L["warn10seconds"], "Attention", nil, nil, true)
+		self:Bar(L["bar_enrage"], timer.enrage, icon.enrage, true, color.enrage)
+		self:DelayedMessage(timer.enrage - 60, L["msg_enrage60"], "Attention", false, nil, false)
+		self:DelayedMessage(timer.enrage - 10, L["msg_enrage10"], "Attention", false, nil, false)
 	end
 end
 
--- called after boss is disengaged (wipe(retreat) or victory)
 function module:OnDisengage()
-end
-
-
-------------------------------
---      Event Handlers      --
-------------------------------
-
-function module:CHAT_MSG_MONSTER_EMOTE(msg)
-	if msg == L["enrage_trigger"] then
-		self:Sync(syncName.enrage)
-	end
 end
 
 function module:CHAT_MSG_COMBAT_HOSTILE_DEATH(msg)
@@ -444,55 +285,49 @@ function module:CHAT_MSG_COMBAT_HOSTILE_DEATH(msg)
 	end
 end
 
-function module:Melee(msg)
-	if string.find(msg, L["attack_trigger1"]) or string.find(msg, L["attack_trigger2"]) or string.find(msg, L["attack_trigger3"]) or string.find(msg, L["attack_trigger4"]) then
-		if castingheal then
-			if (GetTime() - healtime) < timer.heal then
-				self:Sync(syncName.healStop)
-			elseif (GetTime() - healtime) >= timer.heal then
-				castingheal = false
-			end
-		end
-	end
-end
-
-function module:CHAT_MSG_SPELL_CREATURE_VS_CREATURE_BUFF(msg)
-	if msg == L["healtrigger"] then
-		self:Sync(syncName.heal)
-	end
-end
-
-function module:Spells(msg)
-	local _,_,toxicvaporsother,_ = string.find(msg, L["toxicvaporsother_trigger"])
-	local _,_,toxicvaporsother2,_ = string.find(msg, L["toxicvaporsother_trigger2"])
-	if string.find(msg, L["panic_trigger"]) or string.find(msg, L["panicresist_trigger"]) or string.find(msg, L["panicimmune_trigger"]) then
+function module:Event(msg)
+	if string.find(msg, L["trigger_panic"]) or string.find(msg, L["trigger_panicResist"]) or string.find(msg, L["trigger_panicImmune"]) then
 		self:Sync(syncName.panic)
-	elseif string.find(msg, L["toxicvolleyhit_trigger"]) or string.find(msg, L["toxicvolleyafflicted_trigger"]) or string.find(msg, L["toxicvolleyresist_trigger"]) or string.find(msg, L["toxicvolleyimmune_trigger"]) then
+	
+	elseif string.find(msg, L["trigger_volleyHit"]) or string.find(msg, L["trigger_volleyAfflicted"]) or string.find(msg, L["trigger_volleyImmune"]) or string.find(msg, L["trigger_volleyResist"]) then
 		self:Sync(syncName.volley)
-	elseif ( msg == L["toxicvaporsyou_trigger"] or string.find(msg, L["toxicvaporsyou_trigger2"]) ) and self.db.profile.announce then
-		self:Message(L["toxicvapors_message"], "Attention", "Alarm")
-	elseif toxicvaporsother and self.db.profile.announce then
-		self:TriggerEvent("BigWigs_SendTell", toxicvaporsother, L["toxicvapors_message"])
-	elseif toxicvaporsother2 and self.db.profile.announce then
-		self:TriggerEvent("BigWigs_SendTell", toxicvaporsother2, L["toxicvapors_message"])
+	
+	
+	elseif msg == L["trigger_heal"] then
+		self:Sync(syncName.heal)
+	
+	elseif castingHeal == true and (string.find(msg, L["trigger_attack1"]) or string.find(msg, L["trigger_attack2"]) or string.find(msg, L["trigger_attack3"]) or string.find(msg, L["trigger_attack4"])
+		or string.find(msg, L["trigger_kick1"]) or string.find(msg, L["trigger_kick2"]) or string.find(msg, L["trigger_kick3"]) -- kicked
+		or string.find(msg, L["trigger_pummel1"]) or string.find(msg, L["trigger_pummel2"]) or string.find(msg, L["trigger_pummel3"]) -- pummeled
+		or string.find(msg, L["trigger_shieldBash1"]) or string.find(msg, L["trigger_shieldBash2"]) or string.find(msg, L["trigger_shieldBash3"]) -- shield bashed
+		or string.find(msg, L["trigger_earthShock1"]) or string.find(msg, L["trigger_earthShock2"])) then -- earth shocked
+		self:Sync(syncName.healStop)
+	
+	
+	elseif string.find(msg, L["trigger_toxicVapors"]) and self.db.profile.vapors then
+		self:ToxicVapors()
+	elseif string.find(msg, L["trigger_toxicVaporsFade"]) and self.db.profile.vapors then
+		self:ToxicVaporsFade()
+	
+	
+	elseif msg == L["trigger_enrage"] then
+		self:Sync(syncName.enrage)
 	end
 end
-
-
-------------------------------
---      Synchronization	    --
-------------------------------
 
 function module:BigWigs_RecvSync(sync, rest, nick)
-	if sync == syncName.volley then
-		self:Volley()
-	elseif sync == syncName.heal then
-		self:Heal()
-	elseif sync == syncName.healStop then
-		self:HealStop()
-	elseif sync == syncName.panic then
+	if sync == syncName.panic and self.db.profile.panic then
 		self:Panic()
-	elseif sync == syncName.enrage then
+	
+	elseif sync == syncName.volley and self.db.profile.volley then
+		self:Volley()
+	
+	elseif sync == syncName.heal and self.db.profile.heal then
+		self:Heal()
+	elseif sync == syncName.healStop and self.db.profile.heal then
+		self:HealStop()
+	
+	elseif sync == syncName.enrage and self.db.profile.enrage then
 		self:Enrage()
 	elseif sync == syncName.kriDead then
 		self:KriDead()
@@ -505,96 +340,91 @@ function module:BigWigs_RecvSync(sync, rest, nick)
 	end
 end
 
-------------------------------
---      Sync Handlers	    --
-------------------------------
-
 function module:Volley()
-	if self.db.profile.toxicvolley then
-		self:IntervalBar(L["toxicvolley_bar"], timer.earliestVolley, timer.latestVolley, icon.volley, true, "green")
-		--self:DelayedMessage(timer.firstVolley - 3, L["toxicvolley_message"], "Urgent")
-	end
+	self:IntervalBar(L["bar_volley"], timer.earliestVolley, timer.latestVolley, icon.volley, true, color.volley)
 end
 
 function module:Heal()
-	healtime = GetTime()
-	castingheal = true
-	if self.db.profile.heal then
-		self:Bar(L["healbar"], timer.heal, icon.heal, true, "yellow")
-		self:Message(L["healwarn"], "Attention", true, "Alert")
+	castingHeal = true
+	
+	self:Bar(L["bar_heal"], timer.heal, icon.heal, true, color.heal)
+	self:Message(L["msg_heal"], "Attention", false, nil, false)
+	
+	if UnitClass("Player") == BC["Rogue"] or UnitClass("Player") == BC["Warrior"] or UnitClass("Player") == BC["Mage"] then
+		if UnitName("Target") == yauj then
+			self:WarningSign(icon.heal, timer.heal)
+			self:Sound("Beware")
+		else
+			self:Sound("Alert")
+		end
 	end
 end
 
 function module:HealStop()
-	castingheal = false
-	if self.db.profile.heal then
-		self:RemoveBar(L["healbar"])
-	end
+	castingHeal = false
+	
+	self:RemoveBar(L["bar_heal"])
+	self:RemoveWarningSign(icon.heal)
 end
 
 function module:Panic()
-	if self.db.profile.panic then
-		self:RemoveBar(L["first_panic_bar"])
-		self:Bar(L["panic_bar"], timer.panic, icon.panic, true, "white")
-		self:Message(L["panic_message"], "Urgent", true, "Alarm")
-	end
+	self:RemoveBar(L["bar_panic"])
+	self:Bar(L["bar_panic"], timer.panic, icon.panic, true, color.panic)
 end
 
 function module:Enrage()
-	if self.db.profile.enrage then
-		self:Message(L["enrage_warning"], "Important")
-	end
+	self:RemoveBar(L["bar_enrage"])
+	self:Message(L["msg_enrage"], "Important", false, nil, false)
 end
 
 function module:KriDead()
-	kridead = true
-	if self.db.profile.toxicvolley then
-		self:RemoveBar(L["toxicvolley_bar"])
-		self:CancelDelayedMessage(L["toxicvolley_message"])
-	end
-	if self.db.profile.deathspecials then
-		self:Message(L["kridead_message"], "Positive")
-	end
-	if vemdead and yaujdead then
+	kriDead = true
+	if vemDead and yaujDead then
 		self:Sync(syncName.allDead)
+	else
+		if self.db.profile.volley then
+			self:RemoveBar(L["bar_volley"])
+		end
+		if self.db.profile.deathspecials then
+			self:Message(L["msg_kriDead"], "Positive", false, nil, false)
+		end
 	end
 end
 
 function module:YaujDead()
-	yaujdead = true
-	if self.db.profile.heal then
-		self:RemoveBar(L["healbar"])
-	end
-	if self.db.profile.panic then
-		self:RemoveBar(L["panic_bar"])
-		self:CancelDelayedMessage(L["panic_message"])
-	end
-	if self.db.profile.deathspecials then
-		self:Message(L["yaujdead_message"], "Positive")
-	end
-	if vemdead and kridead then
+	yaujDead = true
+	if vemDead and kriDead then
 		self:Sync(syncName.allDead)
-	end
+	else
+		if self.db.profile.heal then
+			self:RemoveBar(L["bar_heal"])
+		end
+		if self.db.profile.panic then
+			self:RemoveBar(L["bar_panic"])
+		end
+		if self.db.profile.deathspecials then
+			self:Message(L["msg_yaujDead"], "Positive", false, nil, false)
+		end
+	end	
 end
 
 function module:VemDead()
-	vemdead = true
-	if yaujdead and kridead then
-		if self.db.profile.deathspecials then
-			self:Message(L["vemdead_message"], "Positive")
-		end
+	vemDead = true
+	if yaujDead and kriDead then
 		self:Sync(syncName.allDead)
-	elseif yaujdead then
+	else
 		if self.db.profile.deathspecials then
-			self:Message(L["vemdeadcontkri_message"], "Positive")
+			self:Message(L["msg_vemDead"], "Positive", false, nil, false)
 		end
-	elseif kridead then
-		if self.db.profile.deathspecials then
-			self:Message(L["vemdeadcontyauj_message"], "Positive")
-		end
-	elseif not kridead and not yaujdead then
-		if self.db.profile.deathspecials then
-			self:Message(L["vemdeadcontboth_message"], "Positive")
-		end
-	end
+	end	
+end
+
+function module:ToxicVapors()
+	self:WarningSign(icon.toxicVapors, 10)
+	self:Sound("RunAway")
+	self:Message(L["msg_toxicVapors"], "Urgent", false, nil, false)
+end
+
+function module:ToxicVaporsFade()
+	self:RemoveWarningSign(icon.toxicVapors)
 end

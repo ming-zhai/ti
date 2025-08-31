@@ -176,10 +176,18 @@ end
 function StatScanner_AddValue(effect, value)
 	local i,e;
 	if(type(effect) == "string") then
-		if(StatScanner_bonuses[effect]) then
-			StatScanner_bonuses[effect] = StatScanner_bonuses[effect] + value;
-		else
-			StatScanner_bonuses[effect] = value;
+		if effect == "HASTE" then
+			if(StatScanner_bonuses[effect]) then
+				StatScanner_bonuses[effect] = ((StatScanner_bonuses[effect] / 100 + 1) * ( value / 100+1) - 1 ) * 100 ; 
+			else
+				StatScanner_bonuses[effect] = value ;
+			end
+		else 
+			if(StatScanner_bonuses[effect]) then
+				StatScanner_bonuses[effect] = StatScanner_bonuses[effect] + value;
+			else
+				StatScanner_bonuses[effect] = value;
+			end
 		end
 	else 
 	-- list of effects

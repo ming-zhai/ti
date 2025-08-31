@@ -1,647 +1,481 @@
 
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("Thaddius", "Naxxramas")
-local feugen = AceLibrary("Babble-Boss-2.2")["Feugen"]
-local stalagg = AceLibrary("Babble-Boss-2.2")["Stalagg"]
+local bbfeugen = AceLibrary("Babble-Boss-2.2")["Feugen"]
+local bbstalagg = AceLibrary("Babble-Boss-2.2")["Stalagg"]
 
-----------------------------
---      Localization      --
-----------------------------
+module.revision = 30090
+module.enabletrigger = {module.translatedName, feugen, stalagg}
+module.toggleoptions = {"power", "magneticPull", "manaburn", -1, "phase", -1, "enrage", "selfcharge", "polarity", "bosskill"}
 
 L:RegisterTranslations("enUS", function() return {
-	--汉显端汉化，wind
 	cmd = "Thaddius",
-
-	enrage_cmd = "enrage",
-	enrage_name = "激怒警报",
-	enrage_desc = "激怒警报",
-
-	phase_cmd = "phase",
-	phase_name = "阶段警报",
-	phase_desc = "阶段转换警报",
-
-	polarity_cmd = "polarity",
-	polarity_name = "极性转化警报",
-	polarity_desc = "极性转化的警报",
-
+	
 	power_cmd = "power",
 	power_name = "能量涌动警报",
-	power_desc = "斯塔拉格的能量涌动警报",
+	power_desc = "斯塔拉格能量涌动时进行警告",
+	
+	magneticPull_cmd = "magneticPull",
+	magneticPull_name = "磁性吸引警报",
+	magneticPull_desc = "磁性吸引时进行警告",
+	
+	manaburn_cmd = "manaburn",
+	manaburn_name = "法力燃烧警报",
+	manaburn_desc = "法力燃烧时进行警告",
+	
+	phase_cmd = "phase",
+	phase_name = "阶段警报",
+	phase_desc = "阶段转换时进行警告",
+	
+	enrage_cmd = "enrage",
+	enrage_name = "激怒警报",
+	enrage_desc = "激怒出现时进行警告",
 
-	adddeath_cmd = "adddeath",
-	adddeath_name = "小怪死亡警报",
-	adddeath_desc = "当小怪死亡时警报.",
+	polarity_cmd = "polarity",
+	polarity_name = "极性转换警报",
+	polarity_desc = "极性转换时进行警告",
 
-	charge_cmd = "charge",
-	charge_name = "能量电荷改变警报",
-	charge_desc = "当你的正能量电荷/负能量电荷改变时警报.",
+	selfcharge_cmd = "selfcharge",
+	selfcharge_name = "电荷变化警报",
+	selfcharge_desc = "你的正/负电荷变化时进行警告。",
 
-	throw_cmd = "throw",
-	throw_name = "平台投掷互换警报",
-	throw_desc = "警报当坦克的平台互换时.",
-
-	enragetrigger = "%s goes into a berserker rage!",
-	starttrigger = "Stalagg crush you!",
-	starttrigger1 = "Feed you to master!",
-	trigger_phase2_1 = "EAT YOUR BONES",
-	trigger_phase2_2 = "BREAK YOU!",
-	trigger_phase2_3 = "KILL!",
-
-	adddeath = "No... more... Feugen...",
-	adddeath2 = "Master save me...",
-
-	teslaoverload = "overloads!",
-
-	pstrigger = "Now YOU feel pain!",
-	trigger_polarity_cast = "Thaddius begins to cast Polarity Shift",
-	chargetrigger = "You are afflicted by (%w+) Charge.",
-	positivetype = "Interface\\Icons\\Spell_ChargePositive",
-	negativetype = "Interface\\Icons\\Spell_ChargeNegative",
-	stalaggtrigger = "Stalagg gains Power Surge.",
-
-	you = "你",
-	are = "到",
-
-	enragewarn = "激怒!",
-	startwarn = "塔迪乌斯第一阶段",
-	startwarn2 = "塔迪乌斯第二阶段, 激怒 5 分钟后!",
-	addsdownwarn = "塔迪乌斯14秒后降临!",
-	pswarn1 = "塔迪乌斯开始施放极性转化! - 监视你的debuff!",
-	pswarn2 = "30 秒后极性转化!",
-	pswarn3 = "3 秒后极性转化!",
-	poswarn = "你是正电荷！",
-	negwarn = "你是负电荷！",
-	nochange = "你的电荷没有改变！",
-	polaritytickbar = "极性标记",
-	enragebartext = "激怒",
-	warn_enrage_3m = "激怒 3 分钟",
-	warn_enrage_90 = "激怒 90 秒",
-	warn_enrage_60 = "激怒 60 秒",
-	warn_enrage_30 = "激怒 30 秒",
-	warn_enrage_10 = "激怒 10 秒",
-	stalaggwarn = "能量涌动 - 加大对坦克的治疗！",
-	powersurgebar = "能量涌动(怪物攻速提高)",
-
-	bar1text = "极性转化(监视你的debuff)",
-
-	throwbar = "坦克投掷",
-	throwwarn = "大约5秒投掷！坦克注意！",
-
-	phasebar = "阶段 2",
-
-	add1 = "Feugen",
-	add2 = "Stalagg",
-
+	
+	trigger_engage = "Stalagg crush you!", --CHAT_MSG_MONSTER_YELL
+	trigger_engage1 = "Feed you to master!", --CHAT_MSG_MONSTER_YELL
+	
+	trigger_powerSurge = "Stalagg gains Power Surge.",--CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+	bar_powerSurge = "能量涌动",
+	msg_powerSurge = "斯塔拉格获得能量涌动！",
+	
+	bar_magneticPull = "磁性吸引",
+	
+	trigger_manaBurn = "Feugen's Static Field hits you for", --CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE
+	trigger_manaBurn2 = "You absorb Feugen's Static Field.",--CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE
+	msg_manaBurn = "费尔根法力燃烧你了！30码范围AOE",
+	
+	trigger_feugenDeadYell = "No... more... Feugen...",--CHAT_MSG_MONSTER_YELL
+	trigger_stalaggDeadYell = "Master save me...",--CHAT_MSG_MONSTER_YELL
+	
+	trigger_3sec = "%s overloads!",--CHAT_MSG_RAID_BOSS_EMOTE
+	bar_phase2 = "塔迪乌斯激活",
+	msg_phase2 = "第二阶段",
+	msg_positionReminder = "+ + + + +  塔迪乌斯  - - - - -",
+	
+	trigger_enrage = "Thaddius gains Berserk.", --CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+	bar_enrage = "激怒",
+	msg_enrage = "激怒！",
+	msg_enrage60 = "60秒后激怒",
+	msg_enrage10 = "10秒后激怒",
+	
+	trigger_polarityShiftCast = "Thaddius begins to cast Polarity Shift.", --CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+	bar_polarityShiftCast = "极性转换施法",
+	msg_polarityShift = "正在施放极性转换！",
+	
+	trigger_polarityShiftAfflic = "Now YOU feel pain!", --CHAT_MSG_MONSTER_YELL
+	bar_polarityShiftCd = "极性转换冷却",
+	
+	msg_noChange = "你的增益效果没有变化！",
+	msg_changeToPositive = "你变成了正电荷！",
+	msg_changeToNegative = "你变成了负电荷！",
+	bar_polarityTick = "极性跳动",
 } end )
-
 
 L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
 	cmd = "Thaddius",
-
-	enrage_cmd = "enrage",
-	enrage_name = "激怒警报",
-	enrage_desc = "激怒警报",
-
-	phase_cmd = "phase",
-	phase_name = "阶段警报",
-	phase_desc = "阶段转换警报",
-
-	polarity_cmd = "polarity",
-	polarity_name = "极性转化警报",
-	polarity_desc = "极性转化的警报",
-
+	
 	power_cmd = "power",
 	power_name = "能量涌动警报",
-	power_desc = "斯塔拉格的能量涌动警报",
+	power_desc = "斯塔拉格能量涌动时进行警告",
+	
+	magneticPull_cmd = "magneticPull",
+	magneticPull_name = "磁性吸引警报",
+	magneticPull_desc = "磁性吸引时进行警告",
+	
+	manaburn_cmd = "manaburn",
+	manaburn_name = "静止力场警报",
+	manaburn_desc = "静止力场时进行警告",
+	
+	phase_cmd = "phase",
+	phase_name = "阶段警报",
+	phase_desc = "阶段转换时进行警告",
+	
+	enrage_cmd = "enrage",
+	enrage_name = "激怒警报",
+	enrage_desc = "激怒出现时进行警告",
 
-	adddeath_cmd = "adddeath",
-	adddeath_name = "小怪死亡警报",
-	adddeath_desc = "当小怪死亡时警报.",
+	polarity_cmd = "polarity",
+	polarity_name = "极性转换警报",
+	polarity_desc = "极性转换时进行警告",
 
-	charge_cmd = "charge",
-	charge_name = "能量电荷改变警报",
-	charge_desc = "当你的正能量电荷/负能量电荷改变时警报.",
+	selfcharge_cmd = "selfcharge",
+	selfcharge_name = "电荷变化警报",
+	selfcharge_desc = "你的正/负电荷变化时进行警告。",
 
-	throw_cmd = "throw",
-	throw_name = "平台投掷互换警报",
-	throw_desc = "警报当坦克的平台互换时.",
-
-	enragetrigger = "%s 变得极度狂暴而愤怒！",
-	starttrigger = "斯塔拉格要碾碎你！",
-	starttrigger1 = "主人要吃了你！",
-	trigger_phase2_1 = "咬碎……你的……骨头……",
-	trigger_phase2_2 = "打……烂……你！",
-	trigger_phase2_3 = "杀……",
-
-	adddeath = "不…不要…费尔根...",
-	adddeath2 = "主人救救我...",
-
-	teslaoverload = "超负荷！",
-
-	pstrigger = "你感受到痛苦的滋味了吧……",
-	trigger_polarity_cast = "塔迪乌斯开始施放极性转化",
-	chargetrigger = "^(.+)受(.+)了(.+)电荷",
-	positivetype = "Interface\\Icons\\Spell_ChargePositive",
-	negativetype = "Interface\\Icons\\Spell_ChargeNegative",
-	stalaggtrigger = "斯塔拉格获得了能量涌动的效果。",
-
-	you = "你",
-	are = "到",
-
-	enragewarn = "激怒!",
-	startwarn = "塔迪乌斯第一阶段",
-	startwarn2 = "塔迪乌斯第二阶段, 激怒 5 分钟后!",
-	addsdownwarn = "塔迪乌斯14秒后降临!",
-	pswarn1 = "塔迪乌斯开始施放极性转化! - 监视你的debuff!",
-	pswarn2 = "30 秒后极性转化!",
-	pswarn3 = "3 秒后极性转化!",
-	poswarn = "你是正电荷！",
-	negwarn = "你是负电荷！",
-	nochange = "你的电荷没有改变！",
-	polaritytickbar = "极性标记",
-	enragebartext = "激怒",
-	warn_enrage_3m = "激怒 3 分钟",
-	warn_enrage_90 = "激怒 90 秒",
-	warn_enrage_60 = "激怒 60 秒",
-	warn_enrage_30 = "激怒 30 秒",
-	warn_enrage_10 = "激怒 10 秒",
-	stalaggwarn = "能量涌动 - 加大对坦克的治疗！",
-	powersurgebar = "能量涌动(怪物攻速提高)",
-
-	bar1text = "极性转化(监视你的debuff)",
-
-	throwbar = "坦克投掷",
-	throwwarn = "大约5秒投掷！坦克注意！",
-
-	phasebar = "阶段 2",
-
-	add1 = "费尔根",
-	add2 = "斯塔拉格",
-
+	
+	trigger_engage = "斯塔拉格碾压你！", --CHAT_MSG_MONSTER_YELL
+	trigger_engage1 = "喂你当主人！", --CHAT_MSG_MONSTER_YELL
+	
+	trigger_powerSurge = "斯塔拉格获得了能量涌动的效果。",--CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+	bar_powerSurge = "能量涌动",
+	msg_powerSurge = "斯塔拉格获得能量涌动！",
+	
+	bar_magneticPull = "磁性吸引",
+	
+	trigger_manaBurn = "费尔根的静止力场击中", --CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE
+	trigger_manaBurn2 = "You absorb Feugen's Static Field.",--CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE
+	msg_manaBurn = "费尔根的静止力场！30码范围AOE",
+	
+	trigger_feugenDeadYell = "不...更多...费根...",--CHAT_MSG_MONSTER_YELL
+	trigger_stalaggDeadYell = "主宰救救我吧...",--CHAT_MSG_MONSTER_YELL
+	
+	trigger_3sec = "%s 超载！",--CHAT_MSG_RAID_BOSS_EMOTE
+	bar_phase2 = "塔迪乌斯激活",
+	msg_phase2 = "第二阶段",
+	msg_positionReminder = "+ + + + +  塔迪乌斯  - - - - -",
+	
+	trigger_enrage = "塔迪乌斯获得了狂暴的效果。", --CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+	bar_enrage = "狂暴",
+	msg_enrage = "狂暴！",
+	msg_enrage60 = "60秒后狂暴",
+	msg_enrage10 = "10秒后狂暴",
+	
+	trigger_polarityShiftCast = "塔迪乌斯开始施放极性转化。", --CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+	bar_polarityShiftCast = "开始极性转换",
+	msg_polarityShift = "正在施放极性转换！",
+	
+	trigger_polarityShiftAfflic = "现在你感到疼痛了！", --CHAT_MSG_MONSTER_YELL
+	bar_polarityShiftCd = "极性转换倒计时",
+	
+	msg_noChange = "你的增益效果没有变化！",
+	msg_changeToPositive = "你变成了正电荷！",
+	msg_changeToNegative = "你变成了负电荷！",
+	bar_polarityTick = "跑位时间",
 } end )
 
-
-L:RegisterTranslations("esES", function() return {
-	--cmd = "Thaddius",
-
-	--enrage_cmd = "enrage",
-	enrage_name = "Alerta de Enfurecer",
-	enrage_desc = "Avisa para Enfurecer",
-
-	--phase_cmd = "phase",
-	phase_name = "Alerta de Fase",
-	phase_desc = "Avisa para cambios de Fase",
-
-	--polarity_cmd = "polarity",
-	polarity_name = "Alerta de Cambio de polaridad",
-	polarity_desc = "Avisa para Cambio de polaridad",
-
-	--power_cmd = "power",
-	power_name = "Alerta de Oleada de poder",
-	power_desc = "Avisa para Oleada de poder de Stalagg",
-
-	--adddeath_cmd = "adddeath",
-	adddeath_name = "Alerta del Muerte del Add",
-	adddeath_desc = "Avisa cuando muera un add.",
-
-	--charge_cmd = "charge",
-	charge_name = "Alerta de Carga",
-	charge_desc = "Avisa para Carga positiva/negativa por ti mismo.",
-
-	--throw_cmd = "throw",
-	throw_name = "Alerta de Lanzar",
-	throw_desc = "Avisa para cambios de la tarima de los tanques.",
-
-	enragetrigger = "%s goes into a berserker rage!",
-	starttrigger = "Stalagg crush you!",
-	starttrigger1 = "Feed you to master!",
-	trigger_phase2_1 = "EAT YOUR BONES",
-	trigger_phase2_2 = "BREAK YOU!",
-	trigger_phase2_3 = "KILL!",
-
-	adddeath = "No... more... Feugen...",
-	adddeath2 = "Master save me...",
-
-	teslaoverload = "overloads!",
-
-	pstrigger = "Now YOU feel pain!",
-	trigger_polarity_cast = "Thaddius comienza a lanzar Cambio de polaridad",
-	chargetrigger = "You are afflicted by (%w+) Charge.",
-	positivetype = "Interface\\Icons\\Spell_ChargePositive",
-	negativetype = "Interface\\Icons\\Spell_ChargeNegative",
-	stalaggtrigger = "Stalagg gains Power Surge.",
-
-	you = "Tu",
-	are = "estás",
-
-	enragewarn = "¡Enfurecer!",
-	startwarn = "Thaddius Fase 1",
-	startwarn2 = "¡Thaddius Fase 2, Enfurecer en 5 minutos!",
-	addsdownwarn = "¡Thaddius entrante en 14 segundos!",
-	pswarn1 = "¡Thaddius comienza a lanzar Cambio de polaridad! - COMPRUEBA CARGA!",
-	pswarn2 = "¡30 segundos hasta Cambio de polaridad!",
-	pswarn3 = "¡3 segundos hasta Cambio de polaridad!",
-	poswarn = "¡Cambias a la Carga positiva!",
-	negwarn = "¡Cambias a la Carga negativa!",
-	nochange = "¡Tu polaridad no cambió!",
-	polaritytickbar = "Tic de Polaridad",
-	enragebartext = "Enfurecer",
-	warn_enrage_3m = "Enfurecer en 3 minutos",
-	warn_enrage_90 = "Enfurecer en 90 segundos",
-	warn_enrage_60 = "Enfurecer en 60 segundos",
-	warn_enrage_30 = "Enfurecer en 30 segundos",
-	warn_enrage_10 = "Enfurecer en 10 segundos",
-	stalaggwarn = "Oleada de poder en Stalagg!",
-	powersurgebar = "Oleada de poder",
-
-	bar1text = "Cambio de polaridad",
-
-	throwbar = "Lanzar",
-	throwwarn = "¡Lanzar en ~5 segundos!",
-
-	phasebar = "Fase 2",
-} end )
-
----------------------------------
---      	Variables 		   --
----------------------------------
-
--- module variables
-module.revision = 20003 -- To be overridden by the module!
-module.enabletrigger = {module.translatedName, feugen, stalagg} -- string or table {boss, add1, add2}
---module.wipemobs = { L["add_name"] } -- adds which will be considered in CheckForEngage
-module.toggleoptions = {"enrage", "charge", "polarity", -1, "power", "throw", "phase", "bosskill"}
-
-
--- locals
 local timer = {
-	throw = 20.5,
 	powerSurge = 10,
+	magneticPull = 20.5,
+	
+	phase2 = 14,
+	
 	enrage = 300,
-	polarityTick = 6,
-	firstPolarity = 10,
-	polarityShift = 30,
-	transition = 14,
-	transition2 = 4,
+	
+	firstPolarity = {11,14.2},--saw 11, 14.2
+	polarityShiftCd = 27,--{25,35},
+	polarityShiftCast = 3,
+	polarityTick = 5,
 }
 local icon = {
-	throw = "Ability_Druid_Maul",
 	powerSurge = "Spell_Shadow_UnholyFrenzy",
+	magneticPull = "spell_nature_groundingtotem",
+	
+	phase2 = "Inv_misc_pocketwatch_01",
+	
 	enrage = "Spell_Shadow_UnholyFrenzy",
+	
 	polarityShift = "Spell_Nature_Lightning",
+	positive = "Spell_ChargePositive",
+	negative = "Spell_ChargeNegative",
+	
+	manaBurn = "Spell_Shadow_ManaBurn",
+	
+	hpBar = "spell_shadow_raisedead",
+}
+local color = {
+	powerSurge = "Red",
+	magneticPull = "Blue",
+	
+	phase = "Black",
+	
+	enrage = "White",
+	
+	polarityShiftCd = "Cyan",
+	polarityShiftCast = "Green",
+	
+	positive = "Blue",
+	negative = "Red",
+	
+	hpBar = "Magenta"
 }
 local syncName = {
 	powerSurge = "StalaggPower"..module.revision,
-	--phase2 = "ThaddiusPhaseTwo"..module.revision,
-	addsdead = "ThaddiusAdsDead"..module.revision,
-	polarity = "ThaddiusPolarity"..module.revision,
+	
+	phase2 = "ThaddiusAddsDead"..module.revision,
+	
+	teslaOverload = "ThaddiusTeslaOverload"..module.revision,
+	
 	enrage = "ThaddiusEnrage"..module.revision,
+	
+	polarityShiftCast = "ThaddiusPolarityShiftCast"..module.revision,
+	polarity = "ThaddiusPolarity"..module.revision,
 }
 
+local phase2started = nil
+local stalaggDead = nil
+local feugenDead = nil
 
-------------------------------
---      Initialization      --
-------------------------------
+module:RegisterYellEngage(L["trigger_engage"])
+module:RegisterYellEngage(L["trigger_engage1"])
 
-module:RegisterYellEngage(L["starttrigger"])
-module:RegisterYellEngage(L["starttrigger1"])
-
--- called after module is enabled
 function module:OnEnable()
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS", "CheckStalagg")
-	self:RegisterEvent("CHAT_MSG_MONSTER_YELL")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE", "PolarityCast")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_BUFF", "PolarityCast")
-	self:RegisterEvent("CHAT_MSG_MONSTER_EMOTE", "CheckForEnrage")
-
-	self:ThrottleSync(10, syncName.polarity)
+	self:RegisterEvent("CHAT_MSG_MONSTER_YELL") --trigger_engage, trigger_engage1, trigger_feugenDeadYell, trigger_stalaggDeadYell, trigger_polarityShiftAfflic
+	self:RegisterEvent("CHAT_MSG_RAID_BOSS_EMOTE") --trigger_3sec
+		
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE", "Event") --trigger_polarityShiftCast
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE", "Event") --trigger_manaBurn, trigger_manaBurn2
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS", "Event") --trigger_powerSurge, trigger_enrage
+	
 	self:ThrottleSync(4, syncName.powerSurge)
+	
+	self:ThrottleSync(20, syncName.phase2)
+	self:ThrottleSync(5, syncName.teslaOverload)
+	
+	self:ThrottleSync(10, syncName.enrage)
+	self:ThrottleSync(10, syncName.polarityShiftCast)
+	self:ThrottleSync(10, syncName.polarity)
 end
 
--- called after module is enabled and after each wipe
 function module:OnSetup()
+	self:RegisterEvent("CHAT_MSG_COMBAT_HOSTILE_DEATH")
+	
 	self.started = nil
-	self.enrageStarted = nil
-	self.addsdead = 0
-	self.transition = nil
-	self.teslawarn = nil
-	self.stage1warn = nil
 	self.previousCharge = ""
-	self.add1HP = 100
-	self.add2HP = 100
 end
 
--- called after boss is engaged
 function module:OnEngage()
-	self.add1HP = 100
-	self.add2HP = 100
-	self:TriggerEvent("BigWigs_StartHPBar", self, L["add1"], 100)
-	self:TriggerEvent("BigWigs_SetHPBar", self, L["add1"], 0)
-	self:TriggerEvent("BigWigs_StartHPBar", self, L["add2"], 100)
-	self:TriggerEvent("BigWigs_SetHPBar", self, L["add2"], 0)
-	if self.db.profile.phase and not self.stage1warn then
-		self:Message(L["startwarn"], "Important")
+	phase2started = false
+	
+	self.previousCharge = ""
+	
+	stalaggDead = false
+	feugenDead = false
+	
+	self.feugenHP = 100
+	self.stalaggHP = 100
+	self:TriggerEvent("BigWigs_StartHPBar", self, bbfeugen, 100, "Interface\\Icons\\"..icon.hpBar, true, color.hpBar)
+	self:TriggerEvent("BigWigs_SetHPBar", self, bbfeugen, 0)
+	self:TriggerEvent("BigWigs_StartHPBar", self, bbstalagg, 100, "Interface\\Icons\\"..icon.hpBar, true, color.hpBar)
+	self:TriggerEvent("BigWigs_SetHPBar", self, bbstalagg, 0)
+	
+	self:ScheduleRepeatingEvent("CheckAddHP", self.CheckAddHP, 0.5, self)
+	
+	if self.db.profile.magneticPull then
+		self:Bar(L["bar_magneticPull"], timer.magneticPull, icon.magneticPull, true, color.magneticPull)
+		self:ScheduleRepeatingEvent("MagneticPull", self.MagneticPull, timer.magneticPull, self)
 	end
-	self.stage1warn = true
-	self:Throw()
-	self:ScheduleRepeatingEvent("bwthaddiusthrow", self.Throw, timer.throw, self)
-	self:ScheduleRepeatingEvent("bwThaddiusAddCheck", self.CheckAddHP, 0.5, self )
 end
 
--- called after boss is disengaged (wipe(retreat) or victory)
 function module:OnDisengage()
 end
 
+function module:CHAT_MSG_COMBAT_HOSTILE_DEATH(msg)
+	BigWigs:CheckForBossDeath(msg, self)
 
-------------------------------
---      Event Handlers	    --
-------------------------------
-
-function module:CheckStalagg(msg)
-	if msg == L["stalaggtrigger"] then
-		self:Sync(syncName.powerSurge)
+	if (msg == string.format(UNITDIESOTHER, bbfeugen)) then
+		feugenDead = true
+	elseif (msg == string.format(UNITDIESOTHER, bbstalagg)) then
+		stalaggDead = true
+	end
+	
+	if feugenDead == true and stalaggDead == true then
+		self:Sync(syncName.phase2)
 	end
 end
 
-function module:CHAT_MSG_MONSTER_YELL( msg )
-	if string.find(msg, L["pstrigger"]) then
-		self:Sync(syncName.polarity)
-	elseif msg == L["adddeath"] or msg == L["adddeath2"] then
-		self.addsdead = self.addsdead + 1
-		if self.addsdead == 2 then
-			self:Sync(syncName.addsdead)
+function module:CHAT_MSG_MONSTER_YELL(msg)
+	if msg == L["trigger_feugenDeadYell"] then
+		feugenDead = true
+		if feugenDead == true and stalaggDead == true then
+			self:Sync(syncName.phase2)
 		end
-		--elseif string.find(msg, L["trigger_phase2_1"]) or string.find(msg, L["trigger_phase2_2"]) or string.find(msg, L["trigger_phase2_3"]) then
-		--	self:Sync(syncName.phase2)
+	elseif msg == L["trigger_stalaggDeadYell"] then
+		stalaggDead = true
+		if stalaggDead == true and feugenDead == true then
+			self:Sync(syncName.phase2)
+		end
+	elseif msg == L["trigger_polarityShiftAfflic"] then
+		self:Sync(syncName.polarity)
 	end
 end
 
-function module:CheckForEnrage(msg)
-	if msg == L["enragetrigger"] then
+function module:CHAT_MSG_RAID_BOSS_EMOTE(msg)
+	if msg == L["trigger_3sec"] then
+		self:Sync(syncName.teslaOverload)
+	end
+end
+
+function module:CheckAddHP()
+	local feugenHealth
+	local stalaggHealth
+	
+	for i=1,GetNumRaidMembers() do
+		if UnitName("Raid"..i.."Target") == bbfeugen then
+			feugenHealth = math.ceil((UnitHealth("Raid"..i.."Target") / UnitHealthMax("Raid"..i.."Target")) * 100)
+		elseif UnitName("Raid"..i.."Target") == bbstalagg then
+			stalaggHealth = math.ceil((UnitHealth("Raid"..i.."Target") / UnitHealthMax("Raid"..i.."Target")) * 100)
+		end
+		if feugenHealth and stalaggHealth then
+			break
+		end
+	end
+	
+	if feugenHealth then
+		self.feugenHP = feugenHealth
+		self:TriggerEvent("BigWigs_SetHPBar", self, bbfeugen, 100-self.feugenHP)
+	end
+	
+	if stalaggHealth then
+		self.stalaggHP = stalaggHealth
+		self:TriggerEvent("BigWigs_SetHPBar", self, bbstalagg, 100-self.stalaggHP)
+	end
+end
+
+function module:Event(msg)
+	if string.find(msg, L["trigger_powerSurge"]) then
+		self:Sync(syncName.powerSurge)
+	
+	elseif string.find(msg, L["trigger_manaBurn"]) or string.find(msg, L["trigger_manaBurn2"]) then
+		self:ManaBurn()
+	
+	elseif msg == L["trigger_enrage"] then
 		self:Sync(syncName.enrage)
-	elseif string.find(msg, L["teslaoverload"]) then
-		self:Transition(timer.transition2)
+		
+	elseif msg == L["trigger_polarityShiftCast"] then
+		self:Sync(syncName.polarityShiftCast)
 	end
 end
 
-function module:PolarityCast(msg)
-	if self.db.profile.polarity and string.find(msg, L["trigger_polarity_cast"]) then
-		self:Message(L["pswarn1"], "Important")
+
+function module:BigWigs_RecvSync(sync, rest, nick)
+	if sync == syncName.powerSurge and self.db.profile.power then
+		self:PowerSurge()
+
+	elseif sync == syncName.phase2 and self.db.profile.phase then
+		self:Phase2()
+	elseif sync == syncName.teslaOverload and self.db.profile.phase then
+		self:ThreeSec()
+	
+	elseif sync == syncName.enrage and self.db.profile.enrage then
+		self:Enrage()
+		
+	elseif sync == syncName.polarity and self.db.profile.polarity then
+		self:PolarityShift()
+	elseif sync == syncName.polarityShiftCast and self.db.profile.polarity then
+		self:PolarityShiftCast()
 	end
+end
+
+
+function module:PowerSurge()
+	self:Message(L["msg_powerSurge"], "Important", false, nil, false)
+	self:Bar(L["bar_powerSurge"], timer.powerSurge, icon.powerSurge, true, color.powerSurge)
+end
+
+function module:MagneticPull()
+	self:WarningSign(icon.magneticPull, 0.7)
+	self:Bar(L["bar_magneticPull"], timer.magneticPull, icon.magneticPull, true, color.magneticPull)
+end
+
+function module:ManaBurn()
+	self:WarningSign(icon.manaBurn, 0.7)
+	self:Message(L["msg_manaBurn"], "Urgent", false, nil, false)
+	self:Sound("Beware")
+end
+
+function module:Phase2()
+	phase2started = true
+	
+	self:TriggerEvent("BigWigs_StopHPBar", self, bbfeugen)
+	self:TriggerEvent("BigWigs_StopHPBar", self, bbstalagg)
+	self:CancelScheduledEvent("CheckAddHP")
+	self:CancelScheduledEvent("MagneticPull")
+	self:RemoveBar(L["bar_magneticPull"])
+	self:RemoveBar(L["bar_powerSurge"])
+	self:CancelDelayedSound("Info")
+	
+	self:Bar(L["bar_phase2"], timer.phase2, icon.phase2, true, color.phase)
+	self:Message(L["msg_positionReminder"])
+end
+
+function module:ThreeSec()
+	if phase2started == true then
+		self:RemoveBar(L["bar_phase2"])
+		self:Bar(L["bar_phase2"], 3, icon.phase2, true, color.phase)
+		self:Message(L["msg_positionReminder"])
+		
+		if self.db.profile.enrage then
+			self:DelayedBar(3, L["bar_enrage"], timer.enrage, icon.enrage, true, color.enrage)
+			self:DelayedMessage(timer.enrage - 60, L["msg_enrage60"], "Urgent", false, nil, false)
+			self:DelayedMessage(timer.enrage - 10, L["msg_enrage10"], "Important", false, nil, false)
+		end
+		
+		if self.db.profile.polarity then
+			self:DelayedIntervalBar(3, L["bar_polarityShiftCd"], timer.firstPolarity[1], timer.firstPolarity[2], icon.polarityShift, true, color.polarityShiftCd)
+			self:Message(L["msg_positionReminder"])
+		end
+	end
+end
+
+function module:Enrage()
+	self:RemoveBar(L["bar_enrage"])
+	self:CancelDelayedMessage(L["msg_enrage60"])
+	self:CancelDelayedMessage(L["msg_enrage10"])
+	
+	self:Message(L["msg_enrage"], "Important", false, nil, false)
+	self:Sound("Beware")
+	self:WarningSign(icon.enrage, 0.7)
+end
+
+function module:PolarityShiftCast()
+	self:RemoveBar(L["bar_polarityShiftCd"])
+	self:Message(L["msg_polarityShift"], "Important", false, nil, false)
+	self:Bar(L["bar_polarityShiftCast"], timer.polarityShiftCast, icon.polarityShift, true, color.polarityShiftCast)
+end
+
+function module:PolarityShift()
+	self:RegisterEvent("PLAYER_AURAS_CHANGED")
+	self:Bar(L["bar_polarityShiftCd"], timer.polarityShiftCd, icon.polarityShift, true, color.polarityShiftCd)
 end
 
 function module:PLAYER_AURAS_CHANGED(msg)
 	local chargetype = nil
 	local iIterator = 1
-	while UnitDebuff("player", iIterator) do
-		local texture, applications = UnitDebuff("player", iIterator)
-		if texture == L["positivetype"] or texture == L["negativetype"] then
-			-- If we have a debuff with this texture that has more
-			-- than one application, it means we still have the
-			-- counter debuff, and thus nothing has changed yet.
-			-- (we got a PW:S or Renew or whatever after he casted
-			--  PS, but before we got the new debuff)
+	while UnitDebuff("Player", iIterator) do
+		local texture, applications = UnitDebuff("Player", iIterator)
+		if texture == "Interface\\Icons\\Spell_ChargePositive" or texture == "Interface\\Icons\\Spell_ChargeNegative" then
 			if applications > 1 then
 				return
 			end
 			chargetype = texture
-			-- Note that we do not break out of the while loop when
-			-- we found a debuff, since we still have to check for
-			-- debuffs with more than 1 application.
 		end
 		iIterator = iIterator + 1
 	end
 	if not chargetype then return end
-
 	self:UnregisterEvent("PLAYER_AURAS_CHANGED")
-
-	self:NewPolarity(chargetype)
+	if self.db.profile.selfcharge then
+		self:NewPolarity(chargetype)
+	end
 end
 
 function module:NewPolarity(chargetype)
-	if self.db.profile.charge then
-		if self.previousCharge and self.previousCharge == chargetype then
-			self:Message(L["nochange"], "Urgent", true, "Long")
-		elseif chargetype == L["positivetype"] then
-			self:Message(L["poswarn"], "Positive", true, "RunAway")
-			self:WarningSign(chargetype, 5)
-		elseif chargetype == L["negativetype"] then
-			self:Message(L["negwarn"], "Important", true, "RunAway")
-			self:WarningSign(chargetype, 5)
-		end
-		self:Bar(L["polaritytickbar"], timer.polarityTick, chargetype, "Important")
+	if self.previousCharge and self.previousCharge == chargetype then
+		self:Message(L["msg_noChange"], "Urgent", false, nil, false)
+		self:Sound("Long")
+	
+	elseif chargetype == "Interface\\Icons\\Spell_ChargePositive" then
+		self:Message(L["msg_changeToPositive"], "Positive", false, nil, false)
+		self:Sound("RunAway")
+		self:Bar(L["bar_polarityTick"], timer.polarityTick, icon.positive, true, color.positive)
+		self:WarningSign(icon.positive, 5)
+	
+	elseif chargetype == "Interface\\Icons\\Spell_ChargeNegative" then
+		self:Message(L["msg_changeToNegative"], "Important", false, nil, false)
+		self:Sound("RunAway")
+		self:Bar(L["bar_polarityTick"], timer.polarityTick, icon.negative, true, color.negative)
+		self:WarningSign(icon.negative, 5)
 	end
+		
 	self.previousCharge = chargetype
-end
-
-------------------------------
---      Synchronization	    --
-------------------------------
-
-function module:BigWigs_RecvSync(sync, rest, nick)
-	if sync == syncName.powerSurge then
-		self:PowerSurge()
-	elseif sync == syncName.addsdead then
-		self:Transition(timer.transition)
-		--elseif sync == syncName.phase2 then
-		--	self:Phase2()
-	elseif sync == syncName.polarity then
-		self:PolarityShift()
-	elseif sync == syncName.enrage then
-		self:Enrage()
-	end
-end
-
-------------------------------
---      Sync Handlers	    --
-------------------------------
-
-function module:PowerSurge()
-	if self.db.profile.power then
-		self:Message(L["stalaggwarn"], "Important")
-		self:Bar(L["powersurgebar"], timer.powerSurge, icon.powerSurge)
-	end
-end
-
-function module:Transition(transitionTime)
-	self:RemoveBar(L["throwbar"])
-	self:CancelDelayedMessage(L["throwwarn"])
-	self:CancelScheduledEvent("bwthaddiusthrow")
-	self:TriggerEvent("BigWigs_StopHPBar", self, L["add1"])
-	self:TriggerEvent("BigWigs_StopHPBar", self, L["add2"])
-	self:CancelScheduledEvent("bwThaddiusAddCheck")
-	if not self.transition then
-		if self.db.profile.phase then
-			self:Message(L["addsdownwarn"], "Attention")
-			self:Bar(L["phasebar"], transitionTime, icon.polarityShift)
-		end
-		self:ScheduleEvent("bwThaddiusP2", self.Phase2, transitionTime, self)
-		self.transition = true
-	end
-end
-
-function module:Phase2()
-	if self.db.profile.phase then
-		self:Message(L["startwarn2"], "Important")
-	end
-	if self.db.profile.enrage then
-		self:Bar(L["enragebartext"], timer.enrage, icon.enrage)
-		self:DelayedMessage(timer.enrage - 3 * 60, L["warn_enrage_3m"], "Attention")
-		self:DelayedMessage(timer.enrage - 90, L["warn_enrage_90"], "Attention")
-		self:DelayedMessage(timer.enrage - 60, L["warn_enrage_60"], "Urgent")
-		self:DelayedMessage(timer.enrage - 30, L["warn_enrage_30"], "Important")
-		self:DelayedMessage(timer.enrage - 10, L["warn_enrage_10"], "Important")
-	end
-	self:Bar(L["bar1text"], timer.firstPolarity, icon.polarityShift)
-end
-
-function module:PolarityShift()
-	if self.db.profile.polarity then
-		self:RegisterEvent("PLAYER_AURAS_CHANGED")
-		self:DelayedMessage(timer.polarityShift - 3, L["pswarn3"], "Important", nil, "Beware")
-		self:Bar(L["bar1text"], timer.polarityShift, icon.polarityShift)
-	end
-end
-
-function module:Enrage()
-	if self.db.profile.enrage then
-		self:Message(L["enragewarn"], "Important")
-	end
-
-	self:RemoveBar(L["enragebartext"])
-
-	self:CancelDelayedMessage(L["warn_enrage_3m"])
-	self:CancelDelayedMessage(L["warn_enrage_90"])
-	self:CancelDelayedMessage(L["warn_enrage_60"])
-	self:CancelDelayedMessage(L["warn_enrage_30"])
-	self:CancelDelayedMessage(L["warn_enrage_10"])
-end
-
-------------------------------
---      Utility	Functions   --
-------------------------------
-
-function module:Throw()
-	if self.db.profile.throw then
-		self:Bar(L["throwbar"], timer.throw, icon.throw)
-		self:DelayedMessage(timer.throw - 5, L["throwwarn"], "Urgent")
-	end
-end
-
-function module:CheckAddHP()
-	local health1, maxhealth1
-	local health2, maxhealth2
-	if UnitName("playertarget") == L["add1"] then
-		health1 = UnitHealth("playertarget")
-	elseif UnitName("playertarget") == L["add2"] then
-		health2 = UnitHealth("playertarget")
-	end
-
-	for i = 1, GetNumRaidMembers(), 1 do
-		if UnitName("Raid"..i.."target") == L["add1"] then
-			health1 = UnitHealth("Raid"..i.."target")
-			maxhealth1 = UnitHealthMax("Raid"..i.."target")
-		elseif UnitName("Raid"..i.."target") == L["add2"] then
-			health2 = UnitHealth("Raid"..i.."target")
-			maxhealth2 = UnitHealthMax("Raid"..i.."target")
-		end
-		if health1 and health2 then break; end
-	end
-
-	if health1 and maxhealth1 then
-		self.add1HP = health1 * 100 / maxhealth1
-		self:TriggerEvent("BigWigs_SetHPBar", self, L["add1"], 100-self.add1HP)
-	end
-
-	if health2 and maxhealth2 then
-		self.add2HP = health2 * 100 / maxhealth2
-		self:TriggerEvent("BigWigs_SetHPBar", self, L["add2"], 100-self.add2HP)
-	end
-end
-
-------------------------------
---      Test                --
-------------------------------
-
-function module:Test(long)
-	-- /run local m=BigWigs:GetModule("Thaddius");m:Test()
-
-	local function testPhase2()
-		module:CHAT_MSG_MONSTER_YELL(L["trigger_phase2_1"])
-		BigWigs:Print("  testPhase2")
-	end
-	local function testPolarityShiftPositive()
-		module:NewPolarity(L["positivetype"])
-	end
-	local function testPolarityShiftNegative()
-		module:NewPolarity(L["negativetype"])
-	end
-	local function testDisable()
-		--module:SendWipeSync()
-		BigWigs:TriggerEvent("BigWigs_RebootModule", self:ToString())
-		BigWigs:DisableModule(module:ToString())
-		BigWigs:Print("  testDisable")
-	end
-
-	if long then
-		local testTimer = 0
-		self:SendEngageSync()
-
-		-- phase2
-		testTimer = testTimer + 10
-		self:ScheduleEvent(self:ToString() .. "testPhase2", testPhase2, testTimer, self)
-		BigWigs:Print(" testPhase2 in " .. testTimer)
-
-		-- polarity shift 1
-		testTimer = testTimer + 5
-		self:ScheduleEvent(self:ToString() .. "testPolarityShiftPositive", testPolarityShiftPositive, testTimer, self)
-		BigWigs:Print(" testPolarityShiftPositive1 in " .. testTimer)
-
-		-- polarity shift 2
-		testTimer = testTimer + 30
-		self:ScheduleEvent(self:ToString() .. "testPolarityShiftPositive2", testPolarityShiftPositive, testTimer, self)
-		BigWigs:Print(" testPolarityShiftPositive2 in " .. testTimer)
-
-		-- polarity shift 3
-		testTimer = testTimer + 30
-		self:ScheduleEvent(self:ToString() .. "testPolarityShiftNegative", testPolarityShiftNegative, testTimer, self)
-		BigWigs:Print(" testPolarityShiftNegative in " .. testTimer)
-
-		-- disable
-		testTimer = testTimer + 5
-		self:ScheduleEvent(self:ToString() .. "testDisable", testDisable, testTimer, self)
-		BigWigs:Print(" testDisable in " .. testTimer)
-	else
-		local testTimer = 0
-		self:SendEngageSync()
-
-		-- phase2
-		testTimer = testTimer + 5
-		self:ScheduleEvent(self:ToString() .. "testPhase2", testPhase2, testTimer, self)
-		BigWigs:Print(" testPhase2 in " .. testTimer)
-
-		-- polarity shift 1
-		testTimer = testTimer + 5
-		self:ScheduleEvent(self:ToString() .. "testPolarityShiftPositive", testPolarityShiftPositive, testTimer, self)
-		BigWigs:Print(" testPolarityShiftPositive1 in " .. testTimer)
-
-		-- polarity shift 2
-		testTimer = testTimer + 5
-		self:ScheduleEvent(self:ToString() .. "testPolarityShiftPositive2", testPolarityShiftPositive, testTimer, self)
-		BigWigs:Print(" testPolarityShiftPositive2 in " .. testTimer)
-
-		-- polarity shift 3
-		testTimer = testTimer + 5
-		self:ScheduleEvent(self:ToString() .. "testPolarityShiftNegative", testPolarityShiftNegative, testTimer, self)
-		BigWigs:Print(" testPolarityShiftNegative in " .. testTimer)
-
-		-- disable
-		testTimer = testTimer + 5
-		self:ScheduleEvent(self:ToString() .. "testDisable", testDisable, testTimer, self)
-		BigWigs:Print(" testDisable in " .. testTimer)
-	end
 end

@@ -7,3 +7,5 @@
 ## Author: Vincent
 ## SavedVariablesPerCharacter: S_MailTo_List
 S_MailTo.lua
+
+## X-Turtle-Shell-Version: 1693801682

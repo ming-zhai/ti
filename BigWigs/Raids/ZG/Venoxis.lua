@@ -1,546 +1,501 @@
 
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("High Priest Venoxis", "Zul'Gurub")
+local BC = AceLibrary("Babble-Class-2.2")
 
-
-----------------------------
---      Localization      --
-----------------------------
+module.revision = 30077
+module.enabletrigger = module.translatedName
+module.wipemobs = {"Razzashi Cobra"}
+module.toggleoptions = {"renew", "holyfire", "holywrath", "holynova", -1, "phase", -1, "poisoncloud", "venomspit", "enrage", "parasitic", -1, "adds", "bosskill"}
 
 L:RegisterTranslations("enUS", function() return {
-	--[[
-	add_name                        = "Razzashi Cobra",
-	renew_trigger                   = "High Priest Venoxis gains Renew\.",
-	renewend_trigger                = "Renew fades from High Priest Venoxis\.",
-	enrage_trigger                  = "High Priest Venoxis gains Enrage\.",
-	holyfire_trigger                = "High Priest Venoxis begins to cast Holy Fire\.",
-	phase2_trigger                  = "Let the coils of hate unfurl!",
-	attack_trigger1                 = "High Priest Venoxis attacks",
-	attack_trigger2                 = "High Priest Venoxis misses",
-	attack_trigger3                 = "High Priest Venoxis hits",
-	attack_trigger4                 = "High Priest Venoxis crits",
-	poisoncloud_trigger             = "Poison Cloud",
-	poisoncloudhitsyou_trigger      = "You suffer (.+) Nature damage from High Priest Venoxis 's Poison Cloud.",
-	poisoncloudhitsother_trigger    = "(.+) suffers (.+) Nature damage from High Priest Venoxis 's Poison Cloud.",
-	poisoncloud_on_you              = "You are afflicted by Poison Cloud.",
-	poisoncloudabsorbyou_trigger    = "You absorb High Priest Venoxis 's Poison Cloud\.",
-	poisoncloudabsorb_trigger       = "High Priest Venoxis 's Poison Cloud is absorbed by (.+)\.",
-	poisoncloudresistyou_trigger    = "High Priest Venoxis 's Poison Cloud was resisted\.",
-	poisoncloudresist_trigger       = "High Priest Venoxis 's Poison Cloud was resisted by (.+)\.",
-	poisoncloudimmuneyou_trigger    = "High Priest Venoxis 's Poison Cloud failed. You are immune\.",
-	poisoncloudimmune_trigger       = "High Priest Venoxis 's Poison Cloud fails. (.+) is immune\.",
-	deadaddtrigger                  = "Razzashi Cobra dies",
-	deadbosstrigger                 = "High Priest Venoxis dies",
-
-	holyfirebar         = "Holy Fire",
-	renewbar            = "Renew",
-	renew_message       = "Renew! Dispel it!",
-	phase1_message      = "Troll Phase",
-	phase2_message      = "Snake Phase",
-	enrage_message      = "Boss is enraged! Spam heals!",
-	poisonyou_message   = "Move away from poison cloud!",
-	poison_message      = "Move away from poison cloud!",
-	addmsg              = "%d/4 Razzashi Cobras dead!",
-	you                 = "you",
-
-	cmd                 = "Venoxis",
-
-	adds_cmd            = "adds",
-	adds_name           = "Dead adds counter",
-	adds_desc           = "Announces dead Razzashi Cobras",
-
-	renew_cmd           = "renew",
-	renew_name          = "Renew Alert",
-	renew_desc          = "Warn for Renew",
-
-	holyfire_cmd        = "holyfire",
-	holyfire_name       = "Holy Fire Alert",
-	holyfire_desc       = "Warn for Holy Fire",
-
-	phase_cmd           = "phase",
-	phase_name          = "Phase Notification",
-	phase_desc          = "Announces the boss' phase transition",
-
-	announce_cmd        = "whispers",
-	announce_name       = "Whisper to people in Poison Clouds",
-	announce_desc       = "Sends a whisper to players that stand in poison\n\n(Requires assistant or higher)\n\n(Disclaimer: to avoid spamming whispers, it will only whisper people that actually take damage from the Poison Clouds)",
-
-	enrage_cmd          = "enrage",
-	enrage_name         = "Enrage Alert",
-	enrage_desc         = "Warn for Enrage",
-	]]
-	["Next Holy Fire"] = true,
-
-	--汉显端汉化，wind
-	add_name                        = "Razzashi Cobra",
-	renew_trigger                   = "High Priest Venoxis gains Renew\.",
-	renewend_trigger                = "Renew fades from High Priest Venoxis\.",
-	enrage_trigger                  = "High Priest Venoxis gains Enrage\.",
-	holyfire_trigger                = "High Priest Venoxis begins to cast Holy Fire\.",
-	phase2_trigger                  = "Let the coils of hate unfurl!",
-	attack_trigger1                 = "High Priest Venoxis attacks",
-	attack_trigger2                 = "High Priest Venoxis misses",
-	attack_trigger3                 = "High Priest Venoxis hits",
-	attack_trigger4                 = "High Priest Venoxis crits",
-	poisoncloud_trigger             = "Poison Cloud",
-	poisoncloudhitsyou_trigger      = "You suffer (.+) Nature damage from High Priest Venoxis 's Poison Cloud.",
-	poisoncloudhitsother_trigger    = "(.+) suffers (.+) Nature damage from High Priest Venoxis 's Poison Cloud.",
-	poisoncloud_on_you              = "You are afflicted by Poison Cloud.",
-	poisoncloudabsorbyou_trigger    = "You absorb High Priest Venoxis 's Poison Cloud\.",
-	poisoncloudabsorb_trigger       = "High Priest Venoxis 's Poison Cloud is absorbed by (.+)\.",
-	poisoncloudresistyou_trigger    = "High Priest Venoxis 's Poison Cloud was resisted\.",
-	poisoncloudresist_trigger       = "High Priest Venoxis 's Poison Cloud was resisted by (.+)\.",
-	poisoncloudimmuneyou_trigger    = "High Priest Venoxis 's Poison Cloud failed. You are immune\.",
-	poisoncloudimmune_trigger       = "High Priest Venoxis 's Poison Cloud fails. (.+) is immune\.",
-	deadaddtrigger                  = "Razzashi Cobra dies",
-	deadbosstrigger                 = "High Priest Venoxis dies",
-
-    holyfirebar         = "神圣之火(DOT火伤)",
-    renewbar            = "恢复(治疗HOT)",
-    renew_message       = "恢复! 驱散他!",
-    phase1_message      = "巨魔阶段",
-    phase2_message      = "蛇阶段",
-    enrage_message      = "boss狂怒! 加大治疗!",
-    poisonyou_message   = "远离毒云!",
-    poison_message      = "远离毒云!",
-    addmsg              = "%d/4 拉扎什眼镜蛇死亡!",
-    you                 = "你",
-	
-    cmd                 = "Venoxis",
-
-    adds_cmd            = "adds",
-    adds_name           = "小怪死亡通告",
-    adds_desc           = "小怪死亡通告",
-	
-    renew_cmd           = "renew",
-    renew_name          = "恢复警报",
-    renew_desc          = "恢复警报",
-
-    holyfire_cmd        = "holyfire",
-    holyfire_name       = "神圣之火警报",
-    holyfire_desc       = "神圣之火警报",
-
-    phase_cmd           = "phase",
-    phase_name          = "阶段通报",
-    phase_desc          = "阶段通报",
-
-    announce_cmd        = "whispers",
-    announce_name       = "密语中毒云的玩家",
-    announce_desc       = "密语中毒云的玩家\n\n(需要是团长或有A)\n",
-
-    enrage_cmd          = "enrage",
-    enrage_name         = "狂怒警报",
-    enrage_desc         = "狂怒警报",
-	["Next Holy Fire"]  = "下一个神圣之火",
-} end )
-
-
-L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
-    add_name                        = "拉扎什眼镜蛇",
-    renew_trigger                   = "高阶祭司温诺希斯获得了恢复的效果。",
-    renewend_trigger                = "恢复效果效果从高阶祭司温诺希斯身上消失。",
-    enrage_trigger                  = "高阶祭司温诺希斯获得了激怒的效果。",
-    holyfire_trigger                = "高阶祭司温诺希斯开始施放神圣之火。",
-    phase2_trigger                  = "Let the coils of hate unfurl!",
-    attack_trigger1                 = "高阶祭司温诺希斯发起攻击",
-    attack_trigger2                 = "高阶祭司温诺希斯没有击中",
-    attack_trigger3                 = "高阶祭司温诺希斯击中",
-    attack_trigger4                 = "高阶祭司温诺希斯的致命一击",
-    poisoncloud_trigger             = "毒性云雾",
-    poisoncloudhitsyou_trigger      = "你受到(.+)点自然伤害（高阶祭司温诺希斯的毒云）。",
-    poisoncloudhitsother_trigger    = "高阶祭司温诺希斯的毒性云雾使(.+)受到了(.+)点自然伤害。",
-    poisoncloud_on_you              = "你受到了毒性云雾效果的影响。",
-    poisoncloudabsorbyou_trigger    = "你吸收了高阶祭司温诺希斯的毒性云雾。",
-    poisoncloudabsorb_trigger       = "高阶祭司温诺希斯的毒性云雾被(.+)吸收了。",
-    poisoncloudresistyou_trigger    = "高阶祭司温诺希斯的毒性云雾被抵抗了。",
-    poisoncloudresist_trigger       = "高阶祭司温诺希斯的毒性云雾被(.+)抵抗了。",
-    poisoncloudimmuneyou_trigger    = "高阶祭司温诺希斯的毒性云雾施放失败。你对此免疫。",
-    poisoncloudimmune_trigger       = "高阶祭司温诺希斯的毒性云雾施放失败。(.+)对此免疫。",
-    deadaddtrigger                  = "拉扎什眼镜蛇死亡了",
-    deadbosstrigger                 = "高阶祭司温诺希斯死亡了",
-
-    holyfirebar         = "神圣之火(DOT火伤)",
-    renewbar            = "恢复(治疗HOT)",
-    renew_message       = "恢复! 驱散他!",
-    phase1_message      = "巨魔阶段",
-    phase2_message      = "蛇阶段",
-    enrage_message      = "boss狂怒! 加大治疗!",
-    poisonyou_message   = "远离毒云!",
-    poison_message      = "远离毒云!",
-    addmsg              = "%d/4 拉扎什眼镜蛇死亡!",
-    you                 = "你",
-	
-    cmd                 = "Venoxis",
-
-    adds_cmd            = "adds",
-    adds_name           = "小怪死亡通告",
-    adds_desc           = "小怪死亡通告",
-	
-    renew_cmd           = "renew",
-    renew_name          = "恢复警报",
-    renew_desc          = "恢复警报",
-
-    holyfire_cmd        = "holyfire",
-    holyfire_name       = "神圣之火警报",
-    holyfire_desc       = "神圣之火警报",
-
-    phase_cmd           = "phase",
-    phase_name          = "阶段通报",
-    phase_desc          = "阶段通报",
-
-    announce_cmd        = "whispers",
-    announce_name       = "密语中毒云的玩家",
-    announce_desc       = "密语中毒云的玩家\n\n(需要是团长或有A)\n",
-
-    enrage_cmd          = "enrage",
-    enrage_name         = "狂怒警报",
-    enrage_desc         = "狂怒警报",
-	["Next Holy Fire"]  = "下一个神圣之火",
-} end )
-
-
-
-L:RegisterTranslations("esES", function() return {
-	add_name                        = "Cobra Razzashi",
-	renew_trigger                   = "Sumo sacerdote Venoxis gana Renovar\.",
-	renewend_trigger                = "Renovar desaparece de Sumo sacerdote Venoxis\.",
-	enrage_trigger                  = "Sumo sacerdote Venoxis gana Enfurecer\.",
-	holyfire_trigger                = "Sumo sacerdote Venoxis comienza a lanzar Fuego Sagrado\.",
-	phase2_trigger                  = "Let the coils of hate unfurl!",
-	attack_trigger1                 = "Sumo sacerdote Venoxis ataca",
-	attack_trigger2                 = "Sumo sacerdote Venoxis falla",
-	attack_trigger3                 = "Sumo sacerdote Venoxis golpea",
-	attack_trigger4                 = "Sumo sacerdote Venoxis golpe crítico",
-	poisoncloud_trigger             = "Nube de veneno",
-	poisoncloudhitsyou_trigger      = "Sufres (.+) de daño de la Naturaleza del Nube de veneno de Sumo sacerdote Venoxis.",
-	poisoncloudhitsother_trigger    = "(.+) sufre (.+) de daño de la Naturaleza del Nube de veneno de Sumo sacerdote Venoxis.",
-	poisoncloud_on_you              = "Sufres de Nube de veneno.",
-	poisoncloudabsorbyou_trigger    = "Absorbes Nube de veneno de Sumo sacerdote Venoxis\.",
-	poisoncloudabsorb_trigger       = "Nube de veneno de Sumo sacerdote Venoxis está absorbido por (.+)\.",
-	poisoncloudresistyou_trigger    = "Resistido Nube de veneno de Sumo sacerdote Venoxis\.",
-	poisoncloudresist_trigger       = "Nube de veneno de Sumo sacerdote Venoxis fue resistido por (.+)\.",
-	poisoncloudimmuneyou_trigger    = "Nube de veneno de Sumo sacerdote Venoxis ha fallado. Eres inmune\.",
-	poisoncloudimmune_trigger       = "Nube de veneno de Sumo sacerdote Venoxis ha fallado. (.+) es inmune\.",
-	deadaddtrigger                  = "Cobra Razzashi muere",
-	deadbosstrigger                 = "Sumo sacerdote Venoxis muere",
-
-	holyfirebar         = "Fuego Sagrado",
-	renewbar            = "Renovar",
-	renew_message       = "¡Renovar! Disípala!",
-	phase1_message      = "Fase de Trol",
-	phase2_message      = "Fase de Serpiente",
-	enrage_message      = "¡El jefe está enfurecido! Cúranse!",
-	poisonyou_message   = "¡Muévate del Nube de veneno!",
-	poison_message      = "¡Muévanse del Nube de veneno!",
-	addmsg              = "¡%d/4 Cobras Razzashi muertas!",
-	you                 = "tu",
-
-	cmd                 = "Venoxis",
-
-	--adds_cmd            = "adds",
-	adds_name           = "Contador de adds muertos",
-	adds_desc           = "Anuncia Cobras Razzashi muertas",
-
-	--renew_cmd           = "renew",
-	renew_name          = "Alerta de Renovar",
-	renew_desc          = "Avisa para Renovar",
-
-	--holyfire_cmd        = "holyfire",
-	holyfire_name       = "Alerta de Fuego Sagrado",
-	holyfire_desc       = "Avisa para Fuego Sagrado",
-
-	--phase_cmd           = "phase",
-	phase_name          = "Alerta de Fase",
-	phase_desc          = "Anuncia los cambios de fase del jefe",
-
-	--announce_cmd        = "whispers",
-	announce_name       = "Susurrar a los jugadores en el Nube de veneno",
-	announce_desc       = "Susurra a los jugadores que están en el Nube de veneno\n\n(Require asistente o líder)\n\n(descargo de responsabilidad: para evitar spam, solamente susurrará a los jugadores que sufren daño del Nube de veneno)",
-
-	--enrage_cmd          = "enrage",
-	enrage_name         = "Alerta de Enfurecer",
-	enrage_desc         = "Avisa para Enfurecer",
-	["Next Holy Fire"] = "Próximo Fuego Sagrado",
-} end )
-
-L:RegisterTranslations("deDE", function() return {
-	add_name = "Razzashi Cobra",
-	renew_trigger = "High Priest Venoxis bekommt 'Erneuerung",
-	renewend_trigger = "Erneuerung schwindet von High Priest Venoxis\.",
-	enrage_trigger = "High Priest Venoxis bekommt \'Wutanfall",
-	holyfire_trigger = "High Priest Venoxis beginnt Heiliges Feuer zu wirken\.",
-	phase2_trigger = "Let the coils of hate unfurl!",
-	attack_trigger1 = "High Priest Venoxis greift an",
-	attack_trigger2 = "High Priest Venoxis verfehlt",
-	attack_trigger3 = "High Priest Venoxis trifft",
-	attack_trigger4 = "High Priest Venoxis trifft (.+) kritisch",
-	poisoncloud_trigger = "Giftwolke",
-	poisoncloudhitsyou_trigger = "Ihr erleidet (.+) Naturschaden von High Priest Venoxis (durch Giftwolke)\.",
-	poisoncloudhitsother_trigger = "(.+) erleidet (.+) Naturschaden von High Priest Venoxis (durch Giftwolke)\.",
-	poisoncloud_on_you              = "You are afflicted by Poison Cloud.",
-	poisoncloudabsorbyou_trigger = "Ihr absorbiert High Priest Venoxiss Giftwolke\.",
-	poisoncloudabsorb_trigger = "Giftwolke von High Priest Venoxis wird absorbiert von\: (.+)\.",
-	poisoncloudresistyou_trigger = "High Priest Venoxis versucht es mit Giftwolke\.\.\. widerstanden\.",
-	poisoncloudresist_trigger = "High Priest Venoxiss Giftwolke wurde von (.+) widerstanden\.",
-	poisoncloudimmuneyou_trigger = "High Priest Venoxis versucht es mit Giftwolke\.\.\. ein Fehlschlag. Ihr seid immun\.",
-	poisoncloudimmune_trigger = "High Priest Venoxis versucht es mit Giftwolke. Ein Fehlschlag, denn (.+) ist immun\.",
-	deadaddtrigger = "Razzashi Cobra stirbt",
-	deadbosstrigger = "High Priest Venoxis stirbt",
-
-	holyfirebar = "Heiliges Feuer",
-	renewbar = "Erneuerung",
-	renew_message = "Erneuerung! Entferne magie!",
-	phase1_message = "Troll-Phase",
-	phase2_message = "Schlange-Phase",
-	enrage_message = "Boss ist in Raserei! Spam Heilung!",
-	poisonyou_message = "Beweg\' dich aus dem Giftwolke!",
-	poison_message = "Move away from poison cloud!",
-	addmsg = "%d/4 Razzashi Cobra tot!",
-	you = "Ihr",
-
 	cmd = "Venoxis",
 
-	adds_cmd = "adds",
-	adds_name = "Z\195\164hler f\195\188r tote Adds",
-	adds_desc = "Verk\195\188ndet Razzashi Cobras Tod",
-
 	renew_cmd = "renew",
-	renew_name = "Alarm f\195\188r Erneuerung",
-	renew_desc = "Warnung, wenn Venoxis Erneuerung auf sich wirkt",
+    renew_name = "恢复警报",
+    renew_desc = "恢复时进行警告",
 
 	holyfire_cmd = "holyfire",
-	holyfire_name = "Alarm f\195\188r Heiliges Feuer",
-	holyfire_desc = "Warnen, wenn Heiliges Feuer gewirkt wird",
-
+    holyfire_name = "神圣之火警报",
+    holyfire_desc = "神圣之火时进行警告",
+	
+	holywrath_cmd = "holywrath",
+    holywrath_name = "神圣愤怒警报",
+    holywrath_desc = "神圣愤怒时进行警告",
+	
+	holynova_cmd = "holynova",
+    holynova_name = "神圣新星警报",
+    holynova_desc = "神圣新星时进行警告",
+	
 	phase_cmd = "phase",
-	phase_name = "Phasen-Benachrichtigung",
-	phase_desc = "Verk\195\188ndet den Phasenwechsel des Bosses",
-
-	announce_cmd = "whispers",
-	announce_name = "Brennenden Personen fl\195\188stern",
-	announce_desc = "Fl\195\188ster der Person, die im Giftwolken steht\n\n(Ben\195\182tigt Schlachtzugleiter oder Assistent)\n\n(Dementi: um \195\188berfl\195\188ssiges Fl\195\188stern zu vermeiden, wird es nur den Personen fl\195\188stern, die tats\195\164chlichen Schaden von den Giftwolken bekommen.)",
-
+    phase_name = "阶段变化警报",
+    phase_desc = "蛇阶段时进行警告",
+	
+	poisoncloud_cmd = "poisoncloud",
+    poisoncloud_name = "毒云警报",
+    poisoncloud_desc = "毒云时进行警告",
+	
+	venomspit_cmd = "venomspit",
+    venomspit_name = "喷毒警报",
+    venomspit_desc = "喷毒时进行警告",
+	
 	enrage_cmd = "enrage",
-	enrage_name = "Verk\195\188ndet Boss' Raserei",
-	enrage_desc = "L\195\164sst dich wissen, wenn Boss h\195\164rter zuschl\195\164gt",
+    enrage_name = "激怒警报",
+    enrage_desc = "激怒时进行警告",
+	
+	parasitic_cmd = "parasitic",
+    parasitic_name = "寄生蛇警报",
+    parasitic_desc = "寄生蛇时进行警告",
+	
+	adds_cmd = "adds",
+    adds_name = "增援死亡警报",
+    adds_desc = "增援死亡时进行警告",
+	
+	
+	trigger_renew = "High Priest Venoxis gains Renew.", --CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+	trigger_renewFade = "Renew fades from High Priest Venoxis.", --CHAT_MSG_SPELL_AURA_GONE_OTHER
+    bar_renew = "恢复",
+    msg_renew = "恢复 - 驱散！",
+	
+	trigger_holyFireCast = "High Priest Venoxis begins to cast Holy Fire.", --CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+	trigger_holyFireYou = "You are afflicted by Holy Fire.", --CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_holyFireOther = "(.+) is afflicted by Holy Fire.", --CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE
+	trigger_holyFireFade = "Holy Fire fades from (.+).", --CHAT_MSG_SPELL_AURA_GONE_SELF // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_OTHER
+    bar_holyFireCast = "施放神圣之火！",
+    bar_holyFireDur = " 神圣之火",
+    msg_holyFire = "神圣之火 - 驱散！",
+	
+	trigger_holyWrath = "High Priest Venoxis's Holy Wrath", --CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+    bar_holyWrathCd = "神圣愤怒冷却",
+	
+	trigger_holyNova = "High Priest Venoxis's Holy Nova", --CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+    bar_holyNovaCd = "神圣新星冷却",
+	
+	trigger_phase2 = "Let the coils of hate unfurl!", --CHAT_MSG_MONSTER_YELL
+    msg_phase2 = "第二阶段 - 避免毒云！",
+	
+	trigger_poisonCloudYou = "You are afflicted by Poison Cloud.", --CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_poisonCloudYouFade = "Poison Cloud fades from you.", --CHAT_MSG_SPELL_AURA_GONE_SELF
+    msg_poisonCloudYou = "远离毒云！",
+	
+	trigger_venomSpit = "High Priest Venoxis's Venom Spit hits (.+) for", --CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+	trigger_venomSpitFade = "Venom Spit fades from (.+).", --CHAT_MSG_SPELL_AURA_GONE_SELF // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_OTHER
+    bar_venomSpit = " 喷毒",
+	
+	trigger_enrage = "High Priest Venoxis gains Enrage.",--CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+    msg_enrage = "温诺希斯激怒了！",
+	
+	--no trigger for parasitic serpent, 1st at 11sec after p2, next is ???
+    bar_parasiticSerpent = "寄生蛇生成",
+    msg_parasiticSerpent = "杀死寄生蛇（低血量） - AoE！",
+	
+    msg_addDead = "/4 蛇增援已死",
+    c_razzashicobra = "Razzashi Cobra",
+    you = "you",
 } end )
 
+L:RegisterTranslations("zhCN", function() return {
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+    cmd = "Venoxis",
 
----------------------------------
---      	Variables 		   --
----------------------------------
+	renew_cmd = "renew",
+    renew_name = "恢复警报",
+    renew_desc = "恢复时进行警告",
 
--- module variables
-module.revision = 20004 -- To be overridden by the module!
-module.enabletrigger = module.translatedName -- string or table {boss, add1, add2}
-module.wipemobs = { L["add_name"] } -- adds which will be considered in CheckForEngage
-module.toggleoptions = {"phase", "adds", "renew", "holyfire", "enrage", "announce", "bosskill"}
+	holyfire_cmd = "holyfire",
+    holyfire_name = "神圣之火警报",
+    holyfire_desc = "神圣之火时进行警告",
+	
+	holywrath_cmd = "holywrath",
+    holywrath_name = "神圣愤怒警报",
+    holywrath_desc = "神圣愤怒时进行警告",
+	
+	holynova_cmd = "holynova",
+    holynova_name = "神圣新星警报",
+    holynova_desc = "神圣新星时进行警告",
+	
+	phase_cmd = "phase",
+    phase_name = "阶段变化警报",
+    phase_desc = "蛇阶段时进行警告",
+	
+	poisoncloud_cmd = "poisoncloud",
+    poisoncloud_name = "毒云警报",
+    poisoncloud_desc = "毒云时进行警告",
+	
+	venomspit_cmd = "venomspit",
+    venomspit_name = "喷毒警报",
+    venomspit_desc = "喷毒时进行警告",
+	
+	enrage_cmd = "enrage",
+    enrage_name = "激怒警报",
+    enrage_desc = "激怒时进行警告",
+	
+	parasitic_cmd = "parasitic",
+    parasitic_name = "寄生蛇警报",
+    parasitic_desc = "寄生蛇时进行警告",
+	
+	adds_cmd = "adds",
+    adds_name = "增援死亡警报",
+    adds_desc = "增援死亡时进行警告",
+	
+	
+	trigger_renew = "High Priest Venoxis gains Renew.", --CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+	trigger_renewFade = "Renew fades from High Priest Venoxis.", --CHAT_MSG_SPELL_AURA_GONE_OTHER
+    bar_renew = "恢复",
+    msg_renew = "恢复 - 驱散！",
+	
+	trigger_holyFireCast = "High Priest Venoxis begins to cast Holy Fire.", --CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+	trigger_holyFireYou = "You are afflicted by Holy Fire.", --CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_holyFireOther = "(.+) is afflicted by Holy Fire.", --CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE
+	trigger_holyFireFade = "Holy Fire fades from (.+).", --CHAT_MSG_SPELL_AURA_GONE_SELF // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_OTHER
+    bar_holyFireCast = "施放神圣之火！",
+    bar_holyFireDur = " 神圣之火",
+    msg_holyFire = "神圣之火 - 驱散！",
+	
+	trigger_holyWrath = "High Priest Venoxis's Holy Wrath", --CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+    bar_holyWrathCd = "神圣愤怒冷却",
+	
+	trigger_holyNova = "High Priest Venoxis's Holy Nova", --CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+    bar_holyNovaCd = "神圣新星冷却",
+	
+	trigger_phase2 = "Let the coils of hate unfurl!", --CHAT_MSG_MONSTER_YELL
+    msg_phase2 = "第二阶段 - 避免毒云！",
+	
+	trigger_poisonCloudYou = "You are afflicted by Poison Cloud.", --CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_poisonCloudYouFade = "Poison Cloud fades from you.", --CHAT_MSG_SPELL_AURA_GONE_SELF
+    msg_poisonCloudYou = "远离毒云！",
+	
+	trigger_venomSpit = "High Priest Venoxis's Venom Spit hits (.+) for", --CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+	trigger_venomSpitFade = "Venom Spit fades from (.+).", --CHAT_MSG_SPELL_AURA_GONE_SELF // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_OTHER
+    bar_venomSpit = " 喷毒",
+	
+	trigger_enrage = "High Priest Venoxis gains Enrage.",--CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+    msg_enrage = "温诺希斯激怒了！",
+	
+	--no trigger for parasitic serpent, 1st at 11sec after p2, next is ???
+    bar_parasiticSerpent = "寄生蛇生成",
+    msg_parasiticSerpent = "杀死寄生蛇（低血量） - AoE！",
+	
+    msg_addDead = "/4 蛇增援已死",
+    c_razzashicobra = "拉扎什眼镜蛇",
+    you = "you",
+} end )
 
-
--- locals
 local timer = {
-	holyfireCast = 3.5,
-	holyfire = 8,
-	renew = 20,
+	renew = 15,
+	
+	holyFireCast = 3.5,
+	holyFireDur = 8,
+	
+	holyWrathFirst = 30,
+	holyWrath = {15,25},
+	
+	holyNovaFirst = 7.5, --1st always at 7.5
+	holyNovaSecond = 21, --2nd supposed to be {16,18}, but always see at {21.5,22.5}
+	holyNova = {16,18},
+	
+	parasiticSerpentSpawnFirst = 11,
+	venomSpit = 10,
 }
 local icon = {
-	addDead = "INV_WAEPON_BOW_ZULGRUB_D_01",
-	cloud = "Ability_Creature_Disease_02",
 	renew = "Spell_Holy_Renew",
-	holyfire = "Spell_Holy_SearingLight",
+	holyFire = "Spell_Holy_SearingLight",
+	holyWrath = "spell_nature_wispheal",
+	holyNova = "spell_holy_holynova",
+	poisonCloud = "Ability_Creature_Disease_02",
+	venomSpit = "spell_nature_corrosivebreath",
+	enrage = "Spell_Shadow_UnholyFrenzy",
+	parasiticSerpent = "inv_misc_monsterhead_03",
+}
+local color = {
+	renew = "White",
+	
+	holyFireCast = "Red",
+	holyFireDur = "Orange",
+	
+	holyWrath = "Yellow",
+	holyNova = "Blue",
+	
+	venomSpit = "Green",
+	parasiticSerpent = "Cyan",
 }
 local syncName = {
-	phase2 = "VenoxisPhaseTwo"..module.revision,
 	renew = "VenoxisRenewStart"..module.revision,
-	renewOver = "VenoxisRenewStop"..module.revision,
-	holyfire = "VenoxisHolyFireStart"..module.revision,
-	holyfireOver = "VenoxisHolyFireStop"..module.revision,
+	renewFade = "VenoxisRenewStop"..module.revision,
+	
+	holyFireCast = "VenoxisHolyFireCast"..module.revision,
+	holyFire = "VenoxisHolyFire"..module.revision,
+	holyFireFade = "VenoxisHolyFireFade"..module.revision,
+	
+	holyWrath = "VenoxisHolyWrath"..module.revision,
+	
+	holyNova = "VenoxisHolyNova"..module.revision,
+	
+	phase2 = "VenoxisPhaseTwo"..module.revision,
+	
+	venomSpit = "VenoxisVenomSpit"..module.revision,
+	venomSpitFade = "VenoxisVenomSpitFade"..module.revision,
+	
 	enrage = "VenoxisEnrage"..module.revision,
-	addDead = "VenoxisAddDead"..module.revision,
+	
+	addDead = "VenoxisAddDead2"..module.revision,
 }
 
-local berserkannounced = nil
+local addDead = 0
+local holyNovaCount = 1
 
-
-------------------------------
---      Initialization      --
-------------------------------
-
---module:RegisterYellEngage(L["start_trigger"])
-
--- called after module is enabled
 function module:OnEnable()
-	self:RegisterEvent("CHAT_MSG_MONSTER_YELL")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS")
-	self:RegisterEvent("CHAT_MSG_COMBAT_CREATURE_VS_SELF_HITS", "Event")
-	self:RegisterEvent("CHAT_MSG_COMBAT_CREATURE_VS_SELF_MISSES", "Event")
-	self:RegisterEvent("CHAT_MSG_COMBAT_CREATURE_VS_PARTY_HITS", "Event")
-	self:RegisterEvent("CHAT_MSG_COMBAT_CREATURE_VS_PARTY_MISSES", "Event")
-	self:RegisterEvent("CHAT_MSG_COMBAT_CREATURE_VS_CREATURE_HITS", "Event")
-	self:RegisterEvent("CHAT_MSG_COMBAT_CREATURE_VS_CREATURE_MISSES", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_OTHER")
-	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF")
+	--self:RegisterEvent("CHAT_MSG_SAY", "Event") --Debug
+	
+	self:RegisterEvent("CHAT_MSG_MONSTER_YELL") --trigger_phase2
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS", "Event") --trigger_renew, trigger_enrage
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF", "Event") --trigger_holyFireFade, trigger_poisonCloudYouFade, trigger_venomSpitFade
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_PARTY", "Event") --trigger_holyFireFade, trigger_venomSpitFade
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_OTHER", "Event") --trigger_renewFade, trigger_holyFireFade, trigger_venomSpitFade
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE", "Event") --trigger_venomSpit, trigger_holyWrath, trigger_holyNova
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE", "Event") --trigger_venomSpit, trigger_holyWrath, trigger_holyNova
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE", "Event") --trigger_holyFireCast, trigger_venomSpit, trigger_holyWrath, trigger_holyNova
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Event") --trigger_holyFireYou, trigger_poisonCloudYou
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "Event") --trigger_holyFireOther
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "Event") --trigger_holyFireOther
 
-	self:ThrottleSync(10, syncName.phase2)
+	
 	self:ThrottleSync(2, syncName.renew)
-	self:ThrottleSync(2, syncName.renewOver)
-	self:ThrottleSync(2, syncName.holyfire)
-	self:ThrottleSync(2, syncName.holyfireOver)
+	self:ThrottleSync(2, syncName.renewFade)
+	
+	self:ThrottleSync(2, syncName.holyFireCast)
+	self:ThrottleSync(2, syncName.holyFire)
+	self:ThrottleSync(2, syncName.holyFireFade)
+	
+	self:ThrottleSync(5, syncName.holyWrath)
+	
+	self:ThrottleSync(5, syncName.holyNova)
+	
+	self:ThrottleSync(10, syncName.phase2)
+	
+	self:ThrottleSync(2, syncName.venomSpit)
+	self:ThrottleSync(0.5, syncName.venomSpitFade)
+	
 	self:ThrottleSync(5, syncName.enrage)
+	
+	self:ThrottleSync(0.5, syncName.addDead)
 end
 
--- called after module is enabled and after each wipe
 function module:OnSetup()
 	self.started = nil
-	self.cobra = 0
-
-	castingholyfire = 0
-	holyfiretime = 0
 
 	self:RegisterEvent("CHAT_MSG_COMBAT_HOSTILE_DEATH")
 end
 
--- called after boss is engaged
 function module:OnEngage()
-	if self.db.profile.phase then
-		self:Message(L["phase1_message"], "Attention")
+	addDead = 0
+	holyNovaCount = 1
+	
+	if self.db.profile.holywrath then
+		self:Bar(L["bar_holyWrathCd"], timer.holyWrathFirst, icon.holyWrath, true, color.holyWrath)
 	end
-	--self:TriggerEvent("BigWigs_StartCounterBar", self, "Snakes dead", 4, icon.addDead)
-	--self:TriggerEvent("BigWigs_SetCounterBar", self, "Snakes dead", (4 - 0.1))
+	
+	if self.db.profile.holynova then
+		self:Bar(L["bar_holyNovaCd"], timer.holyNovaFirst, icon.holyNova, true, color.holyNova)
+	end
 end
 
--- called after boss is disengaged (wipe(retreat) or victory)
 function module:OnDisengage()
 end
-
-
-------------------------------
---      Events              --
-------------------------------
 
 function module:CHAT_MSG_COMBAT_HOSTILE_DEATH(msg)
 	BigWigs:CheckForBossDeath(msg, self)
 
-	if string.find(msg, L["deadaddtrigger"]) then
-		self:Sync(syncName.addDead .. " " .. tostring(self.cobra + 1))
-	end
-end
-
-function module:CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS(msg)
-	if string.find(msg, L["renew_trigger"]) then
-		self:Sync(syncName.renew)
-	elseif string.find(msg, L["enrage_trigger"]) then
-		self:Sync(syncName.enrage)
-	end
-end
-
-function module:Event(msg)
-	local _,_,poisoncloudhitsother,_ = string.find(msg, L["poisoncloudhitsother_trigger"])
-	local _,_,poisoncloudabsorb,_ = string.find(msg, L["poisoncloudabsorb_trigger"])
-	local _,_,poisoncloudresist,_ = string.find(msg, L["poisoncloudresist_trigger"])
-	local _,_,poisoncloudimmune,_ = string.find(msg, L["poisoncloudimmune_trigger"])
-	if string.find(msg, L["holyfire_trigger"]) then
-		self:Sync(syncName.holyfire)
-	elseif string.find(msg, L["attack_trigger1"]) or string.find(msg, L["attack_trigger2"]) or string.find(msg, L["attack_trigger3"]) or string.find(msg, L["attack_trigger4"]) then
-		if castingholyfire == 1 then
-			if (GetTime() - holyfiretime) < timer.holyfireCast then
-				self:Sync("VenoxisHolyFireStop")
-			elseif (GetTime() - holyfiretime) >= timer.holyfireCast then
-				castingholyfire = 0
-			end
-		end
-	elseif msg == L["poisoncloud_on_you"] then
-		self:WarningSign(icon.cloud, 5)
-		self:Message(L["poisonyou_message"], "Attention", "Alarm")
-	elseif string.find(msg, L["poisoncloud_trigger"]) then
-		if self.db.profile.announce then
-			if string.find(msg, L["poisoncloudhitsyou_trigger"]) or msg == L["poisoncloudresistyou_trigger"] or msg == L["poisoncloudabsorbyou_trigger"] or msg == L["poisoncloudimmuneyou_trigger"] then
-				self:Message(L["poisonyou_message"], "Attention", "Alarm")
-			elseif poisoncloudhitsother and poisoncloudhitsother~=L["you"] then
-				self:TriggerEvent("BigWigs_SendTell", poisoncloudhitsother, L["poison_message"])
-			elseif poisoncloudresist then
-				self:TriggerEvent("BigWigs_SendTell", poisoncloudresist, L["poison_message"])
-			elseif poisoncloudabsorb then
-				self:TriggerEvent("BigWigs_SendTell", poisoncloudabsorb, L["poison_message"])
-			elseif poisoncloudimmune then
-				self:TriggerEvent("BigWigs_SendTell", poisoncloudimmune, L["poison_message"])
-			end
+	if (msg == string.format(UNITDIESOTHER, L["c_razzashicobra"]))then
+		addDead = addDead + 1
+		if addDead <= 4 then
+			self:Sync(syncName.addDead .. " " .. addDead)
 		end
 	end
 end
 
 function module:CHAT_MSG_MONSTER_YELL(msg)
-	if string.find(msg, L["phase2_trigger"]) then
+	if msg == L["trigger_phase2"] then
 		self:Sync(syncName.phase2)
 	end
 end
 
-function module:CHAT_MSG_SPELL_AURA_GONE_OTHER(msg)
-	if string.find(msg, L["renewend_trigger"]) then
-		self:Sync(syncName.renewOver)
+function module:Event(msg)
+	if msg == L["trigger_renew"] then
+		self:Sync(syncName.renew)
+	elseif msg == L["trigger_renewFade"] then
+		self:Sync(syncName.renewFade)
+	
+	
+	elseif msg == L["trigger_holyFireCast"] then
+		self:Sync(syncName.holyFireCast)
+	
+	elseif msg == L["trigger_holyFireYou"] then
+		self:Sync(syncName.holyFire .. " "..UnitName("Player"))
+	
+	elseif string.find(msg, L["trigger_holyFireOther"]) then
+		local _,_,holyFirePerson, _ = string.find(msg, L["trigger_holyFireOther"])
+		self:Sync(syncName.holyFire .. " "..holyFirePerson)
+	
+	elseif string.find(msg, L["trigger_holyFireFade"]) then
+		local _,_,holyFireFadePerson, _ = string.find(msg, L["trigger_holyFireFade"])
+		if holyFireFadePerson == L["you"] then holyFireFadePerson = UnitName("Player") end
+		self:Sync(syncName.holyFireFade .. " "..holyFireFadePerson)
+		
+	elseif string.find(msg, L["trigger_holyWrath"]) then
+		self:Sync(syncName.holyWrath)
+		
+	elseif string.find(msg, L["trigger_holyNova"]) then
+		self:Sync(syncName.holyNova)
+		
+	elseif string.find(msg, L["trigger_venomSpit"]) then
+		local _,_,venomSpitPerson, _ = string.find(msg, L["trigger_venomSpit"])
+		if venomSpitPerson == L["you"] then venomSpitPerson = UnitName("Player") end
+		self:Sync(syncName.venomSpit .. " "..venomSpitPerson)
+	
+	elseif string.find(msg, L["trigger_venomSpitFade"]) then
+		local _,_,venomSpitFadePerson, _ = string.find(msg, L["trigger_venomSpitFade"])
+		if venomSpitFadePerson == L["you"] then venomSpitFadePerson = UnitName("Player") end
+		self:Sync(syncName.venomSpitFade .. " "..venomSpitFadePerson)
+		
+		
+	elseif msg == L["trigger_poisonCloudYou"] and self.db.profile.poisoncloud then
+		self:PoisonCloudYou()
+	elseif msg == L["trigger_poisonCloudYouFade"] and self.db.profile.poisoncloud then
+		self:PoisonCloudYouFade()
+	
+	elseif msg == L["trigger_enrage"] then
+		self:Sync(syncName.enrage)
 	end
 end
 
-function module:CHAT_MSG_SPELL_AURA_GONE_SELF(msg)
-	if string.find(msg, L["poisoncloud_trigger"]) then
-		self:RemoveWarningSign(icon.cloud)
-	end
-end
-
-
-------------------------------
---      Synchronization	    --
-------------------------------
 
 function module:BigWigs_RecvSync(sync, rest, nick)
-	if sync == syncName.phase2 then
-		if self.db.profile.phase then
-			self:Message(L["phase2_message"], "Attention")
-		end
-		if self.db.profile.holyfire then
-			self:RemoveBar(L["holyfirebar"])
-		end
-	elseif sync == syncName.renew then
-		if self.db.profile.renew then
-			self:Message(L["renew_message"], "Urgent")
-			self:Bar(L["renewbar"], timer.renew, icon.renew)
-		end
-	elseif sync == syncName.renewOver then
-		if self.db.profile.renew then
-			self:RemoveBar(L["renewbar"])
-		end
-	elseif sync == syncName.holyfire then
-		holyfiretime = GetTime()
-		castingholyfire = 1
-		if self.db.profile.holyfire then
-			self:Bar(L["holyfirebar"], timer.holyfireCast, icon.holyfire, true, "red")
-			self:Bar(L["Next Holy Fire"], timer.holyfire, icon.holyfire)
-		end
-	elseif sync == "VenoxisHolyFireStop" then
-		castingholyfire = 0
-		if self.db.profile.holyfire then
-			self:RemoveBar(L["holyfirebar"])
-		end
-	elseif sync == syncName.enrage then
-		if self.db.profile.enrage then
-			self:Message(L["enrage_message"], "Attention")
-		end
-	elseif sync == syncName.addDead and rest and rest ~= "" then
-		rest = tonumber(rest)
-		if rest <= 4 and self.cobra < rest then
-			self.cobra = rest
-			self:Message(string.format(L["addmsg"], self.cobra), "Positive")
-			--self:TriggerEvent("BigWigs_SetCounterBar", self, "Snakes dead", (4 - self.cobra))
-		end
+	if sync == syncName.renew and self.db.profile.renew then
+		self:Renew()
+	elseif sync == syncName.renewFade and self.db.profile.renew then
+		self:RenewFade()
+	
+	elseif sync == syncName.holyFireCast and self.db.profile.holyfire then
+		self:HolyFireCast()
+	elseif sync == syncName.holyFire and rest and self.db.profile.holyfire then
+		self:HolyFire(rest)
+	elseif sync == syncName.holyFireFade and rest and self.db.profile.holyfire then
+		self:HolyFireFade(rest)
+	
+	elseif sync == syncName.holyWrath and self.db.profile.holywrath then
+		self:HolyWrath()
+		
+	elseif sync == syncName.holyNova and self.db.profile.holynova then
+		self:HolyNova()
+	
+	elseif sync == syncName.phase2 and self.db.profile.phase then
+		self:Phase2()
+	
+	elseif sync == syncName.venomSpit and rest and self.db.profile.venomspit then
+		self:VenomSpit(rest)
+	elseif sync == syncName.venomSpitFade and rest and self.db.profile.venomspit then
+		self:VenomSpitFade(rest)
+		
+	elseif sync == syncName.enrage and self.db.profile.enrage then
+		self:Enrage()
+	
+	elseif sync == syncName.addDead and rest and self.db.profile.adds then
+		self:AddDead(rest)
 	end
+end
+
+
+function module:Renew()
+	self:Bar(L["bar_renew"], timer.renew, icon.renew, true, color.renew)
+	
+	if UnitClass("Player") == BC["Priest"] or UnitClass("Player") == BC["Shaman"] then 
+		self:Message(L["msg_renew"], "Attention", false, nil, false)
+		self:Sound("Alarm")
+		self:WarningSign(icon.renew, 0.7)
+	end
+end
+
+function module:RenewFade()
+	self:RemoveBar(L["bar_renew"])
+end
+
+function module:HolyFireCast()
+	self:Bar(L["bar_holyFireCast"], timer.holyFireCast, icon.holyFire, true, color.holyFireCast)
+end
+
+function module:HolyFire(rest)
+	self:RemoveBar(L["bar_holyFireCast"])
+	self:Bar(rest..L["bar_holyFireDur"], timer.holyFireDur, icon.holyFire, true, color.holyFireDur)
+end
+
+function module:HolyFireFade(rest)
+	self:RemoveBar(rest..L["bar_holyFireDur"])
+end
+
+function module:HolyWrath()
+	self:RemoveBar(L["bar_holyWrathCd"])
+	self:IntervalBar(L["bar_holyWrathCd"], timer.holyWrath[1], timer.holyWrath[2], icon.holyWrath, true, color.holyWrath)
+end
+
+function module:HolyNova()
+	self:RemoveBar(L["bar_holyNovaCd"])
+	
+	if holyNovaCount == 1 then
+		self:Bar(L["bar_holyNovaCd"], timer.holyNovaSecond, icon.holyNova, true, color.holyNova)
+		holyNovaCount = 2
+	elseif holyNovaCount == 2 then
+		self:IntervalBar(L["bar_holyNovaCd"], timer.holyNova[1], timer.holyNova[2], icon.holyNova, true, color.holyNova)
+	end
+end
+
+function module:Phase2()
+	self:RemoveBar(L["bar_holyFireCast"])
+	self:RemoveBar(L["bar_holyWrathCd"])
+	self:RemoveBar(L["bar_holyNovaCd"])
+	
+	self:Message(L["msg_phase2"], "Important", false, nil, false)
+	
+	if self.db.profile.parasitic then
+		self:Bar(L["bar_parasiticSerpent"], timer.parasiticSerpentSpawnFirst, icon.parasiticSerpent, true, color.parasiticSerpent)
+		self:DelayedMessage(timer.parasiticSerpentSpawnFirst, L["msg_parasiticSerpent"], "Important", false, nil, false)
+	end
+end
+
+function module:PoisonCloudYou()
+	self:Message(L["msg_poisonCloudYou"], "Personal", false, nil, false)
+	self:Sound("Info")
+	self:WarningSign(icon.poisonCloud, 10)	
+end
+
+function module:PoisonCloudYouFade()
+	self:RemoveWarningSign(icon.poisonCloud)
+end
+
+function module:VenomSpit(rest)
+	self:Bar(rest..L["bar_venomSpit"], timer.venomSpit, icon.venomSpit, true, color.venomSpit)
+	
+	if UnitClass("Player") == BC["Druid"] or UnitClass("Player") == BC["Paladin"] or UnitClass("Player") == BC["Shaman"] then 
+		self:Message(L["msg_venomSpot"], "Attention", false, nil, false)
+		self:Sound("Alarm")
+		self:WarningSign(icon.venomSpit, 0.7)
+	end
+end
+
+function module:VenomSpitFade(rest)
+	self:RemoveBar(rest..L["bar_venomSpit"])
+end
+
+function module:Enrage()
+	self:Message(L["msg_enrage"], "Urgent", false, nil, false)
+	self:Sound("Beware")
+	self:WarningSign(icon.enrage, 0.7)
+end
+
+function module:AddDead(rest)
+	self:Message(rest..L["msg_addDead"], "Positive", false, nil, false)
 end

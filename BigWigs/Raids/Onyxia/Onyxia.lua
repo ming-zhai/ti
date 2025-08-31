@@ -8,7 +8,10 @@ local module, L = BigWigs:ModuleDeclaration("Onyxia", "Onyxia's Lair")
 module.revision = 20004 -- To be overridden by the module!
 module.enabletrigger = module.translatedName -- string or table {boss, add1, add2}
 module.toggleoptions = {"flamebreath", "deepbreath", "wingbuffet", "fireball", "phase", "onyfear", "bosskill"}
-
+module.zonename = {
+	AceLibrary("AceLocale-2.2"):new("BigWigs")["Onyxia's Lair"],
+	AceLibrary("Babble-Zone-2.2")["Onyxia's Lair"],
+}
 
 ---------------------------------
 --      Module specific Locals --
@@ -44,106 +47,53 @@ local phase = 0
 ----------------------------
 
 L:RegisterTranslations("enUS", function() return {
-	--汉显端汉化，wind
-	cmd = "Onyxia",
-	engage_trigger = "must leave my lair to feed",
+    cmd = "Onyxia",
+    engage_trigger = "must leave my lair to feed",
 
-	deepbreath_cmd = "deepbreath",
-	deepbreath_name = "深呼吸",
-	deepbreath_desc = "警告当奥妮克希亚开始施放吐息.",
+    deepbreath_cmd = "deepbreath",
+    deepbreath_name = "深呼吸警报",
+    deepbreath_desc = "奥妮克希亚开始施放深呼吸时进行警告",
 
-	flamebreath_cmd = "flamebreath",
-	flamebreath_name = "火息术",
-	flamebreath_desc = "施放火息术警报.",
+    flamebreath_cmd = "flamebreath",
+    flamebreath_name = "烈焰吐息警报",
+    flamebreath_desc = "奥妮克希亚开始施放烈焰吐息时进行警告",
 
-	wingbuffet_cmd = "wingbuffet",
-	wingbuffet_name = "龙翼打击",
-	wingbuffet_desc = "龙翼打击警报.",
+    wingbuffet_cmd = "wingbuffet",
+    wingbuffet_name = "龙翼打击警报",
+    wingbuffet_desc = "龙翼打击出现时进行警告",
 
-	fireball_cmd = "fireball",
-	fireball_name = "火球术",
-	fireball_desc = "火球术警报.",
+    fireball_cmd = "fireball",
+    fireball_name = "火球术警报",
+    fireball_desc = "火球术出现时进行警告",
 
-	phase_cmd = "phase",
-	phase_name = "阶段",
-	phase_desc = "阶段警报.",
+    phase_cmd = "phase",
+    phase_name = "阶段警报",
+    phase_desc = "阶段改变时进行警告",
 
-	onyfear_cmd = "onyfear",
-	onyfear_name = "恐惧",
-	onyfear_desc = "提醒阶段 3 恐惧",
+    onyfear_cmd = "onyfear",
+    onyfear_name = "低沉咆哮警报",
+    onyfear_desc = "第三阶段低沉咆哮时进行警告",
 
-	deepbreath_trigger = "takes in a deep breath",
-	flamebreath_trigger = "Onyxia begins to cast Flame Breath\.",
-	wingbuffet_trigger = "Onyxia begins to cast Wing Buffet\.",
-	fireball_trigger = "Onyxia begins to cast Fireball.",
-	phase2_trigger = "from above",
-	phase3_trigger = "It seems you'll need another lesson",
-	fear_trigger = "Onyxia begins to cast Bellowing Roar\.",
-	fear_over_trigger = "Bellowing Roar",
+    deepbreath_trigger = "takes in a deep breath",
+    flamebreath_trigger = "Onyxia begins to cast Flame Breath\.",
+    wingbuffet_trigger = "Onyxia begins to cast Wing Buffet\.",
+    fireball_trigger = "Onyxia begins to cast Fireball.",
+    phase2_trigger = "from above",
+    phase3_trigger = "It seems you'll need another lesson",
+    fear_trigger = "Onyxia begins to cast Bellowing Roar\.",
+    fear_over_trigger = "Bellowing Roar",
 
-	warn1 = "深呼吸来临!",
-	phase1text = "阶段 1",
-	phase2text = "阶段 2",
-	phase3text = "阶段 3",
-	feartext = "马上恐惧!",
-	fear_cast = "恐惧(AOE群恐)",
-    fear_next = "下次恐惧(AOE群恐)",
-	deepbreath_cast = "深呼吸(注意跑位)",
-	flamebreath_cast = "火息术(锥形火伤)",
-	wingbuffet_cast = "龙翼打击(锥形击退)",
-	fireball_cast = "火球术针对 %s",
-} end )
-
-
-L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
-	cmd = "Onyxia",
-    engage_trigger = "真是走运。通常我必须离开窝才能找到食物。",
-
-	deepbreath_cmd = "deepbreath",
-	deepbreath_name = "深呼吸",
-	deepbreath_desc = "警告当奥妮克希亚开始施放吐息.",
-
-	flamebreath_cmd = "flamebreath",
-	flamebreath_name = "火息术",
-	flamebreath_desc = "施放火息术警报.",
-
-	wingbuffet_cmd = "wingbuffet",
-	wingbuffet_name = "龙翼打击",
-	wingbuffet_desc = "龙翼打击警报.",
-
-	fireball_cmd = "fireball",
-	fireball_name = "火球术",
-	fireball_desc = "火球术警报.",
-
-	phase_cmd = "phase",
-	phase_name = "阶段",
-	phase_desc = "阶段警报.",
-
-	onyfear_cmd = "onyfear",
-	onyfear_name = "恐惧",
-	onyfear_desc = "提醒阶段 3 恐惧",
-
-	deepbreath_trigger = "奥妮克希亚深吸了一口气……",
-	flamebreath_trigger = "奥妮克希亚开始施放火息术。",
-	wingbuffet_trigger = "奥妮克希亚开始施放龙翼打击。",
-	fireball_trigger = "奥妮克希亚开始施放火球术。",
-	phase2_trigger = "这种毫无意义的努力让我感到厌烦。我会从上面把你们全部烧掉！",
-	phase3_trigger = "看来你们需要再上一课，凡人！",
-	fear_trigger = "奥妮克希亚开始施放低沉咆哮。",
-	fear_over_trigger = "低沉咆哮",
-
-	warn1 = "深呼吸来临!",
-	phase1text = "阶段 1",
-	phase2text = "阶段 2",
-	phase3text = "阶段 3",
-	feartext = "马上恐惧!",
-	fear_cast = "恐惧(AOE群恐)",
-    fear_next = "下次恐惧(AOE群恐)",
-	deepbreath_cast = "深呼吸(注意跑位)",
-	flamebreath_cast = "火息术(锥形火伤)",
-	wingbuffet_cast = "龙翼打击(锥形击退)",
-	fireball_cast = "火球术针对 %s",
+    warn1 = "深呼吸即将到来！",
+    phase1text = "第一阶段",
+    phase2text = "第二阶段",
+    phase3text = "第三阶段",
+    feartext = "即将恐惧！",
+    fear_cast = "低沉咆哮",
+    fear_next = "下一次低沉咆哮",
+    deepbreath_cast = "深呼吸",
+    flamebreath_cast = "烈焰吐息",
+    wingbuffet_cast = "龙翼打击",
+	fireball_cast = "Fireball on %s",
 } end )
 
 L:RegisterTranslations("esES", function() return {
@@ -244,6 +194,58 @@ L:RegisterTranslations("deDE", function() return {
 	flamebreath_cast = "Flammenatem",
 	wingbuffet_cast = "Fl\195\188gelsto\195\159",
 	fireball_cast = "Feuerball on %s",
+} end )
+
+L:RegisterTranslations("zhCN", function() return {
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+    cmd = "Onyxia",
+    engage_trigger = "必须离开巢穴去觅食",
+
+    deepbreath_cmd = "deepbreath",
+    deepbreath_name = "深呼吸警报",
+    deepbreath_desc = "奥妮克希亚开始施放深呼吸时进行警告",
+
+    flamebreath_cmd = "flamebreath",
+    flamebreath_name = "烈焰吐息警报",
+    flamebreath_desc = "奥妮克希亚开始施放烈焰吐息时进行警告",
+
+    wingbuffet_cmd = "wingbuffet",
+    wingbuffet_name = "龙翼打击警报",
+    wingbuffet_desc = "龙翼打击出现时进行警告",
+
+    fireball_cmd = "fireball",
+    fireball_name = "火球术警报",
+    fireball_desc = "火球术出现时进行警告",
+
+    phase_cmd = "phase",
+    phase_name = "阶段警报",
+    phase_desc = "阶段改变时进行警告",
+
+    onyfear_cmd = "onyfear",
+    onyfear_name = "低沉咆哮警报",
+    onyfear_desc = "第三阶段低沉咆哮时进行警告",
+
+    deepbreath_trigger = "深吸了一口气",
+    flamebreath_trigger = "奥妮克希亚开始施放火息术。",
+    wingbuffet_trigger = "奥妮克希亚开始施放龙翼攻击。",
+    fireball_trigger = "奥妮克希亚开始施放火球术。",
+    phase2_trigger = "从上面把你们",
+    phase3_trigger = "看来你还需要再上一课",
+    fear_trigger = "奥妮克希亚开始施放低沉咆哮。",
+    fear_over_trigger = "低沉咆哮" ,
+
+    warn1 = "深呼吸即将到来！",
+    phase1text = "第一阶段",
+    phase2text = "第二阶段",
+    phase3text = "第三阶段",
+    feartext = "即将恐惧！",
+    fear_cast = "低沉咆哮",
+    fear_next = "下一次低沉咆哮",
+    deepbreath_cast = "深呼吸",
+    flamebreath_cast = "烈焰吐息",
+    wingbuffet_cast = "龙翼打击",
+	fireball_cast = "火球目标 %s",
 } end )
 
 local fireballTarget = nil
@@ -377,7 +379,7 @@ end
 function module:Phase3()
 	if self.db.profile.phase and phase < 3 then
 		self:Message(L["phase3text"], "Important", true, "Beware")
-		self:Bar(L["fear_next"], timer.firstFear + timer.fearCast, icon.fear)
+		self:Bar(L["fear_next"], timer.firstFear + timer.fearCast, icon.fear, true, "blue")
 		phase = 3
 	end
 end
@@ -392,7 +394,7 @@ end
 
 function module:FlameBreath()
 	if self.db.profile.flamebreath then
-		self:Bar(L["flamebreath_cast"], 2, "Spell_Fire_Fire")
+		self:Bar(L["flamebreath_cast"], 2, "Spell_Fire_Fire", true, "red")
 	end
 end
 
@@ -425,7 +427,7 @@ function module:Fear()
 
 		self:Message(L["feartext"], "Important", true, "Alarm")
 		self:Bar(L["fear_cast"], timer.fearCast, icon.fear, true, "white") -- add cast bar
-		self:DelayedBar(timer.fearCast, L["fear_next"], timer.fear, icon.fear) -- delayed timer bar
+		self:DelayedBar(timer.fearCast, L["fear_next"], timer.fear, icon.fear, true, "blue") -- delayed timer bar
 		self:WarningSign(icon.fear, 5)
 	end
 end

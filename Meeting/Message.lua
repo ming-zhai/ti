@@ -11,10 +11,10 @@ local EVENTS = {
     VERSION = "V",
 }
 
-local function CheckBlockWorld(playerName, message)
+local function CheckBlockWords(playerName, message)
     if playerName ~= Meeting.player and message and message ~= "_" then
-        for _, world in ipairs(Meeting.blockWorlds) do
-            if string.find(message, world) then
+        for _, word in ipairs(Meeting.blockWords) do
+            if string.find(message, word) then
                 return true
             end
         end
@@ -25,7 +25,7 @@ end
 function Message.OnRecv(playerName, data)
     local _, event, arg1, arg2, arg3, arg4, arg5, arg6, arg7 = string.meetingsplit(data, ":")
     if event == EVENTS.CREATE then
-        if CheckBlockWorld(playerName, arg2) then
+        if CheckBlockWords(playerName, arg2) then
             return
         end
         Meeting:OnCreate(playerName, arg1, arg2, arg3, arg4, arg5, arg6, arg7)
@@ -66,6 +66,24 @@ end
 distinct = nil
 
 function Message.OnRecvFormChat(channel, playerName, message)
+    -- 新增任务链接检测逻辑
+    local questLinkPattern = "|Hquest:(%d+):(%d+):.+|h%[([^%]]+)%]|h"
+    local questID, questLevel, questName = string.match(questLinkPattern,message)
+    
+    -- 如果检测到任务链接
+    if questID then
+        -- 自动创建任务追踪活动
+        Meeting:OnCreate(playerName, "QuestLink", 
+            questName,  			-- 任务名字
+            questLevel,             -- 任务等级
+            "0",                    -- 职业占位
+            "0",                    -- 人数占位
+            "0",                    -- 硬核模式
+            questID                 -- 使用任务ID作为分类标识
+        )
+        return
+    end
+
     local activity = Meeting:FindActivity(playerName)
     if activity and not activity:IsChat() then
         return
@@ -75,7 +93,7 @@ function Message.OnRecvFormChat(channel, playerName, message)
         return
     end
 
-    if CheckBlockWorld(playerName, message) then
+    if CheckBlockWords(playerName, message) then
         return
     end
 

@@ -1,8 +1,10 @@
-## Interface: 11200
-## Title: Meeting
-## Title-zhCN: 集合石 Meeting
-## Version: 0.11.1
-## Author: 龟壳
+﻿## Interface: 11200
+## Title:|CFF33AAFF[辅助]|R集合石
+## Title-zhCN: |CFF33AAFF[辅助]|R集合石
+## Notes:|CFF33AAFFMeeting|R|N帮助你寻找队伍的小工具
+## Notes-zhCN: |CFF33AAFFMeeting|R|N帮助你寻找队伍的小工具
+## Version: 1.0.3
+## Author: 龟壳, 小鱼乖乖, Wind, Sunelegy
 ## SavedVariablesPerCharacter: MEETING_DB
 
 Util.lua
@@ -15,3 +17,8 @@ Meeting.lua
 Float.lua
 Creator.lua
 Browser.lua
+
+
+
+
+## X-Turtle-Shell-Version: 1750166337

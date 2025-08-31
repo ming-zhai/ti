@@ -1,268 +1,452 @@
 
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("Anubisath Guardian", "Ruins of Ahn'Qiraj")
+local BC = AceLibrary("Babble-Class-2.2")
+local bselementalvulnerability = AceLibrary("Babble-Spell-2.2")["Elemental Vulnerability"]
+local bsfirestrike = AceLibrary("Babble-Spell-2.2")["Fire Strike"]
 
-
-----------------------------
---      Localization      --
-----------------------------
-
-L:RegisterTranslations("enUS", function() return {
-	--汉显端汉化，wind
-	cmd = "Guardian",
-
-	summon_cmd = "summon",
-	summon_name = "召唤警报",
-	summon_desc = "召唤警报",
-
-	plagueyou_cmd = "plagueyou",
-	plagueyou_name = "你被瘟疫警报",
-	plagueyou_desc = "瘟疫警报",
-
-	plagueother_cmd = "plagueother",
-	plagueother_name = "其他人被瘟疫警报",
-	plagueother_desc = "其他人被瘟疫警报",
-
-	icon_cmd = "icon",
-	icon_name = "头像图标",
-	icon_desc = "头像图标放在瘟疫的人头上 (需要L或者A)",
-
-	explode_cmd = "explode",
-	explode_name = "爆炸警报",
-	explode_desc = "爆炸警报",
-
-	enrage_cmd = "enrage",
-	enrage_name = "狂怒警报",
-	enrage_desc = "狂怒警报",
-
-	explodetrigger = "Anubisath Guardian gains Explode.",
-	explodewarn = "即将爆炸！近战躲开！",
-	enragetrigger = "Anubisath Guardian gains Enrage.",
-	enragewarn = "进入狂怒状态！",
-	summonguardtrigger = "Anubisath Guardian casts Summon Anubisath Swarmguard.",
-	summonguardwarn = "虫群卫士已被召唤出来",
-	summonwarriortrigger = "Anubisath Guardian casts Summon Anubisath Warrior.",
-	summonwarriorwarn = "阿努比萨斯战士已被召唤出来",
-	plaguetrigger = "^([^%s]+) ([^%s]+) afflicted by Plague%.$",
-	plaguewarn = " 瘟疫的影响！快跑出人群！",
-	plaguewarnyou = "你受到瘟疫的影响！快跑开!",
-	plagueyou = "你",
-	plagueare = "受到了",
-} end )
-
-
-
-L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
-	cmd = "Guardian",
-
-	summon_cmd = "summon",
-	summon_name = "召唤警报",
-	summon_desc = "召唤警报",
-
-	plagueyou_cmd = "plagueyou",
-	plagueyou_name = "你被瘟疫警报",
-	plagueyou_desc = "瘟疫警报",
-
-	plagueother_cmd = "plagueother",
-	plagueother_name = "其他人被瘟疫警报",
-	plagueother_desc = "其他人被瘟疫警报",
-
-	icon_cmd = "icon",
-	icon_name = "头像图标",
-	icon_desc = "头像图标放在瘟疫的人头上 (需要L或者A)",
-
-	explode_cmd = "explode",
-	explode_name = "爆炸警报",
-	explode_desc = "爆炸警报",
-
-	enrage_cmd = "enrage",
-	enrage_name = "狂怒警报",
-	enrage_desc = "狂怒警报",
-
-	explodetrigger = "阿努比萨斯守卫者获得了爆炸的效果。",
-	explodewarn = "即将爆炸！近战躲开！",
-	enragetrigger = "阿努比萨斯守卫者获得了狂怒的效果。",
-	enragewarn = "进入狂怒状态！",
-	summonguardtrigger = "阿努比萨斯守卫者施放了召唤阿努比萨斯虫群卫士。",
-	summonguardwarn = "虫群卫士已被召唤出来",
-	summonwarriortrigger = "阿努比萨斯守卫者施放了召唤阿努比萨斯战士。",
-	summonwarriorwarn = "阿努比萨斯战士已被召唤出来",
-	plaguetrigger = "^([^%s]+)([^%s]+)瘟疫效果的影响。",
-	plaguewarn = " 瘟疫的影响！快跑出人群！",
-	plaguewarnyou = "你受到瘟疫的影响！快跑开!",
-	plagueyou = "你",
-	plagueare = "受到了",
-} end )
-
-
-
-L:RegisterTranslations("deDE", function() return {
-	summon_name = "Beschw\195\182rung",
-	summon_desc = "Warnung, wenn Besch\195\188tzer des Anubisath Schwarmwachen oder Krieger beschw\195\182rt.",
-
-	plagueyou_name = "Du hast die Seuche",
-	plagueyou_desc = "Warnung, wenn Du die Seuche hast.",
-
-	plagueother_name = "X hat die Seuche",
-	plagueother_desc = "Warnung, wenn andere Spieler die Seuche haben.",
-
-	icon_name = "Symbol",
-	icon_desc = "Platziert ein Symbol \195\188ber dem Spieler, der die Seuche hat. (Ben\195\182tigt Anf\195\188hrer oder Bef\195\182rdert Status.)",
-
-	explode_name = "Explosion",
-	explode_desc = "Warnung vor Explosion.",
-
-	enrage_name = "Wutanfall",
-	enrage_desc = "Warnung vor Wutanfall.",
-
-	explodetrigger = "Besch\195\188tzer des Anubisath bekommt 'Explodieren'.",
-	explodewarn = "Explosion!",
-	enragetrigger = "Besch\195\188tzer des Anubisath bekommt 'Wutanfall'.",
-	enragewarn = "Wutanfall!",
-	summonguardtrigger = "Besch\195\188tzer des Anubisath wirkt Schwarmwache des Anubisath beschw\195\182ren.",
-	summonguardwarn = "Schwarmwache beschworen!",
-	summonwarriortrigger = "Besch\195\188tzer des Anubisath wirkt Krieger des Anubisath beschw\195\182ren.",
-	summonwarriorwarn = "Krieger beschworen!",
-	plaguetrigger = "^([^%s]+) ([^%s]+) von Seuche betroffen%.$",
-	plaguewarn = " hat die Seuche!",
-	plaguewarnyou = "Du hast die Seuche!",
-	plagueyou = "Ihr",
-	plagueare = "seid",
-} end )
-
-L:RegisterTranslations("esES", function() return {
-	--cmd = "Guardian",
-
-	--summon_cmd = "summon",
-	summon_name = "Alerta de Invocación",
-	summon_desc = "Avisa para adds invocados",
-
-	--plagueyou_cmd = "plagueyou",
-	plagueyou_name = "Alerta personal del Peste",
-	plagueyou_desc = "Avisa si tienes el Peste",
-
-	--plagueother_cmd = "plagueother",
-	plagueother_name = "Alerta del Peste",
-	plagueother_desc = "Avisa si otros jugadores tienen el Peste",
-
-	--icon_cmd = "icon",
-	icon_name = "Marcar para Peste",
-	icon_desc = "Marca con un icono el jugador con el Peste (require asistente o líder)",
-
-	--explode_cmd = "explode",
-	explode_name = "Alerta de Explotar",
-	explode_desc = "Avisa para una explosión entrante",
-
-	--enrage_cmd = "enrage",
-	enrage_name = "Alerta de Enfurecer",
-	enrage_desc = "Avisa para Enfurecer",
-
-	explodetrigger = "Guardián Anubisath gana Explotar.",
-	explodewarn = "¡Explota!",
-	enragetrigger = "Guardián Anubisath gana Enfurecer.",
-	enragewarn = "¡Enfurecido!",
-	summonguardtrigger = "Guardián Anubisath lanza Invocar guardaenjambre Anubisath.",
-	summonguardwarn = "Guardaenjambre Anubisath invocado",
-	summonwarriortrigger = "Guardián Anubisath lanza Invocar guerrero Anubisathr.",
-	summonwarriorwarn = "Guerrero invocado",
-	plaguetrigger = "^([^%s]+) ([^%s]+) afligido por Peste%.$",
-	plaguewarn = " tiene el Peste!",
-	plaguewarnyou = "¡Tienes el Peste!",
-	plagueyou = "Tu",
-	plagueare = "eres",
-} end )
----------------------------------
---      	Variables 		   --
----------------------------------
-
--- module variables
-module.revision = 20006 -- To be overridden by the module!
-module.enabletrigger = module.translatedName -- string or table {boss, add1, add2}
-module.toggleoptions = {"summon", "explode", "enrage", -1, "plagueyou", "plagueother", "icon"--[[, "bosskill"]]}
-
+module.revision = 30067
+module.enabletrigger = module.translatedName
+module.toggleoptions = {"reflect", "plague", "icon", "thunderclap", "shadowstorm", "meteor", -1, "explode", "enrage"}
+module.trashMod = true
 module.defaultDB = {
 	bosskill = false,
 }
 
--- locals
-local timer = {}
-local icon = {}
-local syncName = {}
+L:RegisterTranslations("enUS", function() return {
+    cmd = "Guardian",
 
+    reflect_cmd = "reflect",
+    reflect_name = "法术反射警报",
+    reflect_desc = "显示守护者拥有的反射法术的计时条",
 
-------------------------------
---      Initialization      --
-------------------------------
+    plague_cmd = "plague",
+    plague_name = "瘟疫警报",
+    plague_desc = "瘟疫出现时进行警告",
 
--- called after module is enabled
+    icon_cmd = "icon",
+    icon_name = "瘟疫团队标记",
+    icon_desc = "在最后一个被瘟疫感染的人身上放置团队标记（需要助理或更高权限）",
+
+    thunderclap_cmd = "thunderclap",
+    thunderclap_name = "雷霆一击警报",
+    thunderclap_desc = "雷霆一击出现时进行警告",
+
+    shadowstorm_cmd = "shadowstorm",
+    shadowstorm_name = "暗影风暴警报",
+    shadowstorm_desc = "暗影风暴出现时进行警告",
+
+    meteor_cmd = "meteor",
+    meteor_name = "流星警报",
+    meteor_desc = "流星出现时进行警告",
+
+    explode_cmd = "explode",
+    explode_name = "爆炸警报",
+    explode_desc = "爆炸出现时进行警告",
+
+    enrage_cmd = "enrage",
+    enrage_name = "激怒警报",
+    enrage_desc = "激怒出现时进行警告",
+	
+	
+	trigger_arcaneFireReflect1 = "Moonfire is reflected back by Anubisath Guardian.",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+	trigger_arcaneFireReflect2 = "Scorch is reflected back by Anubisath Guardian.",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+	trigger_arcaneFireReflect3 = "Flame Shock is reflected back by Anubisath Guardian.",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+	trigger_arcaneFireReflect4 = "Fireball is reflected back by Anubisath Guardian.",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+	trigger_arcaneFireReflect5 = "Flame Lash is reflected back by Anubisath Guardian.",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+	trigger_arcaneFireReflect6 = "Detect Magic is reflected",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+    bar_fireArcaneReflect = "火焰 & 奥术反射",
+
+	trigger_shadowFrostReflect1 = "Shadow Word: Pain is reflected back by Anubisath Guardian.",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+	trigger_shadowFrostReflect2 = "Corruption is reflected back by Anubisath Guardian.",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+	trigger_shadowFrostReflect3 = "Frostbolt is reflected back by Anubisath Guardian.",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+	trigger_shadowFrostReflect4 = "Frost Shock is reflected back by Anubisath Guardian.",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+	trigger_shadowFrostReflect5 = "Anubisath Guardian is afflicted by Detect Magic.",--CHAT_MSG_SPELL_PERIODIC_CREATURE_DAMAGE
+    bar_shadowFrostReflect = "暗影 & 冰霜反射",
+
+	trigger_selfReflect = "Your (.*) is reflected back by Anubisath Guardian.",--CHAT_MSG_SPELL_SELF_DAMAGE
+    msg_selfReflect = "法术反射 - 停止自残！",
+
+	trigger_plagueYou = "You are afflicted by Plague.", --CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_plagueOther = "(.+) is afflicted by Plague.", --CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE
+    bar_plague = " 瘟疫",
+    msg_plague = "瘟疫在 ",
+
+	trigger_thunderClap = "Anubisath Guardian's Thunderclap hits", --CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+    bar_thunderClap = "雷霆一击 CD",
+    msg_thunderClap = "雷霆一击 - 远程远离！",
+
+	trigger_shadowStorm = "Anubisath Guardian's Shadow Storm hits", --CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+    bar_shadowStorm = "暗影风暴 CD",
+    msg_shadowStorm = "暗影风暴 - 远程靠近！",
+
+	trigger_meteor = "Anubisath Guardian's Meteor hits", --CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+    bar_meteor = "流星 CD",
+    msg_meteor = "流星！",
+	
+	trigger_explode = "Anubisath Guardian gains Explode.", --CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+    bar_explode = "即将爆炸！",
+    msg_explode = "即将爆炸！",
+
+	trigger_enrage = "Anubisath Guardian gains Enrage.", --CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+    msg_enrage = "狂暴了！",
+} end )
+
+L:RegisterTranslations("zhCN", function() return {
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+    cmd = "Guardian",
+
+    reflect_cmd = "reflect",
+    reflect_name = "法术反射警报",
+    reflect_desc = "显示守护者拥有的反射法术的计时条",
+
+    plague_cmd = "plague",
+    plague_name = "瘟疫警报",
+    plague_desc = "瘟疫出现时进行警告",
+
+    icon_cmd = "icon",
+    icon_name = "瘟疫团队标记",
+    icon_desc = "在最后一个被瘟疫感染的人身上放置团队标记（需要助理或更高权限）",
+
+    thunderclap_cmd = "thunderclap",
+    thunderclap_name = "雷霆一击警报",
+    thunderclap_desc = "雷霆一击出现时进行警告",
+
+    shadowstorm_cmd = "shadowstorm",
+    shadowstorm_name = "暗影风暴警报",
+    shadowstorm_desc = "暗影风暴出现时进行警告",
+
+    meteor_cmd = "meteor",
+    meteor_name = "流星警报",
+    meteor_desc = "流星出现时进行警告",
+
+    explode_cmd = "explode",
+    explode_name = "爆炸警报",
+    explode_desc = "爆炸出现时进行警告",
+
+    enrage_cmd = "enrage",
+    enrage_name = "激怒警报",
+    enrage_desc = "激怒出现时进行警告",
+	
+	
+	trigger_arcaneFireReflect1 = "月火术被阿努比萨斯守卫者反弹回来。",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+	trigger_arcaneFireReflect2 = "灼烧被阿努比萨斯守卫者反弹回来。",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+	trigger_arcaneFireReflect3 = "烈焰震击被阿努比萨斯守卫者反弹回来。",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+	trigger_arcaneFireReflect4 = "火球术被阿努比萨斯守卫者反弹回来。",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+	trigger_arcaneFireReflect5 = "烈焰鞭笞被阿努比萨斯守卫者反弹回来。",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+	trigger_arcaneFireReflect6 = "侦测魔法被阿努比萨斯守卫者反弹回来。",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+    bar_fireArcaneReflect = "火焰 & 奥术反射",
+	
+	trigger_shadowFrostReflect1 = "暗言术：痛被阿努比萨斯守卫者反弹回来。",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+	trigger_shadowFrostReflect2 = "腐蚀术被阿努比萨斯守卫者反弹回来。",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+	trigger_shadowFrostReflect3 = "寒冰箭被阿努比萨斯守卫者反弹回来。",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+	trigger_shadowFrostReflect4 = "冰霜震击被阿努比萨斯守卫者反弹回来。",--CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PARTY_DAMAGE // CHAT_MSG_SPELL_SELF_DAMAGE
+	trigger_shadowFrostReflect5 = "阿努比萨斯守卫者受到了侦测魔法效果的影响。",--CHAT_MSG_SPELL_PERIODIC_CREATURE_DAMAGE
+    bar_shadowFrostReflect = "暗影 & 冰霜反射",
+	
+	trigger_selfReflect = "你的(.*)被阿努比萨斯守卫者反弹回来。",--CHAT_MSG_SPELL_SELF_DAMAGE
+    msg_selfReflect = "法术反射 - 停止自残！",
+	
+	trigger_plagueYou = "你受到了瘟疫效果的影响。", --CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_plagueOther = "(.+)受到了瘟疫效果的影响。", --CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE
+    bar_plague = "瘟疫",
+    msg_plague = "瘟疫在 ",
+	
+	trigger_thunderClap = "阿努比萨斯守卫者的雷霆震击", --CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+    bar_thunderClap = "雷霆一击",
+    msg_thunderClap = "雷霆一击 - 远程远离！",
+
+	trigger_shadowStorm = "阿努比萨斯守卫者的暗影风暴", --CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+    bar_shadowStorm = "暗影风暴",
+    msg_shadowStorm = "暗影风暴 - 远程靠近！",
+
+	trigger_meteor = "阿努比萨斯守卫者的流星", --CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+    bar_meteor = "流星",
+    msg_meteor = "流星！",
+	
+	trigger_explode = "阿努比萨斯守卫者获得了爆炸的效果。", --CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+    bar_explode = "即将爆炸！",
+    msg_explode = "即将爆炸！快跑！！！",
+
+	trigger_enrage = "阿努比萨斯守卫者获得了狂怒的效果。", --CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+    msg_enrage = "狂暴！加大治疗！",
+} end )
+
+local timer = {
+		--the timers for tClap, sStorm, meteor vary too much,
+			--will just put 600 so bars tell people what abilities they have
+	fireArcaneReflect = 600,
+	shadowFrostReflect = 600,
+	plague = 40,
+	thunderClap = 600, --saw 3 and saw 8
+	shadowStorm = 600,
+	meteor = 600,--saw 6.4 and saw 13
+	explode = 6,	
+}
+local icon = {
+	fireArcaneReflect = "spell_arcane_portaldarnassus",
+	shadowFrostReflect = "spell_arcane_portalundercity",
+	plague = "Spell_Shadow_CurseOfTounges",
+	thunderClap = "Ability_ThunderClap",
+	shadowStorm = "spell_shadow_shadowbolt",
+	meteor = "Spell_Fire_Fireball02",
+	explode = "spell_fire_selfdestruct",
+	enrage = "spell_shadow_unholyfrenzy",
+}
+local color = {
+	fireArcaneReflect = "Red",
+	shadowFrostReflect = "Blue",
+	plague = "Green",
+	thunderClap = "Yellow",
+	shadowStorm = "White",
+	meteor = "Cyan",
+	explode = "Black",
+}
+local syncName = {
+	fireArcaneReflect = "GuardianArcaneReflect"..module.revision,
+	shadowFrostReflect = "GuardianShadowReflect"..module.revision,
+	plague = "GuardianPlague"..module.revision,
+	thunderClap = "GuardianThunderclap"..module.revision,
+	shadowStorm = "GuardianShadowstorm"..module.revision,
+	meteor = "GuardianMeteor"..module.revision,
+	explode = "GuardianExplode"..module.revision,
+	enrage = "GuardianEnrage"..module.revision,
+}
+
+local fireArcaneReflectFound = nil
+local shadowFrostReflectFound = nil
+local thunderClapFound = nil
+local shadowStormFound = nil
+local meteorFound = nil
+
 function module:OnEnable()
-	self:RegisterEvent("CHAT_MSG_COMBAT_HOSTILE_DEATH")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_BUFF")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "CheckPlague")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "CheckPlague")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "CheckPlague")
+	--self:RegisterEvent("CHAT_MSG_SAY", "Event") --debug
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_SELF_DAMAGE", "Event")--arcaneFireReflect, shadowFrostReflect, trigger_selfReflect
+	self:RegisterEvent("CHAT_MSG_SPELL_PARTY_DAMAGE", "Event")--arcaneFireReflect, shadowFrostReflect
+	self:RegisterEvent("CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE","Event")--arcaneFireReflect, shadowFrostReflect
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_DAMAGE","Event")--Anubisath Guardian is afflicted by Detect Magic
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS", "Event")--Explosion and Enrage
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Event") --trigger_plagueYou
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "Event") --trigger_plagueOther
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "Event") --trigger_plagueOther
+		
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE", "Event")--Thunderclap and Shadowstorm
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE", "Event")--Thunderclap and Shadowstorm
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE", "Event")--Thunderclap and Shadowstorm
+
+
+	self:ThrottleSync(5, syncName.fireArcaneReflect)
+	self:ThrottleSync(5, syncName.shadowFrostReflect)
+	self:ThrottleSync(5, syncName.plague)
+	self:ThrottleSync(5, syncName.thunderClap)
+	self:ThrottleSync(5, syncName.shadowStorm)
+	self:ThrottleSync(5, syncName.meteor)
+	self:ThrottleSync(5, syncName.explode)
+	self:ThrottleSync(5, syncName.enrage)
 end
 
--- called after module is enabled and after each wipe
 function module:OnSetup()
-	self.started = false
-	berserkannounced = false
 end
 
--- called after boss is engaged
 function module:OnEngage()
+	fireArcaneReflectFound = nil
+	shadowFrostReflectFound = nil
+	thunderClapFound = nil
+	shadowStormFound = nil
+	meteorFound = nil
+	
+	--in case the bars are still there when pulling a new one
+	self:RemoveBar(L["bar_fireArcaneReflect"])
+	self:RemoveBar(L["bar_shadowFrostReflect"])
+	self:RemoveBar(L["bar_shadowStorm"])
+	self:RemoveBar(L["bar_thunderClap"])
+	self:RemoveBar(L["bar_meteor"])
 end
 
--- called after boss is disengaged (wipe(retreat) or victory)
 function module:OnDisengage()
+	fireArcaneReflectFound = nil
+	shadowFrostReflectFound = nil
+	thunderClapFound = nil
+	shadowStormFound = nil
+	meteorFound = nil
 end
 
+function module:Event(msg)
+	if string.find(msg, L["trigger_selfReflect"]) and not string.find(msg, bselementalvulnerability) and not string.find(msg, bsfirestrike) then
+		self:SelfReflect()
+	end
+	
+	if string.find(msg, L["trigger_arcaneFireReflect1"]) or
+		string.find(msg, L["trigger_arcaneFireReflect2"]) or
+	string.find(msg, L["trigger_arcaneFireReflect3"]) or
+	string.find(msg, L["trigger_arcaneFireReflect4"]) or
+	string.find(msg, L["trigger_arcaneFireReflect5"]) or
+	string.find(msg, L["trigger_arcaneFireReflect6"]) then
+		self:Sync(syncName.fireArcaneReflect)
+	
+	elseif string.find(msg, L["trigger_shadowFrostReflect1"]) or
+		string.find(msg, L["trigger_shadowFrostReflect2"]) or
+	string.find(msg, L["trigger_shadowFrostReflect3"]) or
+	string.find(msg, L["trigger_shadowFrostReflect4"]) or
+	string.find(msg, L["trigger_shadowFrostReflect5"]) then
+		self:Sync(syncName.shadowFrostReflect)		
 
-------------------------------
---      Event Handlers      --
-------------------------------
 
--- override to suppress victory message and sound
-function module:CHAT_MSG_COMBAT_HOSTILE_DEATH(msg)
-	if msg == string.format(UNITDIESOTHER, boss) then
-		self.core:ToggleModuleActive(self, false)
+	elseif msg == L["trigger_plagueYou"] then
+		self:Sync(syncName.plague .. " " .. UnitName("Player"))
+		
+	elseif string.find(msg, L["trigger_plagueOther"]) then
+		local _,_, plaguePlayer, _ = string.find(msg, L["trigger_plagueOther"])
+		self:Sync(syncName.plague .. " " .. plaguePlayer)
+	
+	elseif string.find(msg, L["trigger_thunderClap"]) then
+		self:Sync(syncName.thunderClap)
+	elseif string.find(msg, L["trigger_shadowStorm"]) then
+		self:Sync(syncName.shadowStorm)
+		
+	elseif string.find(msg, L["trigger_meteor"]) then
+		self:Sync(syncName.meteor)
+	
+	elseif msg == L["trigger_explode"] then
+		self:Sync(syncName.explode)
+	elseif msg == L["trigger_enrage"] then
+		self:Sync(syncName.enrage)
 	end
 end
 
-function module:CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS( msg )
-	if self.db.profile.explode and msg == L["explodetrigger"] then
-		self:Message(L["explodewarn"], "Important")
-	elseif self.db.profile.enrage and msg == L["enragetrigger"] then
-		self:Message(L["enragewarn"], "Important")
+
+function module:BigWigs_RecvSync(sync, rest, nick)
+	if sync == syncName.fireArcaneReflect and self.db.profile.reflect then
+		self:ArcaneReflect()
+	elseif sync == syncName.shadowFrostReflect and self.db.profile.reflect then
+		self:ShadowReflect()
+	
+	elseif sync == syncName.plague and rest and self.db.profile.plague then
+		self:Plague(rest)
+	
+	elseif sync == syncName.thunderClap and self.db.profile.thunderclap then
+		self:Thunderclap()
+	elseif sync == syncName.shadowStorm and self.db.profile.shadowstorm then
+		self:ShadowStorm()
+	
+	elseif sync == syncName.meteor and self.db.profile.meteor then
+		self:Meteor()
+		
+	elseif sync == syncName.explode and self.db.profile.explode then
+		self:Explode()
+	elseif sync == syncName.enrage and self.db.profile.enrage then
+		self:Enrage()
 	end
 end
 
-function module:CHAT_MSG_SPELL_CREATURE_VS_CREATURE_BUFF( msg )
-	if self.db.profile.summon and msg == L["summonguardtrigger"] then
-		self:Message(L["summonguardwarn"], "Attention")
-	elseif self.db.profile.summon and msg == L["summonwarriortrigger"] then
-		self:Message(L["summonwarriorwarn"], "Attention")
-	end
-end
 
-function module:CheckPlague( msg )
-	local _,_, player, type = string.find(msg, L["plaguetrigger"])
-	if player and type then
-		if self.db.profile.plagueyou and player == L["plagueyou"] and type == L["plagueare"] then
-			self:Message(L["plaguewarnyou"], "Personal", true)
-			self:Message(UnitName("player") .. L["plaguewarn"], "Attention", nil, nil, true )
-		elseif self.db.profile.plagueother then
-			self:Message(player .. L["plaguewarn"], "Attention")
-			self:TriggerEvent("BigWigs_SendTell", player, L["plaguewarnyou"])
+function module:ArcaneReflect()
+	if fireArcaneReflectFound == nil then
+		self:Bar(L["bar_fireArcaneReflect"], timer.fireArcaneReflect, icon.fireArcaneReflect, true, color.fireArcaneReflect)
+		
+		if UnitClass("Player") == BC["Mage"] or UnitClass("Player") == BC["Warlock"] or UnitClass("Player") == BC["Priest"] or UnitClass("Player") == BC["Shaman"] then
+			self:WarningSign(icon.fireArcaneReflect, 1)
 		end
+		
+		self:RemoveBar(L["bar_shadowFrostReflect"])
+		
+		shadowFrostReflectFound = nil
+		fireArcaneReflectFound = true
+	end
+end
 
-		if self.db.profile.icon then
-			self:Icon(player)
+function module:ShadowReflect()
+	if shadowFrostReflectFound == nil then
+		self:Bar(L["bar_shadowFrostReflect"], timer.shadowFrostReflect, icon.shadowFrostReflect, true, color.shadowFrostReflect)
+		
+		if UnitClass("Player") == BC["Mage"] or UnitClass("Player") == BC["Warlock"] or UnitClass("Player") == BC["Priest"] or UnitClass("Player") == BC["Shaman"] then
+			self:WarningSign(icon.shadowFrostReflect, 1)
+		end
+		
+		
+		self:RemoveBar(L["bar_fireArcaneReflect"])
+		
+		shadowFrostReflectFound = true
+		fireArcaneReflectFound = nil
+	end
+end
+
+function module:Plague(rest)
+	self:Bar(rest..L["bar_plague"], timer.plague, icon.plague, true, color.plague)
+	self:Message(L["msg_plague"]..rest, "Important", false, nil, false)
+	
+	if rest == UnitName("Player") then
+		self:WarningSign(icon.plague, 1)
+		SendChatMessage("瘟疫在 "..rest.."!", "SAY")
+		self:Sound("BikeHorn")
+	end
+	
+	if self.db.profile.icon and (IsRaidLeader() or IsRaidOfficer()) then
+		for i=1,GetNumRaidMembers() do
+			if UnitName("raid"..i) == rest then
+				SetRaidTarget("raid"..i, 8)
+			end
 		end
 	end
+	
+	meteorFound = nil
+end
+
+function module:Thunderclap()
+	if thunderClapFound == nil then
+		self:Bar(L["bar_thunderClap"], timer.thunderClap, icon.thunderClap, true, color.thunderClap)
+		self:Message(L["msg_thunderClap"], "Urgent", false, nil, false)
+		self:WarningSign(icon.thunderClap, 1)
+		self:Sound("Beware")
+	end
+	
+	self:RemoveBar(L["bar_shadowStorm"])
+	
+	thunderClapFound = true
+	shadowStormFound = nil
+end
+
+function module:ShadowStorm()
+	if shadowStormFound == nil then
+		self:Bar(L["bar_shadowStorm"], timer.shadowStorm, icon.shadowStorm, true, color.shadowStorm)
+		self:Message(L["msg_shadowStorm"], "Attention", false, nil, false)
+		self:WarningSign(icon.shadowStorm, 1)
+		self:Sound("Beware")
+	end
+	
+	self:RemoveBar(L["bar_thunderClap"])
+	
+	thunderClapFound = nil
+	shadowStormFound = true
+end
+
+function module:Meteor()
+	if meteorFound == nil then
+		self:Bar(L["bar_meteor"], timer.meteor, icon.meteor, true, color.meteor)
+		self:Message(L["msg_meteor"], "Important", false, nil, false)
+		self:WarningSign(icon.meteor, 1)
+	end
+		
+	meteorFound = true
+end
+
+function module:Explode()
+	self:Bar(L["bar_explode"], timer.explode, icon.explode, true, color.explode)
+	self:Message(L["msg_explode"], "Urgent", false, nil, false)
+	self:WarningSign(icon.explode, timer.explode)
+	self:Sound("RunAway")
+end
+
+function module:Enrage()
+	self:Message(L["msg_enrage"], "Important", false, nil, false)
+	self:WarningSign(icon.enrage, 1)
+end
+
+
+function module:SelfReflect()
+	self:Message(L["msg_selfReflect"], "Personal", false, nil, false)
+	self:Sound("Info")
 end

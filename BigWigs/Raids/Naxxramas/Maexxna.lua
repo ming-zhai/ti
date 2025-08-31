@@ -1,346 +1,314 @@
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("Maexxna", "Naxxramas")
+local BC = AceLibrary("Babble-Class-2.2")
+
+module.revision = 30071
+module.enabletrigger = module.translatedName
+module.toggleoptions = { "cocoon", "webspray", "poison", "enrage", "spiderlings", "bosskill" }
+
+L:RegisterTranslations("enUS", function() return {
+	cmd = "Maexxna",
+	
+	cocoon_cmd = "cocoon",
+    cocoon_name = "蛛网之茧警报",
+    cocoon_desc = "警告被蛛网之茧的玩家",
+
+    webspray_cmd = "spray",
+    webspray_name = "撒网警报",
+    webspray_desc = "即将撒网时进行警告",
+
+    poison_cmd = "Poison",
+    poison_name = "死灵之毒警报",
+    poison_desc = "死灵之毒出现时进行警告",
+
+    enrage_cmd = "enrage",
+    enrage_name = "激怒警报",
+    enrage_desc = "激怒出现时进行警告",
+
+    spiderlings_cmd = "spiderlings",
+    spiderlings_name = "小蜘蛛警报",
+    spiderlings_desc = "小蜘蛛出现时进行警告",
 
 
-----------------------------
---      Localization      --
-----------------------------
+	trigger_cocoonGain = "(.+) is afflicted by Web Wrap.",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE
+	trigger_cocoonGainYou = "You are afflicted by Web Wrap.",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_cocoonFade = "Web Wrap fades from (.+).",--CHAT_MSG_SPELL_AURA_GONE_OTHER // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_SELF
+    bar_cocoonGain = "蛛网之茧 ",
+    bar_cocoonCD = "蛛网之茧 CD",
 
-L:RegisterTranslations("enUS", function()
-    return {
-        --汉显端汉化，wind
-        cmd = "Maexxna",
+	trigger_webSprayGain = "afflicted by Web Spray.",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    bar_webSprayGain = "撒网",
+    bar_webSprayCD = "撒网 CD",
+	
+	trigger_webSprayFade = "Web Spray fades from",--CHAT_MSG_SPELL_AURA_GONE_OTHER // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_SELF
 
-        spray_cmd = "spray",
-        spray_name = "蛛网喷射警报",
-        spray_desc = "蛛网喷射的警报和蜘蛛",
+	trigger_poisonGain = "afflicted by Necrotic Poison.",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    bar_poisonGain = "坦克身上的腐蚀！",
+    bar_poisonCD = "死灵之毒 CD",
+	
+	trigger_poisonFade = "Necrotic Poison fades",--CHAT_MSG_SPELL_AURA_GONE_OTHER // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_SELF
+	
+	trigger_enrageGain = "Maexxna gains Enrage.",--CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+    msg_enrageGain = "迈克斯纳激怒了！",
+    msg_enrageSoon = "迈克斯纳血量低于35% - 30%时会激怒！",
+	
+    bar_spiderlings = "小蜘蛛",
+	
+	--spray every 40sec
+		--last for 8sec
+	--cocoon after 20sec
+	--lings after 35sec
+} end )
 
-        --enrage_cmd = "enrage",
-        --enrage_name = "激怒警报",
-        --enrage_desc = "激怒的警报",
+L:RegisterTranslations("zhCN", function() return {
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+	cmd = "Maexxna",
+	
+	cocoon_cmd = "cocoon",
+    cocoon_name = "蛛网之茧警报",
+    cocoon_desc = "警告被蛛网之茧的玩家",
 
-        cocoon_cmd = "cocoon",
-        cocoon_name = "蛛网裹体警报",
-        cocoon_desc = "当玩家蛛网裹体时警报",
+    webspray_cmd = "spray",
+    webspray_name = "撒网警报",
+    webspray_desc = "即将撒网时进行警告",
 
-        poison_cmd = "Poison",
-        poison_name = "死灵之毒警报",
-        poison_desc = "死灵之毒的警报",
+    poison_cmd = "Poison",
+    poison_name = "死灵之毒警报",
+    poison_desc = "死灵之毒出现时进行警告",
 
-        cocoontrigger = "(.*) (.*) afflicted by Web Wrap.",
-        webspraytrigger = "afflicted by Web Spray",
-        poisontrigger = "afflicted by Necrotic Poison.",
-        --etrigger1 = "gains Enrage",
+    enrage_cmd = "enrage",
+    enrage_name = "激怒警报",
+    enrage_desc = "激怒出现时进行警告",
 
-        cocoonwarn = "%s 蛛网裹体!",
-        poisonwarn = "死灵之毒!",
-        --enragetrigger = "%s becomes enraged.",
-
-        webspraywarn30sec = "10 秒后发动墙茧",
-        webspraywarn20sec = "发动墙茧! 15 秒后蜘蛛刷新!",
-        webspraywarn10sec = "蜘蛛出现 - 10秒后蛛网喷射！",
-        webspraywarn5sec = "AOE - 蜘蛛刷新 - AOE! 蛛网喷射5秒后!",
-        webspraywarn = "蛛网喷射! 40 秒后下一个!",
-
-        --enragewarn = "Enrage - SQUISH SQUISH SQUISH!",
-        --enragesoonwarn = "Enrage Soon - Bug Swatters out!",
-
-        webspraybar = "蛛网喷射(群体束缚)",
-        cocoonbar = "墙茧(上墙)",
-        spiderbar = "小蜘蛛出现",
-        poisonbar = "死灵之毒(治疗效果降低90%)",
-
-        you = "你",
-        are = "受到了",
-    }
-end)
-
-
-L:RegisterTranslations("zhCN", function()
-    return {
-        --中文端汉化，wind
-        cmd = "Maexxna",
-
-        spray_cmd = "spray",
-        spray_name = "蛛网喷射警报",
-        spray_desc = "蛛网喷射的警报和蜘蛛",
-
-        --enrage_cmd = "enrage",
-        --enrage_name = "激怒警报",
-        --enrage_desc = "激怒的警报",
-
-        cocoon_cmd = "cocoon",
-        cocoon_name = "蛛网裹体警报",
-        cocoon_desc = "当玩家蛛网裹体时警报",
-
-        poison_cmd = "Poison",
-        poison_name = "死灵之毒警报",
-        poison_desc = "死灵之毒的警报",
-
-        cocoontrigger = "(.*)(.*)蛛网裹体效果的影响。",
-        webspraytrigger = "受到了蛛网喷射效果的影响",
-        poisontrigger = "死灵之毒效果的影响。",
-        --etrigger1 = "获得了激怒的效果",
-
-        cocoonwarn = "%s 蛛网裹体!",
-        poisonwarn = "死灵之毒!",
-        --enragetrigger = "%s 变得愤怒了！",
-
-        webspraywarn30sec = "10 秒后发动墙茧",
-        webspraywarn20sec = "发动墙茧! 15 秒后蜘蛛刷新!",
-        webspraywarn10sec = "蜘蛛出现 - 10秒后蛛网喷射！",
-        webspraywarn5sec = "AOE - 蜘蛛刷新 - AOE! 蛛网喷射5秒后!",
-        webspraywarn = "蛛网喷射! 40 秒后下一个!",
-
-        --enragewarn = "激怒 - 全力攻击！",
-        --enragesoonwarn = "马上激怒 !",
-
-        webspraybar = "蛛网喷射(群体束缚)",
-        cocoonbar = "墙茧(上墙)",
-        spiderbar = "小蜘蛛出现",
-        poisonbar = "死灵之毒(治疗效果降低90%)",
-
-        you = "你",
-        are = "受到了",
-    }
-end)
-
-L:RegisterTranslations("esES", function()
-    return {
-        --cmd = "Maexxna",
-
-        --spray_cmd = "spray",
-        spray_name = "Alerta de Pulverizador de tela de araña",
-        spray_desc = "Avisa para Pulverizador de tela de araña",
-
-        --enrage_cmd = "enrage",
-        --enrage_name = "Alerta de Enfurecer",
-        --enrage_desc = "Avisa para Enfurecer",
-
-        --cocoon_cmd = "cocoon",
-        cocoon_name = "Alerta de Capullo",
-        cocoon_desc = "Avisa para jugadores en Capullo",
-
-        --poison_cmd = "Poison",
-        poison_name = "Alerta de Veneno necrótico",
-        poison_desc = "Avisa para Veneno necrótico",
-
-        cocoontrigger = "(.*) (.*) sufre de Trampa arácnida.",
-        webspraytrigger = "sufre de Pulverizador de tela de araña",
-        poisontrigger = "sufre de Veneno necrótico.",
-        etrigger1 = "gana Enfurecer",
-
-        cocoonwarn = "¡%s en Capullo!",
-        poisonwarn = "¡Veneno necrótico!",
-        --enragetrigger = "%s becomes enraged.",
-
-        webspraywarn30sec = "Capullos al muro en 10 segundos",
-        webspraywarn20sec = "¡Capullos al muro! 15 segundos hasta aparezcan las arañas!",
-        webspraywarn10sec = "¡10 segundos hasta Pulverizador de tela de araña!",
-        webspraywarn5sec = "¡AOE - Aparecen las arañas - AOE! PULVERIZADOR DE TELA DE ARAÑA 5 SEGUNDOS!",
-        webspraywarn = "¡Pulverizador de tela de araña! 40 segundos hasta el próximo!",
-
-        --enragewarn = "¡Enfurecer!",
-        --enragesoonwarn = "¡Enfurecer pronto!",
-
-        webspraybar = "Pulverizador de tela de araña",
-        cocoonbar = "Capullos",
-        spiderbar = "Arañás",
-        poisonbar = "Veneno necrótico",
-
-        you = "Tu",
-        are = "estás",
-    }
-end)
----------------------------------
---      	Variables 		   --
----------------------------------
-
--- module variables
-module.revision = 20011 -- To be overridden by the module!
-module.enabletrigger = module.translatedName -- string or table {boss, add1, add2}
---module.wipemobs = { L["add_name"] } -- adds which will be considered in CheckForEngage
-module.toggleoptions = { "spray", "poison", "cocoon", "bosskill" }
+    spiderlings_cmd = "spiderlings",
+    spiderlings_name = "小蜘蛛警报",
+    spiderlings_desc = "小蜘蛛出现时进行警告",
 
 
--- locals
+	trigger_cocoonGain = "(.+)受到了蛛网之茧效果的影响。",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE
+	trigger_cocoonGainYou = "你受到了蛛网之茧效果的影响。",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_cocoonFade = "蛛网之茧效果从(.+)身上消失了。",--CHAT_MSG_SPELL_AURA_GONE_OTHER // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_SELF
+    bar_cocoonGain = "蛛网之茧",
+    bar_cocoonCD = "蛛网之茧 CD",
+
+	trigger_webSprayGain = "受到了蛛网喷射效果的影响。",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    bar_webSprayGain = "群体被网",
+    bar_webSprayCD = "群体蛛网 CD",
+	
+	trigger_webSprayFade = "蛛网喷射效果从",--CHAT_MSG_SPELL_AURA_GONE_OTHER // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_SELF
+
+	trigger_poisonGain = "受到了死灵之毒效果的影响。",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    bar_poisonGain = "死灵之毒持续！",
+    bar_poisonCD = "死灵之毒 CD",
+	
+	trigger_poisonFade = "死灵之毒效果从",--CHAT_MSG_SPELL_AURA_GONE_OTHER // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_SELF
+	
+	trigger_enrageGain = "迈克斯纳获得了激怒的效果。",--CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+    msg_enrageGain = "迈克斯纳激怒了！",
+    msg_enrageSoon = "迈克斯纳血量低于35% - 30%时会激怒！",
+	
+    bar_spiderlings = "小蜘蛛",
+	
+	--spray every 40sec
+		--last for 8sec
+	--cocoon after 20sec
+	--lings after 35sec
+} end )
+
 local timer = {
-    poison = { 10, 25 },
-    firstPoison = 10,
-    cocoon = 20,
-    spider = 30,
-    webspray = 40,
+	cocoonDuration = 600,
+    cocoonCD = 20,
+	websprayDuration = 10,
+	websprayCD = 40,
+	poisonDuration = 30,
+    firstPoison = 15,--14.89
+    spiderlings = 30,
 }
 local icon = {
-    spider = "INV_Misc_MonsterSpiderCarapace_01",
-    cocoon = "Spell_Nature_Web",
-    poison = "Ability_Creature_Poison_03",
-    webspray = "Ability_Ensnare",
-    --enrage = "Spell_shadow_unholyfrenzy",
+	cocoon = "Spell_Nature_Web",
+	webspray = "Ability_Ensnare",
+	poison = "Ability_Creature_Poison_03",
+	enrage = "Spell_shadow_unholyfrenzy",
+    spiderlings = "INV_Misc_MonsterSpiderCarapace_01",
+}
+local color = {
+	poison = "Green",
+	cocoon = "Blue",
+	spiderlings = "Red",
+	webspray = "White",
 }
 local syncName = {
+	cocoon = "MaexxnaCocoon" .. module.revision,
+	cocoonFade = "MaexxnaCocoonFade" .. module.revision,
     webspray = "MaexxnaWebspray" .. module.revision,
+	websprayFade = "MaexxnaWebsprayFade" .. module.revision,
     poison = "MaexxnaPoison" .. module.revision,
-    cocoon = "MaexxnaCocoon" .. module.revision,
-    --enrage = "MaexxnaEnrage" .. module.revision,
-    --enragePercLeft = "MaexxnaEnragePercLeft" .. module.revision,
+	poisonFade = "MaexxnaPoisonFade" .. module.revision,
+    enrage = "MaexxnaEnrage" .. module.revision,
+	lowHp = "MaexxnaLowHp" .. module.revision,
 }
 
-local times = {}
---local enrageannounced = false
+local lowHp = nil
 
-------------------------------
---      Initialization      --
-------------------------------
-
--- called after module is enabled
 function module:OnEnable()
-    --self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS", "EnrageEvent")
-    --self:RegisterEvent("UNIT_HEALTH", "HealthEvent")
-
-    self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "SprayEvent")
-    self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "SprayEvent")
-    self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "SprayEvent")
-
+	self:RegisterEvent("UNIT_HEALTH")
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Event") --trigger_cocoonGainYou
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "Event") --trigger_cocoonGain
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "Event") --trigger_cocoonGain
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF", "Event") --trigger_webSprayFade, trigger_poisonFade
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_OTHER", "Event") --trigger_webSprayFade, trigger_poisonFade
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_PARTY", "Event") --trigger_webSprayFade, trigger_poisonFade
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS", "Event") --trigger_enrageGain
+	
+	
+	self:ThrottleSync(0, syncName.cocoon)
+	self:ThrottleSync(0, syncName.cocoonFade)
     self:ThrottleSync(8, syncName.webspray)
-    self:ThrottleSync(5, syncName.poison)
-    self:ThrottleSync(0, syncName.cocoon)
-    -- the MaexxnaCocoon sync is left unthrottled, it's throttled inside the module itself
-    -- because the web wrap happens to a lot of players at once.
-    --self:ThrottleSync(1, syncName.enrage)
-    --self:ThrottleSync(1, syncName.enragePercLeft)
+	self:ThrottleSync(8, syncName.websprayFade)
+    self:ThrottleSync(2, syncName.poison)
+	self:ThrottleSync(2, syncName.poisonFade)
+	self:ThrottleSync(10, syncName.enrage)
+	self:ThrottleSync(10, syncName.lowHp)
 end
 
--- called after module is enabled and after each wipe
 function module:OnSetup()
-    --enrageannounced = false
-    times = {}
 end
 
--- called after boss is engaged
 function module:OnEngage()
-    self:Message(L["poisonwarn"], "Important")
-    self:IntervalBar(L["poisonbar"], timer.poison[1], timer.poison[2], icon.poison)
-    --self:Bar(L["poisonbar"], timer.firstPoison, icon.poison)
-    self:Webspray()
-
-    --self:TriggerEvent("BigWigs_StartHPBar", self, "% to Enrage", 100)
-    --self:TriggerEvent("BigWigs_SetHPBar", self, "% to Enrage", 70)
+    lowHp = nil
+	
+	if self.db.profile.poison then
+		self:Bar(L["bar_poisonCD"], timer.firstPoison, icon.poison, true, color.poison)
+	end
+	
+	if self.db.profile.cocoon then
+		self:Bar(L["bar_cocoonCD"], timer.cocoonCD, icon.cocoon, true, color.cocoon)
+	end
+	
+	if self.db.profile.spiderlings then
+		self:Bar(L["bar_spiderlings"], timer.spiderlings, icon.spiderlings, true, color.spiderlings)
+	end
+    
+	if self.db.profile.webspray then
+		self:Bar(L["bar_webSprayCD"], timer.websprayCD, icon.webspray, true, color.webspray)
+	end
 end
 
--- called after boss is disengaged (wipe(retreat) or victory)
 function module:OnDisengage()
 end
 
-
-------------------------------
---      Initialization      --
-------------------------------
-
-function module:SprayEvent(msg)
-    -- web spray warning
-    if string.find(msg, L["webspraytrigger"]) then
-        self:Sync(syncName.webspray)
-    elseif string.find(msg, L["poisontrigger"]) then
-        self:Sync(syncName.poison)
-    elseif string.find(msg, L["cocoontrigger"]) then
-        local _, _, wplayer, wtype = string.find(msg, L["cocoontrigger"])
-        if wplayer and wtype then
-            if wplayer == L["you"] and wtype == L["are"] then
-                wplayer = UnitName("player")
-            end
-            local t = GetTime()
-            if (not times[wplayer]) or (times[wplayer] and (times[wplayer] + 10) < t) then
-                self:Sync(syncName.cocoon .. " " .. wplayer)
-            end
-        end
-    end
+function module:UNIT_HEALTH(msg)
+	if UnitName(msg) == module.translatedName then
+		local healthPct = UnitHealth(msg) * 100 / UnitHealthMax(msg)
+		if healthPct >= 35 and lowHp ~= nil then
+			lowHp = nil
+		elseif healthPct < 35 and lowHp == nil then
+			self:Sync(syncName.lowHp)
+		end
+	end
 end
 
---function module:EnrageEvent(msg)
---    self:Sync(syncName.enrage)
---end
+function module:Event(msg)
+    if string.find(msg, L["trigger_cocoonGain"]) then
+		local _, _, cocoonedPlayer, _ = string.find(msg, L["trigger_cocoonGain"])
+		self:Sync(syncName.cocoon .. " " .. cocoonedPlayer)
+	elseif msg == L["trigger_cocoonGainYou"] then
+		cocoonedPlayer = UnitName("Player")
+		self:Sync(syncName.cocoon .. " " .. cocoonedPlayer)
+	elseif string.find(msg, L["trigger_cocoonFade"]) then
+		local _, _, cocoonedPlayerFade, _ = string.find(msg, L["trigger_cocoonFade"])
+		self:Sync(syncName.cocoonFade .. " " .. cocoonedPlayerFade)
+	
+	
+	elseif string.find(msg, L["trigger_webSprayGain"]) then
+		self:Sync(syncName.webspray)
+	elseif string.find(msg, L["trigger_webSprayFade"]) then
+		self:Sync(syncName.websprayFade)
+	
+	elseif string.find(msg, L["trigger_poisonGain"]) then
+		self:Sync(syncName.poison)
+	elseif string.find(msg, L["trigger_poisonFade"]) then
+		self:Sync(syncName.poisonFade)
+	
+	elseif msg == L["trigger_enrageGain"] then
+		self:Sync(syncName.enrage)
+	end
+end
 
---function module:HealthEvent(msg)
---    if UnitExists('target') then
---        if UnitName('target') == 'Maexxna' and msg == 'target' then
---            self:Sync(syncName.enragePercLeft .. " " .. 100 + 30 - UnitHealth('target'))
---        end
---    end
---end
-
-------------------------------
---      Synchronization	    --
-------------------------------
 
 function module:BigWigs_RecvSync(sync, rest)
-    if sync == syncName.webspray then
-        self:Webspray()
-    elseif sync == syncName.poison then
-        self:Poison()
-    elseif sync == syncName.cocoon and rest then
+    if sync == syncName.cocoon and rest and self.db.profile.cocoon then
         self:Cocoon(rest)
-    --elseif sync == syncName.enrage then
-    --    self:Enrage()
-    --elseif sync == syncName.enragePercLeft and rest then
-    --    self:Health(tonumber(rest))
+	elseif sync == syncName.cocoonFade and rest and self.db.profile.cocoon then
+        self:CocoonFade(rest)
+	elseif sync == syncName.webspray and self.db.profile.webspray then
+        self:Webspray()
+	elseif sync == syncName.websprayFade then
+        self:WebsprayFade()
+    elseif sync == syncName.poison and self.db.profile.poison then
+        self:Poison()
+    elseif sync == syncName.poisonFade and self.db.profile.poison then
+        self:PoisonFade()
+    elseif sync == syncName.enrage and self.db.profile.enrage then
+        self:Enrage()
+	elseif sync == syncName.lowHp and self.db.profile.enrage then
+        self:LowHp()
     end
 end
 
 
-------------------------------
---      Sync Handlers	    --
-------------------------------
+function module:Cocoon(rest)
+    self:RemoveBar(L["bar_cocoonCD"])
+	self:Bar(L["bar_cocoonGain"]..rest, timer.cocoonDuration, icon.cocoon, true, color.cocoon)
+end
+
+function module:CocoonFade(rest)
+	self:RemoveBar(L["bar_cocoonGain"]..rest)
+end
 
 function module:Webspray()
-    --self:CancelDelayedMessage(L["webspraywarn30sec"])
-    --self:CancelDelayedMessage(L["webspraywarn20sec"])
-    --self:CancelDelayedMessage(L["webspraywarn10sec"])
-    --self:CancelDelayedMessage(L["webspraywarn5sec"])
+	self:RemoveBar(L["bar_webSprayCD"])
+	self:RemoveBar(L["bar_spiderlings"])
+	self:Bar(L["bar_webSprayGain"], timer.websprayDuration, icon.webspray, true, color.webspray)
+end
 
-    self:Message(L["webspraywarn"], "Important")
-    self:Bar(L["cocoonbar"], timer.cocoon, icon.cocoon)
-    self:Bar(L["spiderbar"], timer.spider, icon.spider)
-    self:Bar(L["webspraybar"], timer.webspray, icon.webspray)
-
-    --self:DelayedMessage(timer.webspray - 30, L["webspraywarn30sec"], "Attention")
-    --self:DelayedMessage(timer.webspray - 20, L["webspraywarn20sec"], "Attention")
-    --self:DelayedMessage(timer.webspray - 10, L["webspraywarn10sec"], "Attention")
-    --self:DelayedMessage(timer.webspray - 5, L["webspraywarn5sec"], "Attention")
+function module:WebsprayFade()
+	self:RemoveBar(L["bar_webSprayGain"])
+	
+	if self.db.profile.webspray then
+		self:Bar(L["bar_webSprayCD"], timer.websprayCD - timer.websprayDuration, icon.webspray, true, color.webspray)
+	end
+	if self.db.profile.cocoon then
+		self:Bar(L["bar_cocoonCD"], timer.cocoonCD - timer.websprayDuration, icon.cocoon, true, color.cocoon)
+	end
+	if self.db.profile.spiderlings then
+		self:Bar(L["bar_spiderlings"], timer.spiderlings - timer.websprayDuration, icon.spiderlings, true, color.spiderlings)
+	end
 end
 
 function module:Poison()
-    if self.db.profile.poison then
-        self:Message(L["poisonwarn"], "Important")
-        self:IntervalBar(L["poisonbar"], timer.poison[1], timer.poison[2], icon.poison)
-    end
+	self:RemoveBar(L["bar_poisonCD"])
+	self:Bar(L["bar_poisonGain"], timer.poisonDuration, icon.poison, true, "Green")
+	if UnitClass("Player") == BC["Shaman"] or UnitClass("Player") == BC["Paladin"] or UnitClass("Player") == BC["Druid"] then
+		self:WarningSign(icon.poison, 0.7)
+	end
 end
 
-function module:Cocoon(player)
-    local t = GetTime()
-    if (not times[player]) or (times[player] and (times[player] + 10) < t) then
-        if self.db.profile.cocoon then
-            self:Message(string.format(L["cocoonwarn"], player), "Urgent")
-        end
-        times[player] = t
-    end
+function module:PoisonFade()
+	self:RemoveBar(L["bar_poisonGain"])
 end
 
---function module:Enrage()
---    self:Message("Maexxna becomes Enraged !", "Important")
---end
+function module:Enrage()
+	self:Sound("Beware")
+	self:Message(L["msg_enrageGain"], "Urgent", false, nil, false)
+	self:WarningSign(icon.enrage, 0.7)
+end
 
---function module:Health(perc)
---
---    self:TriggerEvent("BigWigs_SetHPBar", self, "% to Enrage", perc)
---
---    if perc == 40 then
---        self:Message("Enrage in 10% !", "Important")
---    end
---    if perc == 35 then
---        self:Message("Enrage in 5% !", "Important")
---    end
---end
+function module:LowHp()
+	lowHp = true
+	self:Sound("BikeHorn")
+	self:Message(L["msg_enrageSoon"], "Attention", false, nil, false)
+end

@@ -346,7 +346,7 @@ AtlasLootBossButtons = {
 		"MaraRotgrip";
 		"MaraPrincessTheradras";
 		"LunarFestival1";
-		"";
+		"";		--添加分割线
 		"MaraTrash";
 	};
 	MaraudonEnt = {
@@ -524,8 +524,10 @@ AtlasLootBossButtons = {
 		"SFKFenrustheDevourer";
 		"SFKArugalsVoidwalker";
 		"SFKBookofUr";
+		"SFKMelenasBelongings";
 		"SFKWolfMasterNandos";
 		"SFKArchmageArugal";
+		"SFKPrelateIronmane";
 		"";
 		"SFKTrash";
 	};
@@ -533,6 +535,7 @@ AtlasLootBossButtons = {
 		"VanillaKeys";
 		"";
 		"SMHerod";
+		"SMArmoryQuartermasterDaghelm";
 		"";
 		"SMATrash";
 		"SCARLET";
@@ -556,6 +559,7 @@ AtlasLootBossButtons = {
 		"SMIronspine";
 		"SMAzshir";
 		"SMFallenChampion";
+		"SMDukeDreadmoore";
 		"";
 		"SMGTrash";
 		"SCARLET";
@@ -565,6 +569,7 @@ AtlasLootBossButtons = {
 		"SMHoundmasterLoksey";
 		"SMDoan";
 		"SMDoansBox";
+		"SMBrotherWystan";
 		"";
 		"SMLTrash";
 		"SCARLET";
@@ -627,7 +632,7 @@ AtlasLootBossButtons = {
 		"TCGHighPriestessAlathea";
 		"TCGFenektistheDeceiver";
 		"TCGMasterRaxxieth";
-		"";
+		"";		--添加分割线
 		"TCGTrash";
 	};
 	KarazhanCrypt = {
@@ -638,9 +643,9 @@ AtlasLootBossButtons = {
 		"KCCorpsemuncher";
 		"KCGuardCaptainGort";
 		"KCArchlichEnkhraz";
-		"KCCommanderAnderson";
+		"KCCommanderAndreon";
 		"KCAlarus";
-		"";
+		"";		--添加分割线
 		"KCTreasure";
 		"KCTrash";
 	};
@@ -648,7 +653,7 @@ AtlasLootBossButtons = {
 		"";
 		"";
 		"COTBMChronar";
-		"COTBMHarbingerAphygth";
+		"";		--已移除BOSS
 		"COTBMEpidamu";
 		"COTBMDriftingAvatar";
 		"COTBMTimeLordEpochronos";
@@ -656,7 +661,7 @@ AtlasLootBossButtons = {
 		"COTBMRotmaw";
 		"COTBMAntnormi";
 		--"COTBMInfiniteChromie";
-		"";
+		"";		--添加分割线
 		"COTTrash";
 	};
 	StormwindVault = {
@@ -667,9 +672,9 @@ AtlasLootBossButtons = {
 		"SWVBlackBride";
 		"SWVDamian";
 		"SWVVolkanCruelblade";
-		"";
+		"";		--无直接掉落,暂时注释掉
 		"SWVVaultArmoryEquipment";
-		"";
+		"";		--添加分割线
 		"SWVTrash";
 	};
 	HateforgeQuarry = {
@@ -680,7 +685,7 @@ AtlasLootBossButtons = {
 		"HQCorrosis";
 		"HQHatereaverAnnihilator";
 		"HQHargeshDoomcaller";
-		"";
+		"";		--添加分割线
 		"HQTrash";
 	};
 	TheDeadmines = {
@@ -696,6 +701,8 @@ AtlasLootBossButtons = {
 		"DMCookie";
 		"DMCaptainGreenskin";
 		"DMVanCleef";
+		"DMJaredVoss";
+		"DMMasterpieceHarvester";
 		"";
 		"DMTrash";
 		"DEADMINES";
@@ -802,6 +809,21 @@ AtlasLootBossButtons = {
 		"AQ40SET";
 		"AQOpening";
 	};
+    TowerofKarazhan = {
+        "",
+		"",
+		"Kara40Gnarlmoon";
+		"Kara40Incantagos";
+        "Kara40Anomalus",
+		"Kara40King";
+		"Kara40Echo";
+        "Kara40SanvTasdal",
+		"Kara40Rupturan";
+		"Kara40Kruul";
+		"Kara40Mephistroth";
+        "",
+		"Kara40Trash";
+	};
 	Uldaman = {
 		"VanillaKeys";
 		"";
@@ -846,7 +868,7 @@ AtlasLootBossButtons = {
 		"GCHorsemasterLevvin";
 		"GCHarlowFamilyChest";
 		"GCGennGreymane";
-		"";
+		"";		--添加分割线
 		"GCTrash";
 	};
 	WailingCaverns = {
@@ -863,6 +885,8 @@ AtlasLootBossButtons = {
 		"WCMutanus";
 		"";
 		"WCDeviateFaerieDragon";
+		"WCZandaraWindhoof";
+		"WCVangros";
 		"";
 		"WCTrash";
 		"WAILING";
@@ -940,14 +964,16 @@ AtlasLootBossButtons = {
 		"ZGSET";
 		"ZGEnchants";
 	};
-	LowerKara = {
+    LowerKara = {
+        "",
+		"",
 		"LKHRolfen";
 		"LKHBroodQueenAraxxna";
 		"LKHGrizikil";
 		"LKHClawlordHowlfang";
 		"LKHLordBlackwaldII";
 		"LKHMoroes";
-		"";
+		"";		--添加分割线
 		"LKHTrash";
 		"LKHEnchants";
 	};
@@ -956,7 +982,7 @@ AtlasLootBossButtons = {
 		"ESSolnius1";
 		"ESSolnius2";
 		"ESHardMode";
-		"";
+		"";		--添加分割线
 		"ESTrash";
 	}
 };
@@ -1222,6 +1248,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 19382, "INV_Jewelry_Ring_42", "=q4=纯源质指环", "=ds=#s13#", "20%" },
 		{ 19379, "INV_Stone_15", "=q4=奈萨里奥之泪", "=ds=#s14#", "20%" },
 		{ 0,"","","" },
+		{ 36551, "Ability_Hunter_BeastCall", "=q4=黑色幼龙", "=ds=#e7#", "1%" },
 		{ 17962,"INV_Misc_Bag_10_Blue","=q2=黑色宝石袋","=ds=#m23# =q2=#e33#", "100%" },
 	};
 	BWLTrashMobs = {
@@ -1242,7 +1269,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 16805, "INV_Gauntlets_19", "=q4=恶魔之心手套", "=ds=#s9#, #a1# =q11=#c8#", "30%" },
 		{ 16829, "INV_Boots_08", "=q4=塞纳里奥长靴", "=ds=#s12#, #a2# =q13=#c1#", "20%" },
 		{ 16837, "INV_Boots_Plate_06", "=q4=大地之怒长靴", "=ds=#s12#, #a3# =q15=#c7#", "20%" },
-		{ 16859, "INV_Boots_Plate_09", "=q4=秩序之源战靴", "=ds=#s12#, #a4# =q16=#c4# ", "20%" },
+		{ 16859, "INV_Boots_Plate_09", "=q4=秩序之源战靴", "=ds=#s12#, #a4# =q16=#c4#", "20%" },
 		{ 16863, "INV_Gauntlets_10", "=q4=力量护手", "=ds=#s9#, #a4# =q17=#c9#", "30%" },
 		{ 0,"","","" },
 		{ 0,"","","" },
@@ -1331,7 +1358,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 	MCGarr = { --https://database.turtle-wow.org/?npc=12057
 		{ 16813, "INV_Helmet_34", "=q4=预言头饰", "=ds=#s1#, #a1# =q9=#c5#", "20%" },
 		{ 16795, "INV_Helmet_53", "=q4=奥术师头冠", "=ds=#s1#, #a1# =q10=#c3#", "20%" },
-		{ 16808, "INV_Helmet_08", "=q4=Felheart Horns", "=ds=#s1#, #a1# =q11=#c8#", "20%" },
+		{ 16808, "INV_Helmet_08", "=q4=恶魔之心角饰", "=ds=#s1#, #a1# =q11=#c8#", "20%" },
 		{ 16821, "INV_Helmet_41", "=q4=夜幕杀手头巾", "=ds=#s1#, #a2# =q12=#c6#", "20%" },
 		{ 16834, "INV_Helmet_09", "=q4=塞纳里奥头盔", "=ds=#s1#, #a2# =q13=#c1#", "17%" },
 		{ 16846, "INV_Helmet_05", "=q4=巨人追猎者头盔", "=ds=#s1#, #a3# =q14=#c2#", "17%" },
@@ -1423,7 +1450,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 16820, "INV_Chest_Cloth_07", "=q4=夜幕杀手胸甲", "=ds=#s5#, #a2# =q12=#c6#", "25%" },
 		{ 16833, "INV_Chest_Cloth_06", "=q4=塞纳里奥胸甲", "=ds=#s5#, #a2# =q13=#c1#", "20%" },
 		{ 16845, "INV_Chest_Chain_03", "=q4=巨人追猎者胸甲", "=ds=#s5#, #a3# =q14=#c2#", "20%" },
-		{ 16841, "INV_Chest_Chain_11", "=q4=Earthfury Vestments", "=ds=#s5#, #a3# =q15=#c7#", "20%" },
+		{ 16841, "INV_Chest_Chain_11", "=q4=大地之怒外衣", "=ds=#s5#, #a3# =q15=#c7#", "20%" },
 		{ 16853, "INV_Chest_Plate03", "=q4=秩序之源胸甲", "=ds=#s5#, #a4# =q16=#c4#", "20%" },
 		{ 16865, "INV_Chest_Plate16", "=q4=力量胸甲", "=ds=#s5#, #a4# =q17=#c9#", "20%" },
 		{ 0,"","","" },
@@ -1530,6 +1557,8 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 18816, "INV_Sword_48", "=q4=毁灭之刃", "=ds=#h1#, #w4#", "20%" },
 		{ 17104, "INV_Axe_09", "=q4=脊骨收割者", "=ds=#h2#, #w1#", "8%" },
 		{ 17076, "INV_Sword_12", "=q4=削骨之刃", "=ds=#h2#, #w10#", "8%" },
+		{ 0, "", "", "" },
+		{ 92080, "Spell_Fire_FlameShock", "=q4=熔火之心猎犬", "=ds=#e7#", "1%" },
 	};
 	MCTrashMobs = {
 		{ 16817, "INV_Belt_22", "=q4=预言束带", "=ds=#s10#, #a1# =q9=#c5#", "0.3%" },
@@ -1610,7 +1639,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 18403, "INV_Jewelry_Ring_27", "=q4=屠龙者的徽记", "=q1=#m4# =ds=#s13#" },
 		{ 18406, "Spell_Shadow_LifeDrain", "=q4=奥妮克希亚龙血护符", "=q1=#m4# =ds=#s14#" },
 		{ 15138,"INV_Misc_Cape_05","=q3=奥妮克希亚鳞片披风","=q1=#m4# =ds=#s4# =q5=制皮 #m14#" },
-		{ 18705, "Spell_Holy_DispelMagic", "=q4=成年黑龙的肌腱", "=ds=#m3# =q14=#c2#", "	40%%" },
+		{ 18705, "Spell_Holy_DispelMagic", "=q4=成年黑龙的肌腱", "=ds=#m3# =q14=#c2#", "	40%" },
 		{ 18713, "INV_Weapon_Bow_01", "=q4=伦鲁迪洛尔，上古守护者的长弓", "=q1=#m4# =ds=#w2# =q14=#c2#" },
 		{ 0,"","","" },
 		{ 18205, "INV_Belt_12", "=q4=艾斯卡达尔的项圈", "=ds=#s2#", "25%" },
@@ -1944,7 +1973,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 19711, "INV_Bijou_Green", "=q3=绿色哈卡莱宝石", "=ds=#m39#", "2%" },
 		{ 19710, "INV_Bijou_Orange", "=q3=橙色哈卡莱宝石", "=ds=#m39#", "2%" },
 		{ 19712, "INV_Bijou_Purple", "=q3=紫色哈卡莱宝石", "=ds=#m39#", "2%" },
-		{ 19707, "INV_Bijou_Red", "=q3=Red aHakkari Bijou", "=ds=#m39#", "2%" },
+		{ 19707, "INV_Bijou_Red", "=q3=红色哈卡莱宝石", "=ds=#m39#", "2%" },
 		{ 19714, "INV_Bijou_Silver", "=q3=银色哈卡莱宝石", "=ds=#m39#", "2%" },
 		{ 19709, "INV_Bijou_Yellow", "=q3=黄色哈卡莱宝石", "=ds=#m39#", "2%" },
 	};
@@ -2184,7 +2213,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 20870, "INV_QirajIdol_Jasper", "=q3=翠玉雕像", "=q9=#c5#=ds=, =q11=#c8#=ds=, =q13=#c1#", "0.4%" },
 		{ 20868, "INV_QirajIdol_Lambent", "=q3=柔光雕像", "=q17=#c9#=ds=, =q14=#c2#=ds=, =q9=#c5#", "0.4%" },
 		{ 20871, "INV_QirajIdol_Obsidian", "=q3=黑曜石雕像", "=q16=#c4#=ds=, =q9=#c5#=ds=, =q15=#c7#=ds=, =q10=#c3#", "0.4%" },
-		{ 20867, "INV_QirajIdol_Onyx", "=q3=玛瑙雕像", "=q17=#c9#=ds=, =q12=#c6#=ds=, =q11=#c8# ", "0.4%" },
+		{ 20867, "INV_QirajIdol_Onyx", "=q3=玛瑙雕像", "=q17=#c9#=ds=, =q12=#c6#=ds=, =q11=#c8#", "0.4%" },
 		{ 20872, "INV_QirajIdol_Vermillion", "=q3=朱红雕像", "=q16=#c4#=ds=, =q12=#c6#=ds=, =q15=#c7#=ds=, =q13=#c1#", "0.4%" },
 		{ 0, "", "", "", "" },
 		{ 21761, "INV_Misc_Key_08", "=q1=圣甲虫箱的钥匙", "=ds=#e14#", "7%" },
@@ -2221,12 +2250,12 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 21703, "INV_Mace_21", "=q4=棘枝战锤", "=ds=#h2#, #w6#", "10%" },
 		{ 21128, "INV_Staff_01", "=q4=其拉预言者法杖", "=ds=#w9#", "10%" },
 		{ 0,"","","" },
-		{ 21237, "INV_Staff_20", "=q4=其拉帝王徽记", "=ds=#m3# ", "4%" },
+		{ 21237, "INV_Staff_20", "=q4=其拉帝王徽记", "=ds=#m3#", "4%" },
 		{ 21268, "INV_Mace_24", "=q4=神圣其拉战锤", "=q1=#m4# =ds=#h1#, #w6#" },
 		{ 21273, "INV_Staff_20", "=q4=神圣其拉侍僧法杖", "=q1=#m4# =ds=#w9#" },
 		{ 21275, "INV_Staff_20", "=q4=神圣其拉占卜法杖", "=q1=#m4# =ds=#w9#" },
 		{ 0,"","","" },
-		{ 21232, "INV_Staff_24", "=q4=其拉帝王武器", "=ds=#m3# ", "4%" },
+		{ 21232, "INV_Staff_24", "=q4=其拉帝王武器", "=ds=#m3#", "4%" },
 		{ 21242, "INV_Axe_26", "=q4=神圣其拉战斧", "=q1=#m4# =ds=#h1#, #w1#" },
 		{ 21244, "INV_Weapon_Shortblade_35", "=q4=神圣其拉短剑", "=q1=#m4# =ds=#h1#, #w4#" },
 		{ 21272, "INV_Weapon_Rifle_11", "=q4=神圣其拉火枪", "=q1=#m4# =ds=#w5#" },
@@ -2261,6 +2290,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 21683, "INV_Shoulder_29", "=q4=沙漠远征衬肩", "=ds=#s3#, #a4# =q7=亚尔基公主", "25%" },
 		{ 21682, "INV_Gauntlets_21", "=q4=胆汁护手", "=ds=#s9#, #a2# =q7=亚尔基公主", "25%" },
 		{ 21687, "INV_Jewelry_Ring_24", "=q4=奥库的黑暗之戒", "=ds=#s13# =q7=亚尔基公主", "25%" },
+		{ 21695, "INV_Jewelry_Ring_AhnQiraj_04", "=q4=安格莉丝塔的触摸", "=ds=#s13#", "未知掉落率" },
 	};
 	AQ40Sartura = {
 		{ 21669, "INV_Helmet_01", "=q4=爬藤头盔", "=ds=#s1#, #a2#", "15%" },
@@ -2278,12 +2308,12 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 21673, "INV_Misc_MonsterClaw_03", "=q4=异种虫爪", "=ds=#h3#, #w13#", "10%" },
 		{ 0,"","","" },
 		{ 0,"","","" },
-		{ 21237, "INV_Staff_20", "=q4=其拉帝王徽记", "=ds=#m3# ", "4%" },
+		{ 21237, "INV_Staff_20", "=q4=其拉帝王徽记", "=ds=#m3#", "4%" },
 		{ 21268, "INV_Mace_24", "=q4=神圣其拉战锤", "=q1=#m4# =ds=#h1#, #w6#" },
 		{ 21273, "INV_Staff_20", "=q4=神圣其拉侍僧法杖", "=q1=#m4# =ds=#w9#" },
 		{ 21275, "INV_Staff_20", "=q4=神圣其拉占卜法杖", "=q1=#m4# =ds=#w9#" },
 		{ 0,"","","" },
-		{ 21232, "INV_Staff_24", "=q4=其拉帝王武器", "=ds=#m3# ", "4%" },
+		{ 21232, "INV_Staff_24", "=q4=其拉帝王武器", "=ds=#m3#", "4%" },
 		{ 21242, "INV_Axe_26", "=q4=神圣其拉战斧", "=q1=#m4# =ds=#h1#, #w1#" },
 		{ 21244, "INV_Weapon_Shortblade_35", "=q4=神圣其拉短剑", "=q1=#m4# =ds=#h1#, #w4#" },
 		{ 21272, "INV_Weapon_Rifle_11", "=q4=神圣其拉火枪", "=q1=#m4# =ds=#w5#" },
@@ -2305,12 +2335,12 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 22402, "INV_Relics_LibramofGrace", "=q4=优雅圣契", "=ds=#s16#, #e18# =q16=#c4#", "15%" },
 		{ 22396, "INV_Relics_TotemofLife", "=q4=生命图腾", "=ds=#s16#, #e17# =q15=#c7#", "15%" },
 		{ 0,"","","" },
-		{ 21237, "INV_Staff_20", "=q4=其拉帝王徽记", "=ds=#m3# ", "4%" },
+		{ 21237, "INV_Staff_20", "=q4=其拉帝王徽记", "=ds=#m3#", "4%" },
 		{ 21268, "INV_Mace_24", "=q4=神圣其拉战锤", "=q1=#m4# =ds=#h1#, #w6#" },
 		{ 21273, "INV_Staff_20", "=q4=神圣其拉侍僧法杖", "=q1=#m4# =ds=#w9#" },
 		{ 21275, "INV_Staff_20", "=q4=神圣其拉占卜法杖", "=q1=#m4# =ds=#w9#" },
 		{ 0,"","","" },
-		{ 21232, "INV_Staff_24", "=q4=其拉帝王武器", "=ds=#m3# ", "4%" },
+		{ 21232, "INV_Staff_24", "=q4=其拉帝王武器", "=ds=#m3#", "4%" },
 		{ 21242, "INV_Axe_26", "=q4=神圣其拉战斧", "=q1=#m4# =ds=#h1#, #w1#" },
 		{ 21244, "INV_Weapon_Shortblade_35", "=q4=神圣其拉短剑", "=q1=#m4# =ds=#h1#, #w4#" },
 		{ 21272, "INV_Weapon_Rifle_11", "=q4=神圣其拉火枪", "=q1=#m4# =ds=#w5#" },
@@ -2332,12 +2362,12 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 0,"","","" },
 		{ 0,"","","" },
 		{ 0,"","","" },
-		{ 21237, "INV_Staff_20", "=q4=其拉帝王徽记", "=ds=#m3# ", "4%" },
+		{ 21237, "INV_Staff_20", "=q4=其拉帝王徽记", "=ds=#m3#", "4%" },
 		{ 21268, "INV_Mace_24", "=q4=神圣其拉战锤", "=q1=#m4# =ds=#h1#, #w6#" },
 		{ 21273, "INV_Staff_20", "=q4=神圣其拉侍僧法杖", "=q1=#m4# =ds=#w9#" },
 		{ 21275, "INV_Staff_20", "=q4=神圣其拉占卜法杖", "=q1=#m4# =ds=#w9#" },
 		{ 0,"","","" },
-		{ 21232, "INV_Staff_24", "=q4=其拉帝王武器", "=ds=#m3# ", "4%" },
+		{ 21232, "INV_Staff_24", "=q4=其拉帝王武器", "=ds=#m3#", "4%" },
 		{ 21242, "INV_Axe_26", "=q4=神圣其拉战斧", "=q1=#m4# =ds=#h1#, #w1#" },
 		{ 21244, "INV_Weapon_Shortblade_35", "=q4=神圣其拉短剑", "=q1=#m4# =ds=#h1#, #w4#" },
 		{ 21272, "INV_Weapon_Rifle_11", "=q4=神圣其拉火枪", "=q1=#m4# =ds=#w5#" },
@@ -2359,12 +2389,12 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 0,"","","" },
 		{ 0,"","","" },
 		{ 0,"","","" },
-		{ 21237, "INV_Staff_20", "=q4=其拉帝王徽记", "=ds=#m3# ", "4%" },
+		{ 21237, "INV_Staff_20", "=q4=其拉帝王徽记", "=ds=#m3#", "4%" },
 		{ 21268, "INV_Mace_24", "=q4=神圣其拉战锤", "=q1=#m4# =ds=#h1#, #w6#" },
 		{ 21273, "INV_Staff_20", "=q4=神圣其拉侍僧法杖", "=q1=#m4# =ds=#w9#" },
 		{ 21275, "INV_Staff_20", "=q4=神圣其拉占卜法杖", "=q1=#m4# =ds=#w9#" },
 		{ 0,"","","" },
-		{ 21232, "INV_Staff_24", "=q4=其拉帝王武器", "=ds=#m3# ", "4%" },
+		{ 21232, "INV_Staff_24", "=q4=其拉帝王武器", "=ds=#m3#", "4%" },
 		{ 21242, "INV_Axe_26", "=q4=神圣其拉战斧", "=q1=#m4# =ds=#h1#, #w1#" },
 		{ 21244, "INV_Weapon_Shortblade_35", "=q4=神圣其拉短剑", "=q1=#m4# =ds=#h1#, #w4#" },
 		{ 21272, "INV_Weapon_Rifle_11", "=q4=神圣其拉火枪", "=q1=#m4# =ds=#w5#" },
@@ -2381,7 +2411,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 21597, "INV_Wand_10", "=q4=维克洛尔皇家节杖", "=ds=#s15#", "17%" },
 		{ 20735, "INV_Misc_Note_01", "=q3=公式：附魔披风 - 狡诈", "=ds=#p4# #m14#", "7%" },
 		{ 0, "", "", "" },
-		{ 21232, "INV_Staff_24", "=q4=其拉帝王武器", "=ds=#m3# ", "4%" },
+		{ 21232, "INV_Staff_24", "=q4=其拉帝王武器", "=ds=#m3#", "4%" },
 		{ 21242, "INV_Axe_26", "=q4=神圣其拉战斧", "=q1=#m4# =ds=#h1#, #w1#" },
 		{ 21244, "INV_Weapon_Shortblade_35", "=q4=神圣其拉短剑", "=q1=#m4# =ds=#h1#, #w4#" },
 		{ 21272, "INV_Weapon_Rifle_11", "=q4=神圣其拉火枪", "=q1=#m4# =ds=#w5#" },
@@ -2397,7 +2427,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 21679, "INV_Sword_56", "=q4=卡利姆多的复仇", "=ds=#h2#, #w10#", "14%" },
 		{ 20726, "INV_Misc_Note_01", "=q3=公式：附魔手套 - 威胁", "=ds=#p4# #m14#", "7%" },
 		{ 0,"","","" },
-		{ 21237, "INV_Staff_20", "=q4=其拉帝王徽记", "=ds=#m3# ", "4%" },
+		{ 21237, "INV_Staff_20", "=q4=其拉帝王徽记", "=ds=#m3#", "4%" },
 		{ 21268, "INV_Mace_24", "=q4=神圣其拉战锤", "=q1=#m4# =ds=#h1#, #w6#" },
 		{ 21273, "INV_Staff_20", "=q4=神圣其拉侍僧法杖", "=q1=#m4# =ds=#w9#" },
 		{ 21275, "INV_Staff_20", "=q4=神圣其拉占卜法杖", "=q1=#m4# =ds=#w9#" },
@@ -2411,19 +2441,20 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 23557, "INV_Weapon_Rifle_10", "=q4=巨虫的幼体", "=ds=#w5#", "13%" },
 		{ 21613, "INV_Boots_04", "=q4=虫皮之靴", "=ds=#s12#, #a2#", "13%" },
 		{ 21612, "INV_Boots_Chain_08", "=q4=虫鳞长靴", "=ds=#s12#, #a3#", "13%" },
+		{ 21614, "INV_Helmet_09", "=q4=蠕虫隐藏保护器", "=ds=#s1#, #a2#", "Unknown %" },
+		{ 55554, "INV_Gauntlets_26", "=q4=甲壳护手", "=ds=#s9#, #a3#", "Unknown %" },
+		{ 55553, "inv_gauntlets_23", "=q4=原始掘地者手套", "=ds=#s9#, #a2#", "Unknown %" },
+		{ 55555, "INV_Hammer_25", "=q4=艾沃诺，少女之槌", "=ds=#h1#, #w6#" },
 		{ 0,"","","" },
 		{ 20927, "INV_Qiraj_OuroHide", "=q4=奥罗的外皮", "=q17=#c9#=ds=, =q12=#c6#=ds=, =q9=#c5#=ds=, =q10=#c3#", "100%" },
 		{ 20931, "INV_Qiraj_SkinSandworm", "=q4=巨型沙虫的皮", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q15=#c7#=ds=, =q11=#c8#=ds=, =q13=#c1#", "100%" },
 		{ 0,"","","" },
-		{ 0,"","","" },
-		{ 0,"","","" },
-		{ 0,"","","" },
-		{ 21237, "INV_Staff_20", "=q4=其拉帝王徽记", "=ds=#m3# ", "4%" },
+		{ 21237, "INV_Staff_20", "=q4=其拉帝王徽记", "=ds=#m3#", "4%" },
 		{ 21268, "INV_Mace_24", "=q4=神圣其拉战锤", "=q1=#m4# =ds=#h1#, #w6#" },
 		{ 21273, "INV_Staff_20", "=q4=神圣其拉侍僧法杖", "=q1=#m4# =ds=#w9#" },
 		{ 21275, "INV_Staff_20", "=q4=神圣其拉占卜法杖", "=q1=#m4# =ds=#w9#" },
 		{ 0,"","","" },
-		{ 21232, "INV_Staff_24", "=q4=其拉帝王武器", "=ds=#m3# ", "4%" },
+		{ 21232, "INV_Staff_24", "=q4=其拉帝王武器", "=ds=#m3#", "4%" },
 		{ 21242, "INV_Axe_26", "=q4=神圣其拉战斧", "=q1=#m4# =ds=#h1#, #w1#" },
 		{ 21244, "INV_Weapon_Shortblade_35", "=q4=神圣其拉短剑", "=q1=#m4# =ds=#h1#, #w4#" },
 		{ 21272, "INV_Weapon_Rifle_11", "=q4=神圣其拉火枪", "=q1=#m4# =ds=#w5#" },
@@ -2458,6 +2489,8 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 22589, "INV_Staff_Medivh", "=q5=埃提耶什，守护者的传说之杖", "=q1=#m4# =ds=#w9# =q10=#c3#" },
 		{ 22630, "INV_Staff_Medivh", "=q5=埃提耶什，守护者的传说之杖", "=q1=#m4# =ds=#w9# =q11=#c8#" },
 		{ 22632, "INV_Staff_Medivh", "=q5=埃提耶什，守护者的传说之杖", "=q1=#m4# =ds=#w9# =q13=#c1#" },
+		{ 0,"","","" },
+		{ 36550, "Ability_Hunter_BeastCall", "=q4=斑点其拉作战坦克", "=ds=#e7#", "1%" },
 	};
 	AQ40Trash1 = { --Drop Chances done 26/06/23
 		{ 21838, "INV_Chest_Cloth_48", "=q4=晋升衣饰", "=ds=#s5#, #a1#", "0.8% to 0.58%" },
@@ -2727,7 +2760,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 2271, "INV_Staff_31", "=q3=神佑先知法杖", "=ds=#w9#", "0.04%" },
 	};
 	WCLordCobrahn = {
-		{ 6460, "INV_Belt_03", "=q3=考布莱恩的腰带", "=ds=#s10#, #a3#", "33%" },
+		{ 6460, "INV_Belt_03", "=q3=考布莱恩领主的腰带", "=ds=#s10#, #a3#", "33%" },
 		{ 10410, "INV_Pants_11", "=q3=尖牙护腿", "=ds=#s11#, #a2#", "33%" },
 		{ 0, "", "", "" },
 		{ 6465, "INV_Chest_Cloth_36", "=q2=水蛇法袍", "=ds=#s5#, #a1#", "33%" },
@@ -2785,6 +2818,17 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 5243, "INV_Wand_11", "=q3=彩火魔杖", "=ds=#w12#", "50%" };
 		{ 6632, "INV_Misc_Cape_02", "=q2=灵鳞披风", "=ds=#s4#", "50%" };
 	};
+	WCZandaraWindhoof = {
+		{55371, "INV_Belt_08", "=q2=烈风饰带", "=ds=#s10#, #a1#", "50%"};
+		{55369, "INV_Gauntlets_24", "=q3=科尔卡掠夺者手套", "=ds=#s9#, #a3#", "25%"};
+		{55370, "INV_Wand_08", "=q3=静电图腾", "=ds=#s16#, #e17#", "25%"};
+		{41410, "INV_Misc_Foot_Centaur", "=q1=赞达拉的头颅", "=ds=#m3#", "100%"};
+	};
+	WCVangros = {
+		{55374, "INV_Belt_24", "=q2=狂怒束带", "=ds=#s10#, #a2#", "50%"};
+		{55372, "INV_Misc_Bone_05", "=q3=利爪指环", "=ds=#s13#", "25%"};
+		{55373, "INV_Gauntlets_07", "=q3=百兽之王神像", "=ds=#s16#, #e16#", "25%"};
+	};
 	WCTrash = {		
 		{ 10413, "INV_Gauntlets_18", "=q2=尖牙手套", "=ds=#s9#, #a2# =q7=#x4#", "2%" },
 		{ 0, "", "", "" },
@@ -2795,6 +2839,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 83221, "INV_hammer_16", "=q3=刺根重锤", "=ds=#h2#, #w6#", "24%" },
 		{ 83222, "INV_bracer_12", "=q3=林域长者护腕", "=ds=#s8#, #a1#", "24%" },
 		{ 83223, "INV_gauntlets_24", "=q3=熊怪战斗之握", "=ds=#s9#, #a2#", "24%" },
+		{ 0, "", "", "" },
 		{ 83224, "INV_misc_horn_03", "=q3=恩嘉斯之角", "=ds=#s14#", "5%" },
 		{ 0, "", "", "" },
 		{ 60176, "INV_misc_coin_13", "=q1=林荫徽记", "=ds=#m3#", "100%" },
@@ -2806,6 +2851,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 83227, "inv_chest_cloth_27", "=q3=林地修复者长袍", "=ds=#s5#, #a1#", "24%" },
 		{ 83226, "INV_bracer_12", "=q3=拉纳索斯之环", "=ds=#s8#, #a2#", "24%" },
 		{ 83228, "INV_boots_03", "=q3=守护者踏靴", "=ds=#s12#, #a3#", "24%" },
+		{ 0, "", "", "" },
 		{ 83229, "INV_jewelry_ring_08", "=q3=塞纳留斯头环", "=ds=#s13#", "5%" },
 		{ 0, "", "", "" },
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "1%" },
@@ -2814,6 +2860,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 83208, "INV_belt_22", "=q3=新月头环", "=ds=#s1#, #a1#", "30%" },
 		{ 83209, "INV_axe_12", "=q3=哨兵的劈月者", "=ds=#h2#, #w1#", "30%" },
 		{ 83211, "INV_shoulder_05", "=q3=月光护肩", "=ds=#s3#, #a2#", "30%" },
+		{ 0, "", "", "" },
 		{ 83210, "inv_weapon_shortblade_23", "=q3=新月印记", "=ds=#s14#", "10%" },
 		{ 0, "", "", "" },
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "1%" },
@@ -2829,7 +2876,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 	TCGMasterRaxxieth = {
 		{ 60258, "INV_helmet_08", "=q4=腐蚀王冠", "=ds=#s1#, #a2#", "0.5%" },
 		{ 0, "", "", "" },
-		{ 83216, "INV_helmet_17", "=q3=Bloodforged Helm", "=ds=#s1#, #a3#", "25%" },
+		{ 83216, "INV_helmet_17", "=q3=染血头盔", "=ds=#s1#, #a3#", "25%" },
 		{ 83217, "INV_jewelry_ring_16", "=q3=狂暴恶魔之戒", "=ds=#s13#", "25%" },
 		{ 83218, "INV_misc_cape_19", "=q3=暗影丝线斗篷", "=ds=#s4#, #a1#", "25%" },
 		{ 83219, "INV_sword_18", "=q3=杀戮之刃", "=ds=#h1#, #w10#", "25%" },
@@ -2856,7 +2903,6 @@ AtlasLoot_Data["AtlasLootItems"] = {
 	GCPackmasterRagetooth = {
 		{ 61301, "INV_Boots_05", "=q2=阴影行靴", "=ds=#s12#, #a1#", "33%" },
 		{ 61300, "INV_Gauntlets_21", "=q2=驭兽手套", "=ds=#s9#, #a2#", "33%" },
-		{ 0, "", "", "" },
 		{ 61302, "INV_Jewelry_Necklace_13", "=q2=狼心项链", "=ds=#s2#", "33%" },
 		{ 0, "", "", "" },
 		{ 61303, "INV_Misc_Orb_04", "=q3=阿卡萨宝球", "=ds=#s15#", "2%" },
@@ -2865,28 +2911,27 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 61309, "inv_shoulder_24", "=q3=法律披肩", "=ds=#s3#, #a1#", "25%" },
 		{ 61311, "INV_Bracer_07", "=q3=萨瑟兰护腕", "=ds=#s8#, #a1#", "25%" },
 		{ 61310, "INV_Belt_15", "=q3=信念腰带", "=ds=#s10#, #a1#", "25%" },
-		{ 61312, "INV_Jewelry_Necklace_17", "=q3=黑色吊坠", "=ds=#s2#", "2%" },
-		{ 0, "", "", "" },
 		{ 61308, "INV_Hammer_05", "=q3=吉尔尼斯司法之锤", "=ds=#h3#, #w6#", "25%" },
+		{ 0, "", "", "" },
+		{ 61312, "INV_Jewelry_Necklace_17", "=q3=黑色吊坠", "=ds=#s2#", "2%" },
 	};
 	GCDustivanBlackcowl = {		
 		{ 61331, "INV_Belt_17", "=q3=黑罩腰带", "=ds=#s10#, #a2#", "25%" },
 		{ 61332, "INV_Jewelry_Ring_35", "=q3=电气缠绕之戒", "=ds=#s13#", "25%" },
-		{ 61334, "INV_Misc_Cape_19", "=q3=黑暗之纱斗篷", "=ds=#s4#", "5%" },
-		{ 0, "", "", "" },
 		{ 61330, "INV_Knife_1H_Draenei_A_03", "=q3=罪恶秘密之刃", "=ds=#h1#, #w4#", "25%" },
 		{ 61333, "INV_Sword_36", "=q3=钩锋斩击者", "=ds=#h1#, #w10#", "25%" },
+		{ 0, "", "", "" },
+		{ 61334, "INV_Misc_Cape_19", "=q3=黑暗之纱斗篷", "=ds=#s4#", "5%" },
 		{ 0, "", "", "" },
 		{ 61626, "INV_Scroll_03", "=q1=黑水契约", "=ds=#m3#", "100%" },
 	};
 	GCMarshalMagnusGreystone = {
 		{ 61313, "inv_helmet_02", "=q3=格雷迈恩头盔", "=ds=#s1#, #a4#", "25%" },
-		{ 0, "", "", "" },
+		{ 61314, "INV_Shield_06", "=q3=元帅之盾", "=ds=#w8#", "25%" },
 		{ 61315, "INV_Jewelry_Ring_27", "=q3=暗影穿透指环", "=ds=#s13#", "25%" },
-		{ 61317, "INV_Misc_Book_10", "=q3=鲜血经文", "=ds=#s14#", "5%" },
 		{ 61316, "INV_Misc_Cape_02", "=q3=锁链披风", "=ds=#s4#", "25%" },
 		{ 0, "", "", "" },
-		{ 61314, "INV_Shield_06", "=q3=元帅之盾", "=ds=#w8#", "25%" },
+		{ 61317, "INV_Misc_Book_10", "=q3=鲜血经文", "=ds=#s14#", "5%" },
 		{ 0, "", "", "" },
 		{ 61368, "INV_Shirt_GuildTabard_01", "=q2=格雷迈恩战袍", "=ds=#s7#", "3%" },
 	};
@@ -2897,7 +2942,6 @@ AtlasLoot_Data["AtlasLootItems"] = {
 	GCHorsemasterLevvin = {
 		{ 61734, "INV_Belt_09", "=q2=马主腰带", "=ds=#s10#, #a2#", "25%" },
 		{ 61736, "INV_Misc_Pelt_Bear_Ruin_03", "=q2=马贼斗篷", "=ds=#s4#", "25%" },
-		{ 0, "", "", "" },
 		{ 61735, "INV_Staff_08", "=q2=马仆扫帚", "=ds=#h2#, #w9#", "25%" },
 		{ 61737, "INV_Misc_Lantern_01", "=q3=马厩长明夜灯", "=ds=#s15#", "25%" },
 		{ 0, "", "", "" },
@@ -2907,7 +2951,6 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 61319, "INV_Chest_Cloth_04", "=q3=摄政王袍", "=ds=#s5#, #a1#", "25%" },
 		{ 61321, "INV_Bracer_13", "=q3=荒羽护腕", "=ds=#s8#, #a2#", "25%" },
 		{ 61320, "inv_misc_desecrated_mailpants", "=q3=灰烬护腿", "=ds=#s11#, #a3#", "25%" },
-		{ 0, "", "", "" },
 		{ 61318, "INV_ThrowingAxe_06", "=q3=血肉劈刀", "=ds=#h2#, #w1#", "25%" },
 		{ 0, "", "", "" },
 		{ 61322, "INV_Jewelry_Necklace_16", "=q3=复苏项链", "=ds=#s2#", "5%" },
@@ -2918,7 +2961,6 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 61327, "INV_Boots_07", "=q3=谍影之靴", "=ds=#s12#, #a2#", "15%" },
 		{ 61325, "inv_chest_plate04", "=q3=皇家金铸胸甲", "=ds=#s5#, #a3#", "15%" },
 		{ 61324, "inv_shoulder_12", "=q3=格雷迈恩护肩", "=ds=#s3#, #a4#", "15%" },
-		{ 0, "", "", "" },
 		{ 61328, "INV_Sword_17", "=q3=狼血", "=ds=#h2#, #w10#", "15%" },
 		{ 61329, "inv_misc_bag_10_red", "=q3=可怖显耀之袋", "=ds=#s15#", "15%" },
 		{ 0, "", "", "" },
@@ -2995,7 +3037,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 0, "", "", "", "" },
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "5%" },
 	};
-	KCCommanderAnderson = {
+	KCCommanderAndreon = {
 		{ 50188, "INV_Belt_03", "=q3=死亡熔炉腰带", "=ds=#s10#, #a4#", "16% ?" },
 		{ 50189, "INV_Belt_27", "=q3=威严指环", "=ds=#s13#", "16% ?" },
 		{ 50190, "INV_Boots_05", "=q3=神圣导师之靴", "=ds=#s12#, #a1#", "16% ?" },
@@ -3010,6 +3052,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 83466, "INV_pants_plate_20", "=q3=灾厄铸造护腿", "=ds=#s11#, #a4#", "25%" },
 		{ 83467, "INV_wand_03", "=q3=地窖守卫之召", "=ds=#w12#", "25%" },
 		{ 83468, "INV_jewelry_ring_09", "=q3=守尸者充能之环", "=ds=#s13#", "25%" },
+		{ 0, "", "", "" },
 		{ 83469, "INV_crown_01", "=q3=地窖魔石头环", "=ds=#s1#, #a1#", "21%" },
 		{ 83470, "INV_pants_03", "=q3=幽灵鳞片护腿", "=ds=#s11#, #a3#", "21%" },
 		{ 83471, "INV_staff_08", "=q3=艾拉鲁斯法杖", "=ds=#h2#, #w9#", "21%" },
@@ -3017,7 +3060,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 0, "", "", "" },
 		{ 83464, "INV_shoulder_11", "=q4=扭曲诅咒披肩", "=ds=#s3#, #a1#", "1%" },
 		{ 0, "", "", "" },
-		{ 83571, "inv_misc_book_05", "=q3=典籍：暗影愈合", "=ds=#c5#", "15" },
+		{ 83571, "inv_misc_book_05", "=q3=典籍：暗影愈合", "=ds=#c5#", "15%" },
 		{ 0, "", "", "", "" },
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#, 数量 2", "100%" },
 	};
@@ -3090,7 +3133,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 61045, "INV_Shoulder_07", "=q3=漩涡护肩", "=ds=#s3#, #a2#", "13%" },
 		{ 61055, "INV_Misc_Book_01", "=q3=裂隙秘法典籍", "=ds=#s15#", "13%" },
 		{ 61056, "INV_Boots_07", "=q3=奥法织靴", "=ds=#s12#, #a1#", "13%" },
-		{ 61700, "inv_fabric_celestial_cloth", "=q3=时间之布", "=ds=#s14#" },
+		{ 61700, "inv_fabric_celestial_cloth", "=q3=时间之布", "=ds=#s14#", "13%" },
 		{ 61698, "INV_QirajIdol_Life", "=q3=时光洪流图腾", "=ds=#s16#, #e17# =q15=#c7#", "13%" },
 	};
 	COTBMDriftingAvatar = {
@@ -3103,6 +3146,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 61042, "INV_Gauntlets_11", "=q3=风暴之拳", "=ds=#h1#, #w13#", "14%" },
 		{ 61044, "INV_Hammer_04", "=q3=北风之锤", "=ds=#h2#, #w6#", "14%" },
 		{ 61057, "INV_Gauntlets_24", "=q3=奥法手套", "=ds=#s9#, #a2#", "14%" },
+		{ 0, "", "", "" },
 		{ 61020, "INV_Wand_02", "=q4=磁石", "=ds=#w12#", "2%" },
 	};
 	COTBMTimeLordEpochronos = {
@@ -3146,16 +3190,17 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 0, "", "", "" },
 		{ 50427, "INV_chest_leather_08", "=q3=被时间侵蚀的胸甲", "=ds=#s5#, #a2#", "50%" },
 		{ 61053, "INV_helmet_24", "=q3=时间循环头盔", "=ds=#s1#, #a3#", "50%" },
+		{ 0, "", "", "" },
 		{ 61046, "INV_axe_08", "=q3=暗影收割者", "=ds=#h1#, #w1#", "33%" },
-		{ 61031, "INV_staff_07", "=q3=裂隙编织者", "=ds=#h2#, #w9#", "33%" },
 		{ 50429, "INV_spear_07", "=q3=无尽狩猎长矛", "=ds=#h2#, #w7#", "33%" },
 		{ 61037, "INV_chest_plate09", "=q3=失落勇士护胸", "=ds=#s5#, #a4#", "33%" },
+		{ 0, "", "", "" },
+		{ 61031, "INV_staff_07", "=q3=裂隙编织者", "=ds=#h2#, #w9#", "33%" },
 		{ 61027, "INV_shoulder_24", "=q3=遗忘过去护肩", "=ds=#s3#, #a1#", "33%" },
 		{ 61040, "INV_gauntlets_05", "=q3=未知之握", "=ds=#s9#, #a1#", "33%" },
 		{ 0, "", "", "" },
 		{ 61014, "INV_Enchant_ShardBrilliantLarge", "永恒碎片", "=ds=#s14#", "1%" },
 		{ 61043, "Spell_Shadow_SoulGem", "=q4=深渊之眼", "=ds=#s2#", "1.1%" },
-		{ 0, "", "", "" },
 		{ 51044, "INV_misc_head_dragon_black", "=q1=昂诺米的头颅", "=ds=#m3#", "100%" },
 		{ 0, "", "", "", "" },
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#, 数量 2", "100%" },
@@ -3194,7 +3239,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 60419, "INV_helmet_15", "=q3=死灵法师的面孔", "=ds=#s1#, #a1#", "17%" },
 		{ 60425, "INV_chest_cloth_48", "=q3=暗影守卫长袍", "=ds=#s5#, #a1#", "17%" },
 		{ 60431, "INV_misc_book_06", "=q3=残暴记录图鉴", "=ds=#h4#", "17%" },
-		{ 60434, "INV_gauntlets_17", "=q3=精英卫队护腿", "=ds=#s11#, #a4#", "17%" },
+		{ 60434, "INV_pants_04", "=q3=精英卫队护腿", "=ds=#s11#, #a4#", "17%" },
 		{ 0, "", "", "" },
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "5%" },
 	};
@@ -3243,11 +3288,12 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 40003, "INV_shield_06", "=q3=金库守卫者", "=ds=#h4#, #w8#", "25%" },
 		{ 60505, "INV_jewelry_ring_27", "=q3=老年看守之戒", "=ds=#s13#", "25%" },
 		{ 60506, "INV_weapon_crossbow_05", "=q3=警戒", "=ds=#w3#", "25%" },
+		{ 60501, "INV_Misc_Crop_01", "=q3=鞭笞马鞭", "=ds=#s14#", "25%" },
+		{ 0, "", "", "" },
 		{ 60420, "INV_jewelry_necklace_16", "=q3=守护护符", "=ds=#s2#", "25%" },
 		{ 60426, "INV_Chest_Plate08", "=q3=近卫队长胸甲", "=ds=#s5#, #a4#", "25%" },
 		{ 60429, "INV_bracer_19", "=q3=奥金锁链", "=ds=#s8#, #a4#", "25%" },
 		{ 60430, "INV_boots_05", "=q3=符文行者之靴", "=ds=#s12#, #a1#", "25%" },
-		{ 60501, "INV_Misc_Crop_01", "=q3=鞭笞马鞭", "=ds=#s14#", "25%" },
 		{ 0, "", "", "" },
 		{ 83570, "inv_scroll_02", "=q3=技巧：以剑制敌", "=ds=#c9#", "15%" },
 		{ 0, "", "", "" },
@@ -3293,7 +3339,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 80673, "INV_pants_10", "=q2=暗水护腿", "=ds=#s11#, #a3#", "20%" },
 		{ 80670, "INV_boots_01", "=q2=泥浸马靴", "=ds=#s12#, #a4#", "20%" },
 		{ 80671, "INV_weapon_shortblade_15", "=q2=毒性撕裂者", "=ds=#h1#, #w4#", "20%" },
-		{ 80674, "ability_creature_poison_06", "=q3=Corossive Core", "=ds=#s14#", "20%" },
+		{ 80674, "ability_creature_poison_06", "=q3=腐蚀核心", "=ds=#s14#", "20%" },
 	};
 	HQHatereaverAnnihilator = {
 		{ 60562, "INV_helmet_19", "=q3=愤怒掠夺者头盔", "=ds=#s1#, #a4#", "20%" },
@@ -3315,7 +3361,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 60549, "INV_misc_cape_02", "=q3=末日斗篷", "=ds=#s4#", "20%" },
 		{ 60548, "INV_bracer_10", "=q3=黄昏警戒护腕", "=ds=#s8#, #a1#", "20%" },
 		{ 60550, "INV_belt_09", "=q3=暗影符文腰带", "=ds=#s10#, #a2#", "20%" },
-		{ 60547, "INV_jewelry_ring_25", "=q3=Band of Calamity", "=ds=#s13#", "20%" },
+		{ 60547, "INV_jewelry_ring_25", "=q3=灾变之环", "=ds=#s13#", "20%" },
 		{ 60546, "INV_staff_13", "=q3=末日呼唤法杖", "=ds=#h2#", "20%" },
 		{ 0, "", "", "" },
 		{ 60551, "spell_shadow_antishadow", "=q4=无面者之饰", "=ds=#s14#", "1.2%" },
@@ -3384,6 +3430,17 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 2874, "INV_Letter_15", "=q1=未寄出的信", "=ds=#m2#" },
 		{ 0, "", "", "" },
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "1%" },
+	};
+	DMJaredVoss = {
+		{ 55377, "INV_Misc_Cape_09", "=q2=化学家披风", "=ds=#s4#", "50%" };
+		{ 55376, "INV_Weapon_ShortBlade_02", "=q3=混合装置", "=ds=#h1#, #w4#", "25%" };
+		{ 55375, "INV_Drink_06", "=q3=腐蚀性小瓶", "=ds=#s14#", "25%" };
+		{ 41429, "INV_Potion_22", "=q1=维斯的热饮", "=ds=#m3#", "100%" };
+	};
+	DMMasterpieceHarvester = {
+		{ 55380, "INV_Pants_06", "=q2=工匠皮裤", "=ds=#s11#, #a2#", "50%" };
+		{ 55378, "INV_Gauntlets_27", "=q3=发明家手套", "=ds=#s9#, #a1#", "25%" };
+		{ 55379, "INV_Weapon_Rifle_03", "=q3=熔渣猛击者", "=ds=#w5#", "25%" };
 	};
 	DMCookie = {
 		{ 5198, "INV_Staff_02", "=q3=曲奇的搅汤棒", "=ds=#w12#", "35%" },
@@ -3625,7 +3682,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 80755, "inv_gauntlets_09", "=q3=污秽绷带手套", "=ds=#s9#, #a1#", "0.01%" },
 		{ 80749, "inv_belt_03", "=q3=派桑的遗失腰带", "=ds=#s10#, #a4#", "0.01%" },
 		{ 80754, "inv_boots_plate_06", "=q3=大地之歌踏靴", "=ds=#s12#, #a3#", "0.01%" },
-		{ 80757, "inv_misc_herb_08", "=q3=Thornpod", "=ds=#s14#", "0.01%" },
+		{ 62008, "inv_misc_herb_08", "=q3=荆棘豆荚", "=ds=#s14#", "0.01%" },
 		{ 80750, "inv_gauntlets_11", "=q3=荆拳", "=ds=#h3#, #w13#", "0.01%" },
 		{ 80751, "inv_hammer_23", "=q3=荆甲战锤", "=ds=#h2#, #w6#", "0.01%" },
 		{ 80748, "inv_wand_09", "=q3=腐蚀者魔杖", "=ds=#w12#", "0.01%" },
@@ -3887,6 +3944,12 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 0, "", "", "" },
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "1%" },
 	};
+	SMBrotherWystan = {
+		{ 55470, "INV_Misc_Book_08", "=q3=光辉圣契", "=ds=#s15#, #e18#", "25%" };
+		{ 55471, "spell_holy_fistofjustice", "=q3=威斯坦的钢拳", "=ds=#h1#, #w13#", "25%" };
+		{ 55472, "INV_Pants_06", "=q3=迅捷打击护腿", "=ds=#s11#, #a2#", "25%" };
+		{ 55473, "INV_Jewelry_Necklace_02", "=q3=血色之怒吊坠", "=ds=#s2#", "25%" };
+	};
 	SMDoansBox = {
 		{ 0, "INV_Box_01", "=q6=#cb1#", "" },
 		{ 7146, "INV_Misc_Key_01", "=q2=血色十字军钥匙", "=ds=#e14#" },
@@ -3898,6 +3961,13 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 7717, "INV_Weapon_Halberd_05", "=q3=破坏者", "=ds=#h2#, #w1#", "25%" },
 		{ 0, "", "", "" },
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "1%" },
+	};
+	SMArmoryQuartermasterDaghelm = {
+		{ 55474, "INV_ThrowingKnife_02", "=q3=平衡锋利飞刀", "=ds=#w11#", "25%" };
+		{ 55475, "INV_Bracer_09", "=q3=唤醒护腕", "=ds=#s8#, #a1#", "25%" };
+		{ 55476, "INV_Boots_05", "=q3=新生之靴", "=ds=#s12#, #a1#", "25%" };
+		{ 55477, "INV_Jewelry_Ring_13", "=q3=聚焦魔法指环", "=ds=#s13#", "25%" };
+		{ 41411, "INV_Misc_Book_08", "=q1=巴兹尔·弗莱伊的杂志", "=ds=#m3#", "100%" };
 	};
 	SMFairbanks = {
 		{ 19507, "INV_Shoulder_27", "=q2=审讯者披肩", "=ds=#s3#, #a1#", "33%" },
@@ -3918,6 +3988,8 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 7720, "INV_Helmet_12", "=q3=主教之冠", "=ds=#s1#, #a1#", "33%" },
 		{ 7722, "INV_Jewelry_Amulet_01", "=q3=圣使护符", "=ds=#s2#", "33%" },
 		{ 7721, "INV_Hammer_02", "=q3=公正之手", "=ds=#h3#, #w6#", "33%" },
+		{ 41366, "INV_Misc_Gem_Ruby_01", "=q1=巨型血色红宝石", "=ds=#m3#", "100%"},
+		{ 41299, "INV_Jewelry_Ring_03", "=q1=怀特迈恩的友谊手镯", "=ds=#m3#", "100%"},
 		{ 0, "", "", "" },
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "1%" },
 	};
@@ -3952,6 +4024,12 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 80743, "INV_Gauntlets_22", "=q3=暗影施法者手套", "=ds=#s9#, #a1#", "35%" },
 		{ 0, "", "", "" },
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "1%" },
+	};
+	SMDukeDreadmoore = {
+		{ 55386, "INV_Belt_26", "=q3=预言者束腰", "=ds=#s10#, #a3#", "25%" };
+		{ 55387, "INV_Misc_Book_05", "=q3=黑暗魔法入门", "=ds=#s14#", "25%" };
+		{ 55388, "INV_Jewelry_Ring_27", "=q3=被杀哨兵的戒指", "=ds=#s13#", "25%" };
+		{ 55389, "INV_Boots_05", "=q3=食尸鬼皮靴", "=ds=#s12#, #a2#", "25%" };
 	};
 	SMScorn = {
 		{ 23169, "INV_Jewelry_Necklace_03", "=q3=瑟克恩的寒冰项圈", "=ds=#s2#", "33%" },
@@ -4294,7 +4372,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 11820, "INV_Chest_Plate04", "=q3=盛饰护甲", "=ds=#s5#, #a3#", "20%" },
 		{ 11821, "INV_Pants_09", "=q3=战争护腿", "=ds=#s11#, #a2#", "20%" },
 		{ 11810, "INV_Jewelry_Amulet_01", "=q3=意志之力", "=ds=#s14#", "20%" },
-		{ 11817, "INV_Sword_25", "=q3=安格弗的剑", "=ds=#h3#, #w10# ", "20%" },
+		{ 11817, "INV_Sword_25", "=q3=安格弗的剑", "=ds=#h3#, #w10#", "20%" },
 		{ 11816, "INV_Weapon_Halberd_06", "=q3=安格弗的战斧", "=ds=#h2#, #w1#", "20%" },
 		{ 0, "", "", "" },
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "5%" },
@@ -4401,8 +4479,6 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 11934, "INV_Jewelry_Ring_24", "=q3=皇帝徽记", "=ds=#s13# =q2=#e31#", "20%" },
 		{ 11928, "INV_Mace_13", "=q3=索瑞森皇家节杖", "=ds=#s15#", "20%" },
 		{ 11932, "INV_Staff_30", "=q3=智慧手杖", "=ds=#w9#", "20%" },
-		{ 0, "", "", "" },
-		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "5%" },
 	};
 	BRDPrincess = {
 		{ 12557, "INV_Shoulder_25", "=q3=乌钢肩甲", "=ds=#s3#, #a4#", "25%" },
@@ -4478,7 +4554,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 	SFKFelSteed = {
 		{ 6341, "INV_Misc_Lantern_01", "=q2=怪异的马厩灯笼", "=ds=#s15#", "8%" },
 		{ 0,"","","" },
-		{ 932, "INV_Misc_Bag_08", "=q1=地狱战马的鞍囊", "=ds=10 Slot #e10# ", "29%" },
+		{ 932, "INV_Misc_Bag_08", "=q1=地狱战马的鞍囊", "=ds=10格 #e10#", "29%" },
 	};
 	SFKRazorclawtheButcher = {
 		{ 1292, "INV_Axe_23", "=q3=屠夫的切肉刀", "=ds=#h1#, #w1#", "33%" },
@@ -4529,11 +4605,20 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 0, "", "", "" },
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "1%" },
 	};
+	SFKPrelateIronmane = {
+		{55382, "inv_helmet_53", "=q3=曙光之冠", "=ds=#s1#, #a1#", "25%"};
+		{55383, "Spell_Holy_GreaterBlessingofSalvation", "=q3=主教符印", "=ds=#s15#", "25%"};
+		{55384, "INV_Sword_25", "=q3=光辉的剑柄", "=ds=#h1#, #w10#", "25%"};
+		{55385, "INV_Jewelry_Ring_22", "=q3=褪色的训诫徽记", "=ds=#s13#", "25%"};
+	};
 	SFKJordansHammer = {
 		{ 6895, "INV_Hammer_09", "=q1=乔丹的铁锤", "=ds=#m3#" },
 	};
 	SFKBookofUr = {
 		{ 6283, "INV_Misc_Book_08", "=q1=乌尔之书", "=ds=#m3#" },
+	};
+	SFKMelenasBelongings = {
+		{60191, "INV_Crate_01", "=q1=迈雷纳斯的财产", "=ds=#m3#", "100%"};
 	};
 	SFKTrash = {
 		{ 2292, "INV_Chest_Cloth_36", "=q3=死者之袍", "=ds=#s5#, #a1#", "0.01%" },
@@ -4600,6 +4685,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 18315, "INV_Jewelry_Ring_28", "=q3=恶魔力量之戒", "=ds=#s13#", "10%" },
 		{ 0, "", "", "" },
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "100%" },
+		{ 83574, "inv_misc_book_11", "=q3=秘典：愤怒 IX", "=ds=#e20#, =q13=#c1#", "10%" },
 	};
 	DMEShard = {
 		{ 18501, "INV_Enchant_ShardRadientSmall", "=q1=魔藤碎片", "=ds=#m8#" },
@@ -4848,7 +4934,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 	DMWTendrisWarpwood = {
 		{ 18393, "INV_Belt_34", "=q3=扭木腰带", "=ds=#s10#, #a3#", "25%" },
 		{ 18390, "INV_Pants_14", "=q3=苔藓护腿", "=ds=#s11#, #a2#", "25%" },
-		--{ 70054, "inv_boots_plate_05", "=q3=巨龙之心长靴", "=ds=#s12#, #a4#, 当前不在掉落列表中", "0%" },
+		--{ 70054, "inv_boots_plate_05", "=q3=巨龙之心长靴", "=ds=#s12#, #a4#, 当前已从掉落列表中移除", "0%" },
 		{ 0, "", "", "" },
 		{ 18352, "INV_Shield_18", "=q2=石化树皮盾牌", "=ds=#w8#", "25%" },
 		{ 18353, "INV_Staff_08", "=q2=石花法杖", "=ds=#w9#", "25%" },
@@ -4858,7 +4944,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 	DMWIllyannaRavenoak = {
 		{ 18383, "INV_Gauntlets_09", "=q3=附力护手", "=ds=#s9#, #a4#", "25%" },
 		{ 18386, "INV_Pants_06", "=q3=教士长裤", "=ds=#s11#, #a1#", "25%" },
-		--{ 70053, "inv_pants_04", "=q3=腐蚀虫护腿", "=ds=#s11#, #a4#, 当前不在掉落列表中", "0%" },
+		--{ 70053, "inv_pants_04", "=q3=腐蚀虫护腿", "=ds=#s11#, #a4#, 当前已从掉落列表中移除", "0%" },
 		{ 0, "", "", "" },
 		{ 18349, "INV_Gauntlets_12", "=q2=精准护手", "=ds=#s9#, #a3#", "25%" },
 		{ 18347, "INV_Axe_11", "=q2=精衡战斧", "=ds=#h1#, #w1#", "25%" },
@@ -4869,7 +4955,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 18374, "INV_Shoulder_24", "=q3=火痕护肩", "=ds=#s3#, #a2#", "20%" },
 		{ 18397, "INV_Jewelry_Necklace_07", "=q3=法师长老饰物", "=ds=#s2#", "20%" },
 		{ 18371, "INV_Battery_02", "=q3=心灵之流", "=ds=#s14#", "20%" },
-		--{ 70051, "inv_gauntlets_09", "=q3=争辩手套", "=ds=#s9#, #a4#, 当前不在掉落列表中", "0%" },
+		--{ 70051, "inv_gauntlets_09", "=q3=争辩手套", "=ds=#s9#, #a4#, 当前已从掉落列表中移除", "0%" },
 		{ 0, "", "", "" },
 		{ 18350, "INV_Misc_Cape_18", "=q2=魔法增幅披风", "=ds=#s4#", "20%" },
 		{ 18351, "INV_Bracer_18", "=q2=魔法封印护腕", "=ds=#s8#, #a4#", "20%" },
@@ -4896,8 +4982,8 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 18379, "INV_Boots_Plate_06", "=q3=憎恶胫甲", "=ds=#s12#, #a3#", "10%" },
 		{ 18370, "INV_Misc_StoneTablet_04", "=q3=警惕护符", "=ds=#s14#", "10%" },
 		{ 18372, "INV_Weapon_ShortBlade_18", "=q3=新月之刃", "=ds=#h3#, #w4#", "10%" },
-		--{ 70050, "inv_shoulder_11", "=q3=厄运护肩", "=ds=#s3#, #a4#, 当前不在掉落列表中", "0%" },
-		--{ 70055, "inv_chest_plate08", "=q3=被遗忘的英勇胸甲", "=ds=#s5#, #a4#, 当前不在掉落列表中", "0%" },
+		--{ 70050, "inv_shoulder_11", "=q3=厄运护肩", "=ds=#s3#, #a4#, 当前已从掉落列表中移除", "0%" },
+		--{ 70055, "inv_chest_plate08", "=q3=被遗忘的英勇胸甲", "=ds=#s5#, #a4#, 当前已从掉落列表中移除", "0%" },
 		{ 0, "", "", "" },
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "5%" },
 	};
@@ -4906,7 +4992,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 18754, "INV_Bracer_15", "=q3=魔能护腕", "=ds=#s8#, #a4#", "25%" },
 		{ 18755, "INV_Weapon_Rifle_03", "=q3=克索诺斯火棍", "=ds=#w5#", "25%" },
 		{ 18756, "INV_Shield_17", "=q3=恐怖卫士之盾", "=ds=#w8#", "25%" },
-		--{ 70052, "inv_belt_13", "=q3=斯科格里姆遗失的腰带", "=ds=#s10#, #a4#, 当前不在掉落列表中", "0%" },
+		--{ 70052, "inv_belt_13", "=q3=斯科格里姆遗失的腰带", "=ds=#s10#, #a4#, 当前已从掉落列表中移除", "0%" },
 	};
 	DMWPrinceTortheldrin = {
 		{ 18382, "INV_Misc_Cape_14", "=q3=脉动披风", "=ds=#s4# =q2=#e32#", "10%" },
@@ -4919,7 +5005,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 18396, "INV_Weapon_ShortBlade_22", "=q3=心灵雕刻者", "=ds=#h3#, #w10#", "10%" },
 		{ 18376, "INV_Mace_07", "=q3=古旧钉锤", "=ds=#h1#, #w6#", "10%" },
 		{ 18392, "INV_Weapon_ShortBlade_05", "=q3=混乱匕首", "=ds=#h4#, #w4#", "10%" },
-		--{ 70056, "inv_helmet_25", "=q3=古老王者角盔", "=ds=#s1#, #a4#, 当前不在掉落列表中", "0%" },
+		--{ 70056, "inv_helmet_25", "=q3=古老王者角盔", "=ds=#s1#, #a4#, 当前已从掉落列表中移除", "0%" },
 		{ 0, "", "", "" },
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "100%" },
 	};
@@ -4974,7 +5060,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 16672,"INV_Gauntlets_11","=q3=元素护手", "=ds=#s9#, #a3# (D1, =q15=#c7#=ds=)", "20%" },
 		{ 0,"","","" },
 		{ 12929,"INV_Jewelry_Necklace_05","=q3=灰烬之怒","=ds=#s2#", "20%" },
-		{ 12927,"INV_Shoulder_10","=q3=TruestrikeShoulders", "=ds=#s3#, #a2#", "20%" },
+		{ 12927,"INV_Shoulder_10","=q3=强击护肩", "=ds=#s3#, #a2#", "20%" },
 		{ 12905,"INV_Chest_Cloth_16","=q3=野火斗篷", "=ds=#s4#", "20%" },
 		{ 12926,"Spell_Holy_InnerFire","=q3=喷焰指环", "=ds=#s13# =q2=#e31#", "20%" },
 		{ 0,"","","" },
@@ -5027,7 +5113,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 12628, "INV_Chest_Plate06", "=q3=魔铸胸甲", "=ds=#s5#, #a4#" },
 	};
 	UBRSRend = {
-		{ 12590,"INV_Weapon_ShortBlade_25","=q4=Felstriker","=ds=#h1#, #w4#", "1%" },
+		{ 12590,"INV_Weapon_ShortBlade_25","=q4=恶魔之击","=ds=#h1#, #w4#", "1%" },
 		{ 0,"","","" },
 		{ 16733,"INV_Shoulder_30","=q3=勇气肩甲","=ds=#s3#, #a4# (D1, =q17=#c9#=ds=)", "17%" },
 		{ 0,"","","" },
@@ -5041,7 +5127,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 18103,"INV_Jewelry_Ring_16","=q3=沉思指环","=ds=#s13#", "23%" },
 		{ 12940,"INV_Sword_43","=q3=雷德的神圣控诉者","=ds=#h3#, #w10#", "8%" },
 		{ 12939,"INV_Sword_40","=q3=雷德的部族护卫者","=ds=#h4#, #w10#", "8%" },
-		{ 12583,"INV_Weapon_Halberd_04","=q3=黑手魔锯","=ds=#w7# ", "8%" },
+		{ 12583,"INV_Weapon_Halberd_04","=q3=黑手魔锯","=ds=#w7#", "8%" },
 		{ 0, "", "", "" },
         { 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "5%" },
 	};
@@ -5053,7 +5139,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 22225,"INV_Helmet_27","=q3=龙皮罩帽","=ds=#s1#, #a1# =q2=#e32#", "20%" },
 		{ 12960,"INV_Helmet_24","=q3=部族作战羽盔","=ds=#s1#, #a2# =q2=#e32#", "20%" },
 		{ 12953,"INV_Helmet_39","=q3=龙眼头巾","=ds=#s1#, #a3# =q2=#e32#", "20%" },
-		{ 12952,"INV_Helmet_23","=q3=Gyth's Skull","=ds=#s1#, #a4# =q2=#e32#", "20%" },
+		{ 12952,"INV_Helmet_23","=q3=盖斯之颅","=ds=#s1#, #a4# =q2=#e32#", "20%" },
 		{ 0,"","","" },
 		{ 13522,"INV_Scroll_06","=q2=配方：多重抗性合剂", "=ds=#p1# #m14#", "3%" },
 		{ 0, "", "", "" },
@@ -5144,7 +5230,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 13395, "INV_Gauntlets_27", "=q3=斯库尔的骨爪", "=ds=#s9#, #a2#", "33%" },
 		{ 13394, "INV_Chest_Chain_15", "=q3=斯库尔的寒冷拥抱", "=ds=#s5#, #a4#", "33%" },
 		{ 13396, "INV_Misc_Bone_ElfSkull_01", "=q3=斯库尔的苍白之触", "=ds=#w12#", "33%" },
-		--{ 70060, "inv_pants_04", "=q3=服役护腿", "=ds=#s11#, #a4#, 当前不在掉落列表中", "0%" },
+		--{ 70060, "inv_pants_04", "=q3=服役护腿", "=ds=#s11#, #a4#, 当前已从掉落列表中移除", "0%" },
 	};
 	STRATStratholmeCourier={
 		{ 13303, "INV_Misc_Key_03", "=q1=十字军广场邮箱钥匙", "=ds=#e14#", "50%" },
@@ -5175,7 +5261,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 13405, "INV_Shoulder_25", "=q3=哀嚎肩甲", "=ds=#s3#, #a4#", "20%" },
 		{ 13409, "INV_Bracer_13", "=q3=泪泉护腕", "=ds=#s8#, #a1# =q2=#e31#", "20%" },
 		{ 13408, "INV_Weapon_Halberd_05", "=q3=破灵者", "=ds=#h3#, #w1#", "20%" },
-		--{ 70064, "inv_shoulder_11", "=q3=勇气护肩", "=ds=#s3#, #a4#, 当前不在掉落列表中", "0%" },
+		--{ 70064, "inv_shoulder_11", "=q3=勇气护肩", "=ds=#s3#, #a4#, 当前已从掉落列表中移除", "0%" },
 		{ 0, "", "", "" },
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "5%" },
 	};
@@ -5200,7 +5286,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 81125, "inv_misc_orb_03", "=q3=审判者法球", "=ds=#h4#", "10%" },
 		{ 81131, "inv_helmet_19", "=q3=血色复仇者头盔", "=ds=#a4#, #s1#", "10%" },
 		{ 0, "", "", "", "" },
-		{ 83575, "inv_misc_book_09", "=q3=典籍：惩击 IX", "=ds=#e20#", "10%" },
+		{ 83575, "inv_misc_book_09", "=q3=典籍：惩击 IX", "=ds=#e20#, =q9=#c5#", "10%" },
 		{ 0, "", "", "", "" },
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "5%" },
 	};
@@ -5233,7 +5319,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 22405, "INV_Shoulder_02", "=q3=血色十字军衬肩", "=ds=#s3#, #a1#", "10%" },
 		{ 18721, "INV_Belt_18", "=q3=掩护束带", "=ds=#s10#, #a3#", "10%" },
 		{ 13381, "INV_Boots_Plate_09", "=q3=炮手长靴", "=ds=#s12#, #a4#", "10%" },
-		--{ 70058, "inv_chest_plate08", "=q3=坚韧胸甲", "=ds=#s5#, #a4#, 当前不在掉落列表中", "0%" },
+		--{ 70058, "inv_chest_plate08", "=q3=坚韧胸甲", "=ds=#s5#, #a4#, 当前已从掉落列表中移除", "0%" },
 		{ 13382, "INV_Misc_Bomb_04", "=q3=便携火炮", "=ds=#s14#", "10%" },
 		{ 13380, "INV_Weapon_Rifle_07", "=q3=威利的便携式榴弹炮", "=ds=#w5#", "10%" },
 		{ 13377, "INV_Ammo_Bullet_02", "=q3=迷你炮弹", "=ds=#e6#", "100%" },
@@ -5254,7 +5340,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 13387, "INV_Belt_21", "=q3=远见束带", "=ds=#s10#, #a3# =q2=#e31#", "20%" },
 		{ 18716, "INV_Boots_08", "=q3=灰烬覆盖的靴子", "=ds=#s12#, #a2#", "20%" },
 		{ 13385, "INV_Misc_Book_05", "=q3=知识宝典", "=ds=#s15#", "20%" },
-		--{ 70062, "inv_gauntlets_09", "=q3=武装手套", "=ds=#s9#, #a4#, 当前不在掉落列表中", "0%" },
+		--{ 70062, "inv_gauntlets_09", "=q3=武装手套", "=ds=#s9#, #a4#, 当前已从掉落列表中移除", "0%" },
 		{ 0, "", "", "", "" },
 		{ 12811, "INV_Misc_Gem_Pearl_03", "=q2=正义宝珠", "=ds=#e12#", "18%" },
 		{ 0, "", "", "", "" },
@@ -5351,7 +5437,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 51217, "INV_misc_ribbon_01", "=q2=幻化币", "=ds=#e27#", "5%" },
 	};
 	STRATMalekithePallid = {
-		{ 16691, "INV_Boots_05", "=q3=Devout Sandals", "=ds=#s12#, #a1# (D1, =q9=#c5#=ds=)", "20%" },
+		{ 16691, "INV_Boots_05", "=q3=虔诚软鞋", "=ds=#s12#, #a1# (D1, =q9=#c5#=ds=)", "20%" },
 		{ 0, "", "", "", "" },
 		{ 18734, "INV_Misc_Cape_11", "=q3=暗月披风", "=ds=#s4#", "20%" },
 		{ 18735, "INV_Boots_03", "=q3=玛勒基的裹足", "=ds=#s12#, #a1#", "20%" },
@@ -5376,7 +5462,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 13376, "INV_Misc_Cape_14", "=q3=皇家法官披风", "=ds=#s4#", "17%" },
 		{ 18726, "INV_Bracer_11", "=q3=巴瑟拉斯镇长的腕轮", "=ds=#s8#, #a2#", "17%" },
 		{ 18722, "INV_Gauntlets_13", "=q3=死亡之握", "=ds=#s9#, #a4#", "17%" },
-		--{ 70059, "inv_boots_plate_05", "=q3=保护马靴", "=ds=#s12#, #a4#, 当前不在掉落列表中", "0%" },
+		--{ 70059, "inv_boots_plate_05", "=q3=保护马靴", "=ds=#s12#, #a4#, 当前已从掉落列表中移除", "0%" },
 		{ 23198, "INV_Relics_IdolofFerocity", "=q3=蛮兽神像", "=ds=#s16#, #e16# =q13=#c1#", "17%" },
 		{ 18725, "INV_Spear_07", "=q3=和平制造者", "=ds=#w7#", "17%" },
 		{ 0, "", "", "", "" },
@@ -5412,13 +5498,13 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 13349, "INV_Mace_07", "=q3=邪恶权杖", "=ds=#h3#, #w6#", "14%" },
 		{ 13368, "INV_Weapon_ShortBlade_12", "=q3=刮骨者", "=ds=#h1#, #w4#", "14%" },
 		{ 13361, "INV_Sword_12", "=q3=斩骨剑", "=ds=#h1#, #w10#", "14%" },
-		{ 16694, "INV_Pants_08", "=q3=Devout Skirt", "=ds=#s11#, #a1# (D1, =q9=#c5#=ds=)", "11%" },
+		{ 16694, "INV_Pants_08", "=q3=虔诚长裙", "=ds=#s11#, #a1# (D1, =q9=#c5#=ds=)", "11%" },
 		{ 16687, "INV_Pants_06", "=q3=博学者护腿", "=ds=#s11#, #a1# (D1, =q10=#c3#=ds=)", "11%" },
 		{ 16699, "INV_Pants_08", "=q3=鬼雾护腿", "=ds=#s11#, #a1# (D1, =q11=#c8#=ds=)", "11%" },
 		{ 16709, "INV_Pants_02", "=q3=迅影短裤", "=ds=#s11#, #a2# (D1, =q12=#c6#=ds=)", "11%" },
 		{ 16719, "INV_Pants_08", "=q3=野性之心褶裙", "=ds=#s11#, #a2# (D1, =q13=#c1#=ds=)", "11%" },
 		{ 16678, "INV_Pants_03", "=q3=野兽追猎者短裤", "=ds=#s11#, #a3# (D1, =q14=#c2#=ds=)", "11%" },
-		{ 16668, "INV_Pants_03", "=q3=Kilt of Elements", "=ds=#s11#, #a3# (D1, =q15=#c7#=ds=)", "11%" },
+		{ 16668, "INV_Pants_03", "=q3=元素护腿", "=ds=#s11#, #a3# (D1, =q15=#c7#=ds=)", "11%" },
 		{ 16728, "INV_Pants_04", "=q3=光铸腿铠", "=ds=#s11#, #a4# (D1, =q16=#c4#=ds=)", "11%" },
 		{ 16732, "INV_Pants_04", "=q3=勇气腿铠", "=ds=#s11#, #a4# (D1, =q17=#c9#=ds=)", "11%" },
 		{ 0, "", "", "", "" },
@@ -5468,7 +5554,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 12533, "INV_Spear_01", "=q1=尖锐长矛", "=ds=#m8#", "100%" },
 	};
 	LBRSOmokk = {
-		{ 16670, "INV_Boots_Wolf", "=q3=Boots of the Elements", "=ds=#s12#, #a3# (D1, =q15=#c7#=ds=)", "17%" },
+		{ 16670, "INV_Boots_Wolf", "=q3=元素长靴", "=ds=#s12#, #a3# (D1, =q15=#c7#=ds=)", "17%" },
 		{ 0, "", "", "", "" },
 		{ 13166, "INV_Shoulder_23", "=q3=猛击护肩", "=ds=#s3#, #a4#", "17%" },
 		{ 13168, "INV_Chest_Plate13", "=q3=萨满之王的板甲", "=ds=#s5#, #a4#", "17%" },
@@ -6022,7 +6108,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 22354, "INV_Misc_Desecrated_PlateShoulder", "=q4=被玷污的肩铠", "=q17=#c9#=ds=, =q12=#c6#", "33%" },
 		{ 0, "", "", "" },
 		{ 22960, "INV_Misc_Cape_Naxxramas_02", "=q4=缝合披风", "=ds=#s4#", "20%" },
-		{ 22961, "INV_Jewelry_Ring_49Naxxramas", "=q4=鼓舞之戒", "=ds=Ring", "20%" },
+		{ 22961, "INV_Jewelry_Ring_49Naxxramas", "=q4=鼓舞之戒", "=ds=#s13#", "20%" },
 		{ 22820, "INV_Wand_1H_Stratholme_D_01", "=q4=命运魔杖", "=ds=#w12#", "20%" },
 		{ 22818, "INV_Shield_27", "=q4=瘟疫携带者", "=ds=#w8#", "20%" },
 		{ 22815, "INV_Axe_22", "=q4=断离", "=ds=#h2#, #w1#", "20%" },
@@ -6249,13 +6335,13 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 22799, "INV_Staff_15", "=q4=搜魂者", "=ds=#w9#", "9%" },
 		{ 0, "", "", "" },
 		{ 22520, "INV_Misc_Urn_01", "=q4=克尔苏加德的护符匣", "=ds=#m2#", "100%" },
-		{ 23207, "INV_Misc_Token_ArgentDawn3", "=q4=Mark of the Champion", "=q1=#m4# =ds=#s14#" },
-		{ 23206, "INV_Misc_Token_ArgentDawn2", "=q4=Mark of the Champion", "=q1=#m4# =ds=#s14#" },
+		{ 23207, "INV_Misc_Token_ArgentDawn3", "=q4=勇士印记", "=q1=#m4# =ds=#s14#" },
+		{ 23206, "INV_Misc_Token_ArgentDawn2", "=q4=勇士印记", "=q1=#m4# =ds=#s14#" },
 		{ 23061, "INV_Jewelry_Ring_51Naxxramas", "=q4=信仰之戒", "=ds=#s13# =q9=#c5#", "11%" },
 		{ 23062, "INV_Jewelry_Ring_51Naxxramas", "=q4=霜火之戒", "=ds=#s13# =q10=#c3#", "11%" },
 		{ 23063, "INV_Jewelry_Ring_51Naxxramas", "=q4=瘟疫之心指环", "=ds=#s13# =q11=#c8#", "11%" },
 		{ 23060, "INV_Jewelry_Ring_51Naxxramas", "=q4=骨镰之戒", "=ds=#s13# =q12=#c6#", "11%" },
-		{ 23064, "INV_Jewelry_Ring_51Naxxramas", "=q4=Ring of the Dreamwalker", "=ds=#s13# =q13=#c1#", "11%" },
+		{ 23064, "INV_Jewelry_Ring_51Naxxramas", "=q4=梦游者之戒", "=ds=#s13# =q13=#c1#", "11%" },
 		{ 23067, "INV_Jewelry_Ring_51Naxxramas", "=q4=地穴追猎者指环", "=ds=#s13# =q14=#c2#", "11%" },
 		{ 23065, "INV_Jewelry_Ring_51Naxxramas", "=q4=碎地者之戒", "=ds=#s13# =q15=#c7#", "11%" },
 		{ 23066, "INV_Jewelry_Ring_51Naxxramas", "=q4=救赎之戒", "=ds=#s13# =q16=#c4#", "11%" },
@@ -6627,7 +6713,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 0, "", "", "" },
 		{ 61198, "INV_Stone_03", "=q2=小型梦境碎片", "6-10", "100%" },
 		{ 20381, "INV_Misc_MonsterScales_11", "=q2=梦幻龙鳞", "", "48%" },
-		{ 61444, "INV_Stone_05", "=q4=阴燃梦境精华", "=ds=#m2#, =q13=#c1#, ", "20%" },
+		{ 61444, "INV_Stone_05", "=q4=阴燃梦境精华", "=ds=#m2#, =q13=#c1#", "20%" },
 		{ 61445, "INV_Enchant_EssenceNetherLarge", "=q4=净化翡翠精华", "=ds=#m4#, =q13=#c1#" },
 		{ 0, "", "", "" },
 		{ 0, "", "", "" },
@@ -6636,7 +6722,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 0, "", "", "" },
 		{ 61428, "INV_Scroll_05", "=q4=图样：梦境皮革披肩", "=ds=#p7# #m14#", "4%" },
 		{ 61432, "INV_Scroll_05", "=q4=图样：梦境织物披肩", "=ds=#p7# #m14#", "4%" },
-		{ 61424, "INV_Scroll_05", "=q4=图样：梦境钢铁护肩", "=ds=#p7# #m14#", "4%" },
+		{ 61424, "INV_Scroll_05", "=q4=图样：梦境钢铁护肩", "=ds=#p2# #m14#", "4%" },
 		{ 0, "", "", "" },
 		{ 0, "", "", "" },
 		{ 0, "", "", "" },
@@ -6669,5 +6755,318 @@ AtlasLoot_Data["AtlasLootItems"] = {
 		{ 0, "", "", "" },
 		{ 54001, "INV_Crate_02", "=q2=梦想的青蛙", "=ds=#e15#", "0.08%" },
 		
+	};
+	Kara40Gnarlmoon = {
+		{ 55078, "INV_Jewelry_Talisman_Mana", "=q4=魔网调谐项圈", "=ds=#s2#", "25%" },
+		{ 55084, "INV_Misc_Cape_10", "=q4=午夜撕裂之翼", "=ds=#s4#", "25%" },
+		{ 55081, "INV_Boots_05", "=q4=湿透的羽毛便鞋", "=ds=#s12#, #a1#", "25%" },
+		{ 55285, "INV_Gauntlets_05", "=q4=克里特的神圣之手", "=ds=#s9#, #a1#", "25%" },
+		{ 0, "", "", "" },
+		{ 55079, "INV_Chest_Leather_04", "=q4=渡鸦守护者的疯狂拥抱", "=ds=#s5#, #a2#", "25%" },
+		{ 55080, "INV_Bloodmoon", "=q4=血月，龙翼凶镰", "=ds=#h1#, #w1#", "25%" },
+		{ 55082, "INV_QirajIdol_War", "=q4=撕裂神像", "=ds=#s16#, #e16#", "25%" },
+		{ 55083, "inv_helmet_24", "=q4=狂野之冠", "=ds=#s1#, #a3#", "25%" },
+		{ 0, "", "", "" },
+		{ 41485, "INV_Misc_Gem_Diamond_01", "=q3=纯净的魔网水晶", "=ds=", "3.25%" },
+	};
+	Kara40Incantagos = {
+		{ 55086, "INV_Belt_22", "=q4=法师猎手腰带", "=ds=#s10#, #a3#", "25%" },
+		{ 55099, "INV_Pants_Plate_18", "=q4=魔钢腿甲", "=ds=#s11#, #a4#", "25%" },
+		{ 55089, "INV_Bracer_02", "=q4=涌动破坏者护腕", "=ds=#s8#, #a2#", "25%" },
+		{ 55507, "INV_Jewelry_Necklace_28", "=q4=究极奥秘项圈", "=ds=#s2#", "25%" },
+		{ 0, "", "", "" },
+		{ 55085, "INV_Pants_Cloth_13", "=q4=魔法火花护腿", "=ds=#s11#, #a1#", "25%" },
+		{ 55087, "INV_Misc_Gem_Variety_01", "=q4=狂野魔法宝石", "=ds=#s14#", "25%" },
+		{ 55090, "INV_Shield_23", "=q4=蓝龙鳞盾", "=ds=#w8#", "25%" },
+		{ 55091, "INV_Jewelry_Ring_Saphire", "=q4=循环注入之戒", "=ds=#s13#  =q16=#c4#=ds=, =q9=#c5#=ds=, =q15=#c7#=ds=, =q13=#c1#", "25%" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 41403, "INV_Enchant_ShardGlowingSmall", "=q4=魔法紫水晶", "=ds=#m3#", "100%" },
+		{ 55133, "INV_Weapon_ShortBlade_27", "=q4=法师之爪", "=q1=#m4# =ds=#h4#, #w13#" },
+		{ 55134, "Inv_Wand_05", "=q4=永冻魔杖", "=q1=#m4# =ds=#w12#" },
+		{ 55135, "Inv_misc_monsterscales_09", "=q4=魔动碎片", "=q1=#m4# =ds=#s14#" },
+		{ 0, "", "", "" },
+		{ 41485, "INV_Misc_Gem_Diamond_01", "=q3=纯净的魔网水晶", "=ds=", "3.25%" },
+		{ 41373, "INV_Misc_EngGizmos_08", "=q1=龙族聚焦器", "=ds=#m3#", "100%" },
+	};
+	Kara40Anomalus = {
+		{ 55092, "INV_Boots_Plate_06", "=q4=玛瑙便鞋", "=ds=#s12#, #a2#", "25%" },
+		{ 55095, "INV_Misc_Cape_18", "=q4=血腥掠夺者斗篷", "=ds=#s4#", "25%" },
+		{ 55096, "INV_Weapon_Crossbow_18", "=q4=相位十字弩", "=ds=#w3#", "25%" },
+		{ 55279, "INV_Staff_22", "=q4=坚定防御之杖", "=ds=#s15#", "25%" },
+		{ 0, "", "", "" },
+		{ 55093, "INV_Enchant_DustSoul", "=q4=压制能量遗物", "=ds=#s14#", "25%" },
+		{ 55106, "INV_Bracer_10", "=q4=魔法承载护腕", "=ds=#s8#, #a1#", "25%" },
+		{ 55097, "INV_Jewelry_Necklace_08", "=q4=多彩之力项圈", "=ds=#s2#", "25%" },
+		{ 55098, "INV_Gauntlets_05", "=q4=养分手套", "=ds=#s9#, #a2#", "25%" },
+		{ 0, "", "", "" },
+		{ 41485, "INV_Misc_Gem_Diamond_01", "=q3=纯净的魔网水晶", "=ds=", "3.25%" },
+		{ 41412, "INV_Enchant_DustSoul", "=q1=宇宙残骸", "=ds=#m3#", "100%" },
+	};
+	Kara40Echo = {
+		{ 55108, "INV_DemonhornShoulders", "=q4=恐惧杀手肩甲", "=ds=#s3#, #a4#", "25%" },
+		{ 55109, "INV_Pants_02", "=q4=精心谋划护腿", "=ds=#s11#, #a2#", "25%" },
+		{ 55276, "Inv_Mallet", "=q4=被遗忘的拉文之锤", "=ds=#h1#, #w6#", "25%" },
+		{ 55110, "INV_Misc_Book_07", "=q4=永恒之塔圣契", "=ds=#s16#, #e18#", "25%" },
+		{ 0, "", "", "" },
+		{ 55107, "INV_Gauntlets_05", "=q4=魔网融合手套", "=ds=#s9#, #a1#", "25%" },
+		{ 55111, "Spell_Shadow_SoulGem", "=q4=休眠腐化之眼", "=ds=#s14#", "25%" },
+		{ 55112, "INV_Jewelry_Talisman_Health", "=q4=宽恕罪责吊坠", "=ds=#s2#", "25%" },
+		{ 55094, "INV_Jewelry_Ring_Jade", "=q4=麦迪文的后见之明", "=ds=#s13#", "25%" },
+		{ 0, "", "", "" },
+		{ 41485, "INV_Misc_Gem_Diamond_01", "=q3=纯净的魔网水晶", "=ds=", "3.25%" },
+		{ 41414, "INV_Enchant_EssenceMysticalSmall", "=q1=守护者的灵魂", "=ds=#m3#", "100%" },
+	};
+	Kara40King = {
+		{ 55088, "INV_Gauntlets_05", "=q4=龙爪护手", "=ds=#s9#, #a4#", "18.75%" },
+		{ 55100, "INV_Checkmate", "=q4=将军", "=ds=#h2#, #w6#", "18.75%" },
+		{ 55101, "INV_Misc_Book_11", "=q4=国王的命令", "=ds=#s14#", "18.75%" },
+		{ 55103, "BTNLancelot_Ring", "=q4=格雷迈恩皇家印章", "=ds=#s13#", "18.75%" },
+		{ 55102, "INV_Chest_Plate08", "=q4=失眠者的惩罚", "=ds=#s5#, #a3#", "18.75%" },
+		{ 55104, "INV_Boots_Chain_05", "=q4=兵卒行棋", "=ds=#s12#, #a2#", "18.75%" },
+		{ 55105, "INV_BishopHat", "=q4=主教的崇敬", "=ds=#s1#, #a1#", "18.75%" },
+		{ 55274, "INV_Misc_Cape_21", "=q4=被遗忘的黎明斗篷", "=ds=#s4#", "18.75%" },
+		{ 0, "", "", "" },
+		{ 41485, "INV_Misc_Gem_Diamond_01", "=q3=纯净的魔网水晶", "=ds=", "100%" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 20739, "Ability_Mount_RidingHorse", "=q4=机械战马", "=ds=#e7#", "2.5%" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 55483, "INV_Boots_Cloth_01", "=q4=虚灵征服之靴", "=q17=#c9#=ds=, =q9=#c5#=ds=, =q11=#c8#, =q13=#c1#", "75%", "", "", "", "", "", "", "", "", "", "", {
+			{ { 47274, "=ds=#s12#, #a4#" }, }, -- war
+			{ { 47232, "=ds=#s12#, #a1#" }, { 47238, "=ds=#s12#, #a1#" }, }, -- priest
+			{ { 47310, "=ds=#s12#, #a1#" }, { 47316, "=ds=#s12#, #a1#" }, }, -- lock
+			{ { 47394, "=ds=#s12#, #a2#" }, { 47400, "=ds=#s12#, #a2#" }, { 47406, "=ds=#s3#, #a2#" } }, -- druid
+		},
+		},
+		{ 55484, "INV_Boots_Cloth_01", "=q4=虚灵支配之靴", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q12=#c6#, =q15=#c7#=ds=, =q10=#c3#=ds=", "75%", "", "", "", "", "", "", "", "", "", "", {
+			{ { 47064, "=ds=#s12#, #a4#" }, { 47070, "=ds=#s12#, #a4#" }, { 47076, "=ds=#s12#, #a4#" }, }, -- paladin
+			{ { 47322, "=ds=#s12#, #a3#" }, }, -- hunter
+			{ { 47328, "=ds=#s12#, #a2#" }, }, -- rogue
+			{ { 47184, "=ds=#s12#, #a3#" }, { 47190, "=ds=#s12#, #a3#" }, { 47196, "=ds=#s12#, #a3#" } }, -- shaman
+			{ { 47112, "=ds=#s12#, #a1#" }, { 47118, "=ds=#s12#, #a1#" }, }, -- mage
+		},
+		},
+		{ 0, "", "", "" },
+		{ 55482, "INV_Jewelry_Necklace_29", "=q4=短暂吊坠", "=ds=T3.5 项链", "10%", "", "", "", "", "", "", "", "", "", "", {
+			{ { 47275, "=ds=#s3#, #a4#" }, }, -- war
+			{ { 47233, "=ds=#s3#, #a1#" }, { 47239, "=ds=#s3#, #a1#" }, }, -- priest
+			{ { 47311, "=ds=#s3#, #a1#" }, { 47317, "=ds=#s3#, #a1#" }, }, -- lock
+			{ { 47395, "=ds=#s3#, #a2#" }, { 47401, "=ds=#s3#, #a2#" }, { 47407, "=ds=#s3#, #a2#" } }, -- druid
+			{ { 47065, "=ds=#s12#, #a4#" }, { 47071, "=ds=#s12#, #a4#" }, { 47077, "=ds=#s12#, #a4#" }, }, -- paladin
+			{ { 47323, "=ds=#s12#, #a3#" }, }, -- hunter
+			{ { 47329, "=ds=#s12#, #a2#" }, }, -- rogue
+			{ { 47185, "=ds=#s12#, #a3#" }, { 47191, "=ds=#s12#, #a3#" }, { 47197, "=ds=#s12#, #a3#" } }, -- shaman
+			{ { 47113, "=ds=#s12#, #a1#" }, { 47119, "=ds=#s12#, #a1#" }, }, -- mage
+		},
+		},
+	};
+	Kara40SanvTasdal = {
+		{ 55113, "INV_DemonhornHelmet", "=q4=恐惧杀手角饰", "=ds=#s1#, #a4#", "21.4%" },
+		{ 55114, "INV_QirajIdol_Sage", "=q4=破碎大地图腾", "=ds=#s16#, #e17#", "21.4%" },
+		{ 55115, "INV_Riftcarver", "=q4=里特卡弗的战具", "=ds=#h1#, #w4#", "21.4%" },
+		{ 55116, "INV_DraeneiSpear", "=q4=拉卡什什，漂流狩猎之矛", "=ds=#h2#, #w7#", "21.4%" },
+		{ 55117, "INV_Belt_22", "=q4=褪色的原始束带", "=ds=#s10#, #a3#", "21.4%" },
+		{ 55118, "INV_Misc_Cape_06", "=q4=库米沙的破旧斗篷", "=ds=#s4#", "21.4%" },
+		{ 55119, "inv_helmet_24", "=q4=被遗忘的隐匿头盔", "=ds=#s1#, #a2#", "21.4%" },
+		{ 0, "", "", "" },
+		{ 41485, "INV_Misc_Gem_Diamond_01", "=q3=纯净的魔网水晶", "=ds=", "100%" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 55485, "INV_Shoulder_17", "=q4=幻影征服护肩", "=q17=#c9#=ds=, =q9=#c5#=ds=, =q11=#c8#, =q13=#c1#", "75%", "", "", "", "", "", "", "", "", "", "", {
+			{ { 47271, "=ds=#s3#, #a4#" }, }, -- war
+			{ { 47229, "=ds=#s3#, #a1#" }, { 47235, "=ds=#s3#, #a1#" }, }, -- priest
+			{ { 47307, "=ds=#s3#, #a1#" }, { 47313, "=ds=#s3#, #a1#" }, }, -- lock
+			{ { 47391, "=ds=#s3#, #a2#" }, { 47397, "=ds=#s3#, #a2#" }, { 47403, "=ds=#s3#, #a2#" } }, -- druid
+		},
+		},
+		{ 55486, "INV_Shoulder_17", "=q4=幻影支配护肩", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q12=#c6#, =q15=#c7#=ds=, =q10=#c3#=ds=", "75%", "", "", "", "", "", "", "", "", "", "", {
+			{ { 47061, "=ds=#s3#, #a4#" }, { 47067, "=ds=#s3#, #a4#" }, { 47073, "=ds=#s3#, #a4#" }, }, -- paladin
+			{ { 47319, "=ds=#s3#, #a3#" }, }, -- hunter
+			{ { 47325, "=ds=#s3#, #a2#" }, }, -- rogue
+			{ { 47181, "=ds=#s3#, #a3#" }, { 47187, "=ds=#s3#, #a3#" }, { 47193, "=ds=#s3#, #a3#" } }, -- shaman
+			{ { 47109, "=ds=#s3#, #a1#" }, { 47115, "=ds=#s3#, #a1#" }, }, -- mage
+		},
+		},
+		{ 0, "", "", "" },
+		{ 55482, "INV_Jewelry_Necklace_29", "=q4=短暂吊坠", "=ds=T3.5 项链", "10%", "", "", "", "", "", "", "", "", "", "", {
+			{ { 47275, "=ds=#s3#, #a4#" }, }, -- war
+			{ { 47233, "=ds=#s3#, #a1#" }, { 47239, "=ds=#s3#, #a1#" }, }, -- priest
+			{ { 47311, "=ds=#s3#, #a1#" }, { 47317, "=ds=#s3#, #a1#" }, }, -- lock
+			{ { 47395, "=ds=#s3#, #a2#" }, { 47401, "=ds=#s3#, #a2#" }, { 47407, "=ds=#s3#, #a2#" } }, -- druid
+			{ { 47065, "=ds=#s12#, #a4#" }, { 47071, "=ds=#s12#, #a4#" }, { 47077, "=ds=#s12#, #a4#" }, }, -- paladin
+			{ { 47323, "=ds=#s12#, #a3#" }, }, -- hunter
+			{ { 47329, "=ds=#s12#, #a2#" }, }, -- rogue
+			{ { 47185, "=ds=#s12#, #a3#" }, { 47191, "=ds=#s12#, #a3#" }, { 47197, "=ds=#s12#, #a3#" } }, -- shaman
+			{ { 47113, "=ds=#s12#, #a1#" }, { 47119, "=ds=#s12#, #a1#" }, }, -- mage
+		},
+		},
+	};
+	Kara40Kruul = {
+		{ 55127, "Inv_Demonaxe", "=q4=沙塔泰斯，破碎边缘", "=ds=#h2#, #w1#", "16.7%" },
+		{ 55129, "INV_Desecration", "=q4=亵渎", "=ds=#h3#, #w10#", "16.7%" },
+		{ 55128, "ability_thunderbolt", "=q4=彗星信号器", "=ds=#h1#, #w6#", "16.7%" },
+		{ 55130, "inv_bracer_09", "=q4=流放光辉护腕", "=ds=#s8#, #a1#", "16.7%" },
+		{ 55131, "INV_Misc_StoneTablet_02", "=q4=破盾护符", "=ds=#s14#", "16.7%" },
+		{ 55132, "Spell_Shadow_LifeDrain", "=q4=净化魔血吊坠", "=ds=#s2#", "16.7%" },
+		{ 55506, "INV_Belt_27", "=q4=破世束带", "=ds=#s10#, #a4#", "16.7%" },
+		{ 55510, "inv_stone_10", "=q4=艾达赫碎片", "=ds=#w11#", "16.7%" },
+		{ 55511, "Inv_Wand_06", "=q4=地狱业火", "=ds=#w12#", "16.7%" },
+		{ 0, "", "", "" },
+		{ 41485, "INV_Misc_Gem_Diamond_01", "=q3=纯净的魔网水晶", "=ds=", "3.25%" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 55489, "INV_Pants_Plate_11", "=q4=野蛮征服护腿", "=q17=#c9#=ds=, =q9=#c5#=ds=, =q11=#c8#, =q13=#c1#", "75%", "", "", "", "", "", "", "", "", "", "", {
+			{ { 47273, "=ds=#s11#, #a4#" }, }, -- war
+			{ { 47231, "=ds=#s11#, #a1#" }, { 47237, "=ds=#s11#, #a1#" }, }, -- priest
+			{ { 47309, "=ds=#s11#, #a1#" }, { 47315, "=ds=#s11#, #a1#" }, }, -- lock
+			{ { 47393, "=ds=#s11#, #a2#" }, { 47399, "=ds=#s11#, #a2#" }, { 47405, "=ds=#s11#, #a2#" } }, -- druid
+		},
+		},
+		{ 55490, "INV_Pants_Plate_11", "=q4=野蛮支配护腿", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q12=#c6#, =q15=#c7#=ds=, =q10=#c3#=ds=", "75%", "", "", "", "", "", "", "", "", "", "", {
+			{ { 47063, "=ds=#s11#, #a4#" }, { 47069, "=ds=#s11#, #a4#" }, { 47075, "=ds=#s11#, #a4#" }, }, -- paladin
+			{ { 47321, "=ds=#s11#, #a3#" }, }, -- hunter
+			{ { 47327, "=ds=#s11#, #a2#" }, }, -- rogue
+			{ { 47183, "=ds=#s11#, #a3#" }, { 47189, "=ds=#s11#, #a3#" }, { 47195, "=ds=#s3#, #a3#" } }, -- shaman
+			{ { 47111, "=ds=#s11#, #a1#" }, { 47117, "=ds=#s11#, #a1#" }, }, -- mage
+		},
+		},
+		{ 0, "", "", "" },
+		{ 55482, "INV_Jewelry_Necklace_29", "=q4=短暂吊坠", "=ds=T3.5 项链", "10%", "", "", "", "", "", "", "", "", "", "", {
+			{ { 47275, "=ds=#s3#, #a4#" }, }, -- war
+			{ { 47233, "=ds=#s3#, #a1#" }, { 47239, "=ds=#s3#, #a1#" }, }, -- priest
+			{ { 47311, "=ds=#s3#, #a1#" }, { 47317, "=ds=#s3#, #a1#" }, }, -- lock
+			{ { 47395, "=ds=#s3#, #a2#" }, { 47401, "=ds=#s3#, #a2#" }, { 47407, "=ds=#s3#, #a2#" } }, -- druid
+			{ { 47065, "=ds=#s12#, #a4#" }, { 47071, "=ds=#s12#, #a4#" }, { 47077, "=ds=#s12#, #a4#" }, }, -- paladin
+			{ { 47323, "=ds=#s12#, #a3#" }, }, -- hunter
+			{ { 47329, "=ds=#s12#, #a2#" }, }, -- rogue
+			{ { 47185, "=ds=#s12#, #a3#" }, { 47191, "=ds=#s12#, #a3#" }, { 47197, "=ds=#s12#, #a3#" } }, -- shaman
+			{ { 47113, "=ds=#s12#, #a1#" }, { 47119, "=ds=#s12#, #a1#" }, }, -- mage
+		},
+		},
+	};
+	Kara40Rupturan = {
+		{ 55120, "INV_ElementalFist", "=q4=阿尔卡泽斯，破裂元素之爪", "=ds=#h1#, #w13#", "21.4%" },
+		{ 55121, "INV_Bulwark", "=q4=永恒大地壁垒", "=ds=#w8#", "21.4%" },
+		{ 55122, "INV_Pants_Mail_15", "=q4=震地护腿", "=ds=#s11#, #a3#", "21.4%" },
+		{ 55123, "INV_Jewelry_Ring_Bronze", "=q4=硬化石板之环", "=ds=#s13#", "21.4%" },
+		{ 55124, "INV_Misc_Gem_Diamond_02", "=q4=德拉诺纯净宝石", "=ds=#s14#", "21.4%" },
+		{ 55125, "INV_Gauntlets_05", "=q4=逆风裹手", "=ds=#s9#, #a2#", "21.4%" },
+		{ 55126, "inv_shoulder_14", "=q4=流星斗篷", "=ds=#s3#, #a2#", "21.4%" },
+		{ 0, "", "", "" },
+		{ 41485, "INV_Misc_Gem_Diamond_01", "=q3=纯净的魔网水晶", "=ds=", "100%" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 0, "", "", "" },
+		{ 55487, "INV_Helmet_57", "=q4=破碎征服之冠", "=q17=#c9#=ds=, =q9=#c5#=ds=, =q11=#c8#, =q13=#c1#", "75%", "", "", "", "", "", "", "", "", "", "", {
+			{ { 47270, "=ds=#s11#, #a4#" }, }, -- war
+			{ { 47228, "=ds=#s11#, #a1#" }, { 47234, "=ds=#s11#, #a1#" }, }, -- priest
+			{ { 47306, "=ds=#s11#, #a1#" }, { 47312, "=ds=#s11#, #a1#" }, }, -- lock
+			{ { 47390, "=ds=#s11#, #a2#" }, { 47396, "=ds=#s11#, #a2#" }, { 47402, "=ds=#s11#, #a2#" } }, -- druid
+		},
+		},
+		{ 55488, "INV_Helmet_57", "=q4=破碎支配之冠", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q12=#c6#, =q15=#c7#=ds=, =q10=#c3#=ds=", "75%", "", "", "", "", "", "", "", "", "", "", {
+			{ { 47060, "=ds=#s11#, #a4#" }, { 47066, "=ds=#s11#, #a4#" }, { 47072, "=ds=#s11#, #a4#" }, }, -- paladin
+			{ { 47318, "=ds=#s11#, #a3#" }, }, -- hunter
+			{ { 47324, "=ds=#s11#, #a2#" }, }, -- rogue
+			{ { 47180, "=ds=#s11#, #a3#" }, { 47186, "=ds=#s11#, #a3#" }, { 47192, "=ds=#s3#, #a3#" } }, -- shaman
+			{ { 47108, "=ds=#s11#, #a1#" }, { 47114, "=ds=#s11#, #a1#" }, }, -- mage
+		},
+		},
+		{ 0, "", "", "" },
+		{ 55482, "INV_Jewelry_Necklace_29", "=q4=短暂吊坠", "=ds=T3.5 项链", "10%", "", "", "", "", "", "", "", "", "", "", {
+			{ { 47275, "=ds=#s3#, #a4#" }, }, -- war
+			{ { 47233, "=ds=#s3#, #a1#" }, { 47239, "=ds=#s3#, #a1#" }, }, -- priest
+			{ { 47311, "=ds=#s3#, #a1#" }, { 47317, "=ds=#s3#, #a1#" }, }, -- lock
+			{ { 47395, "=ds=#s3#, #a2#" }, { 47401, "=ds=#s3#, #a2#" }, { 47407, "=ds=#s3#, #a2#" } }, -- druid
+			{ { 47065, "=ds=#s12#, #a4#" }, { 47071, "=ds=#s12#, #a4#" }, { 47077, "=ds=#s12#, #a4#" }, }, -- paladin
+			{ { 47323, "=ds=#s12#, #a3#" }, }, -- hunter
+			{ { 47329, "=ds=#s12#, #a2#" }, }, -- rogue
+			{ { 47185, "=ds=#s12#, #a3#" }, { 47191, "=ds=#s12#, #a3#" }, { 47197, "=ds=#s12#, #a3#" } }, -- shaman
+			{ { 47113, "=ds=#s12#, #a1#" }, { 47119, "=ds=#s12#, #a1#" }, }, -- mage
+		},
+		},
+	};
+	Kara40Mephistroth = {
+		{ 55351, "INV_Belt_22", "=q4=图拉杨的希望", "=ds=#s10#, #a4#", "15%" },
+		{ 55353, "INV_Jewelry_Ring_Nightbreaker", "=q4=孟非斯托斯的狡诈", "=ds=#s13#", "15%" },
+		{ 55356, "INV_Bracer_18", "=q4=虚空利爪护手", "=ds=#s8#, #a4#", "15%" },
+		{ 55513, "INV_Chest_Chain_07", "=q4=恶魔欺诈外套", "=ds=#s5#, #a2#", "15%" },
+		{ 55357, "INV_Belt_26", "=q4=背叛腰带", "=ds=#s10#, #a2#", "15%" },
+		{ 55346, "INV_Weapon_BoneBow2", "=q4=蜘蛛之雨", "=ds=#w2#", "10%" },
+		{ 55347, "INV_Thunderfall", "=q4=雷霆之势，首席领主的风暴战锤", "=ds=#h1#, #w6#", "10%" },
+		{ 0, "", "", "" },
+		{ 55348, "INV_Kirel", "=q4=基瑞尔纳拉克，死刑判决", "=ds=#w9#", "10%" },
+		{ 55349, "INV_Nethraka", "=q4=耐斯拉卡，湮灭之翼", "=ds=#w8#", "10%" },
+		{ 55350, "Inv_Censer", "=q4=护魂香炉", "=ds=#s15#", "10%" },
+		{ 55352, "INV_Misc_Cape_20", "=q4=迅猛再生斗篷", "=ds=#s4#", "15%" },
+		{ 55354, "INV_Gauntlets_05", "=q4=卡德加的指引", "=ds=#s9#, #a1#", "15%" },
+		{ 55355, "INV_Belt_03", "=q4=最后守护者的记忆", "=ds=#s10#, #a1#", "15%" },
+		{ 55356, "INV_Bracer_18", "=q4=虚空利爪护腕", "=ds=#s8#, #a4#", "15%" },
+		{ 92082, "Spell_Shadow_SummonFelHunter", "=q4=邪铸恐惧猎犬", "=ds=#e7#", "5%" },
+		{ 41485, "INV_Misc_Gem_Diamond_01", "=q3=纯净的魔网水晶", "=ds=", "100%" },
+		{ 0, "", "", "" },
+		{ 55579, "BTNHeartAmulet", "=q4=孟菲斯托斯之心", "=ds=#m3#", "100%" },
+		{ 55515, "INV_Misc_Cape_17", "=q4=邪铸纳斯雷萨之幕", "=q1=#m4# =ds=#s4#" },
+		{ 55516, "BTNGoldMysticRing", "=q4=邪铸纳斯雷萨指环", "=q1=#m4# =ds=#s13#" },
+		{ 55517, "INV_Jewelry_Ring_Emerald", "=q4=邪铸纳斯雷萨指轮", "=q1=#m4# =ds=#s13#" },
+		{ 0, "", "", "" },
+		{ 55491, "INV_Chest_Cloth_45", "=q4=纳斯雷兹姆叛逆护胸", "=q17=#c9#=ds=, =q9=#c5#=ds=, =q11=#c8#, =q13=#c1#", "100%", "", "", "", "", "", "", "", "", "", "", {
+			{ { 47272, "=ds=#s3#, #a4#" }, }, -- war
+			{ { 47230, "=ds=#s3#, #a1#" }, { 47236, "=ds=#s3#, #a1#" }, }, -- priest
+			{ { 47308, "=ds=#s3#, #a1#" }, { 47314, "=ds=#s3#, #a1#" }, }, -- lock
+			{ { 47392, "=ds=#s3#, #a2#" }, { 47398, "=ds=#s3#, #a2#" }, { 47404, "=ds=#s3#, #a2#" } }, -- druid
+		},
+		},
+		{ 55492, "INV_Shoulder_17", "=q4=纳斯雷兹姆欺诈护胸", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q12=#c6#, =q15=#c7#=ds=, =q10=#c3#=ds=", "100%", "", "", "", "", "", "", "", "", "", "", {
+			{ { 47062, "=ds=#s3#, #a4#" }, { 47068, "=ds=#s3#, #a4#" }, { 47074, "=ds=#s3#, #a4#" }, }, -- paladin
+			{ { 47320, "=ds=#s3#, #a3#" }, }, -- hunter
+			{ { 47326, "=ds=#s3#, #a2#" }, }, -- rogue
+			{ { 47182, "=ds=#s3#, #a3#" }, { 47188, "=ds=#s3#, #a3#" }, { 47194, "=ds=#s3#, #a3#" } }, -- shaman
+			{ { 47110, "=ds=#s3#, #a1#" }, { 47116, "=ds=#s3#, #a1#" }, }, -- mage
+		},
+		},
+		{ 0, "", "", "" },
+		{ 55482, "INV_Jewelry_Necklace_29", "=q4=短暂吊坠", "=ds=T3.5 项链", "10%", "", "", "", "", "", "", "", "", "", "", {
+			{ { 47275, "=ds=#s3#, #a4#" }, }, -- war
+			{ { 47233, "=ds=#s3#, #a1#" }, { 47239, "=ds=#s3#, #a1#" }, }, -- priest
+			{ { 47311, "=ds=#s3#, #a1#" }, { 47317, "=ds=#s3#, #a1#" }, }, -- lock
+			{ { 47395, "=ds=#s3#, #a2#" }, { 47401, "=ds=#s3#, #a2#" }, { 47407, "=ds=#s3#, #a2#" } }, -- druid
+			{ { 47065, "=ds=#s12#, #a4#" }, { 47071, "=ds=#s12#, #a4#" }, { 47077, "=ds=#s12#, #a4#" }, }, -- paladin
+			{ { 47323, "=ds=#s12#, #a3#" }, }, -- hunter
+			{ { 47329, "=ds=#s12#, #a2#" }, }, -- rogue
+			{ { 47185, "=ds=#s12#, #a3#" }, { 47191, "=ds=#s12#, #a3#" }, { 47197, "=ds=#s12#, #a3#" } }, -- shaman
+			{ { 47113, "=ds=#s12#, #a1#" }, { 47119, "=ds=#s12#, #a1#" }, }, -- mage
+		},
+		},
+		{ 0, "", "", "" },
+		{ 41447, "INV_Misc_Gem_Pearl_06", "=q5=恐惧魔王之魂", "=ds=#m3#", "100%" },
+	};
+	Kara40Trash = {
+		{ 55275, "INV_Misc_Gem_Amethyst_03", "=q4=失效的宝石碎片", "=ds=#s14#", "0.1%" },
+		{ 55277, "INV_TheEnd", "=q4=万念俱灰", "=ds=#h2#, #w10#", "0.1%" },
+		{ 55278, "INV_Gauntlets_05", "=q4=奎斯的精准手套", "=ds=#s9#, #a3#", "0.1%" },
+		{ 55280, "INV_lionheart_sabatons", "=q4=元素愤怒长靴", "=ds=#s12#, #a3#", "0.1%" },
+		{ 55281, "INV_Gauntlets_05", "=q4=元素愤怒护手", "=ds=#s9#, #a3#", "0.1%" },
+		{ 55282, "INV_lionheart_sabatons", "=q4=大十字军战靴", "=ds=#s12#, #a4#", "0.1%" },
+		{ 55283, "INV_Gauntlets_05", "=q4=大十字军护手", "=ds=#s9#, #a4#", "0.1%" },
+		{ 55284, "INV_Belt_08", "=q4=龙族统御腰带", "=ds=#s10#, #a1#", "0.1%" },
+		{ 55286, "INV_Jewelry_Ring_33", "=q4=圣光之戒", "=ds=#s13#", "0.1%" },
+		{ 55508, "INV_Jewelry_Necklace_27", "=q4=卡拉赞的烙印", "=ds=#s13#", "0.1%" },
+--		{ 0, "INV_Misc_QuestionMark", "=q4=Unknown Items", "", "0.1%" },
 	};
 };

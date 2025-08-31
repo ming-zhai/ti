@@ -1,22 +1,18 @@
 ## Interface: 11200
-
-## Title: BigWigs |cffabd473Turtle-WoW|r
-## Title-zhCN: BigWigs |cffabd473Turtle-WoW|r BOSS技能预警
-## Notes: Boss Mods with Timer bars.
-## Notes-esES: Módulos para Jefes con barras temporizadoras.
-## Notes-zhCN: 团队首领战信息提示插件，带有计时条。
-## Notes-zhTW: 團隊首領戰訊息提示插件，帶有計時條。
-## Author: Tekkub Stoutwrithe, Ammo, Shyva, Rabbit, LYQ, Dorann, Hosq & Others，wind汉化
-## Version: 2.0.11
-## X-Website: https://github.com/Lexiebean/BigWigs
-## X-Website-zhCN: https://github.com/NineTears/BigWigs-Turtle-zhCN
+## Title: |cff33ffcc团队工具|cffffffffBOSS技能预警|cffff1450[2.15]|R
+## Notes:|CFFDD66DDBigWigs|R 预警并提示BOSS技能
+## Title-zhCN: |cff33ffcc团队工具|cffffffffBOSS技能预警|cffff1450[2.15]|R
+## Notes-zhCN:|CFFDD66DDBigWigs|R 预警并提示BOSS技能
+## X-Repple: 团队
+## Author: Relar, Bethy, Tekkub Stoutwrithe, Ammo, Shyva, Rabbit, LYQ, Dorann, Hosq, Wind, Sunelegy
+## Version: 2.15
+## X-Website: https://github.com/madScripting
 ## X-Category: Raid
 ## X-RelSite-WoWI: 5086
 ## X-RelSite-Curse: 4356
 ## X-AceForum: 1222
 ## X-FlySpray: 1
-## X-Repple: 团队
-## Dependencies: !Libs
+
 ## OptionalDeps: Ace2, FuBar, FuBarPlugin-2.0, Babble-2.2, CandyBar, CompostLib, DewdropLib, PaintChipsLib, TabletLib, SurfaceLib, Surfaces, MikScrollingBattleText, sct, SpellStatusLib, SpellCacheLib, GratuityLib, Deformat, SpecialEventsEmbed
 ## X-Embeds: Ace2, FuBarPlugin-2.0, Babble-2.2, CandyBar, CompostLib, DewdropLib, PaintChipsLib, TabletLib, SurfaceLib
 
@@ -40,6 +36,7 @@ Plugins\Range.lua
 Plugins\CommonAuras.lua
 Plugins\Version.lua
 Plugins\Test.lua
+Plugins\Threat.lua
 Plugins\CustomBar.lua
 Plugins\Tranq.lua
 Plugins\ZombieFood.lua
@@ -49,9 +46,8 @@ Plugins\BossRecords.lua
 Plugins\RaidOfficer.lua
 Plugins\AutoReply.lua
 Plugins\Proximity.lua
-Plugins\Ignite.lua
 Plugins\WorldBuffTimers.lua
-Plugins\ScorchTimer.lua
+Plugins\MageTools.lua
 Plugins\FRBuffMacro.lua
 Plugins\Farclip.lua
 Plugins\FrostBlast.lua
@@ -71,6 +67,8 @@ Raids\ZG\Hazzarah.lua
 Raids\ZG\Wushoolay.lua
 Raids\ZG\Gahzranka.lua
 Raids\ZG\GurubashiBerserker.lua
+Raids\ZG\GurubashiBatRider.lua
+Raids\ZG\MadServant.lua
 
 Raids\AQ20\Ayamiss.lua
 Raids\AQ20\Buru.lua
@@ -79,6 +77,8 @@ Raids\AQ20\Guardians.lua
 Raids\AQ20\Ossirian.lua
 Raids\AQ20\Moam.lua
 Raids\AQ20\Kurinaxx.lua
+Raids\AQ20\FleshHunter.lua
+Raids\AQ20\HiveZaraSoldier.lua
 
 Raids\AQ40\Skeram.lua
 Raids\AQ40\BugFamily.lua
@@ -91,6 +91,10 @@ Raids\AQ40\Twins.lua
 Raids\AQ40\Cthun.lua
 Raids\AQ40\Viscidus.lua
 Raids\AQ40\Warder.lua
+Raids\AQ40\Champion.lua
+Raids\AQ40\Mindslayer.lua
+Raids\AQ40\Sentinels.lua
+Raids\AQ40\Brainwasher.lua
 
 Raids\BWL\Chromaggus.lua
 Raids\BWL\Ebonroc.lua
@@ -100,6 +104,7 @@ Raids\BWL\Nefarian.lua
 Raids\BWL\Vaelastrasz.lua
 Raids\BWL\Broodlord.lua
 Raids\BWL\Razorgore.lua
+Raids\BWL\Wyrmguards.lua
 
 Raids\MC\Lucifron.lua
 Raids\MC\BaronGeddon.lua
@@ -111,16 +116,30 @@ Raids\MC\Shazzrah.lua
 Raids\MC\Garr.lua
 Raids\MC\Sulfuron.lua
 Raids\MC\Golemagg.lua
+Raids\MC\AncientCoreHound.lua
+Raids\MC\FlameImp.lua
+Raids\MC\Surger.lua
 Raids\MC\CoreHound.lua
 
+Raids\DireMaul\CaptainKromcrush.lua
+Raids\DireMaul\Gordok.lua
+
 Raids\Other\Azuregos.lua
-Raids\Other\Kazzak.lua
 Raids\Other\Emeriss.lua
 Raids\Other\Lethon.lua
 Raids\Other\Taerar.lua
 Raids\Other\Ysondre.lua
-Raids\Other\Gordok.lua
+Raids\Other\Kazzak.lua
 Raids\Other\Nerubian.lua
+Raids\Other\DarkReaverOfKarazhan.lua
+Raids\Other\NerubianOverseer.lua
+Raids\Other\TwilightCorrupter.lua
+Raids\Other\Ostarius.lua
+Raids\Other\DrWeavil.lua
+Raids\Other\Atiesh.lua
+Raids\Other\Concavius.lua
+Raids\Other\KaraSay.lua
+Raids\Other\KaraFrame.xml
 
 Raids\Onyxia\Onyxia.lua
 
@@ -140,6 +159,50 @@ Raids\Naxxramas\Loatheb.lua
 Raids\Naxxramas\Horsemen.lua
 Raids\Naxxramas\Sapphiron.lua
 Raids\Naxxramas\Kelthuzad.lua
+Raids\Naxxramas\DeathknightCaptain.lua
+Raids\Naxxramas\LivingMonstrosity.lua
+Raids\Naxxramas\SpiderTrash.lua
+Raids\Naxxramas\DeathknightCavalier.lua
+
+Raids\UBRS\Beast.lua
+Raids\UBRS\Drakkisath.lua
+Raids\UBRS\Emberseer.lua
+Raids\UBRS\Rend.lua
+Raids\UBRS\Solakar.lua
+
+Raids\BlackMorass\Chronar.lua
+Raids\BlackMorass\Epidamu.lua
+Raids\BlackMorass\DriftingAvatarOfSand.lua
+Raids\BlackMorass\TimeLordEpochronos.lua
+Raids\BlackMorass\Mossheart.lua
+Raids\BlackMorass\Antnormi.lua
+Raids\BlackMorass\Rotmaw.lua
+
+Raids\EmeraldSanctum\Erennius.lua
+Raids\EmeraldSanctum\Solnius.lua
+Raids\EmeraldSanctum\SanctumDragonkin.lua
+Raids\EmeraldSanctum\SanctumDreamer.lua
+Raids\EmeraldSanctum\SanctumSupressor.lua
+Raids\EmeraldSanctum\SanctumWyrmkin.lua
+Raids\EmeraldSanctum\SanctumWyrm.lua
+
+Raids\Karazhan\LordBlackwaldII.lua
+Raids\Karazhan\BroodQueenAraxxna.lua
+Raids\Karazhan\Grizikil.lua
+Raids\Karazhan\ClawlordHowlfang.lua
+Raids\Karazhan\Moroes.lua
+Raids\Karazhan\PhantomServant.lua
+Raids\Karazhan\DarkRiderChampion.lua
+
+Raids\Karazhan\KeeperGnarlmoon.lua
+Raids\Karazhan\Incantagos.lua
+Raids\Karazhan\Anomalus.lua
+Raids\Karazhan\ChessFight.lua
+Raids\Karazhan\EchoOfMedivh.lua
+Raids\Karazhan\Kruul.lua
+Raids\Karazhan\SanvTasdal.lua
+Raids\Karazhan\Rupturan.lua
+Raids\Karazhan\Mephistroth.lua
 
 Battlegrounds\AlteracValley.lua
 Battlegrounds\ArathiBasin.lua

@@ -18,28 +18,6 @@ local L = AceLibrary("AceLocale-2.2"):new("BigWigs"..name)
 ------------------------------
 
 L:RegisterTranslations("enUS", function() return {
-	--汉显端汉化，wind
-	--onyHeadHorde_trigger = "People of the Horde, citizens of Orgrimmar, come, gather round and celebrate a hero of the Horde. On this day",
-	--nefHeadHorde_trigger = "NEFARIAN IS SLAIN! People of Orgrimmar, bow down before the might of",
-
-	--onyHeadAlliance_trigger = "Citizens and allies of Stormwind, on this day, history has been made.",
-	--nefHeadAlliance_trigger = "Citizens of the Alliance, the Lord of Blackrock is slain! Nefarian has been subdued by the combined might of",
-
-	--zgHeart_trigger = "Now, only one step remains to rid us of the Soulflayer's threat...",
-	--rendHead_trigger = "Honor your heroes! On this day, they have dealt a great blow against one of our most hated enemies! The false Warchief, Rend Blackhand, has fallen!",
-
-	--dragonslayer = "Rallying Cry of the Dragonslayer",
-	--zandalar = "Spirit of Zandalar",
-	--blessing = "Warchief's Blessing",
-
-	["worldbuffs"] = true,
-	["World Buff Timers"] = true,
-	["Gives timer bars to see when world buffs are going out."] = true,
-
-	["Enable"] = true,
-	["Enable timers"] = true,
-
-	--汉显端汉化，wind
 	onyHeadHorde_trigger = "People of the Horde, citizens of Orgrimmar, come, gather round and celebrate a hero of the Horde. On this day",
 	nefHeadHorde_trigger = "NEFARIAN IS SLAIN! People of Orgrimmar, bow down before the might of",
 
@@ -49,42 +27,25 @@ L:RegisterTranslations("enUS", function() return {
 	zgHeart_trigger = "Now, only one step remains to rid us of the Soulflayer's threat...",
 	rendHead_trigger = "Honor your heroes! On this day, they have dealt a great blow against one of our most hated enemies! The false Warchief, Rend Blackhand, has fallen!",
 
-	dragonslayer = "屠龙者的咆哮",
-	zandalar = "赞达拉之魂",
-	blessing = "酋长的祝福",
+	dragonslayer = "Rallying Cry of the Dragonslayer",
+	zandalar = "Spirit of Zandalar",
+	blessing = "Warchief's Blessing",
 
-	["worldbuffs"] = "worldbuffs",
-	["World Buff Timers"] = "世界Buff计时条",
-	["Gives timer bars to see when world buffs are going out."] = "用计时条查看世界buff什么时候消失.",
-	
-	["Enable"] = "开启",
-	["Enable timers"] = "开启计时条",
+	["worldbuffs"] = true,
+	["World Buff Timers"] = true,
+	["Gives timer bars to see when world buffs are going out."] = true,
+
+	["Enable"] = true,
+	["Enable timers"] = true,
+
+	--英文端汉化，wind
+	-- ["worldbuffs"] = "世界Buff",
+	["World Buff Timers"] = "世界Buff计时器",
+	["Gives timer bars to see when world buffs are going out."] = "提供计时条以查看世界Buff何时生效。",
+
+	["Enable"] = "启用",
+	["Enable timers"] = "启用计时器",
 } end )
-
-
-L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
-	onyHeadHorde_trigger = "部落的勇士，奥格瑞玛的人民，来吧，聚集在一起，为部落的英雄庆祝，在这一天！",
-	nefHeadHorde_trigger = "奈法利安已被击败！奥格瑞玛的人民，向伟大的",
-
-	onyHeadAlliance_trigger = "暴风城的市民和盟友们，今天，历史已经创造。",
-	nefHeadAlliance_trigger = "联盟的市民们，黑石之王已被击倒！奈法利安已经被",
-
-	zgHeart_trigger = "现在，我们只剩下一步就能摆脱屠魂者的威胁...",
-	rendHead_trigger = "向你们的英雄致敬！在这一天，他们对我们最仇恨的敌人之一给予了沉重的打击！，虚伪的酋长雷德·黑手他已经倒下！",
-
-	dragonslayer = "屠龙者的咆哮",
-	zandalar = "赞达拉之魂",
-	blessing = "酋长的祝福",
-
-	["worldbuffs"] = "worldbuffs",
-	["World Buff Timers"] = "世界Buff计时条",
-	["Gives timer bars to see when world buffs are going out."] = "用计时条查看世界buff什么时候消失.",
-	
-	["Enable"] = "开启",
-	["Enable timers"] = "开启计时条",
-} end )
-
 
 L:RegisterTranslations("esES", function() return {
 	onyHeadHorde_trigger = "People of the Horde, citizens of Orgrimmar, come, gather round and celebrate a hero of the Horde. On this day",
@@ -108,6 +69,29 @@ L:RegisterTranslations("esES", function() return {
 	["Enable timers"] = "Activa los temporizadores",
 } end )
 
+L:RegisterTranslations("zhCN", function() return {
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+	onyHeadHorde_trigger = "部落的人民，奥格瑞玛的居民，来吧，聚集在一起，欢庆部落英雄的诞生！今天",
+	nefHeadHorde_trigger = "奈法利安被杀掉了！奥格瑞玛的居民，在强大的",
+
+	onyHeadAlliance_trigger = "暴风城的城民和盟友们，今天，有人创造了历史。",
+	nefHeadAlliance_trigger = "联盟的人民们，黑石领主已经被干掉了！奈法利安已经被强大的",
+
+	zgHeart_trigger = "我们就要摆脱夺灵者的威胁了，只差最后一步……",
+	rendHead_trigger = "为你们的英雄而欢庆！就在今天，他们给了我们最可恨的一个敌人一次重击！那个假的酋长，雷德·黑手，已经倒下了！",
+
+	dragonslayer = "屠龙者的咆哮",
+	zandalar = "赞达拉之魂",
+	blessing = "酋长的祝福",
+
+	-- ["worldbuffs"] = "世界Buff",
+	["World Buff Timers"] = "世界Buff计时器",
+	["Gives timer bars to see when world buffs are going out."] = "提供计时条以查看世界Buff何时生效。",
+
+	["Enable"] = "启用",
+	["Enable timers"] = "启用计时器",
+} end )
 
 ------------------------------
 --      Module              --

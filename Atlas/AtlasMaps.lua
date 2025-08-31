@@ -29,11 +29,11 @@
 -- Now externally localized!
 
 local AL = AceLibrary("AceLocale-2.2"):new("Atlas");
-local BC = AceLibrary("Babble-Class-2.2")
+local BC = AceLibrary("Babble-Class-2.2-Atlas")
 --local BZ = AceLibrary("Babble-Zone-2.2-Atlas")
 --local BB = AceLibrary("Babble-Boss-2.2-Atlas")
-local BF = AceLibrary("Babble-Faction-2.2")
-local BIS = AceLibrary("Babble-ItemSet-2.2")
+local BF = AceLibrary("Babble-Faction-2.2-Atlas")
+local BIS = AceLibrary("Babble-ItemSet-2.2-Atlas")
 
 local BLUE = "|cff6666ff";
 local GREY = "|cff999999";
@@ -93,6 +93,8 @@ AtlasMaps = {
 		{ GREY.."9) "..AL["Mutanus the Devourer"], NPC, 3654 };
 		{ GREY..INDENT..AL["Naralex"], NPC, 3679 };
 		{ GREY.."10) "..AL["Deviate Faerie Dragon"].." ("..AL["Rare"]..")", NPC, 5912 };
+		{ GREY.."11) "..AL["Zandara Windhoof"], NPC, 61968 };--赞达拉·风蹄
+		{ GREY.."12) "..AL["Vangros"], NPC, 61965 };--范格罗斯
 		{ "" };
 		{ GREY..INDENT..AL["Trash Mobs"] };
 		{ GREY..INDENT..AL["Set: "]..BIS["Embrace of the Viper"] };
@@ -195,7 +197,7 @@ AtlasMaps = {
 		{ BLUE.."A) "..AL["Entrance"] };
 		{ BLUE.."B) " };
 		{ GREY.."1) "..AL["Chronar"], NPC, 65113 };
-		{ GREY.."已移除) "..AL["Harbinger Aph'ygth"], NPC, 65114 };
+		{ GREY.."   "..AL["Harbinger Aph'ygth"].." (已移除)" , NPC, 65114 };
 		{ GREY.."2) "..AL["Epidamu"], NPC, 61575 };
 		{ GREY.."3) "..AL["Drifting Avatar of Sand"], NPC, 61316 };
 		{ GREY.."4) "..AL["Time-Lord Epochronos"], NPC, 65116 };
@@ -221,7 +223,7 @@ AtlasMaps = {
 		{ GREY.."3) "..AL["Black Bride"], NPC, 80850 };
 		{ GREY.."4) "..AL["Damian"], NPC, 80854 };
 		{ GREY.."5) "..AL["Volkan Cruelblade"], NPC, 80851 };
-		{ GREY.."6) "..AL["Arc'tiras"], NPC, 93107 };
+		{ GREY.."6) "..AL["Arc'tiras"].." (无直接掉落)", NPC, 93107 };
 		{ GREY.."7) "..AL["Vault Armory Equipment"], OBJECT, 2010867 };
 		{ "" };
 		{ GREY..INDENT..AL["Trash Mobs"] };
@@ -254,7 +256,9 @@ AtlasMaps = {
 		LevelRange = "58-60";
 		MinLevel = "58";
 		PlayerLimit = "10";
-		Continent = AL["Eastern Kingdoms"];
+        Continent = AL["Eastern Kingdoms"],
+		{ BLUE.."A) "..AL["Entrance"] };
+		{ BLUE.."B) " };
 		{ GREY.."1) "..AL["Master Blacksmith Rolfen"], NPC, 61319 };
 		{ GREY.."2) "..AL["Brood Queen Araxxna"], NPC, 61221 };
 		{ GREY.."3) "..AL["Grizikil"], NPC, 61224 };
@@ -264,6 +268,29 @@ AtlasMaps = {
 		{ "" };
 		{ GREY..INDENT..AL["Trash Mobs"] };
 		{ GREY..INDENT..AL["LKH Enchants"] };
+    },
+		--Kara40 TurtleWOW
+	TowerofKarazhan = {
+		ZoneName = { AL["Tower of Karazhan"],  };
+		Acronym = "TOK";
+		Location = { AL["Deadwind Pass"], 41};
+		LevelRange = "60-63";
+		MinLevel = "60";
+		PlayerLimit = "40";
+        Continent = AL["Eastern Kingdoms"],
+		{ BLUE.."A) "..AL["Entrance"] };
+		{ BLUE.."B) " };
+		{ GREY.."1) "..AL["Keeper Gnarlmoon"], NPC, 61939 };
+		{ GREY.."2) "..AL["Ley-Watcher Incantagos"], NPC, 61946 };
+        { GREY.."3) "..AL["Anomalus"], NPC, 61951 },
+		{ GREY.."4) "..AL["King (Chess fight)"], NPC, 59967 };
+		{ GREY.."5) "..AL["Echo of Medivh"], NPC, 61958 };
+        { GREY.."6) "..AL["Sanv Tas'dal"], NPC, 59981 },
+		{ GREY.."7) "..AL["Rupturan"], NPC, 59961 },
+        { GREY.."8) "..AL["Kruul"], NPC, 59991 },
+		{ GREY.."9) "..AL["Mephistroth"], NPC, 93333 };
+		{ "" };
+		{ GREY..INDENT..AL["Trash Mobs"] };
 	};
 		--EmeraldSanctum TurtleWOW
 	EmeraldSanctum = {
@@ -627,7 +654,7 @@ AtlasMaps = {
 		{ GREY..INDENT..AL["Lefty"].." (|cfffff468"..BC["Rogue"]..GREY..")", NPC, 16049 };
 		{ GREY..INDENT..AL["Malgen Longspear"].." (|cffaad372"..BC["Hunter"]..GREY..")", NPC, 16052 };
 		{ GREY..INDENT..AL["Gnashjaw"].." (|cffaad372"..AL["Pet"]..GREY..")", NPC, 16095 };
-		{ GREY..INDENT..AL["Korv"].." (|cff2773ff"..BC["Shaman"]..GREY..")", NPC, 16050 };
+		{ GREY..INDENT..AL["Korv"].." (|cff0070DE"..BC["Shaman"]..GREY..")", NPC, 16050 };
 		{ GREY..INDENT..AL["Rezznik"].." (|cffc69b6d"..AL["Engineer"]..GREY..")", NPC, 16050 };
 		{ GREY..INDENT..AL["Rotfang"].." (|cfffff468"..BC["Rogue"]..GREY..")", NPC, 16050 };
 		{ GREY..INDENT..AL["Snokh Blackspine"].." (|cff68ccef"..BC["Mage"]..GREY..")", NPC, 16050 };
@@ -911,6 +938,7 @@ AtlasMaps = {
 		{ GREY.."1) "..AL["Houndmaster Loksey"], NPC, 3974 };
 		{ GREY.."2) "..AL["Arcanist Doan"], NPC, 6487 };
 		{ GREN.."1') "..AL["Doan's Strongbox"], OBJECT, 103821 };
+		{ GREY.."3) "..AL["Brother Wystan"], NPC, 61983 };--威斯坦修士
 		{ "" };
 		{ GREY..INDENT..AL["Trash Mobs"] };
 		{ GREY..INDENT..AL["Set: "]..BIS["Chain of the Scarlet Crusade"] };
@@ -926,6 +954,7 @@ AtlasMaps = {
 		{ ORNG..AL["Key"]..": "..AL["The Scarlet Key"], ITEM, 7146 };
 		{ BLUE.."A) "..AL["Entrance"] };
 		{ GREY.."1) "..AL["Herod"], NPC, 3975 };
+		{ GREY.."2) "..AL["Armory Quartermaster Daghelm"], NPC, 61982 };--军械库军需官达格海姆
 		{ "" };
 		{ GREY..INDENT..AL["Trash Mobs"] };
 		{ GREY..INDENT..AL["Set: "]..BIS["Chain of the Scarlet Crusade"] };
@@ -963,9 +992,10 @@ AtlasMaps = {
 		{ GREN.."1') "..AL["Ironspine"].." ("..AL["Rare"]..")", NPC, 6489 };
 		{ GREN..INDENT..AL["Azshir the Sleepless"].." ("..AL["Rare"]..")", NPC, 6490 };
 		{ GREN..INDENT..AL["Fallen Champion"].." ("..AL["Rare"]..")", NPC, 6488 };
-		{ "" };
+		{ GREY.."4) "..AL["Duke Dreadmoore"], NPC, 61972 }; --德雷德摩尔公爵
+		{ "" };	
 		{ GREY..INDENT..AL["Trash Mobs"] };
-		{ GREY..INDENT..AL["Set: "]..BIS["Chain of the Scarlet Crusade"] };
+		{ GREY..INDENT..AL["Set: "]..BIS["Chain of the Scarlet Crusade"] };	
 	};
 	Scholomance = {
 		ZoneName = { AL["Scholomance"], 2057 };
@@ -1042,8 +1072,10 @@ AtlasMaps = {
 		{ GREY.."10) "..AL["Fenrus the Devourer"], NPC, 4274 };
 		{ GREY..INDENT..AL["Arugal's Voidwalker"], NPC, 4627 };
 		{ GREY..INDENT..AL["The Book of Ur"], OBJECT, 36738 };
+		{ GREY..INDENT..AL["Melenas' Belongings"], NPC, 60191 };--迈雷纳斯的财产
 		{ GREY.."11) "..AL["Wolf Master Nandos"], NPC, 3927 };
 		{ GREY.."12) "..AL["Archmage Arugal"], NPC, 4275 };
+		{ GREY.."13) "..AL["Prelate Ironmane"], NPC, 61969 };--艾隆迈恩主教
 		{ "" };
 		{ GREY..INDENT..AL["Trash Mobs"] };
 	};
@@ -1124,6 +1156,8 @@ AtlasMaps = {
 		{ GREY..INDENT..AL["Cookie"], NPC, 645 };
 		{ GREY..INDENT..AL["Captain Greenskin"], NPC, 647 };
 		{ GREY..INDENT..AL["Edwin VanCleef"], NPC, 639 };
+		{ GREY.."7) "..AL["Jared Voss"], NPC, 61961 };--杰里德·维斯
+		{ GREY.."8) "..AL["Masterpiece Harvester"], NPC, 61963 };--收割者-最后杰作
 		{ "" };
 		{ GREY..INDENT..AL["Trash Mobs"] };
 		{ GREY..INDENT..AL["Set: "]..BIS["Defias Leather"] };
@@ -1241,7 +1275,7 @@ AtlasMaps = {
 		{ GREY.."7) "..AL["Gahz'ranka"].." ("..AL["Optional"]..", "..AL["Summon"]..")", NPC, 15114 };
 		{ GREY.."8) "..AL["High Priest Thekal"].." ("..AL["Tiger"]..")", NPC, 14509 };
 		{ GREY..INDENT..AL["Zealot Zath"].." (|cfffff468"..BC["Rogue"]..GREY..")", NPC, 11348 };
-		{ GREY..INDENT..AL["Zealot Lor'Khan"].." (|cff2773ff"..BC["Shaman"]..GREY..")", NPC, 11347 };
+		{ GREY..INDENT..AL["Zealot Lor'Khan"].." (|cff0070DE"..BC["Shaman"]..GREY..")", NPC, 11347 };
 		{ GREY.."9) "..AL["High Priestess Arlokk"].." ("..AL["Panther"]..")", NPC, 14515 };
 		{ GREY.."10) "..AL["Jin'do the Hexxer"].." ("..AL["Optional"]..")", NPC, 11380 };
 		{ GREY.."11) "..AL["Hakkar"], NPC, 14834 };

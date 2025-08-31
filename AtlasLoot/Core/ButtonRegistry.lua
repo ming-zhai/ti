@@ -457,13 +457,13 @@ AtlasLoot_ButtonRegistry = {
 	};
 	["KCArchlichEnkhraz"] = {
 		Title = AL["Archlich Enkhraz"];
-		Next_Page = "KCCommanderAnderson";
-		Next_Title = AL["Commander Anderson"];
+		Next_Page = "KCCommanderAndreon";
+		Next_Title = AL["Commander Andreon"];
 		Prev_Page = "KCGuardCaptainGort";
 		Prev_Title = AL["Guard Captain Gort"];
 	};
-	["KCCommanderAnderson"] = {
-		Title = AL["Commander Anderson"];
+	["KCCommanderAndreon"] = {
+		Title = AL["Commander Andreon"];
 		Next_Page = "KCAlarus";
 		Next_Title = AL["Alarus"];
 		Prev_Page = "KCArchlichEnkhraz";
@@ -473,8 +473,8 @@ AtlasLoot_ButtonRegistry = {
 		Title = AL["Alarus"];
 		Next_Page = "KCTreasure";
 		Next_Title = AL["Half-Buried Treasure Chest"];
-		Prev_Page = "KCCommanderAnderson";
-		Prev_Title = AL["Commander Anderson"];
+		Prev_Page = "KCCommanderAndreon";
+		Prev_Title = AL["Commander Andreon"];
 	};
 	["KCTreasure"] = {
 		Title = AL["Half-Buried Treasure Chest"];
@@ -492,27 +492,20 @@ AtlasLoot_ButtonRegistry = {
 	};
 	["COTBMChronar"] = {
 		Title = AL["Chronar"];
-		Next_Page = "COTBMHarbingerAphygth";
-		Next_Title = AL["Harbinger Aph'ygth"];
-		Prev_Page = "COTTrash";
-		Prev_Title = AL["Trash Mobs"];
-	};
-	["COTBMHarbingerAphygth"] = {
-		Title = AL["Harbinger Aph'ygth"];
 		Next_Page = "COTBMEpidamu";
 		Next_Title = AL["Epidamu"];
-		Prev_Page = "COTBMChronar";
-		Prev_Title = AL["Chronar"];
+		Prev_Page = "COTTrash";
+		Prev_Title = AL["Trash Mobs"];
 	};
 	["COTBMEpidamu"] = {
 		Title = AL["Epidamu"];
 		Next_Page = "COTBMDriftingAvatar";
-		Next_Title = AL["Drifting Avatar of Time"];
+		Next_Title = AL["Drifting Avatar of Sand"];
 		Prev_Page = "COTBMChronar";
 		Prev_Title = AL["Chronar"];
 	};
 	["COTBMDriftingAvatar"] = {
-		Title = AL["Drifting Avatar of Time"];
+		Title = AL["Drifting Avatar of Sand"];
 		Next_Page = "COTBMTimeLordEpochronos";
 		Next_Title = AL["Time-Lord Epochronos"];
 		Prev_Page = "COTBMEpidamu";
@@ -523,7 +516,7 @@ AtlasLoot_ButtonRegistry = {
 		Next_Page = "COTBMMossheart";
 		Next_Title = AL["Mossheart"];
 		Prev_Page = "COTBMDriftingAvatar";
-		Prev_Title = AL["Drifting Avatar of Time"];
+		Prev_Title = AL["Drifting Avatar of Sand"];
 	};
 	["COTBMMossheart"] = {
 		Title = AL["Mossheart"];
@@ -727,10 +720,24 @@ AtlasLoot_ButtonRegistry = {
 		Prev_Page = "DMCaptainGreenskin";
 		Prev_Title = AL["Captain Greenskin"];
 	};
-	["DMTrash"] = {
-		Title = AL["Trash Mobs"];
+	["DMJaredVoss"] = {
+		Title = AL["Jared Voss"];
+		Next_Page = "DMMasterpieceHarvester";
+		Next_Title = AL["Masterpiece Harvester"];
 		Prev_Page = "DMVanCleef";
 		Prev_Title = AL["Edwin VanCleef"];
+	};
+	["DMMasterpieceHarvester"] = {
+		Title = AL["Masterpiece Harvester"];
+		Next_Page = "DMTrash";
+		Next_Title = AL["Trash Mobs"];
+		Prev_Page = "DMJaredVoss";
+		Prev_Title = AL["Jared Voss"];
+	};
+	["DMTrash"] = {
+		Title = AL["Trash Mobs"];
+		Prev_Page = "DMMasterpieceHarvester";
+		Prev_Title = AL["Masterpiece Harvester"];
 	};
 	["TCGGrovetenderEngryss"] = {
 		Title = AL["Grovetender Engryss"];
@@ -1010,17 +1017,24 @@ AtlasLoot_ButtonRegistry = {
 	};
 	["SMScorn"] = {
 		Title = AL["Scorn"].." ("..AL["Scourge Invasion"]..")";
-		Next_Page = "SMIronspine";
-		Next_Title = AL["Ironspine"].." ("..AL["Rare"]..")";
+		Next_Page = "SMBloodmageThalnos";
+		Next_Title = AL["Bloodmage Thalnos"];
 		Prev_Page = "SMVishas";
 		Prev_Title = AL["Interrogator Vishas"];
+	};
+	["SMBloodmageThalnos"] = {
+		Title = AL["Bloodmage Thalnos"];
+		Next_Page = "SMIronspine";
+		Next_Title = AL["Ironspine"].." ("..AL["Rare"]..")";
+		Prev_Page = "SMScorn";
+		Prev_Title = AL["Scorn"].." ("..AL["Scourge Invasion"]..")";
 	};
 	["SMIronspine"] = {
 		Title = AL["Ironspine"].." ("..AL["Rare"]..")";
 		Next_Page = "SMAzshir";
 		Next_Title = AL["Azshir the Sleepless"].." ("..AL["Rare"]..")";
-		Prev_Page = "SMScorn";
-		Prev_Title = AL["Scorn"].." ("..AL["Scourge Invasion"]..")";
+		Prev_Page = "SMBloodmageThalnos";
+		Prev_Title = AL["Bloodmage Thalnos"];
 	};
 	["SMAzshir"] = {
 		Title = AL["Azshir the Sleepless"].." ("..AL["Rare"]..")";
@@ -1031,13 +1045,13 @@ AtlasLoot_ButtonRegistry = {
 	};
 	["SMFallenChampion"] = {
 		Title = AL["Fallen Champion"].." ("..AL["Rare"]..")";
-		Next_Page = "SMBloodmageThalnos";
-		Next_Title = AL["Bloodmage Thalnos"];
+		Next_Page = "SMDukeDreadmoore";
+		Next_Title = AL["Duke Dreadmoore"];
 		Prev_Page = "SMAzshir";
 		Prev_Title = AL["Azshir the Sleepless"].." ("..AL["Rare"]..")";
 	};
-	["SMBloodmageThalnos"] = {
-		Title = AL["Bloodmage Thalnos"];
+	["SMDukeDreadmoore"] = {
+		Title = AL["Duke Dreadmoore"];
 		Next_Page = "SMGTrash";
 		Next_Title = AL["Trash Mobs"];
 		Prev_Page = "SMFallenChampion";
@@ -1045,8 +1059,8 @@ AtlasLoot_ButtonRegistry = {
 	};
 	["SMGTrash"] = {
 		Title = AL["Trash Mobs"];
-		Prev_Page = "SMBloodmageThalnos";
-		Prev_Title = AL["Bloodmage Thalnos"];
+		Prev_Page = "SMDukeDreadmoore";
+		Prev_Title = AL["Duke Dreadmoore"];
 	};
 	["SMHoundmasterLoksey"] = {
 		Title = AL["Houndmaster Loksey"];
@@ -1060,20 +1074,34 @@ AtlasLoot_ButtonRegistry = {
 		Prev_Page = "SMHoundmasterLoksey";
 		Prev_Title = AL["Houndmaster Loksey"];
 	};
-	["SMLTrash"] = {
-		Title = AL["Trash Mobs"];
+	["SMBrotherWystan"] = {
+		Title = AL["Brother Wystan"];
+		Next_Page = "SMLTrash";
+		Next_Title = AL["Trash Mobs"];
 		Prev_Page = "SMDoan";
 		Prev_Title = AL["Arcanist Doan"];
 	};
+	["SMLTrash"] = {
+		Title = AL["Trash Mobs"];
+		Prev_Page = "SMBrotherWystan";
+		Prev_Title = AL["Brother Wystan"];
+	};
 	["SMHerod"] = {
 		Title = AL["Herod"];
+		Next_Page = "SMArmoryQuartermasterDaghelm";
+		Next_Title = AL["Armory Quartermaster Daghelm"];
+	};
+	["SMArmoryQuartermasterDaghelm"] = {
+		Title = AL["Armory Quartermaster Daghelm"];
 		Next_Page = "SMATrash";
 		Next_Title = AL["Trash Mobs"];
+		Prev_Page = "SMHerod";
+		Prev_Title = AL["Herod"];
 	};
 	["SMATrash"] = {
 		Title = AL["Trash Mobs"];
-		Prev_Page = "SMHerod";
-		Prev_Title = AL["Herod"];
+		Prev_Page = "SMArmoryQuartermasterDaghelm";
+		Prev_Title = AL["Armory Quartermaster Daghelm"];
 	};
 	["SMFairbanks"] = {
 		Title = AL["High Inquisitor Fairbanks"];
@@ -1303,10 +1331,17 @@ AtlasLoot_ButtonRegistry = {
 		Prev_Page = "SFKWolfMasterNandos";
 		Prev_Title = AL["Wolf Master Nandos"];
 	};
-	["SFKTrash"] = {
-		Title = AL["Trash Mobs"];
+	["SFKPrelateIronmane"] = {
+		Title = AL["Prelate Ironmane"];
+		Next_Page = "SFKTrash";
+		Next_Title = AL["Trash Mobs"];
 		Prev_Page = "SFKArchmageArugal";
 		Prev_Title = AL["Archmage Arugal"];
+	};
+	["SFKTrash"] = {
+		Title = AL["Trash Mobs"];
+		Prev_Page = "SFKPrelateIronmane";
+		Prev_Title = AL["Prelate Ironmane"];
 	};
 	["SWStTargorr"] = {
 		Title = AL["Targorr the Dread"];
@@ -2506,6 +2541,21 @@ AtlasLoot_ButtonRegistry = {
 		Prev_Page = "WCMutanus";
 		Prev_Title = AL["Mutanus the Devourer"];
 	};
+	--1172 Wind&Sunegely add 
+	["WCZandaraWindhoof"] = {
+		Title = AL["Zandara Windhoof"];
+		Next_Page = "WCVangros";
+		Next_Title = AL["Vangros"];
+		Prev_Page = "WCDeviateFaerieDragon";
+		Prev_Title = AL["Deviate Faerie Dragon"];
+	};
+	["WCVangros"] = {
+		Title = AL["Vangros"];
+		Next_Page = "WCTrash";
+		Next_Title = AL["Trash Mobs"];
+		Prev_Page = "WCZandaraWindhoof";
+		Prev_Title = AL["Zandara Windhoof"];
+	};
 	["WCTrash"] = {
 		Title = AL["Trash Mobs"];
 		Prev_Page = "WCDeviateFaerieDragon";
@@ -2666,8 +2716,8 @@ AtlasLoot_ButtonRegistry = {
 		Title = AL["Azuregos"];
 		Next_Page = "DEmeriss";
 		Next_Title = AL["Emeriss"];
-		Prev_Page = "CowKing";
-		Prev_Title = AL["There Is No Cow Level"];
+		Prev_Page = "Clackora";
+		Prev_Title = AL["Cla'ckora"];
 	};
 	["DEmeriss"] = {
 		Title = AL["Emeriss"];
@@ -2741,10 +2791,17 @@ AtlasLoot_ButtonRegistry = {
 	};
 	["CowKing"] = {
 		Title = AL["There Is No Cow Level"];
-		Next_Page =	"AAzuregos";
-		Next_Title = AL["Azuregos"];
+		Next_Page =	"Clackora";
+		Next_Title = AL["Cla'ckora"];
 		Prev_Page = "Concavius";
 		Prev_Title = AL["Concavius"];
+	};
+	["Clackora"] = {
+		Title = AL["Cla'ckora"];
+		Next_Page =	"AAzuregos";
+		Next_Title = AL["Azuregos"];
+		Prev_Page = "CowKing";
+		Prev_Title = AL["There Is No Cow Level"];
 	};
 
 	--Rare Spawns
@@ -3354,7 +3411,7 @@ AtlasLoot_ButtonRegistry = {
 	["ABRepExalted"] = {
 		Back_Page = "ABRepMenu";
 		Title = AL["AB Exalted Rewards"];
-		Prev_Page = "ABRepExalted5059";
+		Prev_Page = "ABRepRevered5059";
 		Next_Page = "ABRepFriendly";
 	};
 	["AVRepFriendly"] = {
@@ -4476,6 +4533,8 @@ AtlasLoot_ButtonRegistry = {
 		Title = AL["Enchanting"] .. ": " .. AL["Apprentice"];
 		Back_Page = "ENCHANTINGMENU";
 		Back_Title = AL["Enchanting"];
+		Prev_Page = "EnchantingMisc1";
+		Prev_Title = AL["Enchanting"] .. ": " .. AL["Misc"];
 		Next_Page = "EnchantingJourneyman1";
 		Next_Title = AL["Enchanting"] .. ": " .. AL["Journeyman"];
 	};
@@ -4539,6 +4598,89 @@ AtlasLoot_ButtonRegistry = {
 		Back_Title = AL["Enchanting"];
 		Prev_Page = "EnchantingArtisan2";
 		Prev_Title = AL["Enchanting"] .. ": " .. AL["Artisan"];
+		Next_Page = "EnchantingCloak1";
+		Next_Title = AL["Enchanting"] .. ": " .. AL["Cloak"];
+	};
+	["EnchantingCloak1"] = {
+		Title = AL["Enchanting"] .. ": " .. AL["Cloak"];
+		Back_Page = "ENCHANTINGMENU";
+		Back_Title = AL["Enchanting"];
+		Prev_Page = "EnchantingArtisan3";
+		Prev_Title = AL["Enchanting"] .. ": " .. AL["Artisan"];
+		Next_Page = "EnchantingChest1";
+		Next_Title = AL["Enchanting"] .. ": " .. AL["Chest"];
+	};
+	["EnchantingChest1"] = {
+		Title = AL["Enchanting"] .. ": " .. AL["Chest"];
+		Back_Page = "ENCHANTINGMENU";
+		Back_Title = AL["Enchanting"];
+		Prev_Page = "EnchantingCloak1";
+		Prev_Title = AL["Enchanting"] .. ": " .. AL["Cloak"];
+		Next_Page = "EnchantingBracer1";
+		Next_Title = AL["Enchanting"] .. ": " .. AL["Bracer"];
+	};
+	["EnchantingBracer1"] = {
+		Title = AL["Enchanting"] .. ": " .. AL["Bracer"];
+		Back_Page = "ENCHANTINGMENU";
+		Back_Title = AL["Enchanting"];
+		Prev_Page = "EnchantingChest1";
+		Prev_Title = AL["Enchanting"] .. ": " .. AL["Chest"];
+		Next_Page = "EnchantingGlove1";
+		Next_Title = AL["Enchanting"] .. ": " .. AL["Glove"];
+	};
+	["EnchantingGlove1"] = {
+		Title = AL["Enchanting"] .. ": " .. AL["Glove"];
+		Back_Page = "ENCHANTINGMENU";
+		Back_Title = AL["Enchanting"];
+		Prev_Page = "EnchantingBracer1";
+		Prev_Title = AL["Enchanting"] .. ": " .. AL["Bracer"];
+		Next_Page = "EnchantingBoots1";
+		Next_Title = AL["Enchanting"] .. ": " .. AL["Boots"];
+	};
+	["EnchantingBoots1"] = {
+		Title = AL["Enchanting"] .. ": " .. AL["Boots"];
+		Back_Page = "ENCHANTINGMENU";
+		Back_Title = AL["Enchanting"];
+		Prev_Page = "EnchantingGlove1";
+		Prev_Title = AL["Enchanting"] .. ": " .. AL["Glove"];
+		Next_Page = "Enchanting2HWeapon1";
+		Next_Title = AL["Enchanting"] .. ": " .. AL["2H Weapon"];
+	};
+	["Enchanting2HWeapon1"] = {
+		Title = AL["Enchanting"] .. ": " .. AL["2H Weapon"];
+		Back_Page = "ENCHANTINGMENU";
+		Back_Title = AL["Enchanting"];
+		Prev_Page = "EnchantingBoots1";
+		Prev_Title = AL["Enchanting"] .. ": " .. AL["Boots"];
+		Next_Page = "EnchantingWeapon1";
+		Next_Title = AL["Enchanting"] .. ": " .. AL["Weapon"];
+	};
+	["EnchantingWeapon1"] = {
+		Title = AL["Enchanting"] .. ": " .. AL["Weapon"];
+		Back_Page = "ENCHANTINGMENU";
+		Back_Title = AL["Enchanting"];
+		Prev_Page = "Enchanting2HWeapon1";
+		Prev_Title = AL["Enchanting"] .. ": " .. AL["2H Weapon"];
+		Next_Page = "EnchantingShield1";
+		Next_Title = AL["Enchanting"] .. ": " .. AL["Shield"];
+	};
+	["EnchantingShield1"] = {
+		Title = AL["Enchanting"] .. ": " .. AL["Shield"];
+		Back_Page = "ENCHANTINGMENU";
+		Back_Title = AL["Enchanting"];
+		Prev_Page = "EnchantingWeapon1";
+		Prev_Title = AL["Enchanting"] .. ": " .. AL["Weapon"];
+		Next_Page = "EnchantingMisc1";
+		Next_Title = AL["Enchanting"] .. ": " .. AL["Misc"];
+	};
+	["EnchantingMisc1"] = {
+		Title = AL["Enchanting"] .. ": " .. AL["Misc"];
+		Back_Page = "ENCHANTINGMENU";
+		Back_Title = AL["Enchanting"];
+		Prev_Page = "EnchantingShield1";
+		Prev_Title = AL["Enchanting"] .. ": " .. AL["Shield"];
+		Next_Page = "EnchantingApprentice1";
+		Next_Title = AL["Enchanting"] .. ": " .. AL["Apprentice"];
 	};
 	["EngineeringApprentice1"] = {
 		Title = AL["Engineering"] .. ": " .. AL["Apprentice"];
@@ -4753,6 +4895,17 @@ AtlasLoot_ButtonRegistry = {
 		Title = AL["Tailoring"] .. ": " .. AL["Apprentice"];
 		Back_Page = "TAILORINGMENU";
 		Back_Title = AL["Tailoring"];
+		Prev_Page = "TailoringArtisan5";
+		Prev_Title = AL["Tailoring"] .. ": " .. AL["Artisan"];
+		Next_Page = "TailoringApprentice2";
+		Next_Title = AL["Tailoring"] .. ": " .. AL["Journeyman"];
+	};
+	["TailoringApprentice2"] = {
+		Title = AL["Tailoring"] .. ": " .. AL["Apprentice"];
+		Back_Page = "TAILORINGMENU";
+		Back_Title = AL["Tailoring"];
+		Prev_Page = "TailoringApprentice1";
+		Prev_Title = AL["Tailoring"] .. ": " .. AL["Apprentice"];
 		Next_Page = "TailoringJourneyman1";
 		Next_Title = AL["Tailoring"] .. ": " .. AL["Journeyman"];
 	};
@@ -4760,7 +4913,7 @@ AtlasLoot_ButtonRegistry = {
 		Title = AL["Tailoring"] .. ": " .. AL["Journeyman"];
 		Back_Page = "TAILORINGMENU";
 		Back_Title = AL["Tailoring"];
-		Prev_Page = "TailoringApprentice1";
+		Prev_Page = "TailoringApprentice2";
 		Prev_Title = AL["Tailoring"] .. ": " .. AL["Apprentice"];
 		Next_Page = "TailoringJourneyman2";
 		Next_Title = AL["Tailoring"] .. ": " .. AL["Journeyman"];
@@ -4834,6 +4987,107 @@ AtlasLoot_ButtonRegistry = {
 		Back_Title = AL["Tailoring"];
 		Prev_Page = "TailoringArtisan4";
 		Prev_Title = AL["Tailoring"] .. ": " .. AL["Artisan"];
+		Next_Page = "TailoringApprentice1";
+		Next_Title = AL["Tailoring"] .. ": " .. AL["Apprentice"];
+	};
+	["JewelcraftingApprentice1"] = {
+		Title = AL["Jewelcrafting"] .. ": " .. AL["Apprentice"];
+		Back_Page = "JEWELCRAFTMENU";
+		Back_Title = AL["Jewelcrafting"];
+		Prev_Page = "JewelcraftingGemstones1";
+		Prev_Title = AL["Jewelcrafting"] .. ": " .. AL["Gemstones"];
+		Next_Page = "JewelcraftingJourneyman1";
+		Next_Title = AL["Jewelcrafting"] .. ": " .. AL["Journeyman"];
+	};
+	["JewelcraftingJourneyman1"] = {
+		Title = AL["Jewelcrafting"] .. ": " .. AL["Journeyman"];
+		Back_Page = "JEWELCRAFTMENU";
+		Back_Title = AL["Jewelcrafting"];
+		Prev_Page = "JewelcraftingApprentice1";
+		Prev_Title = AL["Jewelcrafting"] .. ": " .. AL["Journeyman"];
+		Next_Page = "JewelcraftingJourneyman2";
+		Next_Title = AL["Jewelcrafting"] .. ": " .. AL["Journeyman"];
+	};
+	["JewelcraftingJourneyman2"] = {
+		Title = AL["Jewelcrafting"] .. ": " .. AL["Journeyman"];
+		Back_Page = "JEWELCRAFTMENU";
+		Back_Title = AL["Jewelcrafting"];
+		Prev_Page = "JewelcraftingJourneyman1";
+		Prev_Title = AL["Jewelcrafting"] .. ": " .. AL["Journeyman"];
+		Next_Page = "JewelcraftingExpert1";
+		Next_Title = AL["Jewelcrafting"] .. ": " .. AL["Expert"];
+	};
+	["JewelcraftingExpert1"] = {
+		Title = AL["Jewelcrafting"] .. ": " .. AL["Expert"];
+		Back_Page = "JEWELCRAFTMENU";
+		Back_Title = AL["Jewelcrafting"];
+		Prev_Page = "JewelcraftingJourneyman2";
+		Prev_Title = AL["Jewelcrafting"] .. ": " .. AL["Journeyman"];
+		Next_Page = "JewelcraftingExpert2";
+		Next_Title = AL["Jewelcrafting"] .. ": " .. AL["Expert"];
+	};
+	["JewelcraftingExpert2"] = {
+		Title = AL["Jewelcrafting"] .. ": " .. AL["Expert"];
+		Back_Page = "JEWELCRAFTMENU";
+		Back_Title = AL["Jewelcrafting"];
+		Prev_Page = "JewelcraftingExpert1";
+		Prev_Title = AL["Jewelcrafting"] .. ": " .. AL["Expert"];
+		Next_Page = "JewelcraftingExpert3";
+		Next_Title = AL["Jewelcrafting"] .. ": " .. AL["Artisan"];
+	};
+	["JewelcraftingExpert3"] = {
+		Title = AL["Jewelcrafting"] .. ": " .. AL["Expert"];
+		Back_Page = "JEWELCRAFTMENU";
+		Back_Title = AL["Jewelcrafting"];
+		Prev_Page = "JewelcraftingExpert2";
+		Prev_Title = AL["Jewelcrafting"] .. ": " .. AL["Expert"];
+		Next_Page = "JewelcraftingArtisan1";
+		Next_Title = AL["Jewelcrafting"] .. ": " .. AL["Artisan"];
+	};
+	["JewelcraftingArtisan1"] = {
+		Title = AL["Jewelcrafting"] .. ": " .. AL["Artisan"];
+		Back_Page = "JEWELCRAFTMENU";
+		Back_Title = AL["Jewelcrafting"];
+		Prev_Page = "JewelcraftingExpert3";
+		Prev_Title = AL["Jewelcrafting"] .. ": " .. AL["Expert"];
+		Next_Page = "JewelcraftingArtisan2";
+		Next_Title = AL["Jewelcrafting"] .. ": " .. AL["Artisan"];
+	};
+	["JewelcraftingArtisan2"] = {
+		Title = AL["Jewelcrafting"] .. ": " .. AL["Artisan"];
+		Back_Page = "JEWELCRAFTMENU";
+		Back_Title = AL["Jewelcrafting"];
+		Prev_Page = "JewelcraftingArtisan1";
+		Prev_Title = AL["Jewelcrafting"] .. ": " .. AL["Artisan"];
+		Next_Page = "JewelcraftingGemology1";
+		Next_Title = AL["Jewelcrafting"] .. ": " .. AL["Gemology"];
+	};
+	["JewelcraftingGemology1"] = {
+		Title = AL["Jewelcrafting"] .. ": " .. AL["Gemology"];
+		Back_Page = "JEWELCRAFTMENU";
+		Back_Title = AL["Jewelcrafting"];
+		Prev_Page = "JewelcraftingArtisan2";
+		Prev_Title = AL["Jewelcrafting"] .. ": " .. AL["Artisan"];
+		Next_Page = "JewelcraftingGoldsmithing1";
+		Next_Title = AL["Jewelcrafting"] .. ": " .. AL["Goldsmithing"];
+	};
+	["JewelcraftingGoldsmithing1"] = {
+		Title = AL["Jewelcrafting"] .. ": " .. AL["Goldsmithing"];
+		Back_Page = "JEWELCRAFTMENU";
+		Back_Title = AL["Jewelcrafting"];
+		Prev_Page = "JewelcraftingGemology1";
+		Prev_Title = AL["Jewelcrafting"] .. ": " .. AL["Gemology"];
+		Next_Page = "JewelcraftingGemstones1";
+		Next_Title = AL["Jewelcrafting"] .. ": " .. AL["Gemstones"];
+	};
+	["JewelcraftingGemstones1"] = {
+		Title = AL["Jewelcrafting"] .. ": " .. AL["Gemstones"];
+		Back_Page = "JEWELCRAFTMENU";
+		Back_Title = AL["Jewelcrafting"];
+		Prev_Page = "JewelcraftingGoldsmithing1";
+		Prev_Title = AL["Jewelcrafting"] .. ": " .. AL["Goldsmithing"];
+		Next_Page = "JewelcraftingApprentice1";
+		Next_Title = AL["Jewelcrafting"] .. ": " .. AL["Apprentice"];
 	};
 	["CookingApprentice1"] = {
 		Title = AL["Cooking"] .. ": " .. AL["Apprentice"];
@@ -4877,12 +5131,12 @@ AtlasLoot_ButtonRegistry = {
 		Back_Page = "SURVIVALMENU";
 		Back_Title = AL["Survival"];
 		Prev_Page = "Survival2";
-		Prev_Title = AL["Garderning"];
+		Prev_Title = AL["Gardening"];
 		Next_Page = "Survival2";
-		Next_Title = AL["Garderning"];
+		Next_Title = AL["Gardening"];
 	};
 	["Survival2"] = {
-		Title = AL["Garderning"];
+		Title = AL["Gardening"];
 		Back_Page = "SURVIVALMENU";
 		Back_Title = AL["Survival"];
 		Prev_Page = "Survival1";
@@ -4894,5 +5148,98 @@ AtlasLoot_ButtonRegistry = {
 		Title = AL["Poisons"];
 		Back_Page = "CRAFTINGMENU";
 		Back_Title = AL["Crafting"];
+	};
+	-- Upper Karazhan Halls
+	-- Guessed order:keeper gnarlmoon -> incantagos -> anomalus -> echo of medivh (optional) -> king's council -> sanv tas'dal  -> rupturan -> kruul -> mephistroph
+
+	["Kara40Gnarlmoon"] = {
+		Title = AL["Keeper Gnarlmoon"];
+		Next_Page = "Kara40Incantagos";
+		Next_Title = AL["Ley-Watcher Incantagos"];
+		Prev_Page = "Kara40Trash";
+		Prev_Title = AL["Trash Mobs"];
+		Back_Page = "DUNGEONSMENU2";
+		Back_Title = AL["Dungeons & Raids"];
+	};
+	["Kara40Incantagos"] = {
+		Title = AL["Ley-Watcher Incantagos"];
+		Next_Page = "Kara40Anomalus";
+		Next_Title = AL["Anomalus"];
+		Prev_Page = "Kara40Gnarlmoon";
+		Prev_Title = AL["Keeper Gnarlmoon"];
+		Back_Page = "DUNGEONSMENU2";
+		Back_Title = AL["Dungeons & Raids"];
+	};
+	["Kara40Anomalus"] = {
+		Title = AL["Anomalus"];
+		Next_Page = "Kara40Echo";
+		Next_Title = AL["Echo of Medivh"];
+		Prev_Page = "Kara40Incantagos";
+		Prev_Title = AL["Ley-Watcher Incantagos"];
+		Back_Page = "DUNGEONSMENU2";
+		Back_Title = AL["Dungeons & Raids"];
+	};
+	["Kara40Echo"] = {
+		Title = AL["Echo of Medivh"];
+		Next_Page = "Kara40King";
+		Next_Title = AL["King (Chess fight)"];
+		Prev_Page = "Kara40Anomalus";
+		Prev_Title = AL["Anomalus"];
+		Back_Page = "DUNGEONSMENU2";
+		Back_Title = AL["Dungeons & Raids"];
+	};
+	["Kara40King"] = {
+		Title = AL["King (Chess fight)"];
+		Next_Page = "Kara40SanvTasdal";
+		Next_Title = AL["Sanv Tas'dal"];
+		Prev_Page = "Kara40Echo";
+		Prev_Title = AL["Echo of Medivh"];
+		Back_Page = "DUNGEONSMENU2";
+		Back_Title = AL["Dungeons & Raids"];
+	};
+	["Kara40SanvTasdal"] = {
+		Title = AL["Sanv Tas'dal"];
+		Next_Page = "Kara40Rupturan";
+		Next_Title = AL["Rupturan"];
+		Prev_Page = "Kara40King";
+		Prev_Title = AL["King (Chess fight)"];
+		Back_Page = "DUNGEONSMENU2";
+		Back_Title = AL["Dungeons & Raids"];
+	};
+	["Kara40Rupturan"] = {
+		Title = AL["Rupturan"];
+		Next_Page = "Kara40Kruul";
+		Next_Title = AL["Kruul"];
+		Prev_Page = "Kara40SanvTasdal";
+		Prev_Title = AL["Sanv Tas'dal"];
+		Back_Page = "DUNGEONSMENU2";
+		Back_Title = AL["Dungeons & Raids"];
+	};
+	["Kara40Kruul"] = {
+		Title = AL["Kruul"];
+		Next_Page = "Kara40Mephistroth";
+		Next_Title = AL["Mephistroth"];
+		Prev_Page = "Kara40Rupturan";
+		Prev_Title = AL["Rupturan"];
+		Back_Page = "DUNGEONSMENU2";
+		Back_Title = AL["Dungeons & Raids"];
+	},
+	["Kara40Mephistroth"] = {
+		Title = AL["Mephistroth"];
+		Next_Page = "Kara40Trash";
+		Next_Title = AL["Trash Mobs"];
+		Prev_Page = "Kara40Kruul";
+		Prev_Title = AL["Kruul"];
+		Back_Page = "DUNGEONSMENU2";
+		Back_Title = AL["Dungeons & Raids"];
+	},
+	["Kara40Trash"] = {
+		Title = AL["Trash Mobs"];
+		Next_Page = "Kara40Gnarlmoon";
+		Next_Title = AL["Keeper Gnarlmoon"];
+		Prev_Page = "Kara40Mephistroth";
+		Prev_Title = AL["Mephistroth"];
+		Back_Page = "DUNGEONSMENU2";
+		Back_Title = AL["Dungeons & Raids"];
 	};
 };

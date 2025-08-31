@@ -79,9 +79,9 @@ function GUI.SetBackground(frame, color, borderColor)
     frame:SetBackdrop(bg)
 
     if not color then
-        color = GUI.Theme.Brown
+        color = GUI.Theme.Black
     end
-    frame:SetBackdropColor(color.r, color.g, color.b, 1)
+    frame:SetBackdropColor(0, 0, 0, .5)
 
     if borderColor then
         frame:SetBackdropBorderColor(borderColor.r, borderColor.g, borderColor.b, 1)
@@ -283,7 +283,7 @@ function GUI.CreateDialog(config)
     config.height = config.height or 75
     local parent = GUI.CreateFrame(config)
     parent:SetFrameLevel(999)
-    GUI.SetBackground(parent, GUI.Theme.Brown, GUI.Theme.White)
+    GUI.SetBackground(parent, GUI.Theme.Black, GUI.Theme.Black)
     local title = GUI.CreateText({
         parent = parent,
         width = config.width,

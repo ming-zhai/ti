@@ -21,9 +21,9 @@
 	
 --]]
 
-	-- Wind汉化修复Turtle-WOW-zhCN端
+	-- Wind&Sunelegy汉化修复Turtle-WOW-zhCN端
 	-- https://github.com/NineTears/Atlas-Turtle-zhCN
-	-- Last update: 2024-01-24
+	-- Last update: 2025-06-18
 
 --************************************************
 -- Global Atlas Strings
@@ -135,7 +135,7 @@ AL:RegisterTranslations("zhCN", function() return {
 	["Arcane"]  = "奥术";
 	--Events
 	["Hallow's End"]  = "万圣节";
-	["Scourge Invasion"]  = "天灾入侵";        
+	["Scourge Invasion"]  = "天灾入侵";
 	["Lunar Festival"]  = "春节";
 	--Other
 	["East"]  = "东";
@@ -421,7 +421,7 @@ AL:RegisterTranslations("zhCN", function() return {
 	
 	--Naxxramas
 	["Archmage Tarsis Kir-Moldir"]  = "大法师塔希斯·基莫迪尔";
-	["Mr. Bigglesworth"]  = "比格沃斯";
+	["Mr. Bigglesworth"]  = "比格沃斯先生";
 	["Abomination Wing"]  = "憎恶翼";
 	["Spider Wing"]  = "地穴蜘蛛翼";
 	["Deathknight Wing"]  = "死亡骑士翼";
@@ -597,9 +597,8 @@ AL:RegisterTranslations("zhCN", function() return {
 	["Spirit of Azuregos"]  = "艾索雷葛斯之魂";
 	["Emerald Dragons Trash"]  = "翡翠巨龙小怪";
 	["Nethergarde Keep"]  = "守望堡";
-	["Turtlhu, the Black Turtle of Doom"]  = "|CFF00FF00胡龟之子·末日黑龟";
+	["Turtlhu, the Black Turtle of Doom"]  = "|CFF00FF00胡龟·末日黑龟";
 	["Nerubian Overseer"]  = "|CFF00FF00蛛怪监工";
-	["Dark Reaver of Karazhan"]  = "|CFF00FF00卡拉赞黑暗掠夺者";
 	["Ostarius of Uldum"]  = "|CFF00FF00奥兹塔里亚斯·奥丹姆";
 	["Concavius <Voidspawn>"]  = "|CFF00FF00空卡维斯 <虚空之子>";
 	
@@ -661,7 +660,7 @@ AL:RegisterTranslations("zhCN", function() return {
 	["Captain Balinda Stonehearth"]  = "巴琳达·石爪队长";
 	["Snowfall Graveyard"]  = "雪落墓地";
 	["Korrak the Bloodrager"]  = "血怒者科尔拉克";
-	["Ivus & Lokholar"] = "伊弗斯 & 洛克霍拉",
+	["Ivus & Lokholar"] = "伊弗斯 & 洛克霍拉";
 	["Ichman's Beacon"]  = "艾克曼的信标";
 	["Mulverick's Beacon"]  = "穆维里克的信标";
 	["Stonehearth Bunker"]  = "石爪碉堡";
@@ -810,17 +809,18 @@ Dependencies: AceLibrary, AceLocale-2.2
 		["Baron Charr"] = "火焰男爵查尔";
 		["Princess Tempestria"] = "泰比斯蒂亚公主";
 		["Grethok the Controller"] = "黑翼控制者";
+		["Blackwing Guardsman"] = "黑翼卫士";
 		["Patchwerk"] = "帕奇维克";
-		["Grobbulus"] = "葛罗巴斯";
-		["Gluth"] = "古鲁斯";
-		["Feugen"] = "伏晨";
+		["Grobbulus"] = "格罗布鲁斯";
+		["Gluth"] = "格拉斯";
+		["Feugen"] = "费尔根";
 		["Stalagg"] = "斯塔拉格";
-		["Thaddius"] = "泰迪斯";
+		["Thaddius"] = "塔迪乌斯";
 		["Anub'Rekhan"] = "阿努布雷坎";
 		["Grand Widow Faerlina"] = "黑女巫法琳娜";
-		["Maexxna"] = "梅克丝娜";
+		["Maexxna"] = "迈克斯纳";
 		["Instructor Razuvious"] = "教官拉苏维奥斯";
-		["Deathknight Understudy"] = "死亡骑士实习者";
+		["Deathknight Understudy"] = "死亡骑士学员";
 		["Gothik the Harvester"] = "收割者戈提克";
 		["Highlord Mograine"] = "大领主莫格莱尼";
 		["Thane Korth'azz"] = "库尔塔兹领主";
@@ -829,14 +829,14 @@ Dependencies: AceLibrary, AceLocale-2.2
 		["The Four Horsemen"] = "四骑士";
 		["Noth the Plaguebringer"] = "瘟疫者诺斯";
 		["Heigan the Unclean"] = "肮脏的希尔盖";
-		["Loatheb"] = "憎恨者";
+		["Loatheb"] = "洛欧塞布";
 		["Sapphiron"] = "萨菲隆";
 		["Kel'Thuzad"] = "克尔苏加德";
-		["Lord Victor Nefarius"] = "维克多·奈法里奥斯";
+		["Lord Victor Nefarius"] = "维克多·奈法里奥斯领主";
 		["Nefarian"] = "奈法利安";
 		["Vaelastrasz the Corrupt"] = "堕落的瓦拉斯塔兹";
 		["Razorgore the Untamed"] = "狂野的拉佐格尔";
-		["Broodlord Lashlayer"] = "勒西雷尔";
+		["Broodlord Lashlayer"] = "勒什雷尔";
 		["Chromaggus"] = "克洛玛古斯";
 		["Ebonroc"] = "埃博诺克";
 		["Firemaw"] = "费尔默";
@@ -854,23 +854,29 @@ Dependencies: AceLibrary, AceLocale-2.2
 		["Onyxia"] = "奥妮克希亚";
 		["Azuregos"] = "艾索雷葛斯";
 		["Lord Kazzak"] = "卡扎克";
-		["Ysondre"] = "伊索德雷";
+		["Ysondre"] = "伊森德雷";
 		["Emeriss"] = "艾莫莉丝";
 		["Taerar"] = "泰拉尔";
 		["Lethon"] = "雷索";
 		-- TurtleWOW
-		["Turtlhu"] = "胡龟之子";
+		["Turtlhu"] = "胡龟";
 		["Nerubian"] = "蛛魔";
+		["Nerubian Overseer"] = "蛛怪监工";
 		["Reaver"] = "掠夺者";
+		["Mad Servant"] = "疯狂仆从";
+		["Deathknight Cavalier"] = "死亡骑兵";
+		["Death Lord"] = "死亡领主";
+		["Doctor Weavil"] = "维维尔博士";
 		["Ostarius"] = "奥兹塔里亚斯";
 		["Concavius"] = "空卡维斯";
-		["Dark Reaver of Karazhan"] = "卡拉赞黑暗掠夺者";
+		["Dark Reaver of Karazhan"] = "|CFF00FF00卡拉赞黑暗掠夺者";
 		----------------------
-		["High Priestess Jeklik"] = "高阶祭司耶克里克";
+		["Twilight Corrupter"] = "暮光腐蚀者";
+		["High Priestess Jeklik"] = "高阶女祭司耶克里克";
 		["High Priest Venoxis"] = "高阶祭司温诺希斯";
-		["High Priest Thekal"] = "高阶祭司塞卡尔";
-		["High Priestess Arlokk"] = "哈卡莱先知";
-		["High Priestess Mar'li"] = "哈卡莱安魂者";
+		["High Priest Thekal"] = "古拉巴什食腐者";
+		["High Priestess Arlokk"] = "高阶女祭司娅尔罗";
+		["High Priestess Mar'li"] = "高阶女祭司玛尔里";
 		["Jin'do the Hexxer"] = "妖术师金度";
 		["Bloodlord Mandokir"] = "血领主曼多基尔";
 		["Gahz'ranka"] = "加兹兰卡";
@@ -891,6 +897,10 @@ Dependencies: AceLibrary, AceLocale-2.2
 		["Vem"] = "维姆";
 		["The Bug Family"] = "虫子一家";
 		["Eye of C'Thun"] = "克苏恩之眼";
+		["Giant Claw Tentacle"] = "巨型利爪触须";
+		["Giant Eye Tentacle"] = "巨眼触须";
+		["Flesh Tentacle"] = "血肉触须";
+		["Eye Tentacle"] = "眼球触须";
 		["C'Thun"] = "克苏恩";
 		["Anubisath Defender"] = "阿努比萨斯防御者";
 		["Anubisath Warder"] = "阿努比萨斯守卫";
@@ -936,7 +946,7 @@ Dependencies: AceLibrary, AceLocale-2.2
 		["Gyth"] = "盖斯";
 		["Halycon"] = "哈雷肯";
 		["Hate'rel"] = "黑特雷尔";
-		["Hazzas"] = "哈札斯";
+		["Hazzas"] = "哈扎斯";
 		["Hearthsinger Forresten"] = "弗雷斯特恩";
 		["The Unforgiven"] = "不可宽恕者";
 		["High Interrogator Gerstahn"] = "审讯官格斯塔恩";
@@ -974,7 +984,7 @@ Dependencies: AceLibrary, AceLocale-2.2
 		["Overlord Wyrmthalak"] = "维姆萨拉克";
 		["Phalanx"] = "法拉克斯";
 		["Plugger Spazzring"] = "普拉格";
-		["Postmaster Malown"] = "邮差玛罗恩";
+		["Postmaster Malown"] = "邮差马龙";
 		["Princess Moira Bronzebeard"] = "铁炉堡公主茉艾拉·铜须";
 		["Princess Theradras"] = "瑟莱德丝公主";
 		["Prince Tortheldrin"] = "托塞德林王子";
@@ -1005,7 +1015,7 @@ Dependencies: AceLibrary, AceLocale-2.2
 		["Zevrim Thornhoof"] = "瑟雷姆·刺蹄";
 		["Zolo"] = "祖罗";
 		["Zul'Lor"] = "祖罗尔";
-		
+
 		-- From Mendeleev
 		["Cho'Rush the Observer"] = "观察者克鲁什";
 		["Lord Hel'nurath"] = "赫尔努拉斯";
@@ -1024,19 +1034,18 @@ Dependencies: AceLibrary, AceLocale-2.2
 		["Wolf Master Nandos"] = "狼王南杜斯";
 		["Rend Blackhand"] = "雷德·黑手";
 		["Kurinnaxx"] = "库林纳克斯";
-
 		["Maur Grimtotem"] = "玛尔·恐怖图腾";
 		["Oggleflint"] = "奥格弗林特";
 		["Taragaman the Hungerer"] = "饥饿者塔拉加曼";
 		["Jergosh the Invoker"] = "祈求者耶戈什";
 		["Bazzalan"] = "巴札兰";
 		["Disciple of Naralex"] = "纳拉雷克斯的信徒";
-		["Lord Cobrahn"] = "考布莱恩";
-		["Lady Anacondra"] = "安娜科德拉";
+		["Lord Cobrahn"] = "考布莱恩领主";
+		["Lady Anacondra"] = "安娜科德拉女士";
 		["Kresh"] = "克雷什";
-		["Lord Pythas"] = "皮萨斯";
+		["Lord Pythas"] = "皮萨斯领主";
 		["Skum"] = "斯卡姆";
-		["Lord Serpentis"] = "瑟芬迪斯";
+		["Lord Serpentis"] = "瑟芬迪斯领主";
 		["Verdan the Everliving"] = "永生者沃尔丹";
 		["Mutanus the Devourer"] = "吞噬者穆坦努斯";
 		["Naralex"] = "纳拉雷克斯";
@@ -1047,9 +1056,9 @@ Dependencies: AceLibrary, AceLocale-2.2
 		-- TheCrescentGrove TurtleWOW
 		["Grovetender Engryss"] = "护林员恩格里斯";
 		["Keeper Ranathos"] = "守护者拉纳苏斯";
-		["High Priestess A'lathea"] = "高阶祭司阿勒西";
+		["High Priestess A'lathea"] = "高阶女祭司阿勒西";
 		["Fenektis the Deceiver"] = "欺诈者弗纳克提斯";
-		["Master Raxxieth"] = "大师拉克西斯";
+		["Master Raxxieth"] = "拉克西斯大师";
 		-- HateforgeQuarry TurtleWOW
 		["High Foreman Bargul Blackhammer"] = "高级工头巴古·黑锤";
 		["Engineer Figgles"] = "工程师菲格尔斯";
@@ -1063,7 +1072,7 @@ Dependencies: AceLibrary, AceLocale-2.2
 		["Guard Captain Gort"] = "卫兵长高尔特";
 		["Archlich Enkhraz"] = "大巫妖安克瑞兹";
 		["Commander Andreon"] = "指挥官安德里昂";
-		["Alarus"] = "阿雷若思";
+		["Alarus"] = "阿拉鲁斯";
 		["Half-Buried Treasure Chest"] = "半埋宝箱";
 		-- CavernsOfTimeBlackMorass TurtleWOW
 		["Chronar"] = "克罗纳";
@@ -1103,8 +1112,8 @@ Dependencies: AceLibrary, AceLocale-2.2
 		["Genn Greymane"] = "吉恩·格雷迈恩";
 		-- EmeraldSanctum TurtleWOW 1.17.0
 		["Erennius"] = "埃伦纽斯";
-		["Solnius the Awakener"] = "索尔纽斯·唤醒者";
-		["Solnius the Awakener (Page 2)"] = "索尔纽斯·唤醒者 (第2页)";
+		["Solnius the Awakener"] = "索尔纽斯";
+		["Solnius the Awakener (Page 2)"] = "索尔纽斯 (第2页)";
 		["Clawlord Howlfang"] = "爪王嚎牙";
 		-------------------------------------
 		["Lorgus Jett"] = "洛古斯·杰特";
@@ -1133,7 +1142,7 @@ Dependencies: AceLibrary, AceLocale-2.2
 		["Gahz'rilla"] = "加兹瑞拉";
 		["Chief Ukorz Sandscalp"] = "乌克兹·沙顶";
 		["Ruuzlu"] = "卢兹鲁";
-		["Isalien"] = "依萨利恩";
+		["Isalien"] = "伊萨利恩";
 		["Revanchion"] = "雷瓦克安";
 		["Lord Roccor"] = "洛考尔";
 		["Anub'shiah"] = "阿努希尔";
@@ -1162,7 +1171,7 @@ Dependencies: AceLibrary, AceLocale-2.2
 		["Electrocutioner 6000"] = "电刑器6000型";
 		["Crowd Pummeler 9-60"] = "群体打击者9-60";
 		["Dark Iron Ambassador"] = "黑铁大师";
-		["Mekgineer Thermaplugg"] = "麦克尼尔·瑟玛普拉格";
+		["Mekgineer Thermaplugg"] = "制造者瑟玛普拉格";
 		["Houndmaster Loksey"] = "驯犬者洛克希";
 		["Arcanist Doan"] = "秘法师杜安";
 		["Herod"] = "赫洛德";
@@ -1207,18 +1216,103 @@ Dependencies: AceLibrary, AceLocale-2.2
 		["Galgann Firehammer"] = "加加恩·火锤";
 		["Grimlok"] = "格瑞姆洛克";
 		["Archaedas"] = "阿扎达斯";
-		["Sever"] = "塞沃尔";
+		["Sever"] = "斩首者";
 		["Scorn"] = "瑟克恩";
 		["Rethilgore"] = "雷希戈尔";
 		["Atiesh"] = "埃提耶什";
 		["Stratholme Courier"] = "斯坦索姆信使";
 		["Elder Mottled Boar"] = "老杂斑野猪";
 		["Stoneskin Gargoyle"] = "岩肤石像鬼";
+		["Plagued Gargoyle"] = "疫病石像鬼";
 		["Gurubashi Berserker"] = "古拉巴什狂暴者";
-		["Elder Mottled Boar"] = "老杂斑野猪";
 		["Ancient Core Hound"] = "上古熔火恶犬";
 		["Sorcerer Ashcrombe"] = "巫师阿克鲁比";
 
+		-- Kara40 TurtleWOW 1.17.2
+		["King (Chess fight)"] = "国王议会";
+		["Sanv Tas'dal"] = "桑夫·塔斯达尔";
+		["Kruul"] = "库鲁尔";
+		["Ley-Watcher Incantagos"] = "魔网观察者因塔苟斯";
+		["Anomalus"] = "阿诺玛鲁斯";
+		["Echo of Medivh"] = "麦迪文的回响";
+		["Keeper Gnarlmoon"] = "守护者纳尔穆恩";
+		["Rupturan"] = "破碎者鲁普图兰";
+		["Mephistroth"] = "孟菲斯托斯";
+		["Unknown boss Upper Kara"]  = "其他";
+		["Cla'ckora"] = "|CFF00FF00克拉科拉";
+
+		-- 1172新增，Wind&Sunelegy
+		-- 死亡矿井
+		["Jared Voss"] = "杰里德·维斯";
+		["Masterpiece Harvester"] = "收割者-最后杰作";
+		-- 影牙城堡
+		["Melenas' Belongings"] = "迈雷纳斯的财产";
+		["Prelate Ironmane"] = "艾隆迈恩主教";
+		-- 墓地
+		["Duke Dreadmoore"] = "德雷德摩尔公爵";
+		-- 图书馆
+		["Brother Wystan"] = "威斯坦修士";
+		-- 军械库
+		["Armory Quartermaster Daghelm"] = "军械库军需官达格海姆";
+		-- 哀嚎洞穴
+		["Zandara Windhoof"] = "赞达拉·风蹄";
+		["Vangros"] = "范格罗斯";
+
+		-- 兼容Bigwigs增加怪物
+		["Gargoyle"] = "石像鬼";
+		["Solnius"] = "索尔纽斯";       --世界Boss
+		["Deathknight Captain"] = "死亡骑士队长";       --纳克萨玛斯
+		["Unstoppable Abomination"] = "无法阻止的憎恶";       --纳克萨玛斯
+		["Soul Weaver"] = "织魂者";        --纳克萨玛斯
+		["Venom Stalker"] = "毒液捕猎者";        --纳克萨玛斯
+		["Living Monstrosity"] = "畸形妖";        --纳克萨玛斯
+		["Necro Stalker"] = "死灵捕猎者";        --纳克萨玛斯
+		["Crypt Guard"] = "地穴卫士";       --纳克萨玛斯
+		["Hive'Zara Soldier"] = "佐拉士兵";        --AQ40
+		["Anubisath Sentinel"] = "阿努比萨斯哨兵";        --AQ40
+		["Glob of Viscidus"] = "维希度斯水滴";        --AQ40
+		["Flesh Hunter"] = "血肉猎手";        --AQ40
+		["Qiraji Champion"] = "其拉勇士";        --AQ40
+		["Qiraji Mindslayer"] = "其拉斩灵者";        --AQ40
+		["Qiraji Brainwasher"] = "其拉洗脑者";        --AQ40
+		["Sanctum Dragonkin"] = "圣所龙人";       --翡翠圣殿
+		["Sanctum Dreamer"] = "圣所梦游者";       --翡翠圣殿
+		["Sanctum Supressor"] = "圣所压制者";       --翡翠圣殿
+		["Sanctum Wyrmkin"] = "圣所龙族";       --翡翠圣殿
+		["Sanctum Wyrm"] = "圣所巨龙";       --翡翠圣殿
+		["Skitterweb Egg"] = "编网地穴蛋";       --卡拉赞，巢穴女王阿拉克萨娜
+		["Phantom Servant"] = "幻影仆从";       --卡拉赞
+		["Dark Rider Champion"] = "黑暗骑士勇士";       --卡拉赞
+		["Gurubashi Bat Rider"] = "觅血者前锋";        --祖格
+		["Zealot Zath"] = "狂热者札斯";        --祖格
+		["Zealot Lor'Khan"] = "狂热者洛卡恩";        --祖格
+		["Shade of Jin'do"] = "金度之影";        --祖格
+		["Spawn of Mar'li"] = "玛尔里的爪牙";       --祖格
+		["Chromatic Elite Guard"] = "多彩精英卫士";      --黑石塔
+		["Death Talon Wyrmguard"] = "死爪龙人护卫";      --黑石塔
+		["Blackhand Incarcerator"] = "黑手监禁者";      --黑石塔
+		["Rookery Hatcher"] = "群居孵化者";      --黑石塔
+		["Rookery Guardian"] = "群居守卫者";      --黑石塔
+		["Drek'Thar"] = "德雷克塔尔";       --战场
+		["Vanndar Stormpike"] = "范达尔·雷矛";       --战场
+		["Captain Galvangar"] = "加尔范上尉";       --战场
+		["Captain Balinda Stonehearth"] = "巴琳达·斯通赫尔斯";       --战场
+		["Korrak the Bloodrager"] = "血怒者科尔拉克";       --战场
+		["Shade of Taerar"] = "泰拉尔之影";
+		["Core Hound"] = "熔火恶犬";
+		["Flame Imp"] = "烈焰小鬼";
+		["Lava Surger"] = "熔岩奔腾者";
+		["Gozzo"] = "古祖";
+		["Liang"] = "梁";
+		["Keeper Gnarlmoon"] = "守护者纳尔穆恩";
+		["Ley-Watcher Incantagos"] = "魔网观察者因塔苟斯";
+		["Anomalus"] = "阿诺玛鲁斯";
+		["Echo of Medivh"] = "麦迪文的回响";
+		["King"] = "国王";
+		["Kruul"] = "库鲁尔";
+		["Sanv Tas'dal"] = "桑夫·塔斯达尔";
+		["Rupturan the Broken"] = "破碎者鲁普图兰";
+		["Mephistroth"] = "孟菲斯托斯";
 --[[
 Name: Babble-Zone-2.2
 Revision: $Rev: 17779 $
@@ -1230,7 +1324,7 @@ Description: A library to provide localizations for zones.
 Dependencies: AceLibrary, AceLocale-2.2
 ]]
 		["Ahn'Qiraj"] = "安其拉";
-		["Alah'Thalas"] = "阿尔萨拉斯";
+		["Alah'Thalas"] = "阿尔萨拉斯"; --TurtleWOW
 		["Alterac Mountains"] = "奥特兰克山脉";
 		["Alterac Valley"] = "奥特兰克山谷";
 		["Arathi Basin"] = "阿拉希盆地";
@@ -1292,6 +1386,7 @@ Dependencies: AceLibrary, AceLocale-2.2
 		["Loch Modan"] = "洛克莫丹";
 		["Lower Blackrock Spire"] = "[55-60] 黑石塔下层";
 		["Lower Karazhan Halls"] = "|CFFFF0000[团队] |CFF00FF00卡拉赞下层大厅"; -- TurtleWOW
+		["Tower of Karazhan"] = "|CFFFF0000[团队] |CFF00FF00卡拉赞之塔"; -- TurtleWOW
 		["Maraudon"] = "[45-55] 玛拉顿";
 		["Menethil Harbor"] = "米奈希尔港";
 		["Molten Core"] = "|CFFFF0000[团队]|R 熔火之心";

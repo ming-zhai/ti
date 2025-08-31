@@ -1,10 +1,7 @@
 CharStats_fullvals = {};
 
 CharStats_base = {
-	{ race = "NightElf", class = "DRUID", level = 60,
-	  str = 62, agi = 65, sta = 69, int = 100, spi = 110,
-	  ar = 0, fr = 0, nr = 10, ir = 0, sr=0,
-	  health = 1993, mana = 2464 },
+	
 	{ race = "Tauren", class = "DRUID", level = 60,
 	  str = 70, agi = 55, sta = 72, int = 95, spi = 112,
 	  ar = 0, fr = 0, nr = 10, ir = 0, sr=0,
@@ -29,6 +26,12 @@ CharStats_base = {
 	  str = 122, agi = 76, sta = 113, int = 29, spi = 44,
 	  ar = 0, fr = 0, nr = 0, ir = 10, sr=0,
 	  health = 2639, mana = 0 },
+	{ race = "Dwarf", class = "MAGE", level = 60,
+	  str = 30, agi = 35, sta = 45, int = 125, spi = 126,
+	  ar = 0, fr = 0, nr = 0, ir = 10, sr=0,
+	  health = 1640, mana = 2808 },
+	  
+	  
 	{ race = "Gnome", class = "MAGE", level = 60,
 	  str = 25, agi = 38, sta = 44, int = 134, spi = 120,
 	  ar = 10, fr = 0, nr = 0, ir = 0, sr=0,
@@ -45,6 +48,13 @@ CharStats_base = {
 	  str = 115, agi = 83, sta = 109, int = 35, spi = 45,
 	  ar = 10, fr = 0, nr = 0, ir = 0, sr=0,
 	  health = 2599, mana = 0 },
+	{ race = "Gnome", class = "HUNTER", level = 60, 
+	  str = 57, agi = 121, sta = 93, int = 67, spi = 69,
+	  ar = 10, fr = 0, nr = 0, ir = 0, sr=0,
+	  health = 2217, mana = 2445 }, 
+	 
+	  
+	  
 	{ race = "Human", class = "MAGE", level = 60,
 	  str = 30, agi = 35, sta = 45, int = 125, spi = 126,
 	  ar = 0, fr = 0, nr = 0, ir = 0, sr=0,
@@ -69,6 +79,11 @@ CharStats_base = {
 	  str = 120, agi = 80, sta = 110, int = 30, spi = 47,
 	  ar = 0, fr = 0, nr = 0, ir = 0, sr=0,
 	  health = 2609, mana = 0 },
+	{ race = "Human", class = "HUNTER", level = 60,
+	  str = 52, agi = 130, sta = 89, int = 65, spi = 73,
+	  ar = 0, fr = 0, nr = 10, ir = 0, sr=0,
+	  health = 2177, mana = 2415 },
+	
 	{ race = "NightElf", class = "HUNTER", level = 60,
 	  str = 52, agi = 130, sta = 89, int = 65, spi = 70,
 	  ar = 0, fr = 0, nr = 10, ir = 0, sr=0,
@@ -85,6 +100,15 @@ CharStats_base = {
 	  str = 117, agi = 85, sta = 109, int = 30, spi = 45,
 	  ar = 0, fr = 0, nr = 10, ir = 0, sr=0,
 	  health = 2599, mana = 0 },
+	{ race = "NightElf", class = "DRUID", level = 60,
+	  str = 62, agi = 65, sta = 69, int = 100, spi = 110,
+	  ar = 0, fr = 0, nr = 10, ir = 0, sr=0,
+	  health = 1993, mana = 2464 },
+	 
+	{ race = "Orc", class = "MAGE", level = 60,
+	  str = 31, agi = 37, sta = 46, int = 121, spi = 121,
+	  ar = 0, fr = 0, nr = 0, ir = 0, sr=0,
+	  health = 1650, mana = 2778 }, 
 	{ race = "Orc", class = "HUNTER", level = 60,
 	  str = 58, agi = 122, sta = 92, int = 62, spi = 73,
 	  ar = 0, fr = 0, nr = 0, ir = 0, sr=0,
@@ -141,6 +165,11 @@ CharStats_base = {
 	  str = 121, agi = 82, sta = 111, int = 26, spi = 46,
 	  ar = 0, fr = 0, nr = 0, ir = 0, sr=0,
 	  health = 2619, mana = 0 },
+	{ race = "Troll", class = "WARLOCK", level = 60,
+	  str = 48, agi = 47, sta = 67, int = 107, spi = 118,
+	  ar = 0, fr = 0, nr = 0, ir = 0, sr= 0,
+	  health = 1904, mana = 2698 },
+	  
 	{ race = "Scourge", class = "MAGE", level = 60,
 	  str = 29, agi = 33, sta = 46, int = 123, spi = 125,
 	  ar = 0, fr = 0, nr = 0, ir = 0, sr=10,
@@ -161,6 +190,63 @@ CharStats_base = {
 	  str = 119, agi = 78, sta = 111, int = 28, spi = 50,
 	  ar = 0, fr = 0, nr = 0, ir = 0, sr=10,
 	  health = 2619, mana = 0 },
+	{ race = "Scourge", class = "HUNTER", level = 60,
+	  str = 56, agi = 127, sta = 91, int = 61, spi = 71,
+	  ar = 0, fr = 0, nr = 0, ir = 0, sr= 10,
+	  health = 2197, mana = 2355 },
+	  
+	 --Add for turtle new race 
+	{ race = "BloodElf", class = "WARRIOR", level = 60,
+	  str = 123, agi = 77, sta = 112, int = 27, spi = 48,
+	  ar = 0, fr = 0, nr = 0, ir = 0, sr=0,
+	  health = 2629, mana = 0 },
+	{ race = "BloodElf", class = "ROGUE", level = 60,
+	  str = 83, agi = 127, sta = 77, int = 32, spi = 53,
+	  ar = 0, fr = 0, nr = 0, ir = 0, sr=0,
+	  health = 2113, mana = 0 },
+	{ race = "BloodElf", class = "HUNTER", level = 60,
+	  str = 58, agi = 122, sta = 92, int = 62, spi = 73,
+	  ar = 0, fr = 0, nr = 0, ir = 0, sr=0,
+	  health = 2207, mana = 2370 },
+	{ race = "BloodElf", class = "PALADIN", level = 60,
+	  str = 105, agi = 65, sta = 100, int = 70, spi = 78,
+	  ar = 0, fr = 0, nr = 0, ir = 0, sr=0,
+	  health = 2201, mana = 2282 },
+	{ race = "BloodElf", class = "PRIEST", level = 60,
+	  str = 35, agi = 40, sta = 50, int = 120, spi = 131,
+	  ar = 0, fr = 0, nr = 0, ir = 0, sr=0,
+	  health = 1717, mana = 2896 },
+	{ race = "BloodElf", class = "MAGE", level = 60,
+	  str = 30, agi = 35, sta = 45, int = 125, spi = 126,
+	  ar = 0, fr = 0, nr = 0, ir = 0, sr=0,
+	  health = 1640, mana = 2808 },
+	  
+	{ race = "Goblin", class = "WARRIOR", level = 60,
+	  str = 123, agi = 77, sta = 112, int = 27, spi = 48,
+	  ar = 0, fr = 0, nr = 0, ir = 0, sr=0,
+	  health = 2629, mana = 0 }, 
+	{ race = "Goblin", class = "ROGUE", level = 60,
+	  str = 83, agi = 127, sta = 77, int = 32, spi = 53,
+	  ar = 0, fr = 0, nr = 0, ir = 0, sr=0,
+	  health = 2113, mana = 0 }, 
+	{ race = "Goblin", class = "HUNTER", level = 60,
+	  str = 58, agi = 122, sta = 92, int = 62, spi = 73,
+	  ar = 0, fr = 0, nr = 0, ir = 0, sr=0,
+	  health = 2207, mana = 2370 },
+	{ race = "Goblin", class = "MAGE", level = 60,
+	  str = 30, agi = 35, sta = 45, int = 125, spi = 126,
+	  ar = 0, fr = 0, nr = 0, ir = 0, sr=0,
+	  health = 1640, mana = 2808 },
+	{ race = "Goblin", class = "WARLOCK", level = 60,
+	  str = 48, agi = 47, sta = 66, int = 107, spi = 118,
+	  ar = 0, fr = 0, nr = 0, ir = 0, sr=0,
+	  health = 1894, mana = 2698 },
+	
+
+	
+	  
+	
+	  
 };
 
 CHARSTAT_EFFECTS = {
@@ -171,7 +257,8 @@ CHARSTAT_EFFECTS = {
 	{ effect = "SPI",		name = STATCOMPARE_SPI},
 	{ effect = "ARMOR",		name = STATCOMPARE_ARMOR},
 	{ effect = "ENARMOR",		name = STATCOMPARE_ENARMOR},
-	{ effect = "DAMAGEREDUCE",	name = STATCOMPARE_DAMAGEREDUCE},
+	{ effect = "DAMAGEREDUCEV60",	name = STATCOMPARE_DAMAGEREDUCEV60},
+	{ effect = "DAMAGEREDUCEV63",	name = STATCOMPARE_DAMAGEREDUCEV63},
 
 	{ effect = "ARCANERES",		name = STATCOMPARE_ARCANERES},
 	{ effect = "FIRERES",		name = STATCOMPARE_FIRERES},
@@ -193,7 +280,7 @@ CHARSTAT_EFFECTS = {
 	{ effect = "PARRY", 		name = STATCOMPARE_PARRY},
 	--{ effect = "TOHIT", 		name = STATCOMPARE_TOHIT},
 	{ effect = "RANGEDATTACKPOWER", name = STATCOMPARE_RANGEDATTACKPOWER},
-	--{ effect = "RANGEDCRIT",	name = STATCOMPARE_RANGEDCRIT},
+	{ effect = "RANGEDCRIT",	name = STATCOMPARE_RANGEDCRIT},
 
 	{ effect = "DMG",		name = STATCOMPARE_DMG},
 	{ effect = "DMGUNDEAD",		name = STATCOMPARE_DMGUNDEAD},
@@ -216,6 +303,9 @@ CHARSTAT_EFFECTS = {
 };
 
 function StatCompare_CharStats_Scan(bonuses, unit)
+
+
+	
 	local sunit;
 	local found = false;
 	local CharStats_basevals = {};
@@ -231,10 +321,15 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 		return;
 	end
 
+	
 	if (UnitLevel(sunit) ~= 60) then
 		return;
 	end
+	
+	
+	
 
+	
 	local _, race = UnitRace(sunit);
 	local _, class = UnitClass(sunit);
 	for i=1, getn(CharStats_base) do
@@ -255,10 +350,18 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 			break;
 		end
 	end
+	
+	if race == "BloodElf" then
+		CharStats_basevals["AGI"] = CharStats_basevals["AGI"] * 1.02
+	end
 
 	if(not found) then
 		return;
 	end
+
+
+
+	--
 
 	-- Defence = 300
 	CharStats_basevals["DEFENSE"] = 300;
@@ -317,11 +420,33 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 	end
 
 	local value = 0;
+	
+	--REQ20250316:Damage reduce should have a cap
+	local damageReduceUpperLimit = 75;
+	-- DR = 100 * Armor / ( Armor + 85*level + 400 )
+	
+	local ac = 0
+	if unit == "player" then
+		_, ac = UnitArmor("player")
+	elseif unit == "target" then
+		_, ac = UnitArmor("target")
+	end	
+	
+	value = 100 * ac / (ac + 85 * UnitLevel("player") + 400);
+	if value > damageReduceUpperLimit then value = damageReduceUpperLimit end
+	CharStats_fullvals["DAMAGEREDUCEV60"] = format("%.2f",value);
 
-	-- DR = 100 * Armour / ( Armour + 85*level + 400 )
-	value = 100 * CharStats_fullvals["ARMOR"] / (CharStats_fullvals["ARMOR"] + 85 * 60 + 400);
-	CharStats_fullvals["DAMAGEREDUCE"] = format("%.2f",value);
+	-- DR = 100 * Armor / ( Armor + 85*level + 400 )
+	value = 100 * ac / (ac + 85 * 63 + 400);
+	if value > damageReduceUpperLimit then value = damageReduceUpperLimit end
+	CharStats_fullvals["DAMAGEREDUCEV63"] = format("%.2f",value);
 
+	--test only
+	value="9999";
+	CharStats_fullvals["EXAMPLE"] =  format("%.2f",value);
+
+	
+	
 	-- AP(Attack Power)
 	value = 0;
     	if(class == "DRUID") then
@@ -340,6 +465,11 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 		CharStats_fullvals["ATTACKPOWER"] = value + CharStats_fullvals["ATTACKPOWER"];
 	else
 		CharStats_fullvals["ATTACKPOWER"] = value;
+	end
+	
+	if unit == "player" then
+		local base_attackpower, posBuff_ap, negBuff_ap = UnitAttackPower("player");
+		CharStats_fullvals["ATTACKPOWER"] = base_attackpower + posBuff_ap + negBuff_ap;
 	end
 
 	if(class == "DRUID") then
@@ -378,12 +508,29 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 		CharStats_fullvals["RANGEDATTACKPOWER"] = value;
 	end
 
+	
+	if unit=="player" then
+		local base_rap, posBuff_rap, negBuff_rap = UnitRangedAttackPower(unit);
+		CharStats_fullvals["RANGEDATTACKPOWER"] = base_rap + posBuff_rap - negBuff_rap
+	end
+	
+
 	if (class == "HUNTER" or class == "WARRIOR" or class == "ROGUE") then
 	else
 		-- ignore the other classes' ranged attack power.
 		CharStats_fullvals["RANGEDATTACKPOWER"] = 0;
+		CharStats_fullvals["RANGEDCRIT"] = 0;
+		CharStats_fullvals["RANGEDHIT"] = 0;
+
 	end
 
+	-- deal MELEE_WITH_RANGED_ATTACK_POWER
+
+
+	CharStats_fullvals["MELEE_WITH_RANGED_ATTACK_POWER"] = CharStats_fullvals["ATTACKPOWER"] .." / " .. CharStats_fullvals["RANGEDATTACKPOWER"] ;
+
+
+	--deal MELEE_WITH_RANGED_HIT
 	-- Parry
 	value = 0;
 	if (class == "DRUID" or class == "MAGE" or class == "PRIEST" or class == "WARLOCK" or class == "SHAMAN") then
@@ -450,6 +597,17 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 		CharStats_fullvals["DODGE"] = 0;
 	end
 
+	--Haste
+	fvalue = 0.00
+	if (race == "NightElf") then
+		if bonuses["HASTE"] then
+			fvalue = ( 1.01 * (bonuses["HASTE"] / 100 + 1) -1 ) * 100;
+		else
+			fvalue = 1.01;
+		end
+		CharStats_fullvals["HASTE"] = fvalue;
+	end
+
 	-- Stealth Skill
 	value = 0;
 	-- for a 60 lvl user
@@ -465,8 +623,19 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 		CharStats_fullvals["STEALTH"] = value;
 	end
 
+	--deal weapon skill
+
+
+
 	-- Melee Critical Chance
+
+	
+	
+
 	value = 0;
+	
+	local weaponSkill = GetCurrentWeaponSkill()
+
 	if(class == "DRUID") then
 		value = 0.9 + CharStats_fullvals["AGI"]/20 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
 	elseif(class == "HUNTER") then
@@ -475,6 +644,7 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 	elseif(class == "PALADIN") then
 		-- because the Talent, this value is not accu. :(
 		value = 0.7 + CharStats_fullvals["AGI"]/20 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
+		--value = 0.82 + CharStats_fullvals["AGI"]/20 ; -- sth wrong
 	elseif(class == "WARLOCK") then
 		value = 2 + CharStats_fullvals["AGI"]/20 + (CharStats_fullvals["DEFENSE"] - CharStats_basevals["DEFENSE"]) * 0.04;
 	elseif(class == "PRIEST") then
@@ -503,6 +673,52 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 	else
 		CharStats_fullvals["CRIT"] = 0;
 	end
+
+	--deal MELEE_WITH_RANGED_CRIT
+
+	if unit=="player" then
+		if IsAddOnLoaded("BetterCharacterStats") then
+			CharStats_fullvals["CRIT"] = BCS:GetCritChance()
+		else
+			CharStats_fullvals["CRIT"] = tonumber(StatCompare_CharStats_GetCritChance())
+		end
+	end
+
+	if CharStats_fullvals["RANGEDCRIT"] and tonumber(CharStats_fullvals["RANGEDCRIT"]) < tonumber(CharStats_fullvals["CRIT"]) then
+		if (class == "PALADIN" or class == "SHAMAN" or class == "DRUID") then
+			CharStats_fullvals["RANGEDCRIT"] = 0
+		else
+			CharStats_fullvals["RANGEDCRIT"] = CharStats_fullvals["CRIT"]
+		end
+	end
+	if CharStats_fullvals["RANGEDCRIT"]  then 
+		CharStats_fullvals["MELEE_WITH_RANGED_CRIT"] = string.format("%.2f",CharStats_fullvals["CRIT"]) .."% / " .. string.format("%.2f",CharStats_fullvals["RANGEDCRIT"]).."%" ;
+	else
+		CharStats_fullvals["MELEE_WITH_RANGED_CRIT"] = string.format("%.2f",CharStats_fullvals["CRIT"]) .."% / "..string.format("%.2f",CharStats_fullvals["CRIT"]).."%" ;
+	end
+	--sth wrong
+
+	--deal MELEE_WITH_RANGED_HIT
+	if bonuses["TOHIT"] then 
+		CharStats_fullvals["TOHIT"] = bonuses["TOHIT"]
+	else 
+		CharStats_fullvals["TOHIT"] = 0
+	end
+	if bonuses["RANGEDTOHIT"] then
+		CharStats_fullvals["RANGEDTOHIT"] = bonuses["RANGEDTOHIT"] + CharStats_fullvals["TOHIT"]
+	else
+		CharStats_fullvals["RANGEDTOHIT"] = CharStats_fullvals["TOHIT"]
+	end
+	if (class == "PALADIN" or class == "SHAMAN" or class == "DRUID")
+		then CharStats_fullvals["RANGEDTOHIT"] = 0
+	end
+
+	if CharStats_fullvals["RANGEDHIT"] then
+		CharStats_fullvals["MELEE_WITH_RANGED_HIT"] = "+"..CharStats_fullvals["TOHIT"] .."% / +".. CharStats_fullvals["RANGEDHIT"].."%"; 
+	else 
+		CharStats_fullvals["MELEE_WITH_RANGED_HIT"] = "+"..CharStats_fullvals["TOHIT"] .."% / +"..CharStats_fullvals["TOHIT"] .."%";
+	end
+
 
 	-- Spell Critical Chance
 	value = 0;
@@ -538,6 +754,9 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 	else
 		CharStats_fullvals["SPELLCRIT"] = 0;
 	end
+
+	
+
 	
 	-- Mana regen from spirit
 	if(class == "DRUID") then
@@ -611,4 +830,74 @@ function StatCompare_CharStats_Scan(bonuses, unit)
 	else
 		CharStats_fullvals["MANAREG"] = 0;
 	end
+
+	--casting mana reg -human
+	if (race == "Human") then
+		if bonuses["CASTING_MANA_REG"] then
+			bonuses["CASTING_MANA_REG"] = bonuses["CASTING_MANA_REG"] + 5
+		end
+	end
+
+end
+
+function GetCurrentWeaponSkill()
+	local weaponSkill = 0;
+	local tar
+	local weaponType
+	local itemType
+	if  UnitExists("target") and UnitIsPlayer("target") then
+		tar = "target"
+	else
+		tar = "player"
+	end
+	local hasItem = GetInventoryItemLink(tar,16)
+	if hasItem then 
+		local _, _, itemID = string.find(hasItem, "item:(%d+):%d+:%d+:%d+")
+		local n = tonumber(itemID)
+		_, _, _, _, _,itemType = GetItemInfo(n)
+
+	else itemType = "ͽ��ս��"
+	end
+	local skillname
+	local weapontable ={
+		WEAPONSKILL_DAGGER		= "ذ��",
+		WEAPONSKILL_FIST		= "ͽ��ս��",
+		WEAPONSKILL_ONEHAND_MACE	= "���ִ�",
+		WEAPONSKILL_ONEHAND_SWORD	= "���ֽ�",
+		WEAPONSKILL_ONEHAND_AXE	= "���ָ�",
+		WEAPONSKILL_TWOHAND_AXE	= "˫�ָ�",
+		WEAPONSKILL_TWOHAND_SWORD	= "˫�ֽ�",
+		WEAPONSKILL_TWOHAND_MACE	= "˫�ִ�",
+		WEAPONSKILL_POLEARMS	= "��������",
+	}
+	for k,v in pairs(weapontable) do
+		if v == itemType then
+			skillname = k
+			break
+		end
+	end
+
+	if (race == "Human") then
+		if bonuses["WEAPONSKILL_TWOHAND_SWORD"] then
+			bonuses["WEAPONSKILL_TWOHAND_SWORD"] = bonuses["WEAPONSKILL_TWOHAND_SWORD"] + 3
+		end
+		if bonuses["WEAPONSKILL_ONEHAND_SWORD"] then
+			bonuses["WEAPONSKILL_ONEHAND_SWORD"] = bonuses["WEAPONSKILL_ONEHAND_SWORD"] + 3
+		end
+		if bonuses["WEAPONSKILL_TWOHAND_MACE"] then
+			bonuses["WEAPONSKILL_TWOHAND_MACE"] = bonuses["WEAPONSKILL_TWOHAND_MACE"] + 3
+		end
+		if bonuses["WEAPONSKILL_ONEHAND_MACE"] then
+			bonuses["WEAPONSKILL_ONEHAND_MACE"] = bonuses["WEAPONSKILL_ONEHAND_MACE"] + 3
+		end
+	elseif (race == "Orc") then 
+		if bonuses["WEAPONSKILL_TWOHAND_AXE"] then
+			bonuses["WEAPONSKILL_TWOHAND_AXE"] = bonuses["WEAPONSKILL_TWOHAND_AXE"] + 3
+		end
+		if bonuses["WEAPONSKILL_TWOHAND_AXE"] then
+			bonuses["WEAPONSKILL_TWOHAND_AXE"] = bonuses["WEAPONSKILL_TWOHAND_AXE"] + 3
+		end
+	end
+
+	return weaponSkill
 end

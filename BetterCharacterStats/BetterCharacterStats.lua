@@ -4,6 +4,9 @@ BCSConfig = BCSConfig or {}
 local L, IndexLeft, IndexRight
 L = BCS.L
 
+local L_FORM = BCS.L_FORM
+local _,class = UnitClass("player")
+
 BCS.PLAYERSTAT_DROPDOWN_OPTIONS = {
 	"PLAYERSTAT_BASE_STATS",
 	"PLAYERSTAT_MELEE_COMBAT",
@@ -114,7 +117,7 @@ function BCS:OnEvent()
 		end
 	elseif event == "ADDON_LOADED" and arg1 == "BetterCharacterStats" then
 		IndexLeft = BCSConfig["DropdownLeft"] or BCS.PLAYERSTAT_DROPDOWN_OPTIONS[1]
-		IndexRight = BCSConfig["DropdownRight"] or BCS.PLAYERSTAT_DROPDOWN_OPTIONS[2]
+		IndexRight = BCSConfig["DropdownRight"] or BCS.PLAYERSTAT_DROPDOWN_OPTIONS[1]
 
 		UIDropDownMenu_SetSelectedValue(PlayerStatFrameLeftDropDown, IndexLeft)
 		UIDropDownMenu_SetSelectedValue(PlayerStatFrameRightDropDown, IndexRight)
@@ -129,19 +132,21 @@ function BCS:OnShow()
 end
 
 -- debugging / profiling
---local avgV = {}
---local avg = 0
+
+--[[
+local avgV = {}
+local avg = 0
 function BCS:UpdateStats()
-	--[[if BCS.Debug then
+	if BCS.Debug then
 		local e = event or "nil"
 		BCS:Print("Update due to " .. e)
 	end
-	local beginTime = debugprofilestop()]]
+	local beginTime = debugprofilestop()
 	
 	BCS:UpdatePaperdollStats("PlayerStatFrameLeft", IndexLeft)
 	BCS:UpdatePaperdollStats("PlayerStatFrameRight", IndexRight)
 
-	--[[local timeUsed = debugprofilestop()-beginTime
+	local timeUsed = debugprofilestop()-beginTime
 	table.insert(avgV, timeUsed)
 	avg = 0
 	
@@ -150,8 +155,15 @@ function BCS:UpdateStats()
 	end
 	avg = avg / getn(avgV)
 	
-	BCS:Print(format("Average: %d (%d results), Exact: %d", avg, getn(avgV), timeUsed))]]
+	BCS:Print(format("Average: %d (%d results), Exact: %d", avg, getn(avgV), timeUsed))
 end
+]]
+
+function BCS:UpdateStats()
+	BCS:UpdatePaperdollStats("PlayerStatFrameLeft", IndexLeft)
+	BCS:UpdatePaperdollStats("PlayerStatFrameRight", IndexRight)
+end
+
 
 function BCS:SetStat(statFrame, statIndex)
 	local label = getglobal(statFrame:GetName().."Label")
@@ -378,31 +390,40 @@ function BCS:SetAttackPower(statFrame)
 	frame.tooltipSubtext = format(MELEE_ATTACK_POWER_TOOLTIP, max((base+posBuff+negBuff), 0)/ATTACK_POWER_MAGIC_NUMBER)
 end
 
-function BCS:SetSpellPower(statFrame, school)
+function BCS:SetSpellPower(statFrame, school,return_spellPower,return_secondaryPower,return_secondaryPowerName,return_damagePower,return_arcanePower,return_firePower,return_frostPower,return_holyPower,return_naturePower,return_shadowPower)
 	local frame = statFrame 
 	local text = getglobal(statFrame:GetName() .. "StatText")
 	local label = getglobal(statFrame:GetName() .. "Label")
-	
 	local colorPos = "|cff20ff20"
 	local colorNeg = "|cffff2020"
-	
 	if school then
 		label:SetText(L["SPELL_SCHOOL_"..strupper(school)])
-		local base = BCS:GetSpellPower()
-		local fromSchool = BCS:GetSpellPower(school)
+		local base = return_spellPower
+		if school == "Fire" then 
+			fromSchool = return_firePower
+		elseif school == "Arcane" then
+			fromSchool = return_arcanePower
+		elseif school == "Frost" then
+			fromSchool = return_frostPower
+		elseif school == "Holy" then
+			fromSchool = return_holyPower
+		elseif school == "Nature" then
+			fromSchool = return_naturePower
+		elseif school == "Shadow" then
+			fromSchool = return_shadowPower
+		else 
+			fromSchool = 0
+		end
 		local output = base + fromSchool
-		
+		output = floor(output,0)
 		if fromSchool > 0 then
 			output = colorPos .. output .. "|r"
 		end
-		
 		text:SetText(output)
 	else
-		local power, secondaryPower, secondaryName = BCS:GetSpellPower()
-		
+		local power, secondaryPower, secondaryName = return_spellPower, return_secondaryPower, return_secondaryPowerName
 		label:SetText(L.SPELL_POWER_COLON)
-		text:SetText(power+secondaryPower)
-		
+		text:SetText(format("%.0f",power+secondaryPower))
 		if secondaryPower > 0 then
 			frame.tooltip = format(L.SPELL_POWER_SECONDARY_TOOLTIP, (power+secondaryPower), power, secondaryPower, secondaryName)
 			
@@ -433,14 +454,14 @@ function BCS:SetRating(statFrame, ratingType)
 		local rating = BCS:GetHitRating()
 		if BCS.MELEEHIT[BCS.playerClass] then
 			if rating < BCS.MELEEHIT[BCS.playerClass][1] then
-				rating = colorNeg .. rating .. "%|r"
+				rating = colorNeg .. rating .. ".00%|r"
 			elseif rating >= BCS.MELEEHIT[BCS.playerClass][2] then
-				rating = colorPos .. rating .. "%|r"
+				rating = colorPos .. rating .. ".00%|r"
 			else
-				rating = rating .. "%"
+				rating = rating .. ".00%"
 			end
 		else
-			rating = rating .. "%"
+			rating = rating .. ".00%"
 		end
 		text:SetText(rating)
 		
@@ -449,39 +470,43 @@ function BCS:SetRating(statFrame, ratingType)
 			frame.tooltipSubtext = L[BCS.playerClass .. "_MELEE_HIT_TOOLTIP"]
 		end
 	elseif ratingType == "RANGED" then
-		local rating = BCS:GetRangedHitRating()
-		if BCS.MELEEHIT[BCS.playerClass] then
-			if rating < BCS.MELEEHIT[BCS.playerClass][1] then
-				rating = colorNeg .. rating .. "%|r"
-			elseif rating >= BCS.MELEEHIT[BCS.playerClass][2] then
-				rating = colorPos .. rating .. "%|r"
-			else
-				rating = rating .. "%"
-			end
+
+		if class == "PALADIN" or class == "SHAMAN" or class == "DRUID" then
+			text:SetText(L.NONE)
 		else
-			rating = rating .. "%"
+			local rating = BCS:GetRangedHitRating()
+			if BCS.MELEEHIT[BCS.playerClass] then
+				if rating < BCS.MELEEHIT[BCS.playerClass][1] then
+					rating = colorNeg .. rating .. ".00%|r"
+				elseif rating >= BCS.MELEEHIT[BCS.playerClass][2] then
+					rating = colorPos .. rating .. ".00%|r"
+				else
+					rating = rating .. ".00%"
+				end
+			else
+				rating = rating .. ".00%"
+			end
+			text:SetText(rating)
 		end
-		text:SetText(rating)
-		
 		frame.tooltip = L.MELEE_HIT_TOOLTIP
 		if L[BCS.playerClass .. "_MELEE_HIT_TOOLTIP"] then
 			frame.tooltipSubtext = L[BCS.playerClass .. "_MELEE_HIT_TOOLTIP"]
 		end
 	elseif ratingType == "SPELL" then
-		local spell_hit, spell_hit_fire, spell_hit_frost, spell_hit_arcane, spell_hit_shadow = BCS:GetSpellHitRating()
+		local spell_hit, spell_hit_fire, spell_hit_frost, spell_hit_arcane, spell_hit_shadow ,spell_hit_holy = BCS:GetSpellHitRating()
 		--[[if BCS.SPELLHIT[BCS.playerClass] then
 			if spell_hit < BCS.SPELLHIT[BCS.playerClass][1] then
-				spell_hit = colorNeg .. spell_hit .. "%|r"
+				spell_hit = colorNeg .. spell_hit .. ".00%|r"
 			elseif spell_hit >= BCS.SPELLHIT[BCS.playerClass][2] then
-				spell_hit = colorPos .. spell_hit .. "%|r"
+				spell_hit = colorPos .. spell_hit .. ".00%|r"
 			else
-				spell_hit = spell_hit .. "%"
+				spell_hit = spell_hit .. ".00%"
 			end
 		else
-			spell_hit = spell_hit .. "%"
+			spell_hit = spell_hit .. ".00%"
 		end]]
-		
-		if spell_hit_fire > 0 or spell_hit_frost > 0 or spell_hit_arcane > 0 or spell_hit_shadow > 0 then
+
+		if spell_hit_fire > 0 or spell_hit_frost > 0 or spell_hit_arcane > 0 or spell_hit_shadow > 0 or spell_hit_holy >0 then
 			-- got spell hit from talents
 			local spell_hit_other, spell_hit_other_type
 			
@@ -504,12 +529,16 @@ function BCS:SetRating(statFrame, ratingType)
 				spell_hit_other = spell_hit_shadow
 				spell_hit_other_type = L.SPELL_SCHOOL_SHADOW
 			end
+			if spell_hit_holy > spell_hit_other then
+				spell_hit_other = spell_hit_holy
+				spell_hit_other_type = L.SPELL_SCHOOL_HOLY
+			end
 			
 			frame.tooltip = format(L.SPELL_HIT_SECONDARY_TOOLTIP, spell_hit+spell_hit_other, spell_hit, spell_hit_other, spell_hit_other_type)
-			text:SetText(spell_hit+spell_hit_other.."%")
+			text:SetText(spell_hit+spell_hit_other..".00%")
 		else
 			frame.tooltip = L.SPELL_HIT_TOOLTIP
-			text:SetText(spell_hit.."%")
+			text:SetText(spell_hit..".00%")
 		end
 		
 		-- class specific tooltip
@@ -554,9 +583,12 @@ function BCS:SetRangedCritChance(statFrame)
 	local frame = statFrame 
 	local text = getglobal(statFrame:GetName() .. "StatText")
 	local label = getglobal(statFrame:GetName() .. "Label")
-	
 	label:SetText(L.RANGED_CRIT_COLON)
-	text:SetText(format("%.2f%%", BCS:GetRangedCritChance()))
+	if class == "PALADIN" or class == "SHAMAN" or class == "DRUID" then
+		text:SetText(L.NONE)
+	else
+		text:SetText(format("%.2f%%", BCS:GetRangedCritChance()))
+	end
 end
 
 function BCS:SetHealing(statFrame)
@@ -570,7 +602,7 @@ function BCS:SetHealing(statFrame)
 	power = power-dmg
 	
 	label:SetText(L.HEAL_POWER_COLON)
-	text:SetText(power+heal)
+	text:SetText(format("%.0f",power+heal))
 	
 	frame.tooltip = format(L.SPELL_HEALING_POWER_TOOLTIP, (power+heal), power, heal)
 	
@@ -589,12 +621,17 @@ function BCS:SetManaRegen(statFrame)
 	local text = getglobal(statFrame:GetName() .. "StatText")
 	local label = getglobal(statFrame:GetName() .. "Label")
 	
-	local base, casting, mp5 = BCS:GetManaRegen()
+	local base, casting, mp5, cast_percent = BCS:GetManaRegen()
 	
 	label:SetText(L.MANA_REGEN_COLON)
-	text:SetText(format("%d", base+mp5))
+	text:SetText(format("%d", (base + mp5 / 2.5 )))
 	
-	frame.tooltip = format(L.SPELL_MANA_REGEN_TOOLTIP, (base+mp5), base, mp5)
+	--frame.tooltip = format(L.SPELL_MANA_REGEN_TOOLTIP, (base+mp5), base, mp5)
+	if casting > base then
+		frame.tooltip = format(L.SPELL_MANA_REGEN_TOOLTIP, ( base + mp5 / 2.5 ),  ( base + mp5 / 2.5 ), cast_percent, mp5)
+	else
+		frame.tooltip = format(L.SPELL_MANA_REGEN_TOOLTIP, ( base + mp5 / 2.5 ),  (casting + mp5 / 2.5 ), cast_percent, mp5)
+	end
 	
 	frame:SetScript("OnEnter", function()
 		GameTooltip:SetOwner(this, "ANCHOR_RIGHT")
@@ -621,7 +658,12 @@ function BCS:SetParry(statFrame)
 	local label = getglobal(statFrame:GetName() .. "Label")
 	
 	label:SetText(L.PARRY_COLON)
-	text:SetText(format("%.2f%%", GetParryChance()))
+	if class == "PRIEST" or class == "WARLOCK" or  class == "MAGE" or class == "DRUID" then
+		text:SetText(L.NONE)
+	else
+		text:SetText(format("%.2f%%", GetParryChance()))
+	end
+	
 end
 
 function BCS:SetBlock(statFrame)
@@ -630,7 +672,22 @@ function BCS:SetBlock(statFrame)
 	local label = getglobal(statFrame:GetName() .. "Label")
 	
 	label:SetText(L.BLOCK_COLON)
-	text:SetText(format("%.2f%%", GetBlockChance()))
+	if class == "WARRIOR" or class == "PALADIN" or  class == "SHAMAN" then
+		local blockvalue = BCS:GetBlockValue()
+		text:SetText(format("%.2f%%", GetBlockChance()))
+		frame.tooltip = format(L.BLOCK_TOOLTIP, blockvalue)
+		
+		frame:SetScript("OnEnter", function()
+			GameTooltip:SetOwner(this, "ANCHOR_RIGHT")
+			GameTooltip:SetText(this.tooltip)
+			GameTooltip:Show()
+		end)
+		frame:SetScript("OnLeave", function()
+			GameTooltip:Hide()
+		end)
+	else
+		text:SetText(L.NONE)
+	end
 end
 
 function BCS:SetDefense(statFrame)
@@ -842,6 +899,12 @@ function BCS:UpdatePaperdollStats(prefix, index)
 	stat5:Show()
 	stat6:Show()
 
+	local return_spellPower, return_secondaryPower, return_secondaryPowerName, return_damagePower, arcanePower, firePower, frostPower, holyPower, naturePower, shadowPower
+	
+	if ( index == "PLAYERSTAT_SPELL_COMBAT" ) or ( index == "PLAYERSTAT_SPELL_SCHOOLS" ) then
+		return_spellPower, return_secondaryPower, return_secondaryPowerName, return_damagePower, arcanePower, firePower, frostPower, holyPower, naturePower, shadowPower = BCS:GetSpellPower(school)
+	end
+
 	if ( index == "PLAYERSTAT_BASE_STATS" ) then
 		BCS:SetStat(stat1, 1)
 		BCS:SetStat(stat2, 2)
@@ -855,28 +918,28 @@ function BCS:UpdatePaperdollStats(prefix, index)
 		BCS:SetAttackPower(stat3)
 		BCS:SetRating(stat4, "MELEE")
 		BCS:SetMeleeCritChance(stat5)
-		stat6:Hide()
+		BCS:SetMeleeAttackSpeed(stat6)
 	elseif ( index == "PLAYERSTAT_RANGED_COMBAT" ) then
 		BCS:SetRangedDamage(stat1)
 		BCS:SetRangedAttackSpeed(stat2)
 		BCS:SetRangedAttackPower(stat3)
 		BCS:SetRating(stat4, "RANGED")
 		BCS:SetRangedCritChance(stat5)
-		stat6:Hide()
+		BCS:SetRangedAttackSpeed6(stat6)
 	elseif ( index == "PLAYERSTAT_SPELL_COMBAT" ) then
-		BCS:SetSpellPower(stat1)
+		BCS:SetSpellPower(stat1,nil,return_spellPower, return_secondaryPower, return_secondaryPowerName, return_damagePower, arcanePower, firePower, frostPower, holyPower, naturePower, shadowPower)
 		BCS:SetRating(stat2, "SPELL")
 		BCS:SetSpellCritChance(stat3)
 		BCS:SetHealing(stat4)
 		BCS:SetManaRegen(stat5)
-		stat6:Hide()
+		BCS:SetHaste(stat6,index)
 	elseif ( index == "PLAYERSTAT_SPELL_SCHOOLS" ) then
-		BCS:SetSpellPower(stat1, "Arcane")
-		BCS:SetSpellPower(stat2, "Fire")
-		BCS:SetSpellPower(stat3, "Frost")
-		BCS:SetSpellPower(stat4, "Holy")
-		BCS:SetSpellPower(stat5, "Nature")
-		BCS:SetSpellPower(stat6, "Shadow")
+		BCS:SetSpellPower(stat1, "Arcane",return_spellPower, return_secondaryPower, return_secondaryPowerName, return_damagePower, arcanePower, firePower, frostPower, holyPower, naturePower, shadowPower)
+		BCS:SetSpellPower(stat2, "Fire",  return_spellPower, return_secondaryPower, return_secondaryPowerName, return_damagePower, arcanePower, firePower, frostPower, holyPower, naturePower, shadowPower)
+		BCS:SetSpellPower(stat3, "Frost", return_spellPower, return_secondaryPower, return_secondaryPowerName, return_damagePower, arcanePower, firePower, frostPower, holyPower, naturePower, shadowPower)
+		BCS:SetSpellPower(stat4, "Holy",  return_spellPower, return_secondaryPower, return_secondaryPowerName, return_damagePower, arcanePower, firePower, frostPower, holyPower, naturePower, shadowPower)
+		BCS:SetSpellPower(stat5, "Nature",return_spellPower, return_secondaryPower, return_secondaryPowerName, return_damagePower, arcanePower, firePower, frostPower, holyPower, naturePower, shadowPower)
+		BCS:SetSpellPower(stat6, "Shadow",return_spellPower, return_secondaryPower, return_secondaryPowerName, return_damagePower, arcanePower, firePower, frostPower, holyPower, naturePower, shadowPower)
 	elseif ( index == "PLAYERSTAT_DEFENSES" ) then
 		BCS:SetArmor(stat1)
 		BCS:SetDefense(stat2)
@@ -942,3 +1005,115 @@ function PlayerStatFrameRightDropDown_OnLoad()
 	UIDropDownMenu_SetWidth(99, this)
 	UIDropDownMenu_JustifyText("LEFT")
 end
+
+function BCS:SetHaste(statFrame,index)
+	local frame = statFrame 
+	local text = getglobal(statFrame:GetName() .. "StatText")
+	local label = getglobal(statFrame:GetName() .. "Label")
+	local haste = BCS:GetHaste()
+	local haste_str = format("%.2f%%", haste)
+	label:SetText(L.HASTE_COLON)
+	frame.tooltip = format(L.HASTE_TOOLTIP,haste_str)
+	text:SetText(format("%.2f%%", haste))
+	statFrame:Show()
+	if frame.tooltip then
+		frame:SetScript("OnEnter", function()
+			GameTooltip:SetOwner(this, "ANCHOR_RIGHT")
+			GameTooltip:SetText(this.tooltip)
+			GameTooltip:Show()
+		end)
+		frame:SetScript("OnLeave", function()
+			GameTooltip:Hide()
+		end)
+	end
+end
+
+function BCS:SetRangedAttackSpeed6(statFrame)
+	local frame = statFrame 
+	local text = getglobal(statFrame:GetName() .. "StatText")
+	local label = getglobal(statFrame:GetName() .. "Label")
+	label:SetText(L.HASTE_COLON)
+	local range_attack_speed_str
+	if class == "PALADIN" or class == "SHAMAN" or class == "DRUID" then
+		range_attack_speed = L.NONE
+		range_attack_speed_str = L.NONE
+		frame.tooltip = format(L.HASTE_RANGE_TOOLTIP,range_attack_speed_str)
+		text:SetText(range_attack_speed)
+	else 
+		local rangedAttackSpeed = UnitRangedDamage("player")
+		local RangedOriWeaponSpeed = BCS:GetOriWeaponSpeed(18)
+		local range_attack_speed = (RangedOriWeaponSpeed / rangedAttackSpeed -1 ) *100
+		if range_attack_speed > -0.001 and range_attack_speed <0 then
+			range_attack_speed = 0
+		end
+		range_attack_speed_str = format("%.2f%%", range_attack_speed)
+		frame.tooltip = format(L.HASTE_RANGE_TOOLTIP,range_attack_speed_str)
+		text:SetText(format("%.2f%%", range_attack_speed))
+	end
+	
+	
+	statFrame:Show()
+	if frame.tooltip then
+		frame:SetScript("OnEnter", function()
+			GameTooltip:SetOwner(this, "ANCHOR_RIGHT")
+			GameTooltip:SetText(this.tooltip)
+			GameTooltip:Show()
+		end)
+		frame:SetScript("OnLeave", function()
+			GameTooltip:Hide()
+		end)
+	end
+end
+
+function BCS:SetMeleeAttackSpeed(statFrame)
+	local frame = statFrame 
+	local text = getglobal(statFrame:GetName() .. "StatText")
+	local label = getglobal(statFrame:GetName() .. "Label")
+	label:SetText(L.HASTE_COLON)
+	local melee_attack_speed_str
+	local mainHandWeaponSpeed
+	local mainHandSpeed,_ = UnitAttackSpeed("player")
+	if class == "DRUID" then
+		if BCS:GetDruidForm() == L_FORM.BEAR then
+			mainHandWeaponSpeed = 2.5
+		elseif BCS:GetDruidForm() == L_FORM.CAT then
+			mainHandWeaponSpeed = 1.0
+		else mainHandWeaponSpeed = BCS:GetOriWeaponSpeed(16)
+		end
+	else 
+		mainHandWeaponSpeed = BCS:GetOriWeaponSpeed(16)
+	end
+	local melee_attack_speed = (mainHandWeaponSpeed / mainHandSpeed - 1 ) * 100
+	if melee_attack_speed > -0.001 and melee_attack_speed <0 then
+		melee_attack_speed = 0
+	end
+	melee_attack_speed_str = format("%.2f%%", melee_attack_speed)
+	frame.tooltip = format(L.HASTE_MELEE_TOOLTIP,melee_attack_speed_str)
+	text:SetText(format("%.2f%%", melee_attack_speed))
+	statFrame:Show()
+	if frame.tooltip then
+		frame:SetScript("OnEnter", function()
+			GameTooltip:SetOwner(this, "ANCHOR_RIGHT")
+			GameTooltip:SetText(this.tooltip)
+			GameTooltip:Show()
+		end)
+		frame:SetScript("OnLeave", function()
+			GameTooltip:Hide()
+		end)
+	end
+end
+
+function BCS:GetDruidForm()
+	local forms = {
+		["Interface\\Icons\\Ability_Racial_BearForm"] = L_FORM.BEAR,
+		["Interface\\Icons\\Ability_Druid_CatForm"] = L_FORM.CAT,
+	}
+	for i= 0, 15 do
+		local buffName = UnitBuff("player",i)
+		if buffName and forms[buffName] then
+			return forms[buffName]
+		end
+	end
+	return L_FORM.OTHER
+end
+

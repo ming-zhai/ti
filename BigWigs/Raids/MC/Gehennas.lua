@@ -1,323 +1,178 @@
 
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("Gehennas", "Molten Core")
+local bbFlameImp = AceLibrary("Babble-Boss-2.2")["Flame Imp"]
+local BC = AceLibrary("Babble-Class-2.2")
 
-module.revision = 20007 -- To be overridden by the module!
-module.enabletrigger = module.translatedName -- string or table {boss, add1, add2}
-module.toggleoptions = {"adds", "curse", "rain", "bosskill"}
+module.revision = 30075
+module.enabletrigger = module.translatedName
+module.toggleoptions = {"curse", "rain", "adds", "bosskill"}
+module.wipemobs = {"Flamewaker"}
 
-module.defaultDB = {
-	adds = false,
-}
+L:RegisterTranslations("enUS", function() return {
+	cmd = "Gehennas",
 
----------------------------------
---      Module specific Locals --
----------------------------------
+    curse_cmd = "curse",
+    curse_name = "基赫纳斯的诅咒警报",
+    curse_desc = "基赫纳斯的诅咒出现时进行警告",
+
+    rain_cmd = "rain",
+    rain_name = "火焰之雨警报",
+    rain_desc = "火焰之雨出现时进行警告",
+
+    adds_cmd = "adds",
+    adds_name = "小怪死亡警报",
+    adds_desc = "小怪死亡时进行警告",
+	
+	
+	trigger_curse = "afflicted by Gehennas' Curse.", --CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_curse2 = "Gehennas' Curse was resisted", --CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+    bar_curseCd = "基赫纳斯的诅咒冷却",
+    msg_curse = "基赫纳斯的诅咒 - 解除诅咒！",
+
+    trigger_rainOfFire = "You are afflicted by Rain of Fire.", --CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    trigger_rainOfFireFade = "Rain of Fire fades from you.", --CHAT_MSG_SPELL_AURA_GONE_SELF
+
+    msg_addDead = "/2 烈焰行者死亡",
+    c_flamewaker = "Flamewaker",
+} end)
+
+L:RegisterTranslations("zhCN", function() return {
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+    cmd = "Gehennas",
+
+    curse_cmd = "curse",
+    curse_name = "基赫纳斯的诅咒警报",
+    curse_desc = "基赫纳斯的诅咒出现时进行警告",
+
+    rain_cmd = "rain",
+    rain_name = "火焰之雨警报",
+    rain_desc = "火焰之雨出现时进行警告",
+
+    adds_cmd = "adds",
+    adds_name = "小怪死亡警报",
+    adds_desc = "小怪死亡时进行警告",
+	
+	
+	trigger_curse = "受到了基赫纳斯的诅咒效果的影响。", --CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_curse2 = "基赫纳斯的诅咒被", --CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+    bar_curseCd = "基赫纳斯的诅咒冷却",
+    msg_curse = "基赫纳斯的诅咒 - 解除诅咒！",
+
+    trigger_rainOfFire = "你受到了火焰之雨效果的影响。", --CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    trigger_rainOfFireFade = "火焰之雨效果从你身上消失了。", --CHAT_MSG_SPELL_AURA_GONE_SELF
+
+    msg_addDead = "/2 烈焰行者死亡",
+    c_flamewaker = "烈焰行者",
+} end)
 
 local timer = {
-	firstCurse = 8,
-	firstRain = 7,
-	rainTick = 2,
-	rainDuration = 6,
-	nextRain = 19, -- 12, 18
-	earliestCurse = 22,
-	latestCurse = 30,
+	curseFirstCd = 8,
+	curseCd = {22,30},
+	
+	rainOfFire = 10,
 }
 local icon = {
 	curse = "Spell_Shadow_BlackPlague",
-	rain = "Spell_Shadow_RainOfFire",
+	rainOfFire = "Spell_Shadow_RainOfFire",
+}
+local color = {
+	curseCd = "Blue",
 }
 local syncName = {
 	curse = "GehennasCurse"..module.revision,
-	add = "GehennasAddDead"
+	addDead = "GehennasAddDead"..module.revision,
 }
 
-local flamewaker = 0
+local addDead = 0
 
-
-----------------------------
---      Localization      --
-----------------------------
-
-L:RegisterTranslations("enUS", function() return {
-	--[[
-	curse_trigger = "afflicted by Gehennas",
-	--bolt_trigger = "Gehennas begins to cast Shadow Bolt",
-	rain_trigger = "You are afflicted by Rain of Fire",
-	rain_run_trigger = "You suffer (%d+) (.+) from " .. module.translatedName .. " 's Rain of Fire.",
-	curse_trigger2 = "Gehennas' Curse was resisted",
-	dead1 = "Flamewaker dies",
-	addmsg = "%d/2 Flamewakers dead!",
-	flamewaker_name = "Flamewaker",
-
-	barNextRain = "Next Rain",
-
-	curse_warn_soon = "5 seconds until Gehennas' Curse!",
-	curse_warn_now = "Gehennas' Curse - Decurse NOW!",
-
-	curse_bar = "Gehennas' Curse",
-	firewarn = "Move from FIRE!",
-
-	cmd = "Gehennas",
-
-	adds_cmd = "adds",
-	adds_name = "Dead adds counter",
-	adds_desc = "Announces dead Flamewakers",
-
-	curse_cmd = "curse",
-	curse_name = "Gehennas' Curse alert",
-	curse_desc = "Warn for Gehennas' Curse",
-
-	rain_cmd = "rain",
-	rain_name = "Rain of Fire alert",
-	rain_desc = "Shows a warning sign for Rain of Fire",
-	]]
-
-	["Rain of Fire"] = true,
-
-	--汉显端汉化，wind
-	curse_trigger = "afflicted by Gehennas",
-	--bolt_trigger = "Gehennas begins to cast Shadow Bolt",
-	rain_trigger = "You are afflicted by Rain of Fire",
-	rain_run_trigger = "You suffer (%d+) (.+) from " .. module.translatedName .. " 's Rain of Fire.",
-	curse_trigger2 = "Gehennas' Curse was resisted",
-	dead1 = "Flamewaker dies",
-	addmsg = "%d/2 烈焰行者死亡!",
-	flamewaker_name = "Flamewaker",
-
-    barNextRain = "下次火焰之雨",
-            
-	curse_warn_soon = "5秒后诅咒!",
-	curse_warn_now = "基赫纳斯的诅咒 - 快驱散!",
-
-	curse_bar = "诅咒(治疗效果降低75%)",
-	firewarn = "离开火雨!",
-
-	cmd = "Gehennas",
-	
-	adds_cmd = "adds",
-	adds_name = "小怪死亡",
-	adds_desc = "小怪死亡通告",
-	
-	curse_cmd = "curse",
-	curse_name = "基赫纳斯的诅咒警报",
-	curse_desc = "基赫纳斯的诅咒警报",
-            
-    rain_cmd = "rain",
-    rain_name = "火雨警报",
-    rain_desc = "显示火雨的警报标志",
-            
-    ["Rain of Fire"] = "火焰之雨",
-} end)
-
-
-L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
-	curse_trigger = "受到了基赫纳斯",
-	--bolt_trigger = "Gehennas begins to cast Shadow Bolt",
-	rain_trigger = "你受到了火焰之雨效果的影响。",
-	rain_run_trigger = "你受到(%d+)点(.+)（" .. module.translatedName .. "的火焰之雨）。",
-	curse_trigger2 = "基赫纳斯的诅咒被抵抗了。",
-	dead1 = "烈焰行者死亡了。",
-	addmsg = "%d/2 烈焰行者死亡!",
-	flamewaker_name = "烈焰行者",
-
-    barNextRain = "下次火焰之雨",
-            
-	curse_warn_soon = "5秒后诅咒!",
-	curse_warn_now = "基赫纳斯的诅咒 - 快驱散!",
-
-	curse_bar = "诅咒(治疗效果降低75%)",
-	firewarn = "离开火雨!",
-
-	cmd = "Gehennas",
-	
-	adds_cmd = "adds",
-	adds_name = "小怪死亡",
-	adds_desc = "小怪死亡通告",
-	
-	curse_cmd = "curse",
-	curse_name = "基赫纳斯的诅咒警报",
-	curse_desc = "基赫纳斯的诅咒警报",
-            
-    rain_cmd = "rain",
-    rain_name = "火雨警报",
-    rain_desc = "显示火雨的警报标志",
-            
-    ["Rain of Fire"] = "火焰之雨",
-} end)
-
-
-L:RegisterTranslations("esES", function() return {
-	curse_trigger = "sufre de Gehennas",
-	--bolt_trigger = "Gehennas comienza a lanzar Descarga de las Sombras",
-	rain_trigger = "Sufres de Lluvia de Fuego",
-	rain_run_trigger = "Lluvia de Fuego de ".. module.translatedName .." te inflige (%d+) puntos de daño (.+).",
-	curse_trigger2 = "Resistido Maldición de Gehennas de Gehennas",
-	dead1 = "Despiertallamas muere",
-	addmsg = "¡%d/2 Despiertallamas muertas!",
-	flamewaker_name = "Despiertallamas",
-
-	barNextRain = "Próximo Lluvia de Fuego",
-
-	curse_warn_soon = "¡5 segundos hasta la Maldición de Gehennas!",
-	curse_warn_now = "¡Maldición de Gehennas - Déshazla AHORA!",
-
-	curse_bar = "Maldición de Gehennas",
-	firewarn = "¡Muévense del FUEGO!",
-
-	cmd = "Gehennas",
-
-	--adds_cmd = "adds",
-	adds_name = "Contador de Despiertallamas muertas",
-	adds_desc = "Anuncia Despiertallamas muertas",
-
-	--curse_cmd = "curse",
-	curse_name = "Alerta de la maldición de Gehennas",
-	curse_desc = "Avisa para la maldición de Gehennas",
-
-	--rain_cmd = "rain",
-	rain_name = "Alerta de Lluvia de Fuego",
-	rain_desc = "Muestra un aviso para Lluvia de Fuego",
-
-	["Rain of Fire"] = "Lluvia de Fuego",
-} end)
-
-L:RegisterTranslations("deDE", function() return {
-	curse_trigger = "von Gehennas(.+)Fluch betroffen",
-	--bolt_trigger = "Gehennas beginnt Schattenblitz",
-	rain_trigger = "Ihr seid von Feuerregen betroffen",
-	rain_run_trigger = "Ihr erleidet (%d+) (.+) von " .. module.translatedName .. " Feuerregen.",
-
-	curse_trigger2 = "Gehennas\' Fluch(.+) widerstanden",
-	dead1 = "Feuerschuppe stirbt",
-	addmsg = "%d/2 Feuerschuppe tot!",
-	flamewaker_name = "Feuerschuppe",
-
-	barNextRain = "N\195\164chster Regen",
-
-	curse_warn_soon = "5 Sekunden bis Gehennas' Fluch!",
-	curse_warn_now = "Gehennas' Fluch - JETZT Entfluchen!",
-
-	curse_bar = "Gehennas' Fluch",
-	firewarn = "Raus aus dem Feuer!",
-
-	cmd = "Gehennas",
-
-	adds_cmd = "adds",
-	adds_name = "Z\195\164hler f\195\188r tote Adds",
-	adds_desc = "Verk\195\188ndet Feuerschuppe Tod",
-
-	curse_cmd = "curse",
-	curse_name = "Alarm f\195\188r Gehennas' Fluch",
-	curse_desc = "Warnen vor Gehennas' Fluch",
-
-	rain_cmd = "rain",
-	rain_name = "Feuerregen",
-	rain_desc = "Zeigt ein Warnzeichen bei Feuerregen",
-
-	["Rain of Fire"] = "Feuerregen",
-} end)
-
-
-------------------------------
---      Initialization      --
-------------------------------
-
-module.wipemobs = { L["flamewaker_name"] }
-
--- called after module is enabled
 function module:OnEnable()
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE",        "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE",            "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_FRIENDLYPLAYER_DAMAGE",  "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE",              "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE",     "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE",               "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF")
+	--self:RegisterEvent("CHAT_MSG_SAY", "Event") --Debug
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Event") --trigger_curse, trigger_rainOfFire
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "Event") --trigger_curse
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "Event") --trigger_curse
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE", "Event") --trigger_curse2
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE", "Event") --trigger_curse2
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF", "Event") --trigger_rainOfFireFade
+	
 
 	self:ThrottleSync(10, syncName.curse)
+	self:ThrottleSync(0.5, syncName.addDead)
 end
 
--- called after module is enabled and after each wipe
 function module:OnSetup()
 	self.started = false
-	flamewaker = 0
 
 	self:RegisterEvent("CHAT_MSG_COMBAT_HOSTILE_DEATH")
 end
 
--- called after boss is engaged
 function module:OnEngage()
+	if self.core:IsModuleActive(bbFlameImp, "Molten Core") then self:TriggerEvent("BigWigs_RebootModule", bbFlameImp, "Molten Core") end
+	
+	addDead = 0
+	
 	if self.db.profile.curse then
-		self:DelayedMessage(timer.firstCurse - 5, L["curse_warn_soon"], "Urgent", nil, nil, true)
-		self:Bar(L["curse_bar"], timer.firstCurse, icon.curse)
+		self:Bar(L["bar_curseCd"], timer.curseFirstCd, icon.curse, true, color.curseCd)
 	end
-	--self:Bar(L["barNextRain"], timer.firstRain, icon.rain)
 end
 
--- called after boss is disengaged (wipe(retreat) or victory)
 function module:OnDisengage()
-end
-
-
-------------------------------
---      Event Handlers      --
-------------------------------
-
-function module:Event(msg)
-	if string.find(msg, L["rain_run_trigger"]) then
-		if self.db.profile.rain then
-			-- I found no better way to trigger this, it will autohide after 2s which is the time between Rain of Fire ticks
-			self:WarningSign(icon.rain, timer.rainTick)
-		end
-	elseif ((string.find(msg, L["curse_trigger"])) or (string.find(msg, L["curse_trigger2"]))) then
-		self:Sync(syncName.curse)
-	elseif (string.find(msg, L["rain_trigger"])) then
-		-- this will not trigger, but I will leave it in case they fix this combatlog event/message
-		if self.db.profile.rain then
-			self:Message(L["firewarn"], "Attention", true, "Alarm")
-			self:WarningSign(icon.rain, timer.rainDuration)
-			--self:DelayedBar(timer.rainDuration, L["barNextRain"], timer.nextRain - timer.rainDuration, icon.rain) -- variance too high
-		end
-	end
-end
-
-function module:CHAT_MSG_SPELL_AURA_GONE_SELF(msg)
-	if string.find(msg, L["Rain of Fire"]) then
-		-- this will not trigger, but I will leave it in case they fix this combatlog event/message
-		self:RemoveWarningSign(icon.rain)
-	end
 end
 
 function module:CHAT_MSG_COMBAT_HOSTILE_DEATH(msg)
 	BigWigs:CheckForBossDeath(msg, self)
 
-	--DEFAULT_CHAT_FRAME:AddMessage("CHAT_MSG_COMBAT_HOSTILE_DEATH: " .. msg)
-	if string.find(msg, L["dead1"]) then
-		self:Sync(syncName.add .. " " .. tostring(flamewaker + 1))
+	if (msg == string.format(UNITDIESOTHER, L["c_flamewaker"])) then
+		addDead = addDead + 1
+		if addDead <= 2 then
+			self:Sync(syncName.addDead .. " " .. addDead)
+		end
+	end
+end
+
+function module:Event(msg)
+	if string.find(msg, L["trigger_curse"]) or string.find(msg, L["trigger_curse2"]) then
+		self:Sync(syncName.curse)
+	
+	elseif msg == L["trigger_rainOfFire"] and self.db.profile.rain then
+		self:RainOfFire()
+	elseif msg == L["trigger_rainOfFireFade"] and self.db.profile.rain then
+		self:RainOfFireFade()
 	end
 end
 
 
-------------------------------
---      Synchronization	    --
-------------------------------
-
 function module:BigWigs_RecvSync(sync, rest, nick)
 	if sync == syncName.curse and self.db.profile.curse then
-		self:DelayedMessage(timer.earliestCurse - 5, L["curse_warn_soon"], "Urgent", nil, nil, true)
-		self:IntervalBar(L["curse_bar"], timer.earliestCurse, timer.latestCurse, icon.curse)
-	elseif sync == syncName.add and rest and rest ~= "" then
-		rest = tonumber(rest)
-		if rest <= 2 and flamewaker < rest then
-			flamewaker = rest
-			if self.db.profile.adds then
-				self:Message(string.format(L["addmsg"], flamewaker), "Positive")
-			end
-		end
+		self:Curse()
+	elseif sync == syncName.addDead and rest and self.db.profile.adds then
+		self:AddDead(rest)
 	end
+end
+
+
+function module:Curse()
+	self:IntervalBar(L["bar_curseCd"], timer.curseCd[1], timer.curseCd[2], icon.curse, true, color.curseCd)
+	
+	if UnitClass("Player") == BC["Mage"] or UnitClass("Player") == BC["Druid"] then
+		self:Message(L["msg_curse"], "Urgent", false, nil, false)
+		self:WarningSign(icon.curse, 0.7)
+		self:Sound("Beware")
+	end
+end
+
+function module:RainOfFire()
+	self:WarningSign(icon.rainOfFire, timer.rainOfFire)
+	self:Sound("Info")
+end
+
+function module:RainOfFireFade()
+	self:RemoveWarningSign(icon.rainOfFire)
+end
+
+function module:AddDead(rest)
+	self:Message(rest..L["msg_addDead"], "Positive", false, nil, false)
 end

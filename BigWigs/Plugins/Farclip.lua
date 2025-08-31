@@ -24,28 +24,15 @@ L:RegisterTranslations("enUS", function() return {
 	["Default Value"] = true,
 	["Set the default farclip value."] = true,
 
-	--汉显端汉化，wind
+	-- 英文端汉化，wind
 	["Farclip"] = "远景视野距离",
-	["farclip"] = "远景视野距离",
+	-- ["farclip"] = "远景视野距离",
 	["Reduces the terrain distance to the minimum in Naxxramas to avoid screen freezes."] = "将纳克萨玛斯内的地形距离减小至最小，以避免屏幕卡顿.",
 	["Active"] = "激活",
 	["Activate the plugin."] = "激活插件.",
 	["Default Value"] = "默认值",
 	["Set the default farclip value."] = "设置默认的远景视野距离值.",
 } end)
-
-
-L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
-	["Farclip"] = "远景视野距离",
-	["farclip"] = "远景视野距离",
-	["Reduces the terrain distance to the minimum in Naxxramas to avoid screen freezes."] = "将纳克萨玛斯内的地形距离减小至最小，以避免屏幕卡顿.",
-	["Active"] = "激活",
-	["Activate the plugin."] = "激活插件.",
-	["Default Value"] = "默认值",
-	["Set the default farclip value."] = "设置默认的远景视野距离值.",
-} end)
-
 
 L:RegisterTranslations("esES", function() return {
 	["Farclip"] = "Farclip",
@@ -55,6 +42,18 @@ L:RegisterTranslations("esES", function() return {
 	["Activate the plugin."] = "Activa el plugin",
 	["Default Value"] = "Valor Defecto",
 	["Set the default farclip value."] = "Define el valor farclip por defecto.",
+} end)
+
+L:RegisterTranslations("zhCN", function() return {
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+	["Farclip"] = "远景视野距离",
+	["farclip"] = "远景视野距离",
+	["Reduces the terrain distance to the minimum in Naxxramas to avoid screen freezes."] = "将纳克萨玛斯内的地形距离减小至最小，以避免屏幕卡顿.",
+	["Active"] = "激活",
+	["Activate the plugin."] = "激活插件.",
+	["Default Value"] = "默认值",
+	["Set the default farclip value."] = "设置默认的远景视野距离值.",
 } end)
 
 --[[L:RegisterTranslations("deDE", function() return {
@@ -68,7 +67,7 @@ L:RegisterTranslations("esES", function() return {
 BigWigsFarclip = BigWigs:NewModule(L["Farclip"])
 BigWigsFarclip.revision = 20011
 BigWigsFarclip.defaultDB = {
-	active = true,
+	active = false,
 	defaultFarclip = 777,
 }
 BigWigsFarclip.consoleCmd = L["farclip"]
@@ -116,9 +115,9 @@ function BigWigsFarclip:ZONE_CHANGED_NEW_AREA()
 	self:DebugMessage(1)
 	if self.db.profile.active then
 		self:DebugMessage(2)
-		if AceLibrary("Babble-Zone-2.3")["Naxxramas"] == GetRealZoneText() then
+		if AceLibrary("Babble-Zone-2.2")["Naxxramas"] == GetRealZoneText() then
 			--self.db.profile.defaultFarclip = GetCVar("farclip")
-			SetCVar("farclip", minFarclip) -- http://wowwiki.wikia.com/wiki/CVar_farclip
+			--SetCVar("farclip", minFarclip) -- http://wowwiki.wikia.com/wiki/CVar_farclip
 		else
 			self:DebugMessage(3)
 			if tonumber(GetCVar("farclip")) == minFarclip then

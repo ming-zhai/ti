@@ -56,7 +56,7 @@ AtlasLootItem_OnLeave()
 AtlasLootItem_OnClick()
 AtlasLoot_QueryLootPage()
 
-strsplit
+AtlasLoot_strsplit
 strtrim
 
 ]]
@@ -78,9 +78,9 @@ local AL = AceLibrary("AceLocale-2.2"):new("AtlasLoot");
 
 --Establish version number and compatible version of Atlas
 local VERSION_MAJOR = "1";
-local VERSION_MINOR = "1";
-local VERSION_BOSSES = "2";
-ATLASLOOT_VERSION = "|cffFF8400AtlasLoot Wind汉化修复 v"..VERSION_MAJOR.."."..VERSION_MINOR.."."..VERSION_BOSSES.."|r";
+local VERSION_MINOR = "3";
+local VERSION_BOSSES = "6";
+ATLASLOOT_VERSION = "|cffFF8400AtlasLoot Wind&Sunelegy汉化版 v"..VERSION_MAJOR.."."..VERSION_MINOR.."."..VERSION_BOSSES.."|r";
 ATLASLOOT_CURRENT_ATLAS = "1.12.0";
 ATLASLOOT_PREVIEW_ATLAS = "1.12.1";
 
@@ -92,8 +92,8 @@ ATLASLOOT_OPTIONS_EQUIPCOMPARE_DISABLED = AL["|cff9d9d9dUse EquipCompare|r"];
 ATLASLOOT_INDENT = "	";
 
 --Make the Hewdrop menu in the standalone loot browser accessible here
-AtlasLoot_Hewdrop = AceLibrary("Hewdrop-2.0");
-AtlasLoot_HewdropSubMenu = AceLibrary("Hewdrop-2.0");
+AtlasLoot_Hewdrop = AceLibrary("Hewdrop-2.0-atlasloot");
+AtlasLoot_HewdropSubMenu = AceLibrary("Hewdrop-2.0-atlasloot");
 
 --Variable to cap debug spam
 ATLASLOOT_DEBUGSHOWN = false;
@@ -206,6 +206,7 @@ AtlasLoot_MenuList = {
 	"CRAFTSET",
 	"COOKINGMENU",
 	"SURVIVALMENU",
+	"JEWELCRAFTMENU",
 };
 
 --entrance maps to instance maps NOT NEEDED FOR ATLAS 1.12
@@ -334,11 +335,12 @@ function AtlasLoot_OnVariablesLoaded()
 	--If Atlas is installed, set up for Atlas
 	if ( Hooked_Atlas_Refresh ) then
 		AtlasLoot_SetupForAtlas();
-		--If a first time user, set up options
-		if AtlasLootCharDB.FirstTime == nil or AtlasLootCharDB.FirstTime == true then
-			StaticPopup_Show ("ATLASLOOT_SETUP");
-			AtlasLootCharDB.FirstTime = false;
-		end
+		--If a first time user, set up options(取消显示第一次提示框)
+		-- if AtlasLootCharDB.FirstTime == nil or AtlasLootCharDB.FirstTime == true then
+		-- 	StaticPopup_Show ("ATLASLOOT_SETUP");
+		-- 	AtlasLootCharDB.FirstTime = false;
+		-- end
+		AtlasLootCharDB.FirstTime = false;  -- 设置为false
 		--If an older version
 		if AtlasLootCharDB.FirstTime == nil and tonumber(AtlasLootCharDB.AtlasLootVersion) < 40500 then
 			AtlasLootCharDB.SafeLinks = true;
@@ -1194,6 +1196,8 @@ function AtlasLoot_ShowItemsFrame(dataID, dataSource, boss, pFrame)
 		AtlasLoot_CookingMenu();
 	elseif(dataID=="SURVIVALMENU") then
 		AtlasLoot_SurvivalMenu();
+	elseif(dataID=="JEWELCRAFTMENU") then
+		AtlasLoot_JewelcraftingMenu();
 	else
 		--Iterate through each item object and set its properties
 		for i = 1, 30, 1 do
@@ -1226,7 +1230,7 @@ function AtlasLoot_ShowItemsFrame(dataID, dataSource, boss, pFrame)
 					quantityFrame = getglobal("AtlasLootItem_"..i.."_Quantity");
 					quantityFrame:SetText("")
 				elseif isEnchant then
-					spellName = GetSpellInfoVanillaDB["enchants"][tonumber(string.sub(dataSource[dataID][i][1], 2))]["name"]
+					spellName = GetSpellInfoAtlasLootDB["enchants"][tonumber(string.sub(dataSource[dataID][i][1], 2))]["name"]
 					spellIcon = dataSource[dataID][i][2]
 					text = AtlasLoot_FixText(string.sub(dataSource[dataID][i][3], 1, 4)..spellName)
 					quantityFrame = getglobal("AtlasLootItem_"..i.."_Quantity");
@@ -1235,8 +1239,8 @@ function AtlasLoot_ShowItemsFrame(dataID, dataSource, boss, pFrame)
 					spellName = dataSource[dataID][i][3]
 					spellIcon = dataSource[dataID][i][2]
 					text = AtlasLoot_FixText(spellName)
-					local qtyMin = GetSpellInfoVanillaDB["craftspells"][tonumber(string.sub(dataSource[dataID][i][1], 2))]["craftQuantityMin"];
-					local qtyMax = GetSpellInfoVanillaDB["craftspells"][tonumber(string.sub(dataSource[dataID][i][1], 2))]["craftQuantityMax"];
+					local qtyMin = GetSpellInfoAtlasLootDB["craftspells"][tonumber(string.sub(dataSource[dataID][i][1], 2))]["craftQuantityMin"];
+					local qtyMax = GetSpellInfoAtlasLootDB["craftspells"][tonumber(string.sub(dataSource[dataID][i][1], 2))]["craftQuantityMax"];
 					if qtyMin and qtyMin ~= "" then
 						if qtyMax and qtyMax ~= "" then
 							quantityFrame = getglobal("AtlasLootItem_"..i.."_Quantity");
@@ -1373,7 +1377,7 @@ function AtlasLoot_ShowItemsFrame(dataID, dataSource, boss, pFrame)
 				end
 				--Set prices for items, up to 5 different currencies can be used in combination
 				if (dataID == "SearchResult" or dataID == "WishList") and dataSource[dataID][i][5] then
-					local wishDataID, wishDataSource = strsplit("|", dataSource[dataID][i][5])
+					local wishDataID, wishDataSource = AtlasLoot_strsplit("|", dataSource[dataID][i][5])
 					if wishDataSource == "AtlasLootRepItems" then
 						if wishDataID and AtlasLoot_IsLootTableAvailable(wishDataID) then
 							for _, v in ipairs(AtlasLoot_Data[wishDataSource][wishDataID]) do
@@ -1445,15 +1449,15 @@ function AtlasLoot_ShowItemsFrame(dataID, dataSource, boss, pFrame)
 					itemButton.iteminfo.idcore = dataSource[dataID][i][2];
 					_, _, _, _, _, _, _, _, itemButton.iteminfo.icontexture = GetItemInfo(dataSource[dataID][i][2]);
 					itemButton.storeID = dataSource[dataID][i][2];
-					if GetSpellInfoVanillaDB["enchants"][spellID]["item"] and GetSpellInfoVanillaDB["enchants"][spellID]["item"] ~= nil and GetSpellInfoVanillaDB["enchants"][spellID]["item"] ~= "" then
-						itemButton.dressingroomID = GetSpellInfoVanillaDB["enchants"][spellID]["item"];
+					if GetSpellInfoAtlasLootDB["enchants"][spellID]["item"] and GetSpellInfoAtlasLootDB["enchants"][spellID]["item"] ~= nil and GetSpellInfoAtlasLootDB["enchants"][spellID]["item"] ~= "" then
+						itemButton.dressingroomID = GetSpellInfoAtlasLootDB["enchants"][spellID]["item"];
 					else
 						itemButton.dressingroomID = spellID;
 					end
 					itemButton.extraText = getglobal("AtlasLootItem_"..i.."_Extra"):GetText()
-					if GetSpellInfoVanillaDB["enchants"][spellID]["item"] ~= nil and GetSpellInfoVanillaDB["enchants"][spellID]["item"] ~= "" then
-						if not GetItemInfo(GetSpellInfoVanillaDB["enchants"][spellID]["item"]) then
-							GameTooltip:SetHyperlink("item:"..GetSpellInfoVanillaDB["enchants"][spellID]["item"]..":0:0:0");
+					if GetSpellInfoAtlasLootDB["enchants"][spellID]["item"] ~= nil and GetSpellInfoAtlasLootDB["enchants"][spellID]["item"] ~= "" then
+						if not GetItemInfo(GetSpellInfoAtlasLootDB["enchants"][spellID]["item"]) then
+							GameTooltip:SetHyperlink("item:"..GetSpellInfoAtlasLootDB["enchants"][spellID]["item"]..":0:0:0");
 						end
 					end
 				elseif isSpell then
@@ -1461,25 +1465,25 @@ function AtlasLoot_ShowItemsFrame(dataID, dataSource, boss, pFrame)
 					itemButton.iteminfo.idcore = dataSource[dataID][i][1];
 					_, _, _, _, _, _, _, _, itemButton.iteminfo.icontexture = GetItemInfo(dataSource[dataID][i][1]);
 					itemButton.storeID = dataSource[dataID][i][1];
-					itemButton.dressingroomID = GetSpellInfoVanillaDB["craftspells"][spellID]["craftItem"];
+					itemButton.dressingroomID = GetSpellInfoAtlasLootDB["craftspells"][spellID]["craftItem"];
 					itemButton.extraText = getglobal("AtlasLootItem_"..i.."_Extra"):GetText()
-					if GetSpellInfoVanillaDB["craftspells"][spellID]["craftItem"] ~= "" then
-						if not GetItemInfo(GetSpellInfoVanillaDB["craftspells"][spellID]["craftItem"]) then
-							GameTooltip:SetHyperlink("item:"..GetSpellInfoVanillaDB["craftspells"][spellID]["craftItem"]..":0:0:0");
+					if GetSpellInfoAtlasLootDB["craftspells"][spellID]["craftItem"] ~= "" then
+						if not GetItemInfo(GetSpellInfoAtlasLootDB["craftspells"][spellID]["craftItem"]) then
+							GameTooltip:SetHyperlink("item:"..GetSpellInfoAtlasLootDB["craftspells"][spellID]["craftItem"]..":0:0:0");
 						end
 					end
-					if GetSpellInfoVanillaDB["craftspells"][spellID]["reagents"] ~= "" then
-						for i = 1, table.getn(GetSpellInfoVanillaDB["craftspells"][spellID]["reagents"]) do
-							local reagent = GetSpellInfoVanillaDB["craftspells"][spellID]["reagents"][i]
+					if GetSpellInfoAtlasLootDB["craftspells"][spellID]["reagents"] ~= "" then
+						for i = 1, table.getn(GetSpellInfoAtlasLootDB["craftspells"][spellID]["reagents"]) do
+							local reagent = GetSpellInfoAtlasLootDB["craftspells"][spellID]["reagents"][i]
 							if not GetItemInfo(reagent[1]) then
 								GameTooltip:SetHyperlink("item:"..reagent[1]..":0:0:0");
 							end
 						end
 					end
-					if GetSpellInfoVanillaDB["craftspells"][spellID]["tools"] ~= "" then
-						for i = 1, table.getn(GetSpellInfoVanillaDB["craftspells"][spellID]["tools"]) do
-							if not GetItemInfo(GetSpellInfoVanillaDB["craftspells"][spellID]["tools"][i]) then
-								GameTooltip:SetHyperlink("item:"..GetSpellInfoVanillaDB["craftspells"][spellID]["tools"][i]..":0:0:0");
+					if GetSpellInfoAtlasLootDB["craftspells"][spellID]["tools"] ~= "" then
+						for i = 1, table.getn(GetSpellInfoAtlasLootDB["craftspells"][spellID]["tools"]) do
+							if not GetItemInfo(GetSpellInfoAtlasLootDB["craftspells"][spellID]["tools"][i]) then
+								GameTooltip:SetHyperlink("item:"..GetSpellInfoAtlasLootDB["craftspells"][spellID]["tools"][i]..":0:0:0");
 							end
 						end
 					end
@@ -1934,7 +1938,7 @@ button: Identity of the button pressed to trigger the function
 Shows the GUI for setting Quicklooks
 ]]
 function AtlasLoot_ShowQuickLooks(button)
-	local Hewdrop = AceLibrary("Hewdrop-2.0");
+	local Hewdrop = AceLibrary("Hewdrop-2.0-atlasloot");
 	if Hewdrop:IsOpen(button) then
 		Hewdrop:Close(1);
 	else
@@ -2169,7 +2173,7 @@ function AtlasLootMinimapButton_SetPosition(v)
 	AtlasLootMinimapButton_UpdatePosition();
 end
 
-function strsplit(delim, str, maxNb, onlyLast)
+function AtlasLoot_strsplit(delim, str, maxNb, onlyLast)
 	-- Eliminate bad cases...
 	if string.find(str, delim) == nil then
 		return { str }
@@ -2296,31 +2300,34 @@ AtlasLoot_HewdropDown = {
 				{ AL["Stormwind Vault"], "StormwindVault", "Submenu" },
 			},
 			[27] = {
-				{ AL["Zul'Gurub"], "ZulGurub", "Submenu" },
+				{ "|cffff0000[团队]|cffffd200 "..AL["Zul'Gurub"], "ZulGurub", "Submenu" },
 			},
 			[28] = {
-				{ AL["Ruins of Ahn'Qiraj"], "RuinsofAQ", "Submenu" },
+				{ "|cffff0000[团队]|cffffd200 "..AL["Ruins of Ahn'Qiraj"], "RuinsofAQ", "Submenu" },
 			},
 			[29] = {
-				{ AL["Molten Core"], "MoltenCore", "Submenu" },
+				{ "|cffff0000[团队]|cffffd200 "..AL["Molten Core"], "MoltenCore", "Submenu" },
 			},
 			[30] = {
-				{ AL["Onyxia's Lair"], "Onyxia", "Submenu" },
+				{ "|cffff0000[团队]|cffffd200 "..AL["Onyxia's Lair"], "Onyxia", "Submenu" },
 			},
 			[31] = {
-				{ AL["Lower Karazhan Halls"], "LowerKara", "Submenu" },
+				{ "|cffff0000[团队]|cffffd200 "..AL["Lower Karazhan Halls"], "LowerKara", "Submenu" },
 			},
 			[32] = {
-				{ AL["Blackwing Lair"], "BlackwingLair", "Submenu" },
+				{ "|cffff0000[团队]|cffffd200 "..AL["Blackwing Lair"], "BlackwingLair", "Submenu" },
 			},
 			[33] = {
-				{ AL["Emerald Sanctum"], "EmeraldSanctum", "Submenu" },
+				{ "|cffff0000[团队]|cffffd200 "..AL["Emerald Sanctum"], "EmeraldSanctum", "Submenu" },
 			},
 			[34] = {
-				{ AL["Temple of Ahn'Qiraj"], "TempleofAQ", "Submenu" },
+				{ "|cffff0000[团队]|cffffd200 "..AL["Temple of Ahn'Qiraj"], "TempleofAQ", "Submenu" },
 			},
 			[35] = {
-				{ AL["Naxxramas"], "Naxxramas", "Submenu" },
+				{ "|cffff0000[团队]|cffffd200 "..AL["Naxxramas"], "Naxxramas", "Submenu" },
+			},
+			[36] = {
+				{ "|cffff0000[团队]|cffffd200 "..AL["Tower of Karazhan"], "TowerofKarazhan", "Submenu" },
 			},
 		},
 	},
@@ -2359,58 +2366,92 @@ AtlasLoot_HewdropDown = {
 		},
 	},
 	[5] = {
-		[AL["Sets/Collections"]] = {
+		[AL["Sets"]] = {
 			[1] = {
 				{ AL["Pre 60 Sets"], "Pre60Sets", "Submenu" },
 			},
 			[2] = {
-				{ AL["Dungeon 1/2 Sets"], "DungeonSets12", "Submenu" },
+				{ "|cffffffff"..AL["Priest Sets"], "PriestSets", "Submenu" },
 			},
 			[3] = {
-				{ AL["Ruins of Ahn'Qiraj Sets"], "AQ20Sets", "Submenu" },
+				{ "|cff68ccef"..AL["Mage Sets"], "MageSets", "Submenu" },
 			},
 			[4] = {
-				{ AL["Temple of Ahn'Qiraj Sets"], "AQ40Sets", "Submenu" },
+				{  "|cff9382c9"..AL["Warlock Sets"], "WarlockSets", "Submenu" },
 			},
 			[5] = {
-				{ AL["Zul'Gurub Sets"], "ZGSets", "Submenu" },
+				{  "|cfffff468"..AL["Rogue Sets"], "RogueSets", "Submenu" },
 			},
 			[6] = {
-				{ AL["Tier 1 Sets"], "T1Sets", "Submenu" },
+				{ "|cffff7c0a"..AL["Druid Sets"], "DruidSets", "Submenu" },
 			},
 			[7] = {
-				{ AL["Tier 2 Sets"], "T2Sets", "Submenu" },
+				{ "|cffaad372"..AL["Hunter Sets"], "HunterSets", "Submenu" },
 			},
 			[8] = {
-				{ AL["Tier 3 Sets"], "T3Sets", "Submenu" },
+				{ "|cff0070DE"..AL["Shaman Sets"], "ShamanSets", "Submenu" },
 			},
 			[9] = {
-				{ AL["Legendary Items"], "Legendaries", "Table" },
+				{ "|cfff48cba"..AL["Paladin Sets"], "PaladinSets", "Submenu" },
 			},
 			[10] = {
-				{ AL["Rare Pets"], "RarePets1", "Table" },
+				{ "|cffc69b6d"..AL["Warrior Sets"], "WarriorSets", "Submenu" },
 			},
 			[11] = {
-				{ AL["Rare Mounts"], "RareMounts", "Table" },
+				{ AL["Dungeon 1/2 Sets"], "DungeonSets12", "Submenu" },
 			},
 			[12] = {
-				{ AL["Old Mounts"], "OldMounts", "Table" },
+				{ AL["Ruins of Ahn'Qiraj Sets"], "AQ20Sets", "Submenu" },
 			},
 			[13] = {
-				{ AL["Unobtainable Mounts"], "UnobMounts", "Table" },
+				{ AL["Temple of Ahn'Qiraj Sets"], "AQ40Sets", "Submenu" },
 			},
 			[14] = {
-				{ AL["Tabards"], "Tabards", "Table" },
+				{ AL["Zul'Gurub Sets"], "ZGSets", "Submenu" },
 			},
 			[15] = {
-				{ AL["World Epics"], "BoEWorldEpics", "Submenu" },
+				{ AL["Tier 1 Sets"], "T1Sets", "Submenu" },
+			},
+			[16] = {
+				{ AL["Tier 2 Sets"], "T2Sets", "Submenu" },
+			},
+			[17] = {
+				{ AL["Tier 3 Sets"], "T3Sets", "Submenu" },
+			},
+			[18] = {
+				{ AL["Kara40 Sets"], "T35Sets", "Submenu" },
 			},
 		},
 	},
 	[6] = {
-		{ AL["Reputation Factions"], "Factions", "Submenu" },
+		[AL["Collections"]] = {
+			[1] = {
+				{ AL["Legendary Items"], "Legendaries", "Table" },
+			},
+			[2] = {
+				{ AL["Rare Pets"], "RarePets1", "Table" },
+			},
+			[3] = {
+				{ AL["Rare Mounts"], "RareMounts", "Table" },
+			},
+			[4] = {
+				{ AL["Old Mounts"], "OldMounts", "Table" },
+			},
+			[5] = {
+				{ AL["Unobtainable Mounts"], "UnobMounts", "Table" },
+			},
+			[6] = {
+				{ AL["Tabards"], "Tabards", "Table" },
+			},
+			[7] = {
+				{ AL["World Epics"], "BoEWorldEpics", "Submenu" },
+			},
+		},
 	},
 	[7] = {
+		{ AL["Reputation Factions"], "Factions", "Submenu" },
+	},
+	[8] = {
 		[AL["World Events"]] = {
 			[1] = {
 				{ AL["Abyssal Council"], "AbyssalCouncil", "Submenu" },
@@ -2453,7 +2494,7 @@ AtlasLoot_HewdropDown = {
 			},
 		},
 	},
-	[8] = {
+	[9] = {
 		[AL["Crafting"]] = {
 			[1] = { { AL["Alchemy"], "Alchemy", "Submenu" }, },
 			[2] = { { (AL["Blacksmithing"]), "Blacksmithing", "Submenu" }, },
@@ -2463,18 +2504,19 @@ AtlasLoot_HewdropDown = {
 			[6] = { { (AL["Leatherworking"]), "Leatherworking", "Submenu" }, },
 			[7] = { { (AL["Mining"]), "Mining", "Submenu" }, },
 			[8] = { { (AL["Tailoring"]), "Tailoring", "Submenu" }, },
-			[9] = { { (AL["Cooking"]), "Cooking", "Submenu" }, },
-			[10] = { { (AL["First Aid"]), "FirstAid1", "Table" }, },
-			[11] = { { (AL["Survival"]), "Survival", "Submenu" }, },
-			[12] = { { (AL["Poisons"]), "Poisons1", "Table" }, },
-			[13] = {
+			[9] = { { (AL["Jewelcrafting"]), "Jewelcrafting", "Submenu" }, },
+			[10] = { { (AL["Cooking"]), "Cooking", "Submenu" }, },
+			[11] = { { (AL["First Aid"]), "FirstAid1", "Table" }, },
+			[12] = { { (AL["Survival"]), "Survival", "Submenu" }, },
+			[13] = { { (AL["Poisons"]), "Poisons1", "Table" }, },
+			[14] = {
 				[AL["Crafted Sets"]] = {
 					{ (AL["Blacksmithing"]), "CraftSetBlacksmith", "Submenu" },
 					{ (AL["Leatherworking"]), "CraftSetLeatherwork", "Submenu" },
 					{ (AL["Tailoring"]), "CraftSetTailoring", "Submenu" },
 				},
 			},
-			[14] = { { AL["Crafted Epic Weapons"], "CraftedWeapons1", "Table" }, },
+			[15] = { { AL["Crafted Epic Weapons"], "CraftedWeapons1", "Table" }, },
 		},
 	},
 };
@@ -2482,6 +2524,96 @@ AtlasLoot_HewdropDown = {
 --This table defines all the subtables needed for the full menu
 --Each sub table entry contains the text entry and the loot table that goes wih it
 AtlasLoot_HewdropDown_SubTables = {
+	["PriestSets"] = {
+		{ (AL["Dungeon Sets"]), "T0Priest" },
+		{ (AL["Tier 1"]), "T1Priest" },
+		{ (AL["Zul'Gurub"]), "ZGPriest" },
+		{ (AL["AQ20"]), "AQ20Priest" },
+		{ (AL["Tier 2"]), "T2Priest" },
+		{ (AL["AQ40"]), "AQ40Priest" },
+		{ (AL["Tier 3"]), "T3Priest" },
+		{ (AL["Kara40"]), "T35Priest" },
+	},
+	["MageSets"] = {
+		{ (AL["Dungeon Sets"]), "T0Mage" },
+		{ (AL["Tier 1"]), "T1Mage" },
+		{ (AL["Zul'Gurub"]), "ZGMage" },
+		{ (AL["AQ20"]), "AQ20Mage" },
+		{ (AL["Tier 2"]), "T2Mage" },
+		{ (AL["AQ40"]), "AQ40Mage" },
+		{ (AL["Tier 3"]), "T3Mage" },
+		{ (AL["Kara40"]), "T35Mage" },
+	},
+	["WarlockSets"] = {
+		{ (AL["Dungeon Sets"]), "T0Warlock" },
+		{ (AL["Tier 1"]), "T1Warlock" },
+		{ (AL["Zul'Gurub"]), "ZGWarlock" },
+		{ (AL["AQ20"]), "AQ20Warlock" },
+		{ (AL["Tier 2"]), "T2Warlock" },
+		{ (AL["AQ40"]), "AQ40Warlock" },
+		{ (AL["Tier 3"]), "T3Warlock" },
+		{ (AL["Kara40"]), "T35Warlock" },
+	},
+	["RogueSets"] = {
+		{ (AL["Dungeon Sets"]), "T0Rogue" },
+		{ (AL["Tier 1"]), "T1Rogue" },
+		{ (AL["Zul'Gurub"]), "ZGRogue" },
+		{ (AL["AQ20"]), "AQ20Rogue" },
+		{ (AL["Tier 2"]), "T2Rogue" },
+		{ (AL["AQ40"]), "AQ40Rogue" },
+		{ (AL["Tier 3"]), "T3Rogue" },
+		{ (AL["Kara40"]), "T35Rogue" },
+	},
+	["DruidSets"] = {
+		{ (AL["Dungeon Sets"]), "T0Druid" },
+		{ (AL["Tier 1"]), "T1Druid" },
+		{ (AL["Zul'Gurub"]), "ZGDruid" },
+		{ (AL["AQ20"]), "AQ20Druid" },
+		{ (AL["Tier 2"]), "T2Druid" },
+		{ (AL["AQ40"]), "AQ40Druid" },
+		{ (AL["Tier 3"]), "T3Druid" },
+		{ (AL["Kara40"]), "T35Druid" },
+	},
+	["HunterSets"] = {
+		{ (AL["Dungeon Sets"]), "T0Hunter" },
+		{ (AL["Tier 1"]), "T1Hunter" },
+		{ (AL["Zul'Gurub"]), "ZGHunter" },
+		{ (AL["AQ20"]), "AQ20Hunter" },
+		{ (AL["Tier 2"]), "T2Hunter" },
+		{ (AL["AQ40"]), "AQ40Hunter" },
+		{ (AL["Tier 3"]), "T3Hunter" },
+		{ (AL["Kara40"]), "T35Hunter" },
+	},
+	["ShamanSets"] = {
+		{ (AL["Dungeon Sets"]), "T0Shaman" },
+		{ (AL["Tier 1"]), "T1Shaman" },
+		{ (AL["Zul'Gurub"]), "ZGShaman" },
+		{ (AL["AQ20"]), "AQ20Shaman" },
+		{ (AL["Tier 2"]), "T2Shaman" },
+		{ (AL["AQ40"]), "AQ40Shaman" },
+		{ (AL["Tier 3"]), "T3Shaman" },
+		{ (AL["Kara40"]), "T35Shaman" },
+	},
+	["PaladinSets"] = {
+		{ (AL["Dungeon Sets"]), "T0Paladin" },
+		{ (AL["Tier 1"]), "T1Paladin" },
+		{ (AL["Zul'Gurub"]), "ZGPaladin" },
+		{ (AL["AQ20"]), "AQ20Paladin" },
+		{ (AL["Tier 2"]), "T2Paladin" },
+		{ (AL["AQ40"]), "AQ40Paladin" },
+		{ (AL["Tier 3"]), "T3Paladin" },
+		{ (AL["Kara40"]), "T35Paladin" },
+	},
+	["WarriorSets"] = {
+		{ (AL["Dungeon Sets"]), "T0Warrior" },
+		{ (AL["Tier 1"]), "T1Warrior" },
+		{ (AL["Zul'Gurub"]), "ZGWarrior" },
+		{ (AL["AQ20"]), "AQ20Warrior" },
+		{ (AL["Tier 2"]), "T2Warrior" },
+		{ (AL["AQ40"]), "AQ40Warrior" },
+		{ (AL["Tier 3"]), "T3Warrior" },
+		{ (AL["Kara40"]), "T35Warrior" },
+	},
 	["HateforgeQuarry"] = {
 		{ AL["High Foreman Bargul Blackhammer"], "HQHighForemanBargulBlackhammer" },
 		{ AL["Engineer Figgles"], "HQEngineerFiggles" },
@@ -2558,16 +2690,15 @@ AtlasLoot_HewdropDown_SubTables = {
 		{ AL["Corpsemuncher"], "KCCorpsemuncher" },
 		{ AL["Guard Captain Gort"], "KCGuardCaptainGort" },
 		{ AL["Archlich Enkhraz"], "KCArchlichEnkhraz" },
-		{ AL["Commander Anderson"], "KCCommanderAnderson" },
+		{ AL["Commander Andreon"], "KCCommanderAndreon" },
 		{ AL["Alarus"], "KCAlarus" },
 		{ AL["Half-Buried Treasure Chest"], "KCTreasure" },
 		{ AL["Trash Mobs"], "KCTrash" },
 	},
 	["CavernsOfTimeBlackMorass"] = {
 		{ AL["Chronar"], "COTBMChronar" },
-		{ AL["Harbinger Aph'ygth"], "COTBMHarbingerAphygth" },
 		{ AL["Epidamu"], "COTBMEpidamu" },
-		{ AL["Drifting Avatar of Time"], "COTBMDriftingAvatar" },
+		{ AL["Drifting Avatar of Sand"], "COTBMDriftingAvatar" },
 		{ AL["Time-Lord Epochronos"], "COTBMTimeLordEpochronos" },
 		{ AL["Mossheart"], "COTBMMossheart" },
 		{ AL["Rotmaw"], "COTBMRotmaw" },
@@ -2605,6 +2736,8 @@ AtlasLoot_HewdropDown_SubTables = {
 		{ AL["Cookie"], "DMCookie" },
 		{ AL["Captain Greenskin"], "DMCaptainGreenskin" },
 		{ AL["Edwin VanCleef"], "DMVanCleef" },
+		{ AL["Jared Voss"], "DMJaredVoss" },
+		{ AL["Masterpiece Harvester"], "DMMasterpieceHarvester" },
 		{ AL["Trash Mobs"], "DMTrash" },
 	},
 	["TheCrescentGrove"] = {
@@ -2663,15 +2796,18 @@ AtlasLoot_HewdropDown_SubTables = {
 		{ AL["Azshir the Sleepless"].." ("..AL["Rare"]..")", "SMAzshir" },
 		{ AL["Fallen Champion"].." ("..AL["Rare"]..")", "SMFallenChampion" },
 		{ AL["Bloodmage Thalnos"], "SMBloodmageThalnos" },
+		{ AL["Duke Dreadmoore"], "SMDukeDreadmoore" },
 		{ AL["Trash Mobs"], "SMGTrash" },
 	},
 	["SMLibrary"] = {
 		{ AL["Houndmaster Loksey"], "SMHoundmasterLoksey" },
 		{ AL["Arcanist Doan"], "SMDoan" },
+		{ AL["Brother Wystan"], "SMBrotherWystan" },
 		{ AL["Trash Mobs"], "SMLTrash" },
 	},
 	["SMArmory"] = {
 		{ AL["Herod"], "SMHerod" },
+		{ AL["Armory Quartermaster Daghelm"], "SMArmoryQuartermasterDaghelm" },
 		{ AL["Trash Mobs"], "SMATrash" },
 	},
 	["SMCathedral"] = {
@@ -2713,6 +2849,7 @@ AtlasLoot_HewdropDown_SubTables = {
 		{ AL["Arugal's Voidwalker"], "SFKArugalsVoidwalker" },
 		{ AL["Wolf Master Nandos"], "SFKWolfMasterNandos" },
 		{ AL["Archmage Arugal"], "SFKArchmageArugal" },
+		{ AL["Prelate Ironmane"], "SFKPrelateIronmane" },
 		{ AL["Trash Mobs"], "SFKTrash" },
 	},
 	["TheStockade"] = {
@@ -2921,6 +3058,18 @@ AtlasLoot_HewdropDown_SubTables = {
 		{ AL["AQ Enchants"], "AQEnchants" },
 		{ AL["AQ Opening Quest Chain"], "AQOpening" },
 	},
+	["TowerofKarazhan"] = {
+		{ AL["Keeper Gnarlmoon"], "Kara40Gnarlmoon" },
+		{ AL["Ley-Watcher Incantagos"], "Kara40Incantagos" },
+		{ AL["Anomalus"], "Kara40Anomalus" },
+		{ AL["King (Chess fight)"], "Kara40King" },
+		{ AL["Echo of Medivh"], "Kara40Echo" },
+		{ AL["Sanv Tas'dal"], "Kara40SanvTasdal" },
+		{ AL["Rupturan"], "Kara40Rupturan" },
+		{ AL["Kruul"], "Kara40Kruul" },
+		{ AL["Mephistroth"], "Kara40Mephistroth" },
+		{ AL["Trash Mobs"], "Kara40Trash" },
+	},
 	["WailingCaverns"] = {
 		{ AL["Lord Cobrahn"], "WCLordCobrahn" },
 		{ AL["Lady Anacondra"], "WCLadyAnacondra" },
@@ -2931,6 +3080,8 @@ AtlasLoot_HewdropDown_SubTables = {
 		{ AL["Verdan the Everliving"], "WCVerdan" },
 		{ AL["Mutanus the Devourer"], "WCMutanus" },
 		{ AL["Deviate Faerie Dragon"].." ("..AL["Rare"]..")", "WCDeviateFaerieDragon" },
+		{ AL["Zandara Windhoof"], "WCZandaraWindhoof" },
+		{ AL["Vangros"], "WCVangros" },
 		{ AL["Trash Mobs"], "WCTrash" },
 	},
 	["ZulFarrak"] = {
@@ -2973,6 +3124,7 @@ AtlasLoot_HewdropDown_SubTables = {
 		{ AL["Ostarius"], "Ostarius" },
 		{ AL["Concavius"], "Concavius" },
 		{ AL["There Is No Cow Level"], "CowKing" },
+		{ AL["Cla'ckora"], "Clackora" },
 	},
 	["RareSpawns"] = {
 		{ AL["|cffffffff[17]|cffffd200 Earthcaller Rezengal |cffffffff(Stonetalon)"], "EarthcallerRezengal" },
@@ -3091,7 +3243,7 @@ AtlasLoot_HewdropDown_SubTables = {
 		{ "|cfffff468"..AL["Rogue"], "T0Rogue" },
 		{ "|cffff7c0a"..AL["Druid"], "T0Druid" },
 		{ "|cffaad372"..AL["Hunter"], "T0Hunter" },
-		{ "|cff2773ff"..AL["Shaman"], "T0Shaman" },
+		{ "|cff0070DE"..AL["Shaman"], "T0Shaman" },
 		{ "|cfff48cba"..AL["Paladin"], "T0Paladin" },
 		{ "|cffc69b6d"..AL["Warrior"], "T0Warrior" },
 	},
@@ -3102,7 +3254,7 @@ AtlasLoot_HewdropDown_SubTables = {
 		{ "|cfffff468"..AL["Rogue"], "AQ20Rogue" },
 		{ "|cffff7c0a"..AL["Druid"], "AQ20Druid" },
 		{ "|cffaad372"..AL["Hunter"], "AQ20Hunter" },
-		{ "|cff2773ff"..AL["Shaman"], "AQ20Shaman" },
+		{ "|cff0070DE"..AL["Shaman"], "AQ20Shaman" },
 		{ "|cfff48cba"..AL["Paladin"], "AQ20Paladin" },
 		{ "|cffc69b6d"..AL["Warrior"], "AQ20Warrior" },
 	},
@@ -3113,7 +3265,7 @@ AtlasLoot_HewdropDown_SubTables = {
 		{ "|cfffff468"..AL["Rogue"], "AQ40Rogue" },
 		{ "|cffff7c0a"..AL["Druid"], "AQ40Druid" },
 		{ "|cffaad372"..AL["Hunter"], "AQ40Hunter" },
-		{ "|cff2773ff"..AL["Shaman"], "AQ40Shaman" },
+		{ "|cff0070DE"..AL["Shaman"], "AQ40Shaman" },
 		{ "|cfff48cba"..AL["Paladin"], "AQ40Paladin" },
 		{ "|cffc69b6d"..AL["Warrior"], "AQ40Warrior" },
 	},
@@ -3124,7 +3276,7 @@ AtlasLoot_HewdropDown_SubTables = {
 		{ "|cfffff468"..AL["Rogue"], "T1Rogue" },
 		{ "|cffff7c0a"..AL["Druid"], "T1Druid" },
 		{ "|cffaad372"..AL["Hunter"], "T1Hunter" },
-		{ "|cff2773ff"..AL["Shaman"], "T1Shaman" },
+		{ "|cff0070DE"..AL["Shaman"], "T1Shaman" },
 		{ "|cfff48cba"..AL["Paladin"], "T1Paladin" },
 		{ "|cffc69b6d"..AL["Warrior"], "T1Warrior" },
 	},
@@ -3135,7 +3287,7 @@ AtlasLoot_HewdropDown_SubTables = {
 		{ "|cfffff468"..AL["Rogue"], "T2Rogue" },
 		{ "|cffff7c0a"..AL["Druid"], "T2Druid" },
 		{ "|cffaad372"..AL["Hunter"], "T2Hunter" },
-		{ "|cff2773ff"..AL["Shaman"], "T2Shaman" },
+		{ "|cff0070DE"..AL["Shaman"], "T2Shaman" },
 		{ "|cfff48cba"..AL["Paladin"], "T2Paladin" },
 		{ "|cffc69b6d"..AL["Warrior"], "T2Warrior" },
 	},
@@ -3146,9 +3298,20 @@ AtlasLoot_HewdropDown_SubTables = {
 		{ "|cfffff468"..AL["Rogue"], "T3Rogue" },
 		{ "|cffff7c0a"..AL["Druid"], "T3Druid" },
 		{ "|cffaad372"..AL["Hunter"], "T3Hunter" },
-		{ "|cff2773ff"..AL["Shaman"], "T3Shaman" },
+		{ "|cff0070DE"..AL["Shaman"], "T3Shaman" },
 		{ "|cfff48cba"..AL["Paladin"], "T3Paladin" },
 		{ "|cffc69b6d"..AL["Warrior"], "T3Warrior" },
+	},
+	["T35Sets"] = {
+		{ "|cffffffff"..AL["Priest"], "T35Priest" },
+		{ "|cff68ccef"..AL["Mage"], "T35Mage" },
+		{ "|cff9382c9"..AL["Warlock"], "T35Warlock" },
+		{ "|cfffff468"..AL["Rogue"], "T35Rogue" },
+		{ "|cffff7c0a"..AL["Druid"], "T35Druid" },
+		{ "|cffaad372"..AL["Hunter"], "T35Hunter" },
+		{ "|cff0070DE"..AL["Shaman"], "T35Shaman" },
+		{ "|cfff48cba"..AL["Paladin"], "T35Paladin" },
+		{ "|cffc69b6d"..AL["Warrior"], "T35Warrior" },
 	},
 	["ZGSets"] = {
 		{ "|cffffffff"..AL["Priest"], "ZGPriest" },
@@ -3157,7 +3320,7 @@ AtlasLoot_HewdropDown_SubTables = {
 		{ "|cfffff468"..AL["Rogue"], "ZGRogue" },
 		{ "|cffff7c0a"..AL["Druid"], "ZGDruid" },
 		{ "|cffaad372"..AL["Hunter"], "ZGHunter" },
-		{ "|cff2773ff"..AL["Shaman"], "ZGShaman" },
+		{ "|cff0070DE"..AL["Shaman"], "ZGShaman" },
 		{ "|cfff48cba"..AL["Paladin"], "ZGPaladin" },
 		{ "|cffc69b6d"..AL["Warrior"], "ZGWarrior" },
 	},
@@ -3250,6 +3413,15 @@ AtlasLoot_HewdropDown_SubTables = {
 		{ AtlasLoot_TableNames["EnchantingJourneyman1"][1], "EnchantingJourneyman1" },
 		{ AtlasLoot_TableNames["EnchantingExpert1"][1], "EnchantingExpert1" },
 		{ AtlasLoot_TableNames["EnchantingArtisan1"][1], "EnchantingArtisan1" },
+		{ AtlasLoot_TableNames["EnchantingCloak1"][1], "EnchantingCloak1" },
+		{ AtlasLoot_TableNames["EnchantingChest1"][1], "EnchantingChest1" },
+		{ AtlasLoot_TableNames["EnchantingBracer1"][1], "EnchantingBracer1" },
+		{ AtlasLoot_TableNames["EnchantingGlove1"][1], "EnchantingGlove1" },
+		{ AtlasLoot_TableNames["EnchantingBoots1"][1], "EnchantingBoots1" },
+		{ AtlasLoot_TableNames["Enchanting2HWeapon1"][1], "Enchanting2HWeapon1" },
+		{ AtlasLoot_TableNames["EnchantingWeapon1"][1], "EnchantingWeapon1" },
+		{ AtlasLoot_TableNames["EnchantingShield1"][1], "EnchantingShield1" },
+		{ AtlasLoot_TableNames["EnchantingMisc1"][1], "EnchantingMisc1" },
 	},
 	["Engineering"] = {
 		{ AtlasLoot_TableNames["EngineeringApprentice1"][1], "EngineeringApprentice1" },
@@ -3281,6 +3453,15 @@ AtlasLoot_HewdropDown_SubTables = {
 	["Survival"] = {
 		{ AtlasLoot_TableNames["Survival1"][1], "Survival1" },
 		{ AtlasLoot_TableNames["Survival2"][1], "Survival2" },
+	},
+	["Jewelcrafting"] = {
+		{ AtlasLoot_TableNames["JewelcraftingApprentice1"][1], "JewelcraftingApprentice1" },
+		{ AtlasLoot_TableNames["JewelcraftingJourneyman1"][1], "JewelcraftingJourneyman1" },
+		{ AtlasLoot_TableNames["JewelcraftingExpert1"][1], "JewelcraftingExpert1" },
+		{ AtlasLoot_TableNames["JewelcraftingArtisan1"][1], "JewelcraftingArtisan1" },
+		{ AtlasLoot_TableNames["JewelcraftingGemology1"][1], "JewelcraftingGemology1" },
+		{ AtlasLoot_TableNames["JewelcraftingGoldsmithing1"][1], "JewelcraftingGoldsmithing1" },
+		{ AtlasLoot_TableNames["JewelcraftingGemstones1"][1], "JewelcraftingGemstones1" },
 	},
 };
 
@@ -3373,6 +3554,7 @@ function AtlasLootItem_OnEnter()
 						if( this.droprate ~= nil) then
 							AtlasLootTooltip:AddLine(AL["Drop Rate: "]..this.droprate, 1, 1, 0);
 						end
+						--QuestTest_TooltipUpdate(AtlasLootTooltip,"item:"..this.itemID..":0:0:0")
 						AtlasLootTooltip:Show();
 					else
 						AtlasLootTooltip:SetOwner(this, "ANCHOR_RIGHT", -(this:GetWidth() / 2), 24);
@@ -3420,15 +3602,15 @@ function AtlasLootItem_OnEnter()
 				end
 			end
 			AtlasLootTooltip:Show();
-			if GetSpellInfoVanillaDB["enchants"][spellID]["item"] and GetSpellInfoVanillaDB["enchants"][spellID]["item"] ~= nil and GetSpellInfoVanillaDB["enchants"][spellID]["item"] ~= "" then
+			if GetSpellInfoAtlasLootDB["enchants"][spellID]["item"] and GetSpellInfoAtlasLootDB["enchants"][spellID]["item"] ~= nil and GetSpellInfoAtlasLootDB["enchants"][spellID]["item"] ~= "" then
 				AtlasLootTooltip2:SetOwner(AtlasLootTooltip, "ANCHOR_BOTTOMRIGHT", -(AtlasLootTooltip:GetWidth()), 0);
 				AtlasLootTooltip2:ClearLines();
-				AtlasLootTooltip2:SetHyperlink("item:"..GetSpellInfoVanillaDB["enchants"][spellID]["item"]..":0:0:0");
-				if GetSpellInfoVanillaDB["enchants"][spellID]["extra"] and GetSpellInfoVanillaDB["enchants"][spellID]["extra"] ~= nil and GetSpellInfoVanillaDB["enchants"][spellID]["extra"] ~= "" then
-					AtlasLootTooltip2:AddLine(GetSpellInfoVanillaDB["enchants"][spellID]["extra"], nil, nil, nil, 1);
+				AtlasLootTooltip2:SetHyperlink("item:"..GetSpellInfoAtlasLootDB["enchants"][spellID]["item"]..":0:0:0");
+				if GetSpellInfoAtlasLootDB["enchants"][spellID]["extra"] and GetSpellInfoAtlasLootDB["enchants"][spellID]["extra"] ~= nil and GetSpellInfoAtlasLootDB["enchants"][spellID]["extra"] ~= "" then
+					AtlasLootTooltip2:AddLine(GetSpellInfoAtlasLootDB["enchants"][spellID]["extra"], nil, nil, nil, 1);
 				end
 				if ( AtlasLootCharDB.ItemIDs ) then
-					AtlasLootTooltip2:AddLine(BLUE..AL["ItemID:"].." "..GetSpellInfoVanillaDB["enchants"][spellID]["item"], nil, nil, nil, 1);
+					AtlasLootTooltip2:AddLine(BLUE..AL["ItemID:"].." "..GetSpellInfoAtlasLootDB["enchants"][spellID]["item"], nil, nil, nil, 1);
 				end
 				if GetLocalehx then
 					local AtlasLootTooltip2ItemName = AtlasLootTooltip2TextLeft1:GetText()
@@ -3445,26 +3627,26 @@ function AtlasLootItem_OnEnter()
 		elseif isSpell then
 			spellID = tonumber(string.sub(this.itemID, 2));
 			local TooltipTools, TooltipReagents = "", "";
-			if GetSpellInfoVanillaDB["craftspells"][spellID]["tools"] ~= "" then
-				for i = 1, table.getn(GetSpellInfoVanillaDB["craftspells"][spellID]["tools"]) do
-					AtlasLoot_CheckBagsForItems(GetSpellInfoVanillaDB["craftspells"][spellID]["tools"][i])
-					TooltipTools = TooltipTools..AtlasLoot_CheckBagsForItems(GetSpellInfoVanillaDB["craftspells"][spellID]["tools"][i])..WHITE..", "
+			if GetSpellInfoAtlasLootDB["craftspells"][spellID]["tools"] ~= "" then
+				for i = 1, table.getn(GetSpellInfoAtlasLootDB["craftspells"][spellID]["tools"]) do
+					AtlasLoot_CheckBagsForItems(GetSpellInfoAtlasLootDB["craftspells"][spellID]["tools"][i])
+					TooltipTools = TooltipTools..AtlasLoot_CheckBagsForItems(GetSpellInfoAtlasLootDB["craftspells"][spellID]["tools"][i])..WHITE..", "
 				end
 				TooltipTools = string.sub(TooltipTools, 1, -3)
 			end
-			if GetSpellInfoVanillaDB["craftspells"][spellID]["reagents"] ~= "" then
-				for i = 1, table.getn(GetSpellInfoVanillaDB["craftspells"][spellID]["reagents"]) do
-					local reagent = GetSpellInfoVanillaDB["craftspells"][spellID]["reagents"][i]
+			if GetSpellInfoAtlasLootDB["craftspells"][spellID]["reagents"] ~= "" then
+				for i = 1, table.getn(GetSpellInfoAtlasLootDB["craftspells"][spellID]["reagents"]) do
+					local reagent = GetSpellInfoAtlasLootDB["craftspells"][spellID]["reagents"][i]
 					TooltipReagents = TooltipReagents..AtlasLoot_CheckBagsForItems(reagent[1], reagent[2])..WHITE..", "
 				end
 				TooltipReagents = string.sub(TooltipReagents, 1, -3)
 			end
 			AtlasLootTooltip:SetOwner(this, "ANCHOR_RIGHT", -(this:GetWidth() / 2), 24);
 			AtlasLootTooltip:ClearLines();
-			AtlasLootTooltip:AddLine(GetSpellInfoVanillaDB["craftspells"][spellID]["name"]);
-			AtlasLootTooltip:AddLine(WHITE..GetSpellInfoVanillaDB["craftspells"][spellID]["castTime"]..AL[" sec cast"]);
-			if GetSpellInfoVanillaDB["craftspells"][spellID]["requires"] ~= "" then
-				AtlasLootTooltip:AddLine(WHITE..AL["Requires: "]..GetSpellInfoVanillaDB["craftspells"][spellID]["requires"]);
+			AtlasLootTooltip:AddLine(GetSpellInfoAtlasLootDB["craftspells"][spellID]["name"]);
+			AtlasLootTooltip:AddLine(WHITE..GetSpellInfoAtlasLootDB["craftspells"][spellID]["castTime"]..AL[" sec cast"]);
+			if GetSpellInfoAtlasLootDB["craftspells"][spellID]["requires"] ~= "" then
+				AtlasLootTooltip:AddLine(WHITE..AL["Requires: "]..GetSpellInfoAtlasLootDB["craftspells"][spellID]["requires"]);
 			end
 			if TooltipTools ~= "" then
 				AtlasLootTooltip:AddLine(WHITE..AL["Tools: "]..TooltipTools, nil, nil, nil, 1);
@@ -3472,8 +3654,8 @@ function AtlasLootItem_OnEnter()
 			if TooltipReagents ~= "" then
 				AtlasLootTooltip:AddLine(WHITE..AL["Reagents: "]..TooltipReagents, nil, nil, nil, 1);
 			end
-			if GetSpellInfoVanillaDB["craftspells"][spellID]["text"] ~= "" then
-				AtlasLootTooltip:AddLine(GetSpellInfoVanillaDB["craftspells"][spellID]["text"], nil, nil, nil, 1);
+			if GetSpellInfoAtlasLootDB["craftspells"][spellID]["text"] ~= "" then
+				AtlasLootTooltip:AddLine(GetSpellInfoAtlasLootDB["craftspells"][spellID]["text"], nil, nil, nil, 1);
 			end
 			if ( AtlasLootCharDB.ItemIDs ) then
 				if spellID < 100000 then
@@ -3500,16 +3682,16 @@ function AtlasLootItem_OnEnter()
 				end
 			end
 			AtlasLootTooltip:Show();
-			local craftitem2 = GetSpellInfoVanillaDB["craftspells"][spellID]["craftItem"]
+			local craftitem2 = GetSpellInfoAtlasLootDB["craftspells"][spellID]["craftItem"]
 			if craftitem2 ~= nil and craftitem2 ~= "" then
 				AtlasLootTooltip2:SetOwner(AtlasLootTooltip, "ANCHOR_BOTTOMRIGHT", -(AtlasLootTooltip:GetWidth()), 0);
 				AtlasLootTooltip2:ClearLines();
-				AtlasLootTooltip2:SetHyperlink("item:"..GetSpellInfoVanillaDB["craftspells"][spellID]["craftItem"]..":0:0:0");
-				if GetSpellInfoVanillaDB["craftspells"][spellID]["extra"] and GetSpellInfoVanillaDB["craftspells"][spellID]["extra"] ~= nil then
-					AtlasLootTooltip2:AddLine(GetSpellInfoVanillaDB["craftspells"][spellID]["extra"], nil, nil, nil, 1);
+				AtlasLootTooltip2:SetHyperlink("item:"..GetSpellInfoAtlasLootDB["craftspells"][spellID]["craftItem"]..":0:0:0");
+				if GetSpellInfoAtlasLootDB["craftspells"][spellID]["extra"] and GetSpellInfoAtlasLootDB["craftspells"][spellID]["extra"] ~= nil then
+					AtlasLootTooltip2:AddLine(GetSpellInfoAtlasLootDB["craftspells"][spellID]["extra"], nil, nil, nil, 1);
 				end
 				if ( AtlasLootCharDB.ItemIDs ) then
-					AtlasLootTooltip2:AddLine(BLUE..AL["ItemID:"].." "..GetSpellInfoVanillaDB["craftspells"][spellID]["craftItem"], nil, nil, nil, 1);
+					AtlasLootTooltip2:AddLine(BLUE..AL["ItemID:"].." "..GetSpellInfoAtlasLootDB["craftspells"][spellID]["craftItem"], nil, nil, nil, 1);
 				end
 				if GetLocalehx then
 					local AtlasLootTooltip2ItemName = AtlasLootTooltip2TextLeft1:GetText()
@@ -3629,10 +3811,10 @@ function AtlasLootItem_OnClick(arg1)
 			elseif AtlasLootItemsFrame.refresh[1] == "SearchResult" then
 				AtlasLoot_AddToWishlist(AtlasLoot:GetOriginalDataFromSearchResult(this.itemID));
 			else
-				AtlasLoot_AddToWishlist(this.itemID, strsplit("\\", getglobal("AtlasLootItem_"..this:GetID().."_Icon"):GetTexture(), 0, true), this.itemIDName, this.itemIDExtra, AtlasLootItemsFrame.refresh[1].."|"..AtlasLootItemsFrame.refresh[2]);
+				AtlasLoot_AddToWishlist(this.itemID, AtlasLoot_strsplit("\\", getglobal("AtlasLootItem_"..this:GetID().."_Icon"):GetTexture(), 0, true), this.itemIDName, this.itemIDExtra, AtlasLootItemsFrame.refresh[1].."|"..AtlasLootItemsFrame.refresh[2]);
 			end
 		elseif((AtlasLootItemsFrame.refresh[1] == "SearchResult" or AtlasLootItemsFrame.refresh[1] == "WishList") and this.sourcePage) then
-			local dataID, dataSource = strsplit("|", this.sourcePage);
+			local dataID, dataSource = AtlasLoot_strsplit("|", this.sourcePage);
 			if(dataID and dataSource and AtlasLoot_IsLootTableAvailable(dataID)) then
 				AtlasLoot_ShowItemsFrame(dataID, dataSource, AtlasLoot_TableNames[dataID][1], AtlasLootItemsFrame.refresh[4]);
 			end
@@ -3650,12 +3832,12 @@ function AtlasLootItem_OnClick(arg1)
 			elseif AtlasLootItemsFrame.refresh[1] == "SearchResult" then
 				AtlasLoot_AddToWishlist(AtlasLoot:GetOriginalDataFromSearchResult(this.itemID));
 			else
-				AtlasLoot_AddToWishlist(this.itemID, strsplit("\\", getglobal("AtlasLootItem_"..this:GetID().."_Icon"):GetTexture(), 0, true), this.itemIDName, this.itemIDExtra, AtlasLootItemsFrame.refresh[1].."|"..AtlasLootItemsFrame.refresh[2]);
+				AtlasLoot_AddToWishlist(this.itemID, AtlasLoot_strsplit("\\", getglobal("AtlasLootItem_"..this:GetID().."_Icon"):GetTexture(), 0, true), this.itemIDName, this.itemIDExtra, AtlasLootItemsFrame.refresh[1].."|"..AtlasLootItemsFrame.refresh[2]);
 			end
 		elseif(IsControlKeyDown()) then
 			DressUpItemLink("item:"..this.dressingroomID..":0:0:0");
 		elseif((AtlasLootItemsFrame.refresh[1] == "SearchResult" or AtlasLootItemsFrame.refresh[1] == "WishList") and this.sourcePage) then
-			local dataID, dataSource = strsplit("|", this.sourcePage);
+			local dataID, dataSource = AtlasLoot_strsplit("|", this.sourcePage);
 			if(dataID and dataSource and AtlasLoot_IsLootTableAvailable(dataID)) then
 				AtlasLoot_ShowItemsFrame(dataID, dataSource, AtlasLootItemsFrame.refresh[3], AtlasLootItemsFrame.refresh[4]);
 			end
@@ -3664,7 +3846,7 @@ function AtlasLootItem_OnClick(arg1)
 		if IsShiftKeyDown() then
 			if tonumber(string.sub(this.itemID, 2)) < 100000 then
 				if WIM_EditBoxInFocus then
-					local craftitem = GetSpellInfoVanillaDB["craftspells"][tonumber(string.sub(this.itemID, 2))]["craftItem"]
+					local craftitem = GetSpellInfoAtlasLootDB["craftspells"][tonumber(string.sub(this.itemID, 2))]["craftItem"]
 					if craftitem ~= nil and craftitem ~= "" then
 						local craftname = GetItemInfo(craftitem)
 						WIM_EditBoxInFocus:Insert("\124"..string.sub(color, 2).."|Hitem:"..craftitem.."\124h["..craftname.."]|h|r");
@@ -3672,7 +3854,7 @@ function AtlasLootItem_OnClick(arg1)
 						WIM_EditBoxInFocus:Insert(name);
 					end
 				elseif ChatFrameEditBox:IsVisible() then
-					local craftitem = GetSpellInfoVanillaDB["craftspells"][tonumber(string.sub(this.itemID, 2))]["craftItem"]
+					local craftitem = GetSpellInfoAtlasLootDB["craftspells"][tonumber(string.sub(this.itemID, 2))]["craftItem"]
 					if craftitem ~= nil and craftitem ~= "" then
 						local craftname = GetItemInfo(craftitem)
 						--ChatFrameEditBox:Insert("\124"..string.sub(color, 2).."|Hitem:"..craftitem.."\124h["..craftname.."]|h|r");
@@ -3685,18 +3867,18 @@ function AtlasLootItem_OnClick(arg1)
 				end
 			else
 				if WIM_EditBoxInFocus then
-					local craftitem = GetSpellInfoVanillaDB["craftspells"][tonumber(string.sub(this.itemID, 2))]["craftItem"]
+					local craftitem = GetSpellInfoAtlasLootDB["craftspells"][tonumber(string.sub(this.itemID, 2))]["craftItem"]
 					if craftitem ~= nil and craftitem ~= "" then
 						local craftname = GetItemInfo(craftitem)
-						WIM_EditBoxInFocus:Insert(AtlasLoot_GetChatLink(GetSpellInfoVanillaDB["craftspells"][tonumber(string.sub(this.itemID, 2))]["craftItem"]));
+						WIM_EditBoxInFocus:Insert(AtlasLoot_GetChatLink(GetSpellInfoAtlasLootDB["craftspells"][tonumber(string.sub(this.itemID, 2))]["craftItem"]));
 					else
 						WIM_EditBoxInFocus:Insert(name);
 					end
 				elseif ChatFrameEditBox:IsVisible() then
-					local craftitem = GetSpellInfoVanillaDB["craftspells"][tonumber(string.sub(this.itemID, 2))]["craftItem"]
+					local craftitem = GetSpellInfoAtlasLootDB["craftspells"][tonumber(string.sub(this.itemID, 2))]["craftItem"]
 					if craftitem ~= nil and craftitem ~= "" then
 						local craftname = GetItemInfo(craftitem)
-						ChatFrameEditBox:Insert(AtlasLoot_GetChatLink(GetSpellInfoVanillaDB["craftspells"][tonumber(string.sub(this.itemID, 2))]["craftItem"]));
+						ChatFrameEditBox:Insert(AtlasLoot_GetChatLink(GetSpellInfoAtlasLootDB["craftspells"][tonumber(string.sub(this.itemID, 2))]["craftItem"]));
 					else
 						ChatFrameEditBox:Insert(name);
 					end
@@ -3706,7 +3888,7 @@ function AtlasLootItem_OnClick(arg1)
 					elseif channel == "CHANNEL" then
 						chatnumber = ChatFrameEditBox.channelTarget
 					end
-					SendChatMessage(AtlasLoot_GetChatLink(GetSpellInfoVanillaDB["craftspells"][tonumber(string.sub(this.itemID, 2))]["craftItem"]),channel,nil,chatnumber);
+					SendChatMessage(AtlasLoot_GetChatLink(GetSpellInfoAtlasLootDB["craftspells"][tonumber(string.sub(this.itemID, 2))]["craftItem"]),channel,nil,chatnumber);
 				end
 			end
 		elseif(IsAltKeyDown() and (this.itemID ~= 0)) then
@@ -3715,12 +3897,12 @@ function AtlasLootItem_OnClick(arg1)
 			elseif AtlasLootItemsFrame.refresh[1] == "SearchResult" then
 				AtlasLoot_AddToWishlist(AtlasLoot:GetOriginalDataFromSearchResult(this.itemID));
 			else
-				AtlasLoot_AddToWishlist(this.itemID, strsplit("\\", getglobal("AtlasLootItem_"..this:GetID().."_Icon"):GetTexture(), 0, true), this.itemIDName, this.itemIDExtra, AtlasLootItemsFrame.refresh[1].."|"..AtlasLootItemsFrame.refresh[2]);
+				AtlasLoot_AddToWishlist(this.itemID, AtlasLoot_strsplit("\\", getglobal("AtlasLootItem_"..this:GetID().."_Icon"):GetTexture(), 0, true), this.itemIDName, this.itemIDExtra, AtlasLootItemsFrame.refresh[1].."|"..AtlasLootItemsFrame.refresh[2]);
 			end
 		elseif(IsControlKeyDown()) then
 			DressUpItemLink("item:"..this.dressingroomID..":0:0:0");
 		elseif((AtlasLootItemsFrame.refresh[1] == "SearchResult" or AtlasLootItemsFrame.refresh[1] == "WishList") and this.sourcePage) then
-			local dataID, dataSource = strsplit("|", this.sourcePage);
+			local dataID, dataSource = AtlasLoot_strsplit("|", this.sourcePage);
 			if(dataID and dataSource and AtlasLoot_IsLootTableAvailable(dataID)) then
 				AtlasLoot_ShowItemsFrame(dataID, dataSource, AtlasLootItemsFrame.refresh[3], AtlasLootItemsFrame.refresh[4]);
 			end
@@ -3812,11 +3994,11 @@ function AtlasLoot_SayItemReagents(id, color, name, safe)
 	end
 	if string.sub( id, 1, 1 ) == "s" then
 		local spellid = string.sub( id, 2 )
-		local craftitem = GetSpellInfoVanillaDB["craftspells"][tonumber(spellid)]["craftItem"]
+		local craftitem = GetSpellInfoAtlasLootDB["craftspells"][tonumber(spellid)]["craftItem"]
 		if craftitem ~= nil and craftitem ~= "" then
 			local craftnumber = "";
-			local qtyMin = GetSpellInfoVanillaDB["craftspells"][tonumber(spellid)]["craftQuantityMin"];
-			local qtyMax = GetSpellInfoVanillaDB["craftspells"][tonumber(spellid)]["craftQuantityMax"];
+			local qtyMin = GetSpellInfoAtlasLootDB["craftspells"][tonumber(spellid)]["craftQuantityMin"];
+			local qtyMax = GetSpellInfoAtlasLootDB["craftspells"][tonumber(spellid)]["craftQuantityMax"];
 			if qtyMin and qtyMin ~= "" then
 				if qtyMax and qtyMax ~= "" then
 					craftnumber = craftnumber..qtyMin.. "-"..qtyMax.."x"
@@ -3825,12 +4007,12 @@ function AtlasLoot_SayItemReagents(id, color, name, safe)
 				end
 			end
 			SendChatMessage(AL["To craft "]..craftnumber..AtlasLoot_GetChatLink(craftitem)..AL[" the following reagents are needed:"],channel,nil,chatnumber);
-			for j = 1, table.getn(GetSpellInfoVanillaDB["craftspells"][tonumber(spellid)]["reagents"]) do
-				local tempnumber = GetSpellInfoVanillaDB["craftspells"][tonumber(spellid)]["reagents"][j][2]
+			for j = 1, table.getn(GetSpellInfoAtlasLootDB["craftspells"][tonumber(spellid)]["reagents"]) do
+				local tempnumber = GetSpellInfoAtlasLootDB["craftspells"][tonumber(spellid)]["reagents"][j][2]
 				if not tempnumber or tempnumber == nil or tempnumber == "" then
 					tempnumber = 1;
 				end
-				chatline = chatline..tempnumber.."x"..AtlasLoot_GetChatLink(GetSpellInfoVanillaDB["craftspells"][tonumber(spellid)]["reagents"][j][1]).." ";
+				chatline = chatline..tempnumber.."x"..AtlasLoot_GetChatLink(GetSpellInfoAtlasLootDB["craftspells"][tonumber(spellid)]["reagents"][j][1]).." ";
 				itemCount = itemCount + 1;
 				if itemCount == 4 then
 					SendChatMessage(chatline, channel, nil, chatnumber);
@@ -3842,13 +4024,13 @@ function AtlasLoot_SayItemReagents(id, color, name, safe)
 				SendChatMessage(chatline, channel, nil, chatnumber);
 			end
 		else
-			SendChatMessage(AL["To cast "]..GetSpellInfoVanillaDB["craftspells"][tonumber(spellid)]["name"]..AL[" the following items are needed:"],channel,nil,chatnumber);
-			for j = 1, table.getn(GetSpellInfoVanillaDB["craftspells"][tonumber(spellid)]["reagents"]) do
-				local tempnumber = GetSpellInfoVanillaDB["craftspells"][tonumber(spellid)]["reagents"][j][2]
+			SendChatMessage(AL["To cast "]..GetSpellInfoAtlasLootDB["craftspells"][tonumber(spellid)]["name"]..AL[" the following items are needed:"],channel,nil,chatnumber);
+			for j = 1, table.getn(GetSpellInfoAtlasLootDB["craftspells"][tonumber(spellid)]["reagents"]) do
+				local tempnumber = GetSpellInfoAtlasLootDB["craftspells"][tonumber(spellid)]["reagents"][j][2]
 				if not tempnumber or tempnumber == nil or tempnumber == "" then
 					tempnumber = 1;
 				end
-				chatline = chatline..tempnumber.."x"..AtlasLoot_GetChatLink(GetSpellInfoVanillaDB["craftspells"][tonumber(spellid)]["reagents"][j][1]).." ";
+				chatline = chatline..tempnumber.."x"..AtlasLoot_GetChatLink(GetSpellInfoAtlasLootDB["craftspells"][tonumber(spellid)]["reagents"][j][1]).." ";
 				itemCount = itemCount + 1;
 				if itemCount == 4 then
 					SendChatMessage(chatline, channel, nil, chatnumber);
@@ -3862,25 +4044,25 @@ function AtlasLoot_SayItemReagents(id, color, name, safe)
 		end
 	elseif string.sub( id,1 ,1 ) == "e" then
 		local spellid = string.sub( id, 2 )
-		local name = GetSpellInfoVanillaDB["enchants"][tonumber(spellid)]["name"]
+		local name = GetSpellInfoAtlasLootDB["enchants"][tonumber(spellid)]["name"]
 		if tListActivity[1] and WIM_Windows[tListActivity[1]].is_visible then
-			if not GetSpellInfoVanillaDB["enchants"][tonumber(spellid)]["item"] then
+			if not GetSpellInfoAtlasLootDB["enchants"][tonumber(spellid)]["item"] then
 				SendChatMessage("|cffFFd200|Henchant:"..spellid..":0:0:0|h["..name.."]|h|r", channel, nil, chatnumber);
 			else
-				SendChatMessage(AL["To craft "]..AtlasLoot_GetChatLink(GetSpellInfoVanillaDB["enchants"][tonumber(spellid)]["item"])..AL[" you need this: "].."|cffFFd200|Henchant:"..spellid..":0:0:0|h["..name.."]|h|r",channel,nil,chatnumber);
+				SendChatMessage(AL["To craft "]..AtlasLoot_GetChatLink(GetSpellInfoAtlasLootDB["enchants"][tonumber(spellid)]["item"])..AL[" you need this: "].."|cffFFd200|Henchant:"..spellid..":0:0:0|h["..name.."]|h|r",channel,nil,chatnumber);
 			end
 
 		elseif ChatFrameEditBox:IsVisible() then
-			if not GetSpellInfoVanillaDB["enchants"][tonumber(spellid)]["item"] then
+			if not GetSpellInfoAtlasLootDB["enchants"][tonumber(spellid)]["item"] then
 				ChatFrameEditBox:Insert("|cffFFd200|Henchant:"..spellid..":0:0:0|h["..name.."]|h|r", channel, nil, chatnumber);
 			else
-				ChatFrameEditBox:Insert(AL["To craft "]..AtlasLoot_GetChatLink(GetSpellInfoVanillaDB["enchants"][tonumber(spellid)]["item"])..AL[" you need this: "].."|cffFFd200|Henchant:"..spellid..":0:0:0|h["..name.."]|h|r",channel,nil,chatnumber);
+				ChatFrameEditBox:Insert(AL["To craft "]..AtlasLoot_GetChatLink(GetSpellInfoAtlasLootDB["enchants"][tonumber(spellid)]["item"])..AL[" you need this: "].."|cffFFd200|Henchant:"..spellid..":0:0:0|h["..name.."]|h|r",channel,nil,chatnumber);
 			end
 		else
-			if not GetSpellInfoVanillaDB["enchants"][tonumber(spellid)]["item"] then
+			if not GetSpellInfoAtlasLootDB["enchants"][tonumber(spellid)]["item"] then
 				SendChatMessage("|cffFFd200|Henchant:"..spellid..":0:0:0|h["..name.."]|h|r", channel, nil, chatnumber);
 			else
-				SendChatMessage(AL["To craft "]..AtlasLoot_GetChatLink(GetSpellInfoVanillaDB["enchants"][tonumber(spellid)]["item"])..AL[" you need this: "].."|cffFFd200|Henchant:"..spellid..":0:0:0|h["..name.."]|h|r",channel,nil,chatnumber);
+				SendChatMessage(AL["To craft "]..AtlasLoot_GetChatLink(GetSpellInfoAtlasLootDB["enchants"][tonumber(spellid)]["item"])..AL[" you need this: "].."|cffFFd200|Henchant:"..spellid..":0:0:0|h["..name.."]|h|r",channel,nil,chatnumber);
 			end
 		end
 	else
@@ -3898,174 +4080,3 @@ function AtlasLoot_GetChatLink(id)
 	local e = string.sub(d, 2)
 	return "\124"..e.."\124H"..b.."\124h["..a.."]\124h\124r"
 end
-
---pfUI.api.strsplit
-local function AtlasLoot_strsplit(delimiter, subject)
-  if not subject then return nil end
-  local delimiter, fields = delimiter or ":", {}
-  local pattern = string.format("([^%s]+)", delimiter)
-  string.gsub(subject, pattern, function(c) fields[table.getn(fields)+1] = c end)
-  return unpack(fields)
-end
---[[
---Update announcing code taken from pfUI
-local major, minor, fix = AtlasLoot_strsplit(".", tostring(GetAddOnMetadata("AtlasLoot", "Version")))
-
-local alreadyshown = false
-local localversion  = tonumber(major*10000 + minor*100 + fix)
-local remoteversion = tonumber(AtlasLoot_updateavailable) or 0
-local loginchannels = { "BATTLEGROUND", "RAID", "GUILD" }
-local groupchannels = { "BATTLEGROUND", "RAID" }
-
-AtlasLoot_updater = CreateFrame("Frame")
-AtlasLoot_updater:RegisterEvent("CHAT_MSG_ADDON")
-AtlasLoot_updater:RegisterEvent("CHAT_MSG_CHANNEL")
-AtlasLoot_updater:RegisterEvent("PLAYER_ENTERING_WORLD")
-AtlasLoot_updater:RegisterEvent("PARTY_MEMBERS_CHANGED")
-
-AtlasLoot_updater:SetScript("OnEvent", function()
-	if event == "CHAT_MSG_ADDON" and arg1 == "AtlasLoot" then
-		local v, remoteversion, remotetitle = AtlasLoot_strsplit(":", arg2)
-		local _,title = GetAddOnInfo("AtlasLoot")
-		local remoteversion = tonumber(remoteversion)
-		if remoteversion >= 40000 then remoteversion = 0 end --Block for people using some version from another version of WoW.
-		if v == "VERSION" and remoteversion and title == remotetitle then
-			if remoteversion > localversion then
-				AtlasLoot_updateavailable = remoteversion
-				if not alreadyshown then
-					DEFAULT_CHAT_FRAME:AddMessage("|cffbe5eff[AtlasLoot]|r New version available! https://github.com/Lexiebean/AtlasLoot/")
-					alreadyshown = true
-				end
-			end
-		end
-	end
-
-	if event == "CHAT_MSG_CHANNEL" then
-		local _,_,source = string.find(arg4,"(%d+)%.")
-		if source then
-			_,name = GetChannelName(source)
-		end
-		if name == "LFT" then
-			local msg, v, remoteversion, remotetitle = AtlasLoot_strsplit(":", arg1)
-			if msg == "Atlasloot" then
-				local remoteversion = tonumber(remoteversion) or 0
-				local _,title = GetAddOnInfo("AtlasLoot")
-				if remoteversion >= 40000 then remoteversion = 0 end --Block for people using some version from another version of WoW.
-				if v == "VERSION" and remoteversion and title == remotetitle then
-					if remoteversion > localversion then
-						AtlasLoot_updateavailable = remoteversion
-						if not alreadyshown then
-							DEFAULT_CHAT_FRAME:AddMessage("|cffbe5eff[AtlasLoot]|r New version available! https://github.com/Lexiebean/AtlasLoot/")
-							alreadyshown = true
-						end
-					end
-				end
-			end
-		end
-	end
-	
-	local _,title = GetAddOnInfo("AtlasLoot")
-	if event == "PARTY_MEMBERS_CHANGED" then
-		local groupsize = GetNumRaidMembers() > 0 and GetNumRaidMembers() or GetNumPartyMembers() > 0 and GetNumPartyMembers() or 0
-		if ( this.group or 0 ) < groupsize then
-			for _, chan in pairs(groupchannels) do
-				SendAddonMessage("AtlasLoot", "VERSION:" .. localversion..":"..title, chan)
-			end
-		end
-		this.group = groupsize
-	end
-
-	if event == "PLAYER_ENTERING_WORLD" then
-	  if not alreadyshown and localversion < remoteversion then
-		DEFAULT_CHAT_FRAME:AddMessage("|cffbe5eff[AtlasLoot]|r New version available! https://github.com/Lexiebean/AtlasLoot/")
-		AtlasLoot_updateavailable = localversion
-		alreadyshown = true
-	  end
-
-	  for _, chan in pairs(loginchannels) do
-		SendAddonMessage("AtlasLoot", "VERSION:" .. localversion..":"..title, chan)
-	  end
-	  if GetChannelName("LFT") ~= 0 then
-		SendChatMessage("Atlasloot:VERSION:" .. localversion..":"..title, "CHANNEL", nil, GetChannelName("LFT"))
-	  end
-	end
-  end)
---]]
-
---Update announcing code taken from pfUI
--- local major, minor, fix = AtlasLoot_strsplit(".", tostring(GetAddOnMetadata("AtlasLoot", "Version")))
-
--- local alreadyshown = false
--- local localversion  = tonumber(major*10000 + minor*100 + fix)
--- local remoteversion = tonumber(AtlasLoot_updateavailable) or 0
--- local loginchannels = { "BATTLEGROUND", "RAID", "GUILD" }
--- local groupchannels = { "BATTLEGROUND", "RAID" }
-
--- AtlasLoot_updater = CreateFrame("Frame")
--- AtlasLoot_updater:RegisterEvent("CHAT_MSG_ADDON")
--- AtlasLoot_updater:RegisterEvent("CHAT_MSG_CHANNEL")
--- AtlasLoot_updater:RegisterEvent("PLAYER_ENTERING_WORLD")
--- AtlasLoot_updater:RegisterEvent("PARTY_MEMBERS_CHANGED")
-
--- AtlasLoot_updater:SetScript("OnEvent", function()
---     if event == "CHAT_MSG_ADDON" and arg1 == "AtlasLoot" then
---         local v, remoteversion = AtlasLoot_strsplit(":", arg2)
---         local remoteversion = tonumber(remoteversion)
---         if remoteversion >= 40000 then remoteversion = 0 end --Block for people using some version from another version of WoW.
---         if v == "VERSION" and remoteversion then
---             if remoteversion > localversion then
---                 AtlasLoot_updateavailable = remoteversion
---                 if not alreadyshown then
---                     DEFAULT_CHAT_FRAME:AddMessage("|cffbe5eff[AtlasLoot-Turtle-zhCN]|r 新版本！请下载：https://github.com/NineTears/AtlasLoot-Turtle-zhCN")
---                     alreadyshown = true
---                 end
---             end
---         end
---     end
-
---     if event == "CHAT_MSG_CHANNEL" then
---         local _,_,source = string.find(arg4,"(%d+)%.")
---         local _,name = GetChannelName(source)
---         if name == "LFT" then
---             local msg, v, remoteversion = AtlasLoot_strsplit(":", arg1)
---             if msg == "AtlasLoot" then
---                 local remoteversion = tonumber(remoteversion) or 0
---                 if remoteversion >= 40000 then remoteversion = 0 end --Block for people using some version from another version of WoW.
---                 if v == "VERSION" and remoteversion then
---                     if remoteversion > localversion then
---                         AtlasLoot_updateavailable = remoteversion
---                         if not alreadyshown then
---                             DEFAULT_CHAT_FRAME:AddMessage("|cffbe5eff[AtlasLoot-Turtle-zhCN]|r 新版本！请下载：https://github.com/NineTears/AtlasLoot-Turtle-zhCN")
---                             alreadyshown = true
---                         end
---                     end
---                 end
---             end
---         end
---     end
-
---     if event == "PARTY_MEMBERS_CHANGED" then
---         local groupsize = GetNumRaidMembers() > 0 and GetNumRaidMembers() or GetNumPartyMembers() > 0 and GetNumPartyMembers() or 0
---         if ( this.group or 0 ) < groupsize then
---             for _, chan in pairs(groupchannels) do
---                 SendAddonMessage("AtlasLoot", "VERSION:" .. localversion, chan)
---             end
---         end
---         this.group = groupsize
---     end
-
---     if event == "PLAYER_ENTERING_WORLD" then
---       if not alreadyshown and localversion < remoteversion then
---         DEFAULT_CHAT_FRAME:AddMessage("|cffbe5eff[AtlasLoot-Turtle-zhCN]|r 新版本！请下载：https://github.com/NineTears/AtlasLoot-Turtle-zhCN")
---         AtlasLoot_updateavailable = localversion
---         alreadyshown = true
---       end
-
---       for _, chan in pairs(loginchannels) do
---         SendAddonMessage("AtlasLoot", "VERSION:" .. localversion, chan)
---       end
---       if GetChannelName("LFT") ~= 0 then
---         SendChatMessage("AtlasLoot:VERSION:" .. localversion, "CHANNEL", nil, GetChannelName("LFT"))
---       end
---     end
---   end)

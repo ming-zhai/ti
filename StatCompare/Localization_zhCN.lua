@@ -6,12 +6,13 @@
 ]]
 function SC_Localization_zhCN()
 
-	STATCOMPARE_CAT_ATT = "属性";
+	STATCOMPARE_CAT_ATT = "主属性";
+	STATCOMPARE_CAT_DEFEND = "防御属性";
 	STATCOMPARE_CAT_RES = "抗性";
 	STATCOMPARE_CAT_SKILL = "技能";
-	STATCOMPARE_CAT_BON = "近战&远程攻击";
+	STATCOMPARE_CAT_BON = "物理";
 	STATCOMPARE_CAT_SBON = "法术";
-	STATCOMPARE_CAT_OBON = "生命&法力";
+	STATCOMPARE_CAT_OBON = "回复";
 
 	STATCOMPARE_ATTACKNAME = "攻击";
 		
@@ -23,14 +24,19 @@ function SC_Localization_zhCN()
 	STATCOMPARE_SPI = "精神";
 	STATCOMPARE_ARMOR = "护甲";
 	STATCOMPARE_ENARMOR = "强化护甲";
-	STATCOMPARE_DAMAGEREDUCE = "物理免伤";
+	STATCOMPARE_DAMAGEREDUCEV60 = "物理免伤同级";
+	STATCOMPARE_DAMAGEREDUCEV63 = "物理免伤骷髅级";
+	STATCOMPARE_HASTE = "急速";
+
+	STATCOMPARE_ARMORPENETRATION = "护甲穿透";
+	STATCOMPARE_SPELLPENETRATION = "法术穿透";
 
 	STATCOMPARE_ARCANERES = "奥术抗性";	
 	STATCOMPARE_FIRERES	= "火焰抗性";
 	STATCOMPARE_NATURERES = "自然抗性";
 	STATCOMPARE_FROSTRES	= "冰霜抗性";
-	STATCOMPARE_SHADOWRES	= "阴影抗性";
-	STATCOMPARE_DETARRES	= "降低目标抗性";
+	STATCOMPARE_SHADOWRES	= "暗影抗性";
+	--STATCOMPARE_DETARRES	= "降低目标抗性";
 	STATCOMPARE_ALLRES	= "所有抗性";
 
 	STATCOMPARE_FISHING	= "钓鱼";
@@ -39,17 +45,31 @@ function SC_Localization_zhCN()
 	STATCOMPARE_SKINNING	= "剥皮";
 	STATCOMPARE_DEFENSE	= "防御技能";
 	STATCOMPARE_STEALTH	= "潜行技能";
-		
-	STATCOMPARE_BLOCK = "格挡";
-	STATCOMPARE_TOBLOCK = "格挡率";
+	
+	STATCOMPARE_WEAPONSKILL_DAGGER		= "匕首";
+	STATCOMPARE_WEAPONSKILL_FIST		= "徒手战斗";
+	STATCOMPARE_WEAPONSKILL_ONEHAND_MACE	= "单手锤";
+	STATCOMPARE_WEAPONSKILL_ONEHAND_SWORD	= "单手剑";
+	STATCOMPARE_WEAPONSKILL_ONEHAND_AXE	= "单手斧";
+	STATCOMPARE_WEAPONSKILL_TWOHAND_AXE	= "双手斧";
+	STATCOMPARE_WEAPONSKILL_TWOHAND_SWORD	= "双手剑";
+	STATCOMPARE_WEAPONSKILL_TWOHAND_MACE	= "双手锤";
+	STATCOMPARE_WEAPONSKILL_POLEARMS	= "长柄武器";
+	
+	STATCOMPARE_BLOCK = "格挡值";
+	STATCOMPARE_TOBLOCK = "格挡几率";
 	STATCOMPARE_DODGE = "躲闪";
 	STATCOMPARE_PARRY = "招架";
 	STATCOMPARE_ATTACKPOWER = "攻击强度";
 	STATCOMPARE_ATTACKPOWERUNDEAD = "对亡灵攻击强度";
 	STATCOMPARE_CRIT = "致命";
 	STATCOMPARE_RANGEDATTACKPOWER = "远程攻击强度";
+	STATCOMPARE_MELEE_WITH_RANGED_ATTACK_POWER = "近战/远程攻强";
+	STATCOMPARE_MELEE_WITH_RANGED_HIT = "近战/远程命中";
+	STATCOMPARE_MELEE_WITH_RANGED_CRIT = "近战/远程暴击";
 	STATCOMPARE_RANGEDCRIT = "远程攻击致命";
 	STATCOMPARE_TOHIT = "命中率";
+	STATCOMPARE_RANGEDTOHIT = "远程命中率";
 	STATCOMPARE_DMG = "法术伤害";
 	STATCOMPARE_DMGUNDEAD	= "对亡灵法术伤害";
 	STATCOMPARE_ARCANEDMG = "奥术伤害";
@@ -58,14 +78,17 @@ function SC_Localization_zhCN()
 	STATCOMPARE_HOLYDMG = "神圣伤害";
 	STATCOMPARE_NATUREDMG = "自然伤害";
 	STATCOMPARE_SHADOWDMG = "暗影伤害";
-	STATCOMPARE_SPELLCRIT = "法术致命";
-	STATCOMPARE_SPELLTOHIT = "法术命中率";
+	STATCOMPARE_SPELLCRIT = "法术暴击";
+	STATCOMPARE_SPELLTOHIT = "法术命中";
+	STATCOMPARE_SPELLHEAL = "法术治疗";
 	STATCOMPARE_HEAL = "治疗";
-	STATCOMPARE_HOLYCRIT = "神圣法术致命";
-	STATCOMPARE_NATURECRIT = "自然系法术致命";
-	STATCOMPARE_HEALTHREG = "生命再生";
-	STATCOMPARE_MANAREG = "法力再生";
-	STATCOMPARE_MANAREGSPI = "精神回魔";
+	STATCOMPARE_HOLYCRIT = "神圣法术暴击";
+	STATCOMPARE_NATURECRIT = "自然系法术暴击";
+	STATCOMPARE_HEALTHREG = "5回生命";
+	STATCOMPARE_MANAREG = "5回法力";
+	STATCOMPARE_MANAREGSPI = "精神回蓝";
+	STATCOMPARE_CASTING_MANA_REG = "战斗回蓝";
+	STATCOMPARE_LIFEDRAIN = "吸血";
 	STATCOMPARE_HEALTH = "生命值";
 	STATCOMPARE_MANA = "法力值";
 	STATCOMPARE_DRUID_BEAR = "巨熊形态";
@@ -111,11 +134,13 @@ function SC_Localization_zhCN()
 		{ pattern = "使你击中目标的几率提高(%d+)%%。",		effect = "TOHIT" },
 		{ pattern = "使你躲闪攻击的几率提高(%d+)%%。",		effect = "DODGE" },
 		{ pattern = "使你招架攻击的几率提高(%d+)%%。",		effect = "PARRY" },
-		{ pattern = "使你的法术击中敌人的几率提高(%d+)%%。",	effect = "SPELLTOHIT" },
-		{ pattern = "使你的法术造成致命一击的几率提高(%d+)%%。",	effect = "SPELLCRIT" },
+		{ pattern = "使你的法术击中敌人的几率提高(%d+)%%。$",	effect = "SPELLTOHIT" },
+		{ pattern = "使你的物理攻击和法术击中敌人的几率提高(%d)%%。",	effect = {"SPELLTOHIT","TOHIT","RANGEDTOHIT"} },
+		{ pattern = "使你的法术造成致命一击的几率提高(%d+)%%。$",	effect = "SPELLCRIT" },
+		{ pattern = "提高你的法术造成致命一击的几率(%d+)%%。",	effect = "SPELLCRIT" },
 		{ pattern = "使你造成致命一击的几率提高(%d+)%%。",	effect = "CRIT" },
 		{ pattern = "使你打出致命一击的几率提高(%d+)%%。",	effect = "CRIT" },
-		{ pattern = "使你的法术目标的魔法抗性降低(%d+)点。",	effect = "DETARRES" },
+		{ pattern = "使你的法术目标的魔法抗性降低(%d+)点。",	effect = "SPELLPENETRATION" },
 		{ pattern = "使圣光闪现的治疗效果提高最多(%d+)点。",	effect = "FLASHHOLYLIGHTHEAL"},
 		{ pattern = "使次级治疗波的治疗效果提高最多(%d+)点。",	effect = "LESSERHEALWAVE"},
 		{ pattern = "使次级治疗波所恢复的生命值提高最多(%d+)点。",	 effect= "LESSERHEALWAVE"},
@@ -123,6 +148,7 @@ function SC_Localization_zhCN()
 		{ pattern = "使地震术、烈焰震击和冰霜震击所造成的伤害提高最多(%d+)点。",	effect = {"EARTHSHOCK","FLAMESHOCK","FROSTSHOCK"}}, -- thanks 段誉只爱语嫣@mop
 		{ pattern = "使你的自然系法术造成致命一击的几率提高(%d+)%%。",	effect = "NATURECRIT" },
 		{ pattern = "提高奥术法术和效果所造成的伤害，最多(%d+)点。",	effect = "ARCANEDMG" },
+		{ pattern = "奥术伤害提高(%d+)。",	effect = "ARCANEDMG" },
 		{ pattern = "提高火焰法术和效果所造成的伤害，最多(%d+)点。",	effect = "FIREDMG" },
 		{ pattern = "提高冰霜法术和效果所造成的伤害，最多(%d+)点。",	effect = "FROSTDMG" },
 		{ pattern = "提高神圣法术和效果所造成的伤害，最多(%d+)点。",	effect = "HOLYDMG" },
@@ -145,15 +171,37 @@ function SC_Localization_zhCN()
 		{ pattern = "使魔法和法术效果对亡灵造成的伤害提高最多(%d+)点。同时也可为银色黎明收集天灾石。",	effect = "DMGUNDEAD"},
 		{ pattern = "使魔法和法术效果对亡灵和恶魔所造成的伤害提高最多(%d+)点。同时也可为银色黎明收集天灾石。",	effect = "DMGUNDEAD"}, -- thanks davybear@mop
 		{ pattern = "防御值提高3点，暗影抗性提高10点，生命值恢复速度提高。", effect = {"DEFENSE", "SHADOWRES", "HEALTHREG"}, value = {3, 10, 3}}, -- thanks 风の传说@mop
-		{ pattern = "使你在施法时仍保持(%d+)%%的法力回复速度。", effect = "MANAREGCOMBAT"},
-		{ pattern = "使你的法术伤害提高最多120点，治疗效果提高最多300点。", effect = {"DMG", "HEAL"}, value = {120, 300}}, -- thanks i8i8@mop
-		{ pattern = "使周围半径30码范围内的所有小队成员的法术和魔法效果所造成的治疗效果提高最多(%d+)点。", effect = "HEAL" }, -- thanks i8i8@mop
-		{ pattern = "使周围半径30码范围内的所有小队成员的法术和魔法效果所造成的伤害和治疗效果提高最多(%d+)点。", effect = {"HEAL", "DMG"} }, -- thanks i8i8@mop
-		{ pattern = "使周围半径30码范围内的所有小队成员的法术造成致命一击的几率提高(%d+)%%。", effect = "SPELLCRIT" }, -- thanks i8i8@mop
-		{ pattern = "使周围半径30码范围内的所有小队成员每5秒恢复(%d+)点法力值。", effect = "MANAREG" }, -- thanks i8i8@mop
-		{ pattern = "在猎豹、熊或巨熊形态下的攻击强度提高(%d+)点。", effect = {"BEARAP","CATAP"}},
+		
+		{ pattern = "使你的法术伤害提高最多150点，治疗效果提高最多300点。", effect = {"DMG", "HEAL"}, value = {150, 300}}, -- thanks i8i8@mop
+		{ pattern = "法术伤害提高最多150，治疗效果提高最多300。", effect = {"DMG", "HEAL"}, value = {150, 300}},
+		--{ pattern = "使周围半径30码范围内的所有小队成员的法术和魔法效果所造成的治疗效果提高最多(%d+)点。", effect = "HEAL" }, -- thanks i8i8@mop
+		--{ pattern = "使周围半径30码范围内的所有小队成员的法术和魔法效果所造成的伤害和治疗效果提高最多(%d+)点。", effect = {"HEAL", "DMG"} }, -- thanks i8i8@mop
+		--{ pattern = "使周围半径30码范围内的所有小队成员的法术造成致命一击的几率提高(%d+)%%。", effect = "SPELLCRIT" }, -- thanks i8i8@mop
+		--{ pattern = "使周围半径30码范围内的所有小队成员每5秒恢复(%d+)点法力值。", effect = "MANAREG" }, -- thanks i8i8@mop
+		{ pattern = "在猎豹、熊、巨熊或枭兽形态下的攻击强度提高(%d+)点。", effect = {"BEARAP","CATAP"}},
 		{ pattern = "使你的有效潜行等级提高1。", effect = "STEALTH", value = 5},
 		{ pattern = "使你的潜行技能等级提高。", effect = "STEALTH", value = 8},
+		{ pattern = "使你的攻击速度和施法速度提高(%d+)%%。", effect = "HASTE"},
+		{ pattern = "使你的攻击和施法速度提高(%d+)%%。", effect = "HASTE"},
+		{ pattern = "你的攻击无视目标(%d+)点护甲。", effect = "ARMORPENETRATION"},
+		{ pattern = "将你的法术目标的魔法抗性降低(%d+)点。", effect = "SPELLPENETRATION"},
+		{ pattern = "所造成伤害的(%d+)%%作为治疗返还。", effect = "LIFEDRAIN"},
+		{ pattern = "双手剑技能提高(%d+)点。", effect = "WEAPONSKILL_TWOHAND_SWORD"},
+		{ pattern = "双手斧技能提高(%d+)点。", effect = "WEAPONSKILL_TWOHAND_AXE"},
+		{ pattern = "双手锤技能提高(%d+)点。", effect = "WEAPONSKILL_TWOHAND_MACE"},
+		{ pattern = "单手剑技能提高(%d+)点。", effect = "WEAPONSKILL_ONEHAND_SWORD"},
+		{ pattern = "单手斧技能提高(%d+)点。", effect = "WEAPONSKILL_ONEHAND_AXE"},
+		{ pattern = "单手锤技能提高(%d+)点。", effect = "WEAPONSKILL_ONEHAND_MACE"},
+		{ pattern = "徒手战斗技能提高(%d+)点。", effect = "WEAPONSKILL_FIST"},
+		{ pattern = "匕首技能提高(%d+)点。", effect = "WEAPONSKILL_DAGGER"},
+		{ pattern = "长柄武器技能提高(%d+)点。", effect = "WEAPONSKILL_POLEARMS"},
+		{ pattern = "使你的远程武器造成致命一击的几率提高(%d+)%%。", effect = "RANGEDCRIT"},
+		{ pattern = "使你的法术击中敌人的几率提高2%%。使你的法术造成致命一击的几率提高2%%。使你的法术造成的伤害提高40点。", effect = {"SPELLTOHIT", "SPELLCRIT", "DMG"}, value = {2, 2, 40}},
+		{ pattern = "施法时可以保持(%d+)%%的法力值恢复速度。", effect = "CASTING_MANA_REG"},
+		{ pattern = "使你在施法时仍保持(%d+)%%的法力回复速度。", effect = "CASTING_MANA_REG"},
+		{ pattern = "使你在施法时仍保持(%d+)%%的法力值恢复速度。", effect = "CASTING_MANA_REG"},
+		
+
 	};
 
 	STATCOMPARE_S1 = {
@@ -185,6 +233,9 @@ function SC_Localization_zhCN()
 		["法术治疗和伤害"]	= {"DMG", "HEAL"},
 		["法术伤害和治疗"]	= {"DMG", "HEAL"},
 		["法术伤害"] 		= {"DMG", "HEAL"},
+		["提高法术伤害"]	= {"DMG"},
+		["提高治疗效果"]	= {"HEAL"},
+
 
 		["所有抗性"] 		= {"ARCANERES", "FIRERES", "FROSTRES", "NATURERES", "SHADOWRES", "ALLRES"},
 
@@ -204,6 +255,7 @@ function SC_Localization_zhCN()
 		["命中"] 		= "TOHIT",
 		["法术命中"]		= "SPELLTOHIT",
 		["远程攻击强度"]		= "RANGEDATTACKPOWER",
+		["近战攻击强度"]	= "ATTACKPOWER",
 		["每5秒回复生命"]	= "HEALTHREG",
 		["治疗法术"] 		= "HEAL",
 		["每5秒恢复法力"] 	= "MANAREG",
@@ -216,6 +268,7 @@ function SC_Localization_zhCN()
 		["防御"]			= "DEFENSE",
 		["盾牌格挡"]		= "BLOCK",
 		["攻击强度vs亡灵.*$"]	= "ATTACKPOWERUNDEAD",
+		
 	};
 
 	STATCOMPARE_OTHER_PATTERNS = {
@@ -242,6 +295,15 @@ function SC_Localization_zhCN()
 		{ pattern = "治疗%+31点，每5秒回复5点法力值", effect = {"HEAL", "MANAREG"}, value = {31, 5}},
 		{ pattern = "耐力%+16点，护甲%+100点", effect = {"STA", "ENARMOR"}, value = {16, 100}},
 		{ pattern = "攻击强度%+26点，致命一击率%+1%%", effect = {"ATTACKPOWER", "RANGEDATTACKPOWER", "CRIT"}, value = {26, 26, 1}},
+
+		{ pattern = "%+(%d+)%% 急速",		effect = "HASTE" },	
+		{ pattern = "攻击速度 %+(%d+)%%",		effect = "HASTE" },
+		{ pattern = "%+(%d+) 护甲穿透",		effect = "ARMORPENETRATION" },
+		{ pattern = "护甲穿透 %+(%d+)",		effect = "ARMORPENETRATION" },
+		{ pattern = "%+(%d+) 法术穿透",		effect = "SPELLPENETRATION" },
+		{ pattern = "%+(%d+)%% 吸血",		effect = "LIFEDRAIN" },
+		
+		
 	};
 
 	-- 法术相关
@@ -316,4 +378,5 @@ function SC_Localization_zhCN()
 	STATCOMPARE_SHADOW_BOLT		= "暗影箭　";
 	STATCOMPARE_SHADOWBURN		= "暗影灼烧";
 	STATCOMPARE_SOUL_FIRE		= "灵魂之火";
+
 end

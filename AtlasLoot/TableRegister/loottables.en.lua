@@ -299,7 +299,8 @@ AtlasLoot_TableNames = {
 	["SFKSever"] = { AL["Sever"] .. " (" .. AL["Scourge Invasion"] .. ")", "AtlasLootItems" },
 	["SFKOdotheBlindwatcher"] = { AL["Odo the Blindwatcher"], "AtlasLootItems" },
 	["SFKFenrustheDevourer"] = { AL["Fenrus the Devourer"], "AtlasLootItems" },
-	["SFKBookofUr"] = { AL["The Book of Ur"], "AtlasLootItems" },
+    ["SFKBookofUr"] = { AL["The Book of Ur"], "AtlasLootItems" },
+	["SFKMelenasBelongings"] = { AL["Melenas' Belongings"], "AtlasLootItems" },
 	["SFKArugalsVoidwalker"] = { AL["Arugal's Voidwalker"], "AtlasLootItems" },
 	["SFKWolfMasterNandos"] = { AL["Wolf Master Nandos"], "AtlasLootItems" },
 	["SFKArchmageArugal"] = { AL["Archmage Arugal"], "AtlasLootItems" },
@@ -374,15 +375,14 @@ AtlasLoot_TableNames = {
 	["KCCorpsemuncher"] = { AL["Corpsemuncher"], "AtlasLootItems" },
 	["KCGuardCaptainGort"] = { AL["Guard Captain Gort"], "AtlasLootItems" },
 	["KCArchlichEnkhraz"] = { AL["Archlich Enkhraz"], "AtlasLootItems" },
-	["KCCommanderAnderson"] = { AL["Commander Anderson"], "AtlasLootItems" },
+	["KCCommanderAndreon"] = { AL["Commander Andreon"], "AtlasLootItems" },
 	["KCAlarus"] = { AL["Alarus"], "AtlasLootItems" },
 	["KCTreasure"] = { AL["Half-Buried Treasure Chest"], "AtlasLootItems" },
 	["KCTrash"] = { AL["Trash Mobs"], "AtlasLootItems" },
 	-- Caverns of Time: Black Morass
 	["COTBMChronar"] = { AL["Chronar"], "AtlasLootItems" },
-	["COTBMHarbingerAphygth"] = { AL["Harbinger Aph'ygth"], "AtlasLootItems" },
 	["COTBMEpidamu"] = { AL["Epidamu"], "AtlasLootItems" },
-	["COTBMDriftingAvatar"] = { AL["Drifting Avatar of Time"], "AtlasLootItems" },
+	["COTBMDriftingAvatar"] = { AL["Drifting Avatar of Sand"], "AtlasLootItems" },
 	["COTBMTimeLordEpochronos"] = { AL["Time-Lord Epochronos"], "AtlasLootItems" },
 	["COTBMMossheart"] = { AL["Mossheart"], "AtlasLootItems" },
 	["COTBMRotmaw"] = { AL["Rotmaw"], "AtlasLootItems" },
@@ -410,6 +410,8 @@ AtlasLoot_TableNames = {
 	["AQ40Trash1"] = { AL["Trash Mobs"] .. " (AQ40)", "AtlasLootItems" },
 	["AQ40Trash2"] = { AL["Trash Mobs"] .. " (AQ40)", "AtlasLootItems" },
 	["AQOpening"] = { "AQ Opening Quest Line", "AtlasLootItems" },
+	--Kara40
+	["NoKara40"] = { "No Kara 40", "AtlasLootItems" },
 	--Uldaman
 	["UldMagreganDeepshadow"] = { AL["Magregan Deepshadow"], "AtlasLootItems" },
 	["UldTabletofRyuneh"] = { "Tablet of Ryun'eh", "AtlasLootItems" },
@@ -631,6 +633,16 @@ AtlasLoot_TableNames = {
 	["T3Shaman"] = { AL["Shaman"] .. " - " .. AL["Tier 3 Sets"], "AtlasLootSetItems" },
 	["T3Warlock"] = { AL["Warlock"] .. " - " .. AL["Tier 3 Sets"], "AtlasLootSetItems" },
 	["T3Warrior"] = { AL["Warrior"] .. " - " .. AL["Tier 3 Sets"], "AtlasLootSetItems" },
+	--T3.5 Sets
+	["T35Druid"] = { AL["Druid"] .. " - " .. AL["Kara40 Sets"], "AtlasLootSetItems" },
+	["T35Hunter"] = { AL["Hunter"] .. " - " .. AL["Kara40 Sets"], "AtlasLootSetItems" },
+	["T35Mage"] = { AL["Mage"] .. " - " .. AL["Kara40 Sets"], "AtlasLootSetItems" },
+	["T35Paladin"] = { AL["Paladin"] .. " - " .. AL["Kara40 Sets"], "AtlasLootSetItems" },
+	["T35Priest"] = { AL["Priest"] .. " - " .. AL["Kara40 Sets"], "AtlasLootSetItems" },
+	["T35Rogue"] = { AL["Rogue"] .. " - " .. AL["Kara40 Sets"], "AtlasLootSetItems" },
+	["T35Shaman"] = { AL["Shaman"] .. " - " .. AL["Kara40 Sets"], "AtlasLootSetItems" },
+	["T35Warlock"] = { AL["Warlock"] .. " - " .. AL["Kara40 Sets"], "AtlasLootSetItems" },
+	["T35Warrior"] = { AL["Warrior"] .. " - " .. AL["Kara40 Sets"], "AtlasLootSetItems" },
 
 	------------------------
 	--- Misc Collections ---
@@ -654,6 +666,7 @@ AtlasLoot_TableNames = {
 	["Ostarius"] = { "Ostarius", "AtlasLootWBItems" },
 	["Concavius"] = { "Concavius", "AtlasLootWBItems" },
 	["CowKing"] = { "CowKing", "AtlasLootWBItems" },
+	["Clackora"] = { "Cla'ckora", "AtlasLootWBItems" },
 	--Doom Lord Kazzak
 	["KKazzak"] = { AL["Lord Kazzak"], "AtlasLootWBItems" },
 	--Emrald Dragons
@@ -841,6 +854,15 @@ AtlasLoot_TableNames = {
 	["EnchantingArtisan1"] = { AL["Enchanting"] .. ": " .. AL["Artisan"], "AtlasLootCrafting" },
 	["EnchantingArtisan2"] = { AL["Enchanting"] .. ": " .. AL["Artisan"], "AtlasLootCrafting" },
 	["EnchantingArtisan3"] = { AL["Enchanting"] .. ": " .. AL["Artisan"], "AtlasLootCrafting" },
+	["EnchantingCloak1"] = { AL["Enchanting"] .. ": " .. AL["Cloak"], "AtlasLootCrafting" },
+	["EnchantingChest1"] = { AL["Enchanting"] .. ": " .. AL["Chest"], "AtlasLootCrafting" },
+	["EnchantingBracer1"] = { AL["Enchanting"] .. ": " .. AL["Bracer"], "AtlasLootCrafting" },
+	["EnchantingGlove1"] = { AL["Enchanting"] .. ": " .. AL["Glove"], "AtlasLootCrafting" },
+	["EnchantingBoots1"] = { AL["Enchanting"] .. ": " .. AL["Boots"], "AtlasLootCrafting" },
+	["Enchanting2HWeapon1"] = { AL["Enchanting"] .. ": " .. AL["2H Weapon"], "AtlasLootCrafting" },
+	["EnchantingWeapon1"] = { AL["Enchanting"] .. ": " .. AL["Weapon"], "AtlasLootCrafting" },
+	["EnchantingShield1"] = { AL["Enchanting"] .. ": " .. AL["Shield"], "AtlasLootCrafting" },
+	["EnchantingMisc1"] = { AL["Enchanting"] .. ": " .. AL["Misc"], "AtlasLootCrafting" },
 	--Engineering
 	["EngineeringApprentice1"] = { AL["Engineering"] .. ": " .. AL["Apprentice"], "AtlasLootCrafting" },
 	["EngineeringJourneyman1"] = { AL["Engineering"] .. ": " .. AL["Journeyman"], "AtlasLootCrafting" },
@@ -871,6 +893,7 @@ AtlasLoot_TableNames = {
 	["Herbalism2"] = { AL["Herbalism"], "AtlasLootCrafting" },
 	--Tailoring
 	["TailoringApprentice1"] = { AL["Tailoring"] .. ": " .. AL["Apprentice"], "AtlasLootCrafting" },
+	["TailoringApprentice2"] = { AL["Tailoring"] .. ": " .. AL["Apprentice"], "AtlasLootCrafting" },
 	["TailoringJourneyman1"] = { AL["Tailoring"] .. ": " .. AL["Journeyman"], "AtlasLootCrafting" },
 	["TailoringJourneyman2"] = { AL["Tailoring"] .. ": " .. AL["Journeyman"], "AtlasLootCrafting" },
 	["TailoringExpert1"] = { AL["Tailoring"] .. ": " .. AL["Expert"], "AtlasLootCrafting" },
@@ -880,6 +903,19 @@ AtlasLoot_TableNames = {
 	["TailoringArtisan3"] = { AL["Tailoring"] .. ": " .. AL["Artisan"], "AtlasLootCrafting" },
 	["TailoringArtisan4"] = { AL["Tailoring"] .. ": " .. AL["Artisan"], "AtlasLootCrafting" },
 	["TailoringArtisan5"] = { AL["Tailoring"] .. ": " .. AL["Artisan"], "AtlasLootCrafting" },
+	--Jewelcrafting
+	["JewelcraftingApprentice1"] = { AL["Jewelcrafting"] .. ": " .. AL["Apprentice"], "AtlasLootCrafting" },
+	["JewelcraftingJourneyman1"] = { AL["Jewelcrafting"] .. ": " .. AL["Journeyman"], "AtlasLootCrafting" },
+	["JewelcraftingJourneyman2"] = { AL["Jewelcrafting"] .. ": " .. AL["Journeyman"], "AtlasLootCrafting" },
+	["JewelcraftingExpert1"] = { AL["Jewelcrafting"] .. ": " .. AL["Expert"], "AtlasLootCrafting" },
+	["JewelcraftingExpert2"] = { AL["Jewelcrafting"] .. ": " .. AL["Expert"], "AtlasLootCrafting" },
+	["JewelcraftingExpert3"] = { AL["Jewelcrafting"] .. ": " .. AL["Expert"], "AtlasLootCrafting" },
+	["JewelcraftingArtisan1"] = { AL["Jewelcrafting"] .. ": " .. AL["Artisan"], "AtlasLootCrafting" },
+	["JewelcraftingArtisan2"] = { AL["Jewelcrafting"] .. ": " .. AL["Artisan"], "AtlasLootCrafting" },
+	["JewelcraftingArtisan3"] = { AL["Jewelcrafting"] .. ": " .. AL["Artisan"], "AtlasLootCrafting" },
+	["JewelcraftingGemology1"] = { AL["Jewelcrafting"] .. ": " .. AL["Gemology"], "AtlasLootCrafting" },
+	["JewelcraftingGoldsmithing1"] = { AL["Jewelcrafting"] .. ": " .. AL["Goldsmithing"], "AtlasLootCrafting" },
+	["JewelcraftingGemstones1"] = { "|cffbe5eff"..AL["Jewelcrafting"] .. ": " .. AL["Gemstones"], "AtlasLootCrafting" },
 	--Cooking
 	["CookingApprentice1"] = { AL["Cooking"] .. ": " .. AL["Apprentice"], "AtlasLootCrafting" },
 	["CookingJourneyman1"] = { AL["Cooking"] .. ": " .. AL["Journeyman"], "AtlasLootCrafting" },
@@ -889,7 +925,7 @@ AtlasLoot_TableNames = {
 	["FirstAid1"] = { AL["First Aid"], "AtlasLootCrafting" },
 	--Survival
 	["Survival1"] = { AL["Survival"], "AtlasLootCrafting" },
-	["Survival2"] = { AL["Garderning"], "AtlasLootCrafting" },
+	["Survival2"] = { AL["Gardening"], "AtlasLootCrafting" },
 	--Poisons
 	["Poisons1"] = { AL["Rogue"] .. ": " .. AL["Poisons"], "AtlasLootCrafting" },
 	
@@ -990,6 +1026,7 @@ AtlasLoot_TableNames = {
 	["LEATHERWORKINGMENU"] = { "dummy", "dummy" },
 	["MININGMENU"] = { "dummy", "dummy" },
 	["TAILORINGMENU"] = { "dummy", "dummy" },
+	["JEWELCRAFTMENU"] = { "dummy", "dummy" },
 	["COOKINGMENU"] = { "dummy", "dummy" },
 	["FIRSTAIDMENU"] = { "dummy", "dummy" },
 	["SURVIVALMENU"] = { "dummy", "dummy" },
@@ -1121,16 +1158,15 @@ AtlasLoot_TableNamesBoss = {
 		["KCCorpsemuncher"] = { AL["Corpsemuncher"], "AtlasLootItems" },
 		["KCGuardCaptainGort"] = { AL["Guard Captain Gort"], "AtlasLootItems" },
 		["KCArchlichEnkhraz"] = { AL["Archlich Enkhraz"], "AtlasLootItems" },
-		["KCCommanderAnderson"] = { AL["Commander Anderson"], "AtlasLootItems" },
+		["KCCommanderAndreon"] = { AL["Commander Andreon"], "AtlasLootItems" },
 		["KCAlarus"] = { AL["Alarus"], "AtlasLootItems" },
 		["KCTreasure"] = { AL["Half-Buried Treasure Chest"], "AtlasLootItems" },
 		["KCTrash"] = { AL["Trash Mobs"], "AtlasLootItems" },
 	},
 	["Caverns of Time: Black Morass"] = {
 		["COTBMChronar"] = { AL["Chronar"], "AtlasLootItems" },
-		["COTBMHarbingerAphygth"] = { AL["Harbinger Aph'ygth"], "AtlasLootItems" },
 		["COTBMEpidamu"] = { AL["Epidamu"], "AtlasLootItems" },
-		["COTBMDriftingAvatar"] = { AL["Drifting Avatar of Time"], "AtlasLootItems" },
+		["COTBMDriftingAvatar"] = { AL["Drifting Avatar of Sand"], "AtlasLootItems" },
 		["COTBMTimeLordEpochronos"] = { AL["Time-Lord Epochronos"], "AtlasLootItems" },
 		["COTBMMossheart"] = { AL["Mossheart"], "AtlasLootItems" },
 		["COTBMRotmaw"] = { AL["Rotmaw"], "AtlasLootItems" },
@@ -1367,7 +1403,8 @@ AtlasLoot_TableNamesBoss = {
 		["SFKSever"] = { AL["Sever"] .. " (" .. AL["Scourge Invasion"] .. ")", "AtlasLootItems" },
 		["SFKOdotheBlindwatcher"] = { AL["Odo the Blindwatcher"], "AtlasLootItems" },
 		["SFKFenrustheDevourer"] = { AL["Fenrus the Devourer"], "AtlasLootItems" },
-		["SFKBookofUr"] = { AL["The Book of Ur"], "AtlasLootItems" },
+        ["SFKBookofUr"] = { AL["The Book of Ur"], "AtlasLootItems" },
+		["SFKMelenasBelongings"] = { AL["Melenas' Belongings"], "AtlasLootItems" },
 		["SFKArugalsVoidwalker"] = { AL["Arugal's Voidwalker"], "AtlasLootItems" },
 		["SFKWolfMasterNandos"] = { AL["Wolf Master Nandos"], "AtlasLootItems" },
 		["SFKArchmageArugal"] = { AL["Archmage Arugal"], "AtlasLootItems" },
@@ -1440,6 +1477,9 @@ AtlasLoot_TableNamesBoss = {
 		["AQ40Trash2"] = { AL["Trash Mobs"] .. " (AQ40)", "AtlasLootItems" },
 		["AQOpening"] = { "AQ Opening Quest Line", "AtlasLootItems" },
 	},
+	--Kara40
+	["NoKara40"] = { "No Kara 40", "AtlasLootItems" },
+
 	["Uldaman Entrance"] = {
 		["UldMagreganDeepshadow"] = { AL["Magregan Deepshadow"], "AtlasLootItems" },
 		["UldTabletofRyuneh"] = { "Tablet of Ryun'eh", "AtlasLootItems" },
@@ -1584,6 +1624,7 @@ AtlasLoot_TableNamesBoss = {
 	},
 	--Crafted Sets - Blacksmithing
 	["Crafted Sets - Blacksmithing"] = {
+		["SteelPlate"] = { AL["Steel Plate"], "AtlasLootCrafting" },
 		["ImperialPlate"] = { AL["Imperial Plate"], "AtlasLootCrafting" },
 		["TheDarksoul"] = { AL["The Darksoul"], "AtlasLootCrafting" },
 		["BloodsoulEmbrace"] = { AL["Bloodsoul Embrace"], "AtlasLootCrafting" },
@@ -1685,6 +1726,17 @@ AtlasLoot_TableNamesBoss = {
 		["T3Warlock"] = { AL["Warlock"] .. " - " .. AL["Tier 3 Sets"], "AtlasLootSetItems" },
 		["T3Warrior"] = { AL["Warrior"] .. " - " .. AL["Tier 3 Sets"], "AtlasLootSetItems" },
 	},
+	["T3.5 Sets"] = {
+		["T35Druid"] = { AL["Druid"] .. " - " .. AL["Kara40 Sets"], "AtlasLootSetItems" },
+		["T35Hunter"] = { AL["Hunter"] .. " - " .. AL["Kara40 Sets"], "AtlasLootSetItems" },
+		["T35Mage"] = { AL["Mage"] .. " - " .. AL["Kara40 Sets"], "AtlasLootSetItems" },
+		["T35Paladin"] = { AL["Paladin"] .. " - " .. AL["Kara40 Sets"], "AtlasLootSetItems" },
+		["T35Priest"] = { AL["Priest"] .. " - " .. AL["Kara40 Sets"], "AtlasLootSetItems" },
+		["T35Rogue"] = { AL["Rogue"] .. " - " .. AL["Kara40 Sets"], "AtlasLootSetItems" },
+		["T35Shaman"] = { AL["Shaman"] .. " - " .. AL["Kara40 Sets"], "AtlasLootSetItems" },
+		["T35Warlock"] = { AL["Warlock"] .. " - " .. AL["Kara40 Sets"], "AtlasLootSetItems" },
+		["T35Warrior"] = { AL["Warrior"] .. " - " .. AL["Kara40 Sets"], "AtlasLootSetItems" },
+	},
 
 	------------------------
 	--- Misc Collections ---
@@ -1704,6 +1756,7 @@ AtlasLoot_TableNamesBoss = {
 		["Ostarius"] = { "Ostarius", "AtlasLootWBItems" },
 		["Concavius"] = { "Concavius", "AtlasLootWBItems" },
 		["CowKing"] = { "CowKing", "AtlasLootWBItems" },
+		["Clackora"] = { "Cla'ckora", "AtlasLootWBItems" },
 		--Doom Lord Kazzak
 		["KKazzak"] = { AL["Lord Kazzak"], "AtlasLootWBItems" },
 		--Emrald Dragons
@@ -1849,6 +1902,7 @@ AtlasLoot_TableNamesBoss = {
 		["Undercity"] = { AL["Undercity"], "AtlasLootRepItems" },
 		["Orgrimmar"] = { AL["Orgrimmar"], "AtlasLootRepItems" },
 		["ThunderBluff"] = { AL["Thunder Bluff"], "AtlasLootRepItems" },
+		["Dalaran"] = { AL["Dalaran"], "AtlasLootRepItems" },
 		["Wildhammer"] = { AL["Wildhammer Clan"], "AtlasLootRepItems" },
 	},
 
@@ -1888,6 +1942,15 @@ AtlasLoot_TableNamesBoss = {
 		["EnchantingArtisan1"] = { AL["Enchanting"] .. ": " .. AL["Artisan"], "AtlasLootCrafting" },
 		["EnchantingArtisan2"] = { AL["Enchanting"] .. ": " .. AL["Artisan"], "AtlasLootCrafting" },
 		["EnchantingArtisan3"] = { AL["Enchanting"] .. ": " .. AL["Artisan"], "AtlasLootCrafting" },
+		["EnchantingCloak1"] = { AL["Enchanting"] .. ": " .. AL["Cloak"], "AtlasLootCrafting" },
+		["EnchantingChest1"] = { AL["Enchanting"] .. ": " .. AL["Chest"], "AtlasLootCrafting" },
+		["EnchantingBracer1"] = { AL["Enchanting"] .. ": " .. AL["Bracer"], "AtlasLootCrafting" },
+		["EnchantingGlove1"] = { AL["Enchanting"] .. ": " .. AL["Glove"], "AtlasLootCrafting" },
+		["EnchantingBoots1"] = { AL["Enchanting"] .. ": " .. AL["Boots"], "AtlasLootCrafting" },
+		["Enchanting2HWeapon1"] = { AL["Enchanting"] .. ": " .. AL["2H Weapon"], "AtlasLootCrafting" },
+		["EnchantingWeapon1"] = { AL["Enchanting"] .. ": " .. AL["Weapon"], "AtlasLootCrafting" },
+		["EnchantingShield1"] = { AL["Enchanting"] .. ": " .. AL["Shield"], "AtlasLootCrafting" },
+		["EnchantingMisc1"] = { AL["Enchanting"] .. ": " .. AL["Misc"], "AtlasLootCrafting" },
 		--Engineering
 		["EngineeringApprentice1"] = { AL["Engineering"] .. ": " .. AL["Apprentice"], "AtlasLootCrafting" },
 		["EngineeringJourneyman1"] = { AL["Engineering"] .. ": " .. AL["Journeyman"], "AtlasLootCrafting" },
@@ -1918,6 +1981,7 @@ AtlasLoot_TableNamesBoss = {
 		["Herbalism2"] = { AL["Herbalism"], "AtlasLootCrafting" },
 		--Tailoring
 		["TailoringApprentice1"] = { AL["Tailoring"] .. ": " .. AL["Apprentice"], "AtlasLootCrafting" },
+		["TailoringApprentice2"] = { AL["Tailoring"] .. ": " .. AL["Apprentice"], "AtlasLootCrafting" },
 		["TailoringJourneyman1"] = { AL["Tailoring"] .. ": " .. AL["Journeyman"], "AtlasLootCrafting" },
 		["TailoringJourneyman2"] = { AL["Tailoring"] .. ": " .. AL["Journeyman"], "AtlasLootCrafting" },
 		["TailoringExpert1"] = { AL["Tailoring"] .. ": " .. AL["Expert"], "AtlasLootCrafting" },
@@ -1927,6 +1991,19 @@ AtlasLoot_TableNamesBoss = {
 		["TailoringArtisan3"] = { AL["Tailoring"] .. ": " .. AL["Artisan"], "AtlasLootCrafting" },
 		["TailoringArtisan4"] = { AL["Tailoring"] .. ": " .. AL["Artisan"], "AtlasLootCrafting" },
 		["TailoringArtisan5"] = { AL["Tailoring"] .. ": " .. AL["Artisan"], "AtlasLootCrafting" },
+		--Jewelcrafting
+		["JewelcraftingApprentice1"] = { AL["Jewelcrafting"] .. ": " .. AL["Apprentice"], "AtlasLootCrafting" },
+		["JewelcraftingJourneyman1"] = { AL["Jewelcrafting"] .. ": " .. AL["Journeyman"], "AtlasLootCrafting" },
+		["JewelcraftingJourneyman2"] = { AL["Jewelcrafting"] .. ": " .. AL["Journeyman"], "AtlasLootCrafting" },
+		["JewelcraftingExpert1"] = { AL["Jewelcrafting"] .. ": " .. AL["Expert"], "AtlasLootCrafting" },
+		["JewelcraftingExpert2"] = { AL["Jewelcrafting"] .. ": " .. AL["Expert"], "AtlasLootCrafting" },
+		["JewelcraftingExpert3"] = { AL["Jewelcrafting"] .. ": " .. AL["Expert"], "AtlasLootCrafting" },
+		["JewelcraftingArtisan1"] = { AL["Jewelcrafting"] .. ": " .. AL["Artisan"], "AtlasLootCrafting" },
+		["JewelcraftingArtisan2"] = { AL["Jewelcrafting"] .. ": " .. AL["Artisan"], "AtlasLootCrafting" },
+		["JewelcraftingArtisan3"] = { AL["Jewelcrafting"] .. ": " .. AL["Artisan"], "AtlasLootCrafting" },
+		["JewelcraftingGemology1"] = { AL["Jewelcrafting"] .. ": " .. AL["Gemology"], "AtlasLootCrafting" },
+		["JewelcraftingGoldsmithing1"] = { AL["Jewelcrafting"] .. ": " .. AL["Goldsmithing"], "AtlasLootCrafting" },
+		["JewelcraftingGemstones1"] = { "|cffbe5eff"..AL["Jewelcrafting"] .. ": " .. AL["Gemstones"], "AtlasLootCrafting" },
 		--Cooking
 		["CookingApprentice1"] = { AL["Cooking"] .. ": " .. AL["Apprentice"], "AtlasLootCrafting" },
 		["CookingJourneyman1"] = { AL["Cooking"] .. ": " .. AL["Journeyman"], "AtlasLootCrafting" },
@@ -1936,7 +2013,7 @@ AtlasLoot_TableNamesBoss = {
 		["FirstAid1"] = { AL["First Aid"], "AtlasLootCrafting" },
 		--Survival
 		["Survival1"] = { AL["Survival"], "AtlasLootCrafting" },
-		["Survival2"] = { AL["Garderning"], "AtlasLootCrafting" },
+		["Survival2"] = { AL["Gardening"], "AtlasLootCrafting" },
 		--Poisons
 		["Poisons1"] = { AL["Rogue"] .. ": " .. AL["Poisons"], "AtlasLootCrafting" },
 	},

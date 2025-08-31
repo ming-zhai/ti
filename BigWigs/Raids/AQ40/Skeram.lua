@@ -1,234 +1,116 @@
 
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("The Prophet Skeram", "Ahn'Qiraj")
+local bbtheprophetskeram = AceLibrary("Babble-Boss-2.2")["The Prophet Skeram"]
+local bbanubisathsentinel = AceLibrary("Babble-Boss-2.2")["Anubisath Sentinel"]
 
-
-----------------------------
---      Localization      --
-----------------------------
+module.revision = 30067
+module.enabletrigger = module.translatedName
+module.toggleoptions = {"mc", "bosskill"}
 
 L:RegisterTranslations("enUS", function() return {
-	--[[
-	mcplayer = "You are afflicted by True Fulfillment.",
-	mcplayerother = "(.*) is afflicted by True Fulfillment.",
-	mcplayeryouend = "True Fulfillment fades from you.",
-	mcplayerotherend = "True Fulfillment fades from (.*).",
-	mcplayer_message = "You are mindcontrolled!",
-	mcplayerother_message = "%s is mindcontrolled!",
-	mindcontrol_bar = "MC: %s",
-	deathyou_trigger = "You die.",
-	deathother_trigger = "(.*) dies.",
-	splitsoon_message = "Split soon! Get ready!",
-	split_message = "Split!",
-	kill_trigger = "You only delay",
+    cmd = "Skeram",
 
-	cmd = "Skeram",
+    mc_cmd = "mc",
+    mc_name = "精神控制警报",
+    mc_desc = "精神控制出现时进行警告",
 
-	mc_cmd = "mc",
-	mc_name = "Mind Control Alert",
-	mc_desc = "Warn for Mind Control",
+    split_cmd = "split",
+    split_name = "分裂警报",
+    split_desc = "分裂前进行警告",
+    
+    trigger_mcYou = "You are afflicted by True Fulfillment.",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE (unconfirmed)
+    trigger_mcOther = "(.+) is afflicted by True Fulfillment.",--CHAT_MSG_SPELL_PERIODIC_HOSTILEPLAYER_DAMAGE
+    trigger_mcFade = "True Fulfillment fades from (.+).",--CHAT_MSG_SPELL_AURA_GONE_SELF // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_OTHER
+    msg_mc = " 被精神控制",
+    bar_mc = " 精神控制",
+    
+    trigger_kill = "You only delay... the inevetable.",--CHAT_MSG_MONSTER_YELL
 
-	split_cmd = "split",
-	split_name = "Split Alert",
-	split_desc = "Warn before Splitting",
-	]]
-	["You have slain %s!"] = true,
-
-	--汉显端汉化，wind
-	mcplayer = "You are afflicted by True Fulfillment.",
-	mcplayerother = "(.*) is afflicted by True Fulfillment.",
-	mcplayeryouend = "True Fulfillment fades from you.",
-	mcplayerotherend = "True Fulfillment fades from (.*).",
-	mcplayer_message = "你被精神控制!",
-	mcplayerother_message = "%s 被精神控制!",
-	mindcontrol_bar = "精神控制: %s (羊,恐惧他)",
-	deathyou_trigger = "You die.",
-	deathother_trigger = "(.*) dies.",
-	splitsoon_message = "即将分裂! 准备!",
-	split_message = "分裂!",
-	kill_trigger = "You only delay",
-
-	cmd = "Skeram",
-
-	--添加提示触发词（测试）
-	add_name = "The Prophet Skeram",
-	starttrigger = "你就这么急着想死吗？我很乐意接待您。",
-	endtrigger = "The Prophet Skeram die.",
-
-	mc_cmd = "mc",
-	mc_name = "精神控制警报",
-	mc_desc = "精神控制警报",
-
-	split_cmd = "split",
-	split_name = "分裂警报",
-	split_desc = "分裂警报",
-    ["You have slain %s!"] = "你杀死了%s！",
+    split_message = "分裂！",
+    kill_trigger = "You only delay",
+    
+    ["You have slain %s!"] = true,
+    you = "you",
+    clickme = " >点击我！<",
 } end )
-
 
 L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
-	mcplayer = "你受到了充实效果的影响。",
-	mcplayerother = "(.*)受到了充实效果的影响。",
-	mcplayeryouend = "充实效果从你身上消失了。",
-	mcplayerotherend = "充实效果从(.*)身上消失。",
-	mcplayer_message = "你被精神控制!",
-	mcplayerother_message = "%s 被精神控制!",
-	mindcontrol_bar = "精神控制: %s (羊,恐惧他)",
-	deathyou_trigger = "你死了。",
-	deathother_trigger = "(.*)死亡了。",
-	splitsoon_message = "即将分裂! 准备!",
-	split_message = "分裂!",
-	kill_trigger = "你只是拖延了时间",
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+    cmd = "Skeram",
 
-	cmd = "Skeram",
+    mc_cmd = "mc",
+    mc_name = "精神控制警报",
+    mc_desc = "精神控制出现时进行警告",
 
-	--添加提示触发词（测试）
-	add_name = "预言者斯克拉姆",
-	starttrigger = "你就这么急着想死吗？我很乐意接待您。",
-	endtrigger = "预言者斯克拉姆死亡了",
-	
-	mc_cmd = "mc",
-	mc_name = "精神控制警报",
-	mc_desc = "精神控制警报",
+    split_cmd = "split",
+    split_name = "分裂警报",
+    split_desc = "分裂前进行警告",
+    
+    trigger_mcYou = "You are afflicted by True Fulfillment.",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE (unconfirmed)
+    trigger_mcOther = "(.+) is afflicted by True Fulfillment.",--CHAT_MSG_SPELL_PERIODIC_HOSTILEPLAYER_DAMAGE
+    trigger_mcFade = "True Fulfillment fades from (.+).",--CHAT_MSG_SPELL_AURA_GONE_SELF // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_OTHER
+    msg_mc = " 被精神控制，快羊他！",
+    bar_mc = " 精神控制",
+    
+    trigger_kill = "You only delay... the inevetable.",--CHAT_MSG_MONSTER_YELL
 
-	split_cmd = "split",
-	split_name = "分裂警报",
-	split_desc = "分裂警报",
-    ["You have slain %s!"] = "你杀死了%s！",
+    split_message = "分裂！",
+    kill_trigger = "You only delay",
+
+    ["You have slain %s!"] = "你已经击败了%s！",
+    you = "你",
+    clickme = " >点击我！<",
 } end )
 
-L:RegisterTranslations("esES", function() return {
-	mcplayer = "Sufres de Consecución veraz.",
-	mcplayerother = "(.*) sufre de Consecución veraz.",
-	mcplayeryouend = "Consecución veraz desaparece de ti.",
-	mcplayerotherend = "Consecución veraz desaparece de (.*).",
-	mcplayer_message = "¡Estás controlado por mente!",
-	mcplayerother_message = "¡%s está controlado por mente!",
-	mindcontrol_bar = "CM: %s",
-	deathyou_trigger = "Mueres.",
-	deathother_trigger = "(.*) muere.",
-	splitsoon_message = "¡Separar pronto! Préparate!",
-	split_message = "¡Separar!",
-	kill_trigger = "You only delay",
-
-	--cmd = "Skeram",
-
-	--mc_cmd = "mc",
-	mc_name = "Alerta de Subyugar mente",
-	mc_desc = "Avisa para Subyugar mente",
-
-	--split_cmd = "split",
-	split_name = "Alerta de Separar",
-	split_desc = "Avisa antes de Separar",
-	["You have slain %s!"] = "¡Has acabado con %s!",
-} end )
-
-L:RegisterTranslations("deDE", function() return {
-	mcplayer = "Ihr seid von Wahre Erf\195\188llung betroffen.",
-	mcplayerother = "(.*) ist von Wahre Erf\195\188llung betroffen.",
-	mcplayeryouend = "Wahre Erf\195\188llung\' schwindet von Euch.",
-	mcplayerotherend = "Wahre Erf\195\188llung schwindet von (.*).",
-	mcplayer_message = "Ihr seid von Wahre Erf\195\188llung betroffen.",
-	mcplayerother_message = "%s steht unter Gedankenkontrolle!",
-	mindcontrol_bar = "GK: %s",
-	deathyou_trigger = "Du stirbst.",
-	deathother_trigger = "(.*) stirbt.",
-	splitsoon_message = "Abbilder bald! Sei bereit!",
-	split_message = "Abbilder!",
-	kill_trigger = "You only delay", -- translation missing
-
-	cmd = "Skeram",
-
-	mc_cmd = "mc",
-	mc_name = "Gedankenkontrolle",
-	mc_desc = "Warnen, wenn jemand \195\188bernommen ist",
-
-	split_cmd = "split",
-	split_name = "Abbilder",
-	split_desc = "Alarm vor der Aufteilung",
-	["You have slain %s!"] = "Ihr habt %s getötet!",
-} end )
-
----------------------------------
---      	Variables 		   --
----------------------------------
-
--- module variables
-module.revision = 20004 -- To be overridden by the module!
-module.enabletrigger = module.translatedName -- string or table {boss, add1, add2}
---module.wipemobs = { L["add_name"] } -- adds which will be considered in CheckForEngage
-module.toggleoptions = {"mc", --[["split",]] "bosskill"}
-
--- locals
 local timer = {
 	mc = 20,
 }
 local icon = {
 	mc = "Spell_Shadow_Charm",
 }
+local color = {
+	mc = "White",
+}
 local syncName = {
 	mc = "SkeramMC"..module.revision,
-	mcOver = "SkeramMCEnd"..module.revision,
+	mcFade = "SkeramMcFade"..module.revision,
 }
 
-local splittime = false
-
-
-------------------------------
---      Initialization      --
-------------------------------
-
--- called after module is enabled
 function module:OnEnable()
-	self:RegisterEvent("CHAT_MSG_MONSTER_YELL")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_HOSTILEPLAYER_DAMAGE", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_PARTY", "Event")
-	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_OTHER", "Event")
-	--self:RegisterEvent("CHAT_MSG_COMBAT_FRIENDLY_DEATH", "Event")
-	--self:RegisterEvent("UNIT_HEALTH")
-
-	--[[self:TriggerEvent("BigWigs_ThrottleSync", "SkeramSplit80Soon", 100)
-	self:TriggerEvent("BigWigs_ThrottleSync", "SkeramSplit75Now", 100)
-	self:TriggerEvent("BigWigs_ThrottleSync", "SkeramSplit55Soon", 100)
-	self:TriggerEvent("BigWigs_ThrottleSync", "SkeramSplit50Now", 100)
-	self:TriggerEvent("BigWigs_ThrottleSync", "SkeramSplit30Soon", 100)
-	self:TriggerEvent("BigWigs_ThrottleSync", "SkeramSplit25Now", 100)]]
-
+	self:RegisterEvent("CHAT_MSG_MONSTER_YELL")--trigger_kill
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Event")--mcYou
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_HOSTILEPLAYER_DAMAGE", "Event")--mcOther
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF", "Event")--trigger_mcFade
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_PARTY", "Event")--trigger_mcFade
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_OTHER", "Event")--trigger_mcFade
+	
 	self:ThrottleSync(1, syncName.mc)
-	self:ThrottleSync(1, syncName.mcOver)
+	self:ThrottleSync(1, syncName.mcFade)
 end
 
--- called after module is enabled and after each wipe
 function module:OnSetup()
 	self.started = nil
-	splittime = false
 end
 
--- called after boss is engaged
 function module:OnEngage()
+	if self.core:IsModuleActive(bbanubisathsentinel, "Ahn'Qiraj") then self.core:DisableModule(bbanubisathsentinel, "Ahn'Qiraj") end
+	
+	self:ScheduleRepeatingEvent("CheckTrueSkeram", self.CheckTrueSkeram, 0.5, self)
 end
 
--- called after boss is disengaged (wipe(retreat) or victory)
 function module:OnDisengage()
+	self:CancelScheduledEvent("CheckTrueSkeram")
 end
 
+function module:CheckForWipe()
+end
 
-
-------------------------------
---      Event Handlers      --
-------------------------------
-
--- override
 function module:CheckForBossDeath(msg)
 	if msg == string.format(UNITDIESOTHER, self:ToString())
 		or msg == string.format(L["You have slain %s!"], self.translatedName) then
-		-- check that it wasn't only a copy
 		local function IsBossInCombat()
 			local t = module.enabletrigger
 			if not t then return false end
@@ -264,105 +146,69 @@ function module:CheckForBossDeath(msg)
 	end
 end
 
-function module:Event(msg)
-	local _,_, mindcontrolother, mctype = string.find(msg, L["mcplayerother"])
-	local _,_, mindcontrolotherend, mctype = string.find(msg, L["mcplayerotherend"])
-	local _,_, mindcontrolotherdeath,mctype = string.find(msg, L["deathother_trigger"])
-	if string.find(msg, L["mcplayer"]) then
-		self:Sync(syncName.mc .. " " .. UnitName("player"))
-	elseif string.find(msg, L["mcplayeryouend"]) then
-		self:Sync(syncName.mcOver .. " " .. UnitName("player"))
-	elseif string.find(msg, L["deathyou_trigger"]) then
-		self:Sync(syncName.mcOver .. " " .. UnitName("player"))
-	elseif mindcontrolother then
-		self:Sync(syncName.mc .. " " .. mindcontrolother)
-	elseif mindcontrolotherend then
-		self:Sync(syncName.mcOver .. " " .. mindcontrolotherend)
-	elseif mindcontrolotherdeath then
-		self:Sync(syncName.mcOver .. " " .. mindcontrolotherdeath)
-	end
-end
-
 function module:CHAT_MSG_MONSTER_YELL(msg)
 	if string.find(msg, L["kill_trigger"]) then
-		BigWigs:Debug("yell kill trigger")
-		--if self.db.profile.bosskill then
-		--	self:Message(string.format(AceLibrary("AceLocale-2.2"):new("BigWigs")["%s has been defeated"], self:ToString()), "Bosskill", nil, "Victory")
-		--end
-		--self:TriggerEvent("BigWigs_RemoveRaidIcon")
-		--self.core:ToggleModuleActive(self, false)
-		--self:SendBossDeathSync()
+		self:SendBossDeathSync()
 	end
 end
 
---[[function module:UNIT_HEALTH(arg1)
-if UnitName(arg1) == boss then
-local health = UnitHealth(arg1)
-local maxhealth = UnitHealthMax(arg1)
-if (health > 424782 and health <= 453100) and maxhealth == 566375 and not splittime then
-self:Sync("SkeramSplit80Soon")
-elseif (health > 283188 and health <= 311507) and maxhealth == 566375 and not splittime then
-self:Sync("SkeramSplit55Soon")
-elseif (health > 141594 and health <= 169913) and maxhealth == 566375 and not splittime then
-self:Sync("SkeramSplit30Soon")
-elseif (health > 311508 and health <= 424781) and maxhealth == 566375 and splittime then
-self:Sync("SkeramSplit75Now")
-elseif (health > 169914 and health <= 283187) and maxhealth == 566375 and splittime then
-self:Sync("SkeramSplit50Now")
-elseif (health > 1 and health <= 141593) and maxhealth == 566375 and splittime then
-self:Sync("SkeramSplit25Now")
+function module:CheckTrueSkeram()
+	if UnitName("Target") == bbtheprophetskeram and (IsRaidLeader() or IsRaidOfficer()) then
+		--hp scaling is supposed to be linear, based on raid members, from 20 to 40 members
+			--doesn't scale below 20
+			--hp at 40 is 454k and max clone hp is 233k, looking for maxhp > 400k giving a leeway of 54k for adjustments
+		if GetNumRaidMembers() >= 20 and GetNumRaidMembers() <= 40 and (UnitHealthMax("Target") > (GetNumRaidMembers() * 10000)) or
+		GetNumRaidMembers() < 20 and UnitHealthMax("Target") > 200000 then
+			SetRaidTarget("target",6)
+		end
+	end
 end
-end
-end]]
 
-------------------------------
---      Sync Handlers	    --
-------------------------------
+function module:Event(msg)
+	if msg == L["trigger_mcYou"] then
+		self:Sync(syncName.mc .. " " .. UnitName("Player"))
+	
+	elseif string.find(msg, L["trigger_mcOther"]) then
+		local _,_, mcPerson, _ = string.find(msg, L["trigger_mcOther"])
+		self:Sync(syncName.mc .. " " .. mcPerson)
+	
+	elseif string.find(msg, L["trigger_mcFade"]) then
+		local _,_, mcFadePerson, _ = string.find(msg, L["trigger_mcFade"])
+		if mcFadePerson == L["you"] then mcFadePerson = UnitName("Player") end
+		self:Sync(syncName.mcFade .. " " .. mcFadePerson)
+	end
+end
 
 function module:BigWigs_RecvSync(sync, rest, nick)
-	--[[if sync == "SkeramSplit80Soon" then
-	splittime = true
-	if self.db.profile.split then
-	self:Message(L["splitsoon_message"], "Urgent")
+	if sync == syncName.mc and rest and self.db.profile.mc then
+		self:MC(rest)
+	elseif sync == syncName.mcFade and rest and self.db.profile.mc then
+		self:McFade(rest)
 	end
-	elseif sync == "SkeramSplit55Soon" then
-	splittime = true
-	if self.db.profile.split then
-	self:Message(L["splitsoon_message"], "Urgent")
-	end
-	elseif sync == "SkeramSplit30Soon" then
-	splittime = true
-	if self.db.profile.split then
-	self:Message(L["splitsoon_message"], "Urgent")
-	end
-	elseif sync == "SkeramSplit75Now" then
-	splittime = false
-	if self.db.profile.split then
-	self:Message(L["split_message"], "Important", "Alarm")
-	end
-	elseif sync == "SkeramSplit50Now" then
-	splittime = false
-	if self.db.profile.split then
-	self:Message(L["split_message"], "Important", "Alarm")
-	end
-	elseif sync == "SkeramSplit25Now" then
-	splittime = false
-	if self.db.profile.split then
-	self:Message(L["split_message"], "Important", "Alarm")
-	end
-	else]]if sync == syncName.mc then
-		if self.db.profile.mc then
-			if rest == UnitName("player") then
-				self:Bar(string.format(L["mindcontrol_bar"], UnitName("player")), timer.mc, icon.mc, true, "White")
-				self:Message(L["mcplayer_message"], "Attention")
-			else
-				self:Bar(string.format(L["mindcontrol_bar"], rest), timer.mc, icon.mc, true, "White")
-				self:Message(string.format(L["mcplayerother_message"], rest), "Urgent")
+end
+
+function module:MC(rest)
+	if IsRaidLeader() or IsRaidOfficer() then
+		for i=1,GetNumRaidMembers() do
+			if UnitName("raid"..i) == rest then
+				SetRaidTarget("raid"..i, 4)
 			end
 		end
-	elseif sync == syncName.mcOver then
-		if self.db.profile.mc then
-			self:RemoveBar(string.format(L["mindcontrol_bar"], rest))
+	end
+		
+	self:Bar(rest..L["bar_mc"].. L["clickme"], timer.mc, icon.mc, true, color.mc)
+	self:SetCandyBarOnClick("BigWigsBar "..rest..L["bar_mc"].. L["clickme"], function(name, button, extra) TargetByName(extra, true) end, rest)
+	self:Message(rest..L["msg_mc"], "Attention", false, nil, false)
+end
+
+function module:McFade(rest)
+	self:RemoveBar(rest..L["bar_mc"].. L["clickme"])
+	
+	if IsRaidLeader() or IsRaidOfficer() then
+		for i=1,GetNumRaidMembers() do
+			if UnitName("raid"..i) == rest then
+				SetRaidTargetIcon("raid"..i, 0)
+			end
 		end
 	end
 end

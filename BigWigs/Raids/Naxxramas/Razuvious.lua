@@ -1,283 +1,256 @@
 
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("Instructor Razuvious", "Naxxramas")
-local understudy = AceLibrary("Babble-Boss-2.2")["Deathknight Understudy"]
+local BC = AceLibrary("Babble-Class-2.2")
 
-
-----------------------------
---      Localization      --
-----------------------------
+module.revision = 30067
+module.enabletrigger = module.translatedName
+module.toggleoptions = {"mc", "shout", "unbalance", "shieldwall", "bosskill"}
 
 L:RegisterTranslations("enUS", function() return {
-	--汉显端汉化，wind
-	cmd = "Razuvious",
+    cmd = "Razuvious",
 
-	shout_cmd = "shout",
-	shout_name = "瓦解怒吼警报",
-	shout_desc = "瓦解怒吼的警报",
+    shout_cmd = "shout",
+    shout_name = "怒吼警报",
+    shout_desc = "打断怒吼时进行警告",
 
-	unbalance_cmd = "unbalancing",
-	unbalance_name = "重压打击警报",
-	unbalance_desc = "重压打击的警报",
+    mc_cmd = "mc",
+    mc_name = "精神控制计时条",
+    mc_desc = "显示精神控制计时条",
 
-	shieldwall_cmd = "shieldwall",
-	shieldwall_name = "盾墙计时",
-	shieldwall_desc = "显示盾墙的计时",
+    unbalance_cmd = "unbalancing",
+    unbalance_name = "重压打击警报",
+    unbalance_desc = "重压打击出现时进行警告",
 
-	startwarn = "教官拉苏维奥斯来势汹汹! 15秒后瓦解怒吼, 30秒重压打击!",
+    shieldwall_cmd = "shieldwall",
+    shieldwall_name = "盾墙计时器",
+    shieldwall_desc = "显示盾墙计时器",
 
-	starttrigger1 = "Stand and fight!",
-	starttrigger2 = "Show me what you've got!",
-	starttrigger3 = "Hah hah, I'm just getting warmed up!",
-	--starttrigger4 = "Stand and fight!",
 
-	--shouttrigger = "Disrupting Shout",
-	shouttrigger = "lets loose a triumphant shout.",
-	shout7secwarn = "7 秒后瓦解怒吼",
-	shout3secwarn = "3 秒后瓦解怒吼!",
-	shoutwarn = "瓦解怒吼! 下一个 25秒",
-	noshoutwarn = "没有怒吼! 下一个 20秒",
-	shoutbar = "瓦解怒吼(远程注意躲避)",
-
-	unbalance_trigger = "afflicted by Unbalancing Strike",
-	unbalancesoonwarn = "重压打击马上来临!",
-	unbalancewarn = "重压打击! 下一个大约 30秒",
-	unbalancebar = "重压打击",
-
-	shieldwalltrigger   = "Deathknight Understudy gains Shield Wall.",
-	shieldwallbar       = "小怪的盾墙",
+	trigger_shout = "%s lets loose a triumphant shout.", --CHAT_MSG_RAID_BOSS_EMOTE
+    bar_shout = "打断怒吼",
+    msg_shout = "打断怒吼！",
+	
+	trigger_mcYou = "You gain Mind Control.", --CHAT_MSG_SPELL_PERIODIC_SELF_BUFFS
+	trigger_mcFadeYou = "Mind Control fades from you.", --CHAT_MSG_SPELL_AURA_GONE_SELF
+    mc_bar = " 精神控制",
+    mcLocked_bar = "无法精神控制 ",
+	
+	trigger_unbalance = "afflicted by Unbalancing Strike.", --CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE
+	trigger_unbalance2 = "Instructor Razuvious's Unbalancing Strike", --CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE
+    bar_unbalance = "重压打击",
+	
+	trigger_shieldWall = "Deathknight Understudy gains Shield Wall.", --CHAT_MSG_SPELL_PERIODIC_PARTY_BUFFS // CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_BUFFS
+    bar_shieldWall = "盾墙",
 } end )
-
 
 L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
-	cmd = "Razuvious",
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+    cmd = "Razuvious",
 
-	shout_cmd = "shout",
-	shout_name = "瓦解怒吼警报",
-	shout_desc = "瓦解怒吼的警报",
+    shout_cmd = "shout",
+    shout_name = "怒吼警报",
+    shout_desc = "瓦解怒吼时进行警告",
 
-	unbalance_cmd = "unbalancing",
-	unbalance_name = "重压打击警报",
-	unbalance_desc = "重压打击的警报",
+    mc_cmd = "mc",
+    mc_name = "精神控制计时条",
+    mc_desc = "显示精神控制计时条",
 
-	shieldwall_cmd = "shieldwall",
-	shieldwall_name = "盾墙计时",
-	shieldwall_desc = "显示盾墙的计时",
+    unbalance_cmd = "unbalancing",
+    unbalance_name = "重压打击警报",
+    unbalance_desc = "重压打击出现时进行警告",
 
-	startwarn = "教官拉苏维奥斯来势汹汹! 15秒后瓦解怒吼, 30秒重压打击!",
+    shieldwall_cmd = "shieldwall",
+    shieldwall_name = "盾墙计时器",
+    shieldwall_desc = "显示盾墙计时器",
 
-	starttrigger1 = "仁慈无用！",
-	starttrigger2 = "让我看看你有什么能耐！",
-	starttrigger3 = "哈哈，我正好刚刚完成热身！",
-	--starttrigger4 = "按我教导的去做！",
 
-	--shouttrigger = "Disrupting Shout",
-	shouttrigger = "发出胜利的呼喊。",
-	shout7secwarn = "7 秒后瓦解怒吼",
-	shout3secwarn = "3 秒后瓦解怒吼!",
-	shoutwarn = "瓦解怒吼! 下一个 25秒",
-	noshoutwarn = "没有怒吼! 下一个 20秒",
-	shoutbar = "瓦解怒吼(远程注意躲避)",
-
-	unbalance_trigger = "重压打击效果的影响",
-	unbalancesoonwarn = "重压打击马上来临!",
-	unbalancewarn = "重压打击! 下一个大约 30秒",
-	unbalancebar = "重压打击",
-
-	shieldwalltrigger   = "死亡骑士实习者获得了盾墙的效果。",
-	shieldwallbar       = "小怪的盾墙",
+	trigger_shout = "%s发出胜利的呼喊。", --CHAT_MSG_RAID_BOSS_EMOTE
+    bar_shout = "瓦解怒吼",
+    msg_shout = "瓦解怒吼！",
+	
+	trigger_mcYou = "你获得了精神控制的效果。", --CHAT_MSG_SPELL_PERIODIC_SELF_BUFFS
+	trigger_mcFadeYou = "精神控制效果从你身上消失了。", --CHAT_MSG_SPELL_AURA_GONE_SELF
+    mc_bar = " 精神控制",
+    mcLocked_bar = "无法精神控制 ",
+	
+	trigger_unbalance = "受到了重压打击效果的影响。", --CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE
+	trigger_unbalance2 = "教官拉苏维奥斯的重压打击", --CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE
+    bar_unbalance = "重压打击",
+	
+	trigger_shieldWall = "死亡骑士学员获得了盾墙的效果。", --CHAT_MSG_SPELL_PERIODIC_PARTY_BUFFS // CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_BUFFS
+    bar_shieldWall = "盾墙",
 } end )
 
-L:RegisterTranslations("esES", function() return {
-	--cmd = "Razuvious",
-
-	--shout_cmd = "shout",
-	shout_name = "Alerta de Grito perturbador",
-	shout_desc = "Avisa para Grito perturbador",
-
-	--unbalance_cmd = "unbalancing",
-	unbalance_name = "Alerta de Golpe desequilibrante",
-	unbalance_desc = "Avisa para Golpe desequilibrante",
-
-	--shieldwall_cmd = "shieldwall",
-	shieldwall_name = "Temporizador de Muro de escudo",
-	shieldwall_desc = "Muestra un temporizador para Muro de escudo",
-
-	startwarn = "¡Entrando en combate con Instructor Razuvious! 15 segundos hasta Grito, 30 segundos hasta Golpe desequilibrante!",
-
-	starttrigger1 = "Stand and fight!",
-	starttrigger2 = "Show me what you've got!",
-	starttrigger3 = "Hah hah, I'm just getting warmed up!",
-	--starttrigger4 = "Stand and fight!",
-
-	shouttrigger = "Grito perturbador",
-	shout7secwarn = "7 segundos hasta Grito perturbador",
-	shout3secwarn = "¡3 segundos hasta Grito perturbador!",
-	shoutwarn = "¡Grito perturbador! El próximo en 25 segundos",
-	noshoutwarn = "¡No hay grito! El próximo en 20 segundos",
-	shoutbar = "Grito perturbado",
-
-	unbalance_trigger = "sufre de Golpe desequilibrante",
-	unbalancesoonwarn = "¡Golpe desequilibrante pronto!",
-	unbalancewarn = "¡Golpe desequilibrante! El próximo en ~30 segundos",
-	unbalancebar = "Golpe desequilibrante",
-
-	shieldwalltrigger   = "Caballero de la Muerte suplente gana Muro de escudo.",
-	shieldwallbar       = "Muro de escudo",
-} end )
----------------------------------
---      	Variables 		   --
----------------------------------
-
--- module variables
-module.revision = 20004 -- To be overridden by the module!
-module.enabletrigger = module.translatedName -- string or table {boss, add1, add2}
-module.wipemobs = {understudy} -- adds which will be considered in CheckForEngage
-module.toggleoptions = {"shout", "unbalance", "shieldwall", "bosskill"}
-
-
--- locals
 local timer = {
-	firstShout = 15,
+	firstShout = 14.5,
 	shout = 25,
-	--noShoutDelay = 5,
+	
+	mc = 60,
+	mcLocked = 60,
+	
 	unbalance = 30,
+	
 	shieldwall = 20,
 }
 local icon = {
 	shout = "Ability_Warrior_WarCry",
+	
+	mc = "spell_shadow_shadowworddominate",
+	mcLocked = "spell_shadow_sacrificialshield",
+	taunt = "spell_nature_reincarnation",
+	
 	unbalance = "Ability_Warrior_DecisiveStrike",
+	
 	shieldwall = "Ability_Warrior_ShieldWall",
+}
+local color = {
+	shout = "Red",
+	
+	mc = "White",
+	mcLocked = "Black",
+	
+	unbalance = "Blue",
+	
+	shieldwall = "Green",
 }
 local syncName = {
 	shout = "RazuviousShout"..module.revision,
+	
+	mc = "RazuviousMc"..module.revision,
+	mcEnd = "RazuviousMcEnd"..module.revision,
+	mcLocked = "RazuviousMcLocked"..module.revision,
+	
+	unbalance = "RazuviousUnbalance"..module.revision,
+	
 	shieldwall = "RazuviousShieldwall"..module.revision,
 }
 
+local mcIcon = nil
 
-------------------------------
---      Initialization      --
-------------------------------
-
-module:RegisterYellEngage(L["starttrigger1"])
-module:RegisterYellEngage(L["starttrigger2"])
-module:RegisterYellEngage(L["starttrigger3"])
-
--- called after module is enabled
 function module:OnEnable()
-	--self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE", "CheckForShout")
-	--self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE", "CheckForShout")
-	--self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE", "CheckForShout")
-
-	self:RegisterEvent("CHAT_MSG_MONSTER_EMOTE", "CheckForShout")
-	self:RegisterEvent("CHAT_MSG_RAID_BOSS_EMOTE", "CheckForShout")
-
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "CheckForUnbalance")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "CheckForUnbalance")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "CheckForUnbalance")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_DAMAGE", "CheckForUnbalance")
-
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_BUFFS", "CheckForShieldwall")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_BUFFS", "CheckForShieldwall")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_BUFFS", "CheckForShieldwall")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS", "CheckForShieldwall")
-
+	self:RegisterEvent("CHAT_MSG_RAID_BOSS_EMOTE") --trigger_shout
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE", "Event") --trigger_unbalance2
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE", "Event") --trigger_unbalance2
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE", "Event") --trigger_unbalance2
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_BUFFS", "Event")--trigger_mcYou
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF", "Event") --trigger_mcFadeYou
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "Event") --trigger_unbalance
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "Event") --trigger_unbalance
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_BUFFS", "Event") --trigger_shieldWall
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_BUFFS", "Event") --trigger_shieldWall
+	
+	
 	self:ThrottleSync(5, syncName.shout)
+	self:ThrottleSync(0, syncName.mc)
+	self:ThrottleSync(0, syncName.mcEnd)
+	self:ThrottleSync(0, syncName.mcLocked)	
+	self:ThrottleSync(5, syncName.unbalance)
 	self:ThrottleSync(5, syncName.shieldwall)
 end
 
--- called after module is enabled and after each wipe
 function module:OnSetup()
 end
 
--- called after boss is engaged
 function module:OnEngage()
+	mcIcon = nil
+	
 	if self.db.profile.shout then
-		self:Message(L["startwarn"], "Attention", nil, "Urgent")
-		self:DelayedMessage(timer.firstShout - 7, L["shout7secwarn"], "Urgent")
-		self:DelayedMessage(timer.firstShout - 3, L["shout3secwarn"], "Urgent")
-		self:Bar(L["shoutbar"], timer.firstShout, icon.shout)
+		self:Bar(L["bar_shout"], timer.firstShout, icon.shout, true, color.shout)
+		self:DelayedWarningSign(timer.firstShout - 3, icon.shout, 0.7)
 	end
-	--self:ScheduleEvent("bwrazuviousnoshout", self.NoShout, timer.shout + timer.noShoutDelay, self) -- praeda first no shout fix
 end
 
--- called after boss is disengaged (wipe(retreat) or victory)
 function module:OnDisengage()
 end
 
-
-------------------------------
---      Initialization      --
-------------------------------
-
-function module:CheckForShieldwall(msg)
-	if string.find(msg, L["shieldwalltrigger"]) then
-		self:Sync(syncName.shieldwall)
-	end
-end
-
-function module:CheckForShout(msg)
-	if string.find(msg, L["shouttrigger"]) then
+function module:CHAT_MSG_RAID_BOSS_EMOTE(msg)
+	if msg == L["trigger_shout"] then
 		self:Sync(syncName.shout)
 	end
 end
 
--- 5s after expected shout
---[[
-function module:NoShout()
-self:CancelScheduledEvent("bwrazuviousnoshout")
-self:ScheduleEvent("bwrazuviousnoshout", self.NoShout, timer.shout + timer.noShoutDelay, self)
-if self.db.profile.shout then
-self:Message(L["noshoutwarn"], "Attention") -- is this message useful?
-self:Bar(L["shoutbar"], timer.shout - timer.noShoutDelay, icon.shout)
-self:DelayedMessage(timer.shout - timer.noShoutDelay - 7, L["shout7secwarn"], "Urgent")
-self:DelayedMessage(timer.shout - timer.noShoutDelay - 3, L["shout3secwarn"], "Urgent")
-end
-end
-]]
-function module:CheckForUnbalance(msg)
-	if string.find(msg, L["unbalance_trigger"]) then
-		self:Message(L["unbalancewarn"], "Urgent")
-		self:DelayedMessage(timer.unbalance - 5, L["unbalancesoonwarn"], "Urgent")
-		self:Bar(L["unbalancebar"], timer.unbalance, icon.unbalance)
+function module:Event(msg)
+	if string.find(msg, L["trigger_unbalance"]) or string.find(msg, L["trigger_unbalance2"]) then
+		self:Sync(syncName.unbalance)
+	
+	elseif string.find(msg, L["trigger_shieldWall"]) then
+		self:Sync(syncName.shieldwall)
+	
+	elseif string.find(msg, L["trigger_mcYou"]) then
+		if GetRaidTargetIndex("Target") == nil	then mcIcon = "NoIcon"		end
+		if GetRaidTargetIndex("Target") == 1	then mcIcon = "Star"		end
+		if GetRaidTargetIndex("Target") == 2	then mcIcon = "Circle"		end
+		if GetRaidTargetIndex("Target") == 3	then mcIcon = "Diamond"		end
+		if GetRaidTargetIndex("Target") == 4	then mcIcon = "Triangle"	end
+		if GetRaidTargetIndex("Target") == 5	then mcIcon = "Moon"		end
+		if GetRaidTargetIndex("Target") == 6	then mcIcon = "Square"		end
+		if GetRaidTargetIndex("Target") == 7	then mcIcon = "Cross"		end
+		if GetRaidTargetIndex("Target") == 8	then mcIcon = "Skull"		end
+		self:Sync(syncName.mc .. " ".. UnitName("Player") .. " " .. mcIcon)
+	end
+	if string.find(msg, L["trigger_mcFadeYou"]) then
+		self:Sync(syncName.mcEnd .. " " .. UnitName("Player") .. " " .. mcIcon)
+		self:Sync(syncName.mcLocked .. " " .. mcIcon)
 	end
 end
 
-
-------------------------------
---      Synchronization	    --
-------------------------------
-
 function module:BigWigs_RecvSync(sync, rest, nick)
-	if sync == syncName.shout then
+	if sync == syncName.shout and self.db.profile.shout then
 		self:Shout()
-	elseif sync == syncName.shieldwall then
+	
+	elseif sync == syncName.mc and self.db.profile.mc then
+		self:Mc(rest)
+	elseif sync == syncName.mcEnd and self.db.profile.mc then
+		self:McEnd(rest)
+	elseif sync == syncName.mcLocked and self.db.profile.mc then
+		self:McLocked(rest)
+		
+	elseif sync == syncName.unbalance and self.db.profile.unbalance then
+		self:Unbalance()
+	
+	elseif sync == syncName.shieldwall and self.db.profile.shieldwall then
 		self:Shieldwall()
 	end
 end
 
-------------------------------
---      Sync Handlers	    --
-------------------------------
-
 function module:Shout()
-	--self:CancelScheduledEvent("bwrazuviousnoshout")
-	--self:ScheduleEvent("bwrazuviousnoshout", self.NoShout, timer.shout + timer.noShoutDelay, self)
+	self:CancelDelayedWarningSign(icon.shout)
+	
+	self:Message(L["msg_shout"], "Attention", false, nil, false)
+	self:Sound("Alarm")
+	self:Bar(L["bar_shout"], timer.shout, icon.shout, true, color.shout)
+	self:DelayedWarningSign(timer.shout - 3, icon.shout, 0.7)
+end
 
-	if self.db.profile.shout then
-		self:Message(L["shoutwarn"], "Attention", nil, "Alarm")
-		self:DelayedMessage(timer.shout - 7, L["shout7secwarn"], "Urgent")
-		self:DelayedMessage(timer.shout - 3, L["shout3secwarn"], "Urgent")
-		self:Bar(L["shoutbar"], timer.shout, icon.shout)
-	end
+function module:Unbalance()
+	self:Bar(L["bar_unbalance"], timer.unbalance, icon.unbalance, true, color.unbalance)
 end
 
 function module:Shieldwall()
-	if self.db.profile.shieldwall then
-		self:Bar(L["shieldwallbar"], timer.shieldwall, icon.shieldwall)
+	self:Bar(L["bar_shieldWall"], timer.shieldwall, icon.shieldwall, true, color.shieldwall)
+	if UnitClass("Player") == BC["Priest"] then
+		self:DelayedWarningSign(timer.shieldwall, icon.taunt, 0.7)
+		self:DelayedSound(timer.shieldwall, "Info")
 	end
+end
+
+function module:Mc(rest)
+	self:Bar(rest..L["mc_bar"], timer.mc, icon.mc, true, color.mc)
+end
+
+function module:McEnd(rest)
+	self:RemoveBar(rest..L["mc_bar"])
+	if UnitClass("Player") == BC["Warrior"] then
+		self:WarningSign(icon.taunt, 0.7)
+		self:Sound("Info")
+	end
+end
+
+function module:McLocked(rest)
+	self:Bar(L["mcLocked_bar"]..rest, timer.mcLocked, icon.mcLocked, true, color.mcLocked)
 end

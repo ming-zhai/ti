@@ -1,18 +1,9 @@
--- debug breath trigger: /run local m=BigWigs:GetModule("Chromaggus"); m:CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE("Chromaggus begins to cast Time Lapse.")
-
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("Chromaggus", "Blackwing Lair")
-
-
-----------------------------
---      Localization      --
-----------------------------
+local BC = AceLibrary("Babble-Class-2.2")
 
 L:RegisterTranslations("enUS", function() return {
-	--汉显端汉化，wind
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
 	cmd = "Chromaggus",
 
 	enrage_cmd = "enrage",
@@ -27,23 +18,21 @@ L:RegisterTranslations("enUS", function() return {
 	breath_name = "吐息",
 	breath_desc = "提醒，吐息.",
 
-	breathcd_cmd = "breathcd",
+    breathcd_cmd = "breathcd",
     breathcd_name = "吐息倒计时",
-    breathcd_desc = "呼吸的语音警告.",
+    breathcd_desc = "吐息语音警告.",
 
 	vulnerability_cmd = "vulnerability",
 	vulnerability_name = "弱点警报",
 	vulnerability_desc = "克洛玛古斯弱点改变时发出警报.",
 
-	breath_trigger = "Chromaggus begins to cast (.+)\.",
-	vulnerability_direct_test = "^[%w]+[%s's]* ([%w%s:]+) ([%w]+)对克洛玛古斯造成了([%d]+)点([%w]+)伤害.)", -- [Fashu's] [Firebolt] [hits] Battleguard Sartura for [44] [Fire] damage. ([14] resisted)
-	vulnerability_dots_test = "^[%w]+[%s's]* ([%w%s:]+)使克洛玛古斯受到([%d]+)点([%w]+)伤害.)",
-	frenzy_trigger = "goes into a killing frenzy",
-	frenzyfade_trigger = "Frenzy fades from Chromaggus\.",
+	breath_trigger = "Chromaggus begins to cast (.+).",
+	trigger_vulnerability_direct_crit = "^[%w]+[%s's]* ([%w%s:]+) ([%w]+) Chromaggus for ([%d]+) ([%w]+) damage%.[%s%(]*([%d]*)", -- [Fashu's] [Firebolt] [hits] Battleguard Sartura for [44] [Fire] damage. ([14] resisted)
+ 	trigger_vulnerability_direct_hit = "^[%w]+[%s's]* ([%w%s:]+) ([%w]+) Chromaggus for ([%d]+) ([%w]+) damage%.[%s%(]*([%d]*)",
+	vulnerability_dots_test = "^Chromaggus suffers ([%d]+) ([%w]+) damage from [%w]+[%s's]* ([%w%s:]+)%.[%s%(]*([%d]*)",
+	frenzy_trigger = "Chromaggus gains Frenzy.",
+	frenzyfade_trigger = "Frenzy fades from Chromaggus.",
 	vulnerability_trigger = "flinches as its skin shimmers.",
-
-	hit = "击中",
-	crit = "致命一击对",
 
 	firstbreaths_warning = "5秒吐息!",
 	breath_warning = "%s 5秒!",
@@ -53,17 +42,17 @@ L:RegisterTranslations("enUS", function() return {
 	frenzy_message = "狂暴! 立刻宁神!",
 	enrage_warning = "马上激怒!",
 
-	breath1 = "时间流逝",
-	breath2 = "腐蚀酸液",
-	breath3 = "点燃躯体",
-	breath4 = "焚烧",
-	breath5 = "冰霜灼烧",
-	
-	breathcolor1 = "black",
-	breathcolor2 = "green",
-	breathcolor3 = "orange",
-	breathcolor4 = "red",
-	breathcolor5 = "blue",
+	breath1 = "Time Lapse",
+	breath2 = "Corrosive Acid",
+	breath3 = "Ignite Flesh",
+	breath4 = "Incinerate",
+	breath5 = "Frost Burn",
+
+	breathcolor1 = "Black",
+	breathcolor2 = "Green",
+	breathcolor3 = "Magenta",
+	breathcolor4 = "Red",
+	breathcolor5 = "Blue",
 
 	icon1 = "Spell_Arcane_PortalOrgrimmar",
 	icon2 = "Spell_Nature_Acid_01",
@@ -77,23 +66,22 @@ L:RegisterTranslations("enUS", function() return {
 	first_bar = "第一次吐息",
 	second_bar = "第二次吐息",
     vuln_bar = "%s 弱点",
-	
-	fire = "火焰",
-	frost = "冰霜",
-	shadow = "暗影",
-	nature = "自然",
-	arcane = "奥术",
-	
-	curseofdoom = "厄运诅咒",
-	ignite = "点燃",
-	starfire = "星火术",
-	thunderfury = "雷霆之怒",
 
+	fire = "Fire",
+	frost = "Frost",
+	shadow = "Shadow",
+	nature = "Nature",
+	arcane = "Arcane",
+
+	curseofdoom = "Curse of Doom",
+	ignite = "Ignite",
+	starfire = "Starfire",
+	thunderfury = "Thunderfury",
 } end )
 
-
 L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
 	cmd = "Chromaggus",
 
 	enrage_cmd = "enrage",
@@ -107,24 +95,22 @@ L:RegisterTranslations("zhCN", function() return {
 	breath_cmd = "breath",
 	breath_name = "吐息",
 	breath_desc = "提醒，吐息.",
-
-	breathcd_cmd = "breathcd",
+    
+    breathcd_cmd = "breathcd",
     breathcd_name = "吐息倒计时",
-    breathcd_desc = "呼吸的语音警告.",
-
+    breathcd_desc = "吐息语音警告.",
+            
 	vulnerability_cmd = "vulnerability",
 	vulnerability_name = "弱点警报",
 	vulnerability_desc = "克洛玛古斯弱点改变时发出警报.",
 
 	breath_trigger = "克洛玛古斯开始施放(.+)。",
-	vulnerability_direct_test = "^[%w]+[%s's]* ([%w%s:]+) ([%w]+)对克洛玛古斯造成了([%d]+)点([%w]+)伤害.)", -- [Fashu's] [Firebolt] [hits] Battleguard Sartura for [44] [Fire] damage. ([14] resisted)
-	vulnerability_dots_test = "^[%w]+[%s's]* ([%w%s:]+)使克洛玛古斯受到([%d]+)点([%w]+)伤害.)",
+	trigger_vulnerability_direct_crit = "^[^%s]+的([^%s]+)致命一击对克洛玛古斯造成(%d+)点([^%s]+)伤害。[%（]*([%d]*)", -- [Fashu's] [Firebolt] [hits] Battleguard Sartura for [44] [Fire] damage. ([14] resisted)
+ 	trigger_vulnerability_direct_hit = "^[^%s]+的([^%s]+)击中克洛玛古斯造成(%d+)点([^%s]+)伤害。[%（]*([%d]*)",
+	vulnerability_dots_test = "^[^%s]+的([^%s]+)使克洛玛古斯受到了(%d+)点([^%s]+)伤害。[%（]*([%d]*)",
 	frenzy_trigger = "变得极为狂暴！",
 	frenzyfade_trigger = "疯狂效果从克洛玛古斯身上消失。",
-	vulnerability_trigger = "%s 的皮肤闪闪发光，他退缩了。",
-
-	hit = "击中",
-	crit = "致命一击对",
+	vulnerability_trigger = "%s的皮肤闪闪发光，他退缩了。",
 
 	firstbreaths_warning = "5秒吐息!",
 	breath_warning = "%s 5秒!",
@@ -140,11 +126,11 @@ L:RegisterTranslations("zhCN", function() return {
 	breath4 = "焚烧",
 	breath5 = "冰霜灼烧",
 	
-	breathcolor1 = "black",
-	breathcolor2 = "green",
-	breathcolor3 = "orange",
-	breathcolor4 = "red",
-	breathcolor5 = "blue",
+	breathcolor1 = "黑",
+	breathcolor2 = "绿",
+	breathcolor3 = "青铜",
+	breathcolor4 = "红",
+	breathcolor5 = "蓝",
 
 	icon1 = "Spell_Arcane_PortalOrgrimmar",
 	icon2 = "Spell_Nature_Acid_01",
@@ -169,85 +155,6 @@ L:RegisterTranslations("zhCN", function() return {
 	ignite = "点燃",
 	starfire = "星火术",
 	thunderfury = "雷霆之怒",
-} end )
-
-
-L:RegisterTranslations("esES", function() return {
-	--cmd = "Chromaggus",
-
-	--enrage_cmd = "enrage",
-	enrage_name = "Enfurecer",
-	enrage_desc = "Avisa antes de la fase de Enfurecer a 20%.",
-
-	--frenzy_cmd = "frenzy",
-	frenzy_name = "Frenesí",
-	frenzy_desc = "Avisa para Frenesí.",
-
-	--breath_cmd = "breath",
-	breath_name = "Alientos",
-	breath_desc = "Avisa para Alientos.",
-
-	--breathcd_cmd = "breathcd",
-	breathcd_name = "Cuenta de Voz de Aliento",
-	breathcd_desc = "Aviso de Voz para los Alientos.",
-
-	--vulnerability_cmd = "vulnerability",
-	vulnerability_name = "Vulnerabilidad",
-	vulnerability_desc = "Avisa para cambios de Vulnerabilidad.",
-
-	breath_trigger = "Chromaggus comienza a lanzar (.+)\.",
-	vulnerability_direct_test = "([%w%s:]+) de ^[%w]+[%s]* inflige ([%d]+) puntos de daño de ([%w]+) a Chromaggus. [%s%(]*([%d]* resistido)", -- [Fashu's] [Firebolt] [hits] Battleguard Sartura for [44] [Fire] damage. ([14] resisted)
-	vulnerability_dots_test = "^Chromaggus sufre ([%d]+) ([%w]+) daño de [%w]+[%s]* ([%w%s:]+)%.[%s%(]*([%d]*)",
-	frenzy_trigger = "entra frenesí",
-	frenzyfade_trigger = "Frenesí desaparece de Chromaggus\.",
-	vulnerability_trigger = "flinches as its skin shimmers.", -- ***
-
-	hit = "golpea",
-	crit = "golpe crítico",
-
-	firstbreaths_warning = "¡Aliento en 5 segundos!",
-	breath_warning = "¡%s en 5 segundos!",
-	breath_message = "¡Está lanzando %s!",
-	vulnerability_message = "¡Vulnerabilidad: %s!",
-	vulnerability_warning = "¡Vulnerabilidad de Hechizo ha cambiado!",
-	frenzy_message = "¡Frenesí! Disparo tranquilizante AHORA!",
-	enrage_warning = "¡Enfurecer pronto!",
-
-	breath1 = "Lapso de tiempo",
-	breath2 = "Ácido corrosivo",
-	breath3 = "Ignición de la carne",
-	breath4 = "Incinerar",
-	breath5 = "Quemadura de Escarcha",
-
-	breathcolor1 = "negro",
-	breathcolor2 = "verde",
-	breathcolor3 = "naranja",
-	breathcolor4 = "rojo",
-	breathcolor5 = "azul",
-
-	icon1 = "Spell_Arcane_PortalOrgrimmar",
-	icon2 = "Spell_Nature_Acid_01",
-	icon3 = "Spell_Fire_Fire",
-	icon4 = "Spell_Shadow_ChillTouch",
-	icon5 = "Spell_Frost_ChillingBlast",
-
-	castingbar = "Lanza %s",
-	frenzy_bar = "Frenesí",
-	frenzy_Nextbar = "Próximo Frenesí",
-	first_bar = "Primer Aliento",
-	second_bar = "Segundo Aliento",
-	vuln_bar = "%s Vulnerabilidad",
-
-	fire = "Fuego",
-	frost = "Escharcha",
-	shadow = "Sombras",
-	nature = "Naturaleza",
-	arcane = "Arcano",
-
-	curseofdoom = "Maldición del apocalipsis",
-	ignite = "Ignición",
-	starfire = "Fuego Estelar",
-	thunderfury = "Furiatrueno",
 } end )
 
 L:RegisterTranslations("deDE", function() return {
@@ -338,7 +245,7 @@ local timer = {
 	breathCast = 2,
 	frenzy = 8,
 	nextFrenzy = 15,
-	vulnerability = 45,
+	vulnerability = 20,
 }
 local icon = {
 	unknown = "INV_Misc_QuestionMark",
@@ -560,7 +467,12 @@ end
 function module:PlayerDamageEvents(msg)
 	if not self.db.profile.vulnerability then return end
 	if not vulnerability then
-		local _, _, userspell, stype, dmg, school, partial = string.find(msg, L["vulnerability_direct_test"])
+		local stype = "hit"
+		local _, _, userspell, dmg, school, partial = string.find(msg, L["trigger_vulnerability_direct_hit"])
+		if not userspell then
+			stype = "crit"
+			_, _, userspell, dmg, school, partial = string.find(msg, L["trigger_vulnerability_direct_crit"])
+		end
 		-- "^[%w]+[%s's]* ([%w%s:]+) ([%w]+) Chromaggus for ([%d]+) ([%w]+) damage%.[%s%(]*([%d]*)"
 		-- [Fashu's] [Firebolt] [hits] Battleguard Sartura for [44] [Fire] damage. ([14] resisted)
 		-- [Fashu's] [Feuerblitz] [trifft] Schlachtwache Sartura für [44] [Feuerschaden]. ([14] widerstanden)
@@ -572,85 +484,77 @@ function module:PlayerDamageEvents(msg)
 
 		if stype and dmg and school then
 			-- german combat log entries for a crit are a bit special (<name> hits <enemy> critically for <x> damage.)
-			if GetLocale() == "deDE" then
-				if string.find(msg, L["crit"]) then
-					stype = L["crit"]
-				else
-					stype = L["hit"]
-				end
-				school = string.gsub(school, "schaden", "") -- turn "Feuerschaden" into "Feuer"
-			end
 			if school == L["arcane"] then
 				if string.find(userspell, L["starfire"]) then
 					if partial and partial ~= "" then
-						if (tonumber(dmg)+tonumber(partial) >= 800 and stype == L["hit"]) or (tonumber(dmg)+tonumber(partial) >= 1200 and stype == L["crit"]) then
+						if (tonumber(dmg)+tonumber(partial) >= 800 and stype == "hit") or (tonumber(dmg)+tonumber(partial) >= 1200 and stype == "crit") then
 							self:IdentifyVulnerability(school)
 						end
 					else
-						if (tonumber(dmg) >= 800 and stype == L["hit"]) or (tonumber(dmg) >= 1200 and stype == L["crit"]) then
+						if (tonumber(dmg) >= 800 and stype == "hit") or (tonumber(dmg) >= 1200 and stype == "crit") then
 							self:IdentifyVulnerability(school)
 						end
 					end
 				else
 					if partial and partial ~= "" then
-						if (tonumber(dmg)+tonumber(partial) >= 600 and stype == L["hit"]) or (tonumber(dmg)+tonumber(partial) >= 1200 and stype == L["crit"]) then
+						if (tonumber(dmg)+tonumber(partial) >= 600 and stype == "hit") or (tonumber(dmg)+tonumber(partial) >= 1200 and stype == "crit") then
 							self:IdentifyVulnerability(school)
 						end
 					else
-						if (tonumber(dmg) >= 600 and stype == L["hit"]) or (tonumber(dmg) >= 1200 and stype == L["crit"]) then
+						if (tonumber(dmg) >= 600 and stype == "hit") or (tonumber(dmg) >= 1200 and stype == "crit") then
 							self:IdentifyVulnerability(school)
 						end
 					end
 				end
 			elseif school == L["fire"] then
 				if partial and partial ~= "" then
-					if (tonumber(dmg)+tonumber(partial) >= 1300 and stype == L["hit"]) or (tonumber(dmg)+tonumber(partial) >= 2600 and stype == L["crit"]) then
+					if (tonumber(dmg)+tonumber(partial) >= 1300 and stype == "hit") or (tonumber(dmg)+tonumber(partial) >= 2600 and stype == "crit") then
 						self:IdentifyVulnerability(school)
 					end
 				else
-					if (tonumber(dmg) >= 1300 and stype == L["hit"]) or (tonumber(dmg) >= 2600 and stype == L["crit"]) then
+					if (tonumber(dmg) >= 1300 and stype == "hit") or (tonumber(dmg) >= 2600 and stype == "crit") then
 						self:IdentifyVulnerability(school)
 					end
 				end
 			elseif school == L["frost"] then
 				if partial and partial ~= "" then
-					if (tonumber(dmg)+tonumber(partial) >= 800 and stype == L["hit"])	or (tonumber(dmg)+tonumber(partial) >= 1600 and stype == L["crit"]) then
+					if (tonumber(dmg)+tonumber(partial) >= 800 and stype == "hit")	or (tonumber(dmg)+tonumber(partial) >= 1600 and stype == "crit") then
 						self:IdentifyVulnerability(school)
 					end
 				else
-					if (tonumber(dmg) >= 800 and stype == L["hit"]) or (tonumber(dmg) >= 1600 and stype == L["crit"]) then
+					if (tonumber(dmg) >= 800 and stype == "hit") or (tonumber(dmg) >= 1600 and stype == "crit") then
 						self:IdentifyVulnerability(school)
 					end
 				end
 			elseif school == L["nature"] then
 				if string.find(userspell, L["thunderfury"]) then
 					if partial and partial ~= "" then
-						if (tonumber(dmg)+tonumber(partial) >= 800 and stype == L["hit"]) or (tonumber(dmg)+tonumber(partial) >= 1200 and stype == L["crit"]) then
+						if (tonumber(dmg)+tonumber(partial) >= 800 and stype == "hit") or (tonumber(dmg)+tonumber(partial) >= 1200 and stype == "crit") then
 							self:IdentifyVulnerability(school)
 						end
 					else
-						if (tonumber(dmg) >= 800 and stype == L["hit"]) or (tonumber(dmg) >= 1200 and stype == L["crit"]) then
+						if (tonumber(dmg) >= 800 and stype == "hit") or (tonumber(dmg) >= 1200 and stype == "crit") then
 							self:IdentifyVulnerability(school)
 						end
 					end
 				else
 					if partial and partial ~= "" then
-						if (tonumber(dmg)+tonumber(partial) >= 900 and stype == L["hit"]) or (tonumber(dmg)+tonumber(partial) >= 1800 and stype == L["crit"]) then
+						if (tonumber(dmg)+tonumber(partial) >= 900 and stype == "hit") or (tonumber(dmg)+tonumber(partial) >= 1800 and stype == "crit") then
 							self:IdentifyVulnerability(school)
 						end
 					else
-						if (tonumber(dmg) >= 900 and stype == L["hit"]) or (tonumber(dmg)>= 1800 and stype == L["crit"]) then
+						if (tonumber(dmg) >= 900 and stype == "hit") or (tonumber(dmg)>= 1800 and stype == "crit") then
 							self:IdentifyVulnerability(school)
 						end
 					end
 				end
 			elseif school == L["shadow"] then
 				if partial and partial ~= "" then
-					if (tonumber(dmg)+tonumber(partial) >= 1700 and stype == L["hit"]) or (tonumber(dmg)+tonumber(partial) >= 3400 and stype == L["crit"]) then
+					if (tonumber(dmg)+tonumber(partial) >= 1700 and stype == "hit") or (tonumber(dmg)+tonumber(partial) >= 3400 and stype == "crit") then
 						self:IdentifyVulnerability(school)
 					end
 				else
-					if (tonumber(dmg) >= 1700 and stype == L["hit"]) or (tonumber(dmg) >= 3400 and stype == L["crit"]) then
+					if (tonumber(dmg) >= 1700 and stype == "hit") or (tonumber(dmg) >= 3400 and stype == "crit") then
 						self:IdentifyVulnerability(school)
 					end
 				end
@@ -691,7 +595,7 @@ function module:BigWigs_RecvSync(sync, rest, nick)
 			self:Message(L["frenzy_message"], "Attention")
 			self:Bar(L["frenzy_bar"], timer.frenzy, icon.frenzy, true, "red")
 
-			if playerClass == "HUNTER" then
+			if playerClass == BC["Hunter"] then
 				self:WarningSign(icon.tranquil, timer.frenzy, true)
 			end
 		end
@@ -717,7 +621,7 @@ end
 
 function module:IdentifyVulnerability(school)
 	if not self.db.profile.vulnerability or not type(school) == "string" then return end
-	if (lastVuln + 5) > GetTime() then return end -- 5 seconds delay
+	if (lastVuln + 3) > GetTime() then return end -- 5 seconds delay
 
 	vulnerability = school
 	self:Message(format(L["vulnerability_message"], school), "Positive")

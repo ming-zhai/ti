@@ -2,13 +2,14 @@
 ------------------------------
 --      Are you local?      --
 ------------------------------
-
 local LC = AceLibrary("AceLocale-2.2"):new("BigWigs")
-local BZ = AceLibrary("Babble-Zone-2.3")
+local BZ = AceLibrary("Babble-Zone-2.2")
 
 local withcore = {}
 local inzone = {}
 local zonelist = {}
+
+local bwAvReboot = nil
 
 local function Split(str, sep)
 	local x, y = string.find(str, sep) or 0, string.len(sep) or 1
@@ -55,6 +56,7 @@ function BigWigsLoD:OnEnable()
 		self:ZONE_CHANGED_NEW_AREA()
 	else
 		self:RegisterEvent("AceEvent_FullyInitialized", "ZONE_CHANGED_NEW_AREA")
+		self:RegisterEvent("AceEvent_FullyInitialized", "MINIMAP_ZONE_CHANGED")
 	end
 end
 
@@ -82,6 +84,26 @@ end
 
 function BigWigsLoD:ZONE_CHANGED_NEW_AREA()
 	self:LoadZone( GetRealZoneText() )
+	
+	if GetZoneText() == BZ["The Black Morass"] or GetZoneText() == BZ["Dire Maul"] or GetZoneText() == BZ["Stratholme"] then
+		BigWigs:ToggleActive(true)
+	end
+	
+	if GetZoneText() == BZ["Alterac Valley"] and not BigWigs:IsModuleActive("Alterac Valley", "Alterac Valley") then
+		BigWigs:EnableModule("Alterac Valley", "Alterac Valley")
+		bwAvReboot = true
+	end
+	
+	if GetZoneText() == BZ["Alterac Valley"] and BigWigs:IsModuleActive("Alterac Valley", "Alterac Valley") and bwAvReboot == true then
+		self:TriggerEvent("BigWigs_RebootModule", "Alterac Valley", "Alterac Valley")
+		bwAvReboot = nil
+	end
+end
+
+function BigWigsLoD:MINIMAP_ZONE_CHANGED()
+	if GetZoneText() == BZ["Alterac Valley"] then
+		BigWigsLoD:ZONE_CHANGED_NEW_AREA()
+	end
 end
 
 function BigWigsLoD:CHAT_MSG_SYSTEM( msg )

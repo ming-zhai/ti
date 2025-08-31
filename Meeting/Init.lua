@@ -7,9 +7,9 @@ local _, class = UnitClass("player")
 
 Meeting = {
     VERSION = {
-        MAJOR = 0,
-        MINOR = 11,
-        PATCH = 1
+        MAJOR = 1,
+        MINOR = 0,
+        PATCH = 2
     },
 
     player = UnitName("player"),
@@ -32,7 +32,7 @@ Meeting = {
 
     members = {},
 
-    blockWorlds = {
+    blockWords = {
         '加速器',
         '淘宝',
         '代充',
@@ -278,19 +278,19 @@ Meeting.Categories = {
             },
             {
                 key = "KC",
-                name = "卡拉赞地穴",
+                name = "卡拉赞墓穴",
                 minLevel = 58,
-                match = { "卡拉赞", "klz" }
+                match = { "卡拉赞墓穴", "klz", "墓穴" }
             },
             {
                 key = "COTBM",
-                name = "时间之穴：黑色沼泽",
+                name = "时光之穴：黑色沼泽",
                 minLevel = 60,
                 match = { "时光", "沼泽" }
             },
             {
                 key = "SWV",
-                name = "暴风城：地牢",
+                name = "暴风城地牢",
                 minLevel = 60,
             },
         }
@@ -349,32 +349,126 @@ Meeting.Categories = {
                 name = "卡拉赞下层",
                 minLevel = 60,
                 members = 10,
-                match = { "卡拉赞", "klz" }
+                match = { "10人卡拉赞", "10人klz", "10klz", "klz10", "klz下层", "下层klz", "下层卡拉赞", "卡拉赞上层", "卡拉赞", "klz" }
             },
             {
                 key = "ES",
                 name = "翡翠圣殿",
                 minLevel = 60,
                 match = { "翡翠" }
-            }
+            },
+			{
+				key = "TOK",              -- 唯一标识符（需唯一）
+				name = "卡拉赞之塔",        -- 显示名称
+				minLevel = 60,              -- 最低等级要求（根据实际设定调整）
+				match = { "40人卡拉赞", "40人klz", "40klz", "klz40", "klz上层", "上层klz", "上层卡拉赞", "卡拉赞上层", "卡拉赞之塔", "k40" }	 -- 匹配关键词（用户搜索时会触发）
+			}		
         }
     },
-    -- {
-    --     key = "QUEST",
-    --     name = "任务",
-    --     members = 5,
-    --     children = {
-
-    --     }
-    -- },
-    -- {
-    --     key = "BOSS",
-    --     name = "世界首领",
-    --     members = 40,
-    --     children = {
-
-    --     }
-    -- },
+    {
+        key = "QUEST",
+        name = "任务",
+        members = 5,
+        children = {
+            {
+                key = "PartyQuest",
+                name = "小队任务",
+                members = 5,
+				match = { "任务" },				
+            },
+            {
+                key = "RaidQuest",
+                name = "团队任务",
+                members = 40,
+				match = { "任务" },				
+            },
+			{
+				key = "QuestLink",  -- 新增任务链接追踪
+				name = "任务链接",
+				members = 5,
+				match = { "quest:" }  -- 匹配任务链接特征
+			},			
+        }
+    },
+    {
+        key = "BOSS",
+        name = "世界首领",
+        members = 40,
+        children = {
+            {
+                key = "Azuregos",
+                name = "艾索雷葛斯",
+                members = 40,
+				match = { "蓝龙", "艾萨拉", "世界BOSS" },				
+            },
+            {
+                key = "Emeriss",
+                name = "艾莫莉丝",
+                members = 40,
+				match = { "绿龙", "菲拉斯", "辛特兰", "暮色森林", "灰谷", "世界BOSS" },				
+            },
+            {
+                key = "Lethon",
+                name = "雷索",
+                members = 40,
+				match = { "绿龙", "菲拉斯", "辛特兰", "暮色森林", "灰谷", "世界BOSS" },					
+            },
+            {
+                key = "Taerar",
+                name = "泰拉尔",
+                members = 40,
+				match = { "绿龙", "菲拉斯", "辛特兰", "暮色森林", "灰谷", "世界BOSS" },							
+            },
+            {
+                key = "Ysondre",
+                name = "伊森德雷",
+                members = 40,
+				match = { "绿龙", "菲拉斯", "辛特兰", "暮色森林", "灰谷", "世界BOSS" },							
+            },
+            {
+                key = "Kazzak",
+                name = "卡扎克",
+                members = 40,
+				match = { "卡扎克", "诅咒之地", "世界BOSS" },							
+            },	
+            {
+                key = "Nerubian",
+                name = "蛛魔监工",
+                members = 40,
+				match = { "蛛魔监工", "东瘟疫", "世界BOSS" },							
+            },	
+            {
+                key = "DarkReaver",
+                name = "卡拉赞黑暗掠夺者",
+                members = 40,
+				match = { "黑暗掠夺者", "逆风小径", "世界BOSS" },							
+            },
+            {
+                key = "Ostarius",
+                name = "奥兹塔里亚斯",
+                members = 40,
+				match = { "奥兹塔里亚斯", "奥丹姆", "塔纳利斯", "世界BOSS" },							
+            },
+            {
+                key = "Concavius",
+                name = "空卡维斯",
+                members = 40,
+				match = { "空卡维斯", "虚空之子", "凄凉之地", "世界BOSS" },							
+            },
+            {
+                key = "Cow",
+                name = "奶牛王",
+                members = 40,
+				match = { "奶牛", "艾尔文森林", "世界BOSS" },							
+            },
+            {
+                key = "Cla'ckora",
+                name = "克拉科拉",
+                members = 40,
+				match = { "克拉科拉", "鱼人", "艾萨拉", "世界BOSS" },							
+            },			
+        }
+    },
     {
         key = "PVP",
         name = "PvP",
@@ -384,30 +478,35 @@ Meeting.Categories = {
                 name = "奥特兰克山谷",
                 minLevel = 51,
                 members = 40,
+				match = { "奥特兰克", "奥山", "大战场" },
             },
             {
                 key = "WSG",
                 name = "战歌峡谷",
                 minLevel = 10,
                 members = 10,
+				match = { "战歌", "小战场" },
             },
             {
                 key = "AB",
                 name = "阿拉希盆地",
                 minLevel = 20,
                 members = 15,
+				match = { "阿拉希", "ALX" },
             },
             {
                 key = "BR",
                 name = "血环竞技场",
                 minLevel = 11,
-                members = 3
+                members = 3,
+				match = { "血环", "竞技场" },
             },
             {
                 key = "PVP",
                 name = "野外PvP",
                 minLevel = 1,
-                members = 40
+                members = 40,
+				match = { "PVP" },
             },
         }
     },
@@ -416,11 +515,6 @@ Meeting.Categories = {
         name = "其它",
         members = 40,
         children = {
-            {
-                key = "QUEST",
-                name = "任务",
-                minLevel = 1,
-            },
             {
                 key = "OTHER",
                 name = "其它",

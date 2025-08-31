@@ -961,7 +961,7 @@ SC_SpellRanks = {
     [6] = { base=253, castratio=0.143, levelratio=1.0 },
   },
   [SC_SPELL_ARCANEMISSILES] = {
-    [8] = { base=960, castratio=1.0, levelratio=1.0 },
+    [8] = { base=960, castratio=1.64, levelratio=1.0 },
   },
   [SC_SPELL_BLASTWAVE] = {
     [5] = { base=462, castratio=0.143, levelratio=1.0 },

@@ -63,103 +63,50 @@ L:RegisterTranslations("enUS", function() return {
 	["Death Talon"] = true,
 	["Taskmaster"] = true,
 
-	--汉显端汉化，wind
-	["respawntimers"] = "respawntimers",
-	["Respawn Timers"] = "怪物刷新时间",
-	["Respawn timer bars and warnings for trash mobs."] = "复活的计时条和警告小怪.",
-	["bars"] = "计时条",
+	--英文端汉化，wind
+	-- ["respawntimers"] = "复活计时器",
+	["Respawn Timers"] = "复活计时器",
+	["Respawn timer bars and warnings for trash mobs."] = "小怪复活计时条和警告。",
+	-- ["bars"] = "计时条",
 	["Bars"] = "计时条",
-	["Toggles showing bars for respawn times."] = "切换显示怪物刷新时间条.",
-	["messages"] = "消息",
-	["Messages"] = "发送消息",
-	["Toggles showing messages for respawn times."] = "是否显示为复活消息.",
+	["Toggles showing bars for respawn times."] = "切换显示小怪复活时间的计时条。",
+	-- ["messages"] = "信息",
+	["Messages"] = "信息",
+	["Toggles showing messages for respawn times."] = "切换显示小怪复活时间的信息。",
 
-	["%s %d respawns in %d sec"] = "%s %d 刷新 %d 秒",
-	["%s %d respawned!"] = "%s %d 刷新!",
-	["Respawn: %s %d"] = "刷新: %s %d",
-
-	--[[不汉化怪物名称
-	-- Molten Core Triggers
-	["Ancient Core Hound"] = "上古熔火恶犬",
-	["Lava Annihilator"] = "熔岩歼灭者",
-	["Lava Surger"] = "熔岩奔腾者",
-	["Firelord"] = "火焰之王",
-	["Firewalker"] = "火焰行者", ]]
-	
-	["%s collapses and begins to smolder."] = "%s 倒下并开始冒烟。", 
-
-	--[[不汉化怪物名称
-	-- Molten Core Messages
-	["Corehound"] = "\231\134\148\231\129\171\230\129\182\231\138\172",
-	["Annihilator"] = "\230\173\188\231\129\173\232\128\133",
-	["Surger"] = "\229\165\148\232\133\190\232\128\133",
-	-- Firelord == Firelord.
-	["Lavapack"] = "\231\134\148\229\178\169\231\190\164",
-	["Houndpack"] = "\230\129\182\231\138\172\231\190\164",
-
-	-- AQ Triggers
-	["Obsidian Eradicator"] = "黑曜石清除者",
-	["Anubisath Sentinel"] = "阿努比萨斯哨兵",
-	-- AQ Messages
-	["Eradicator"] = "黑曜石清除者",
-	["Sentinel"] = "阿努比萨斯哨兵",
-
-	-- BWL Triggers
-	["Death Talon Hatcher"] = "死爪地卜师",
-	["Blackwing Taskmaster"] = "黑翼工头",
-	-- BWL Messages
-	["Death Talon"] = "地卜师",
-	["Taskmaster"] = "工头",]]
-} end )
-
-
-L:RegisterTranslations("zhCN", function() return {
-	["respawntimers"] = "respawntimers",
-	["Respawn Timers"] = "怪物刷新时间",
-	["Respawn timer bars and warnings for trash mobs."] = "复活的计时条和警告小怪.",
-	["bars"] = "计时条",
-	["Bars"] = "计时条",
-	["Toggles showing bars for respawn times."] = "切换显示怪物刷新时间条.",
-	["messages"] = "消息",
-	["Messages"] = "发送消息",
-	["Toggles showing messages for respawn times."] = "是否显示为复活消息.",
-
-	["%s %d respawns in %d sec"] = "%s %d 刷新 %d 秒",
-	["%s %d respawned!"] = "%s %d 刷新!",
-	["Respawn: %s %d"] = "刷新: %s %d",
+	["%s %d respawns in %d sec"] = "%s %d将在%d秒后复活",
+	["%s %d respawned!"] = "%s %d已复活！",
+	["Respawn: %s %d"] = "复活：%s %d",
 
 	-- Molten Core Triggers
-	["Ancient Core Hound"] = "上古熔火恶犬",
-	["Lava Annihilator"] = "熔岩歼灭者",
-	["Lava Surger"] = "熔岩奔腾者",
-	["Firelord"] = "火焰之王",
-	["Firewalker"] = "火焰行者", 
-	["%s collapses and begins to smolder."] = "%s 倒下并开始冒烟。", 
+	-- ["Ancient Core Hound"] = "上古熔火恶犬",
+	-- ["Lava Annihilator"] = "熔岩歼灭者",
+	-- ["Lava Surger"] = "熔岩奔腾者",
+	-- ["Firelord"] = "火焰之王",
+	-- ["Firewalker"] = "火焰行者", -- Lava Pack
+	-- ["%s collapses and begins to smolder."] = "%s倒下并开始闪烁。", -- Hound Pack, emote.
 	-- Molten Core Messages
-	["Corehound"] = "\231\134\148\231\129\171\230\129\182\231\138\172",
-	["Annihilator"] = "\230\173\188\231\129\173\232\128\133",
-	["Surger"] = "\229\165\148\232\133\190\232\128\133",
+	-- ["Corehound"] = "\231\134\148\231\129\171\230\129\182\231\138\172",
+	-- ["Annihilator"] = "\230\173\188\231\129\173\232\128\133",
+	-- ["Surger"] = "\229\165\148\232\133\190\232\128\133",
 	-- Firelord == Firelord.
-	["Lavapack"] = "\231\134\148\229\178\169\231\190\164",
-	["Houndpack"] = "\230\129\182\231\138\172\231\190\164",
+	-- ["Lavapack"] = "\231\134\148\229\178\169\231\190\164",
+	-- ["Houndpack"] = "\230\129\182\231\138\172\231\190\164",
 
 	-- AQ Triggers
-	["Obsidian Eradicator"] = "黑曜石清除者",
-	["Anubisath Sentinel"] = "阿努比萨斯哨兵",
+	-- ["Obsidian Eradicator"] = "黑曜石清除者",
+	-- ["Anubisath Sentinel"] = "阿努比萨斯哨兵",
 	-- AQ Messages
-	["Eradicator"] = "黑曜石清除者",
-	["Sentinel"] = "阿努比萨斯哨兵",
+	-- ["Eradicator"] = "清除者",
+	-- ["Sentinel"] = "哨兵",
 
 	-- BWL Triggers
-	["Death Talon Hatcher"] = "死爪地卜师",
-	["Blackwing Taskmaster"] = "黑翼工头",
+	-- ["Death Talon Hatcher"] = "死爪地卜师",
+	-- ["Blackwing Taskmaster"] = "黑翼工头",
 	-- BWL Messages
-	["Death Talon"] = "地卜师",
-	["Taskmaster"] = "工头",
-
+	-- ["Death Talon"] = "死爪",
+	-- ["Taskmaster"] = "工头",
 } end )
-
-
 
 L:RegisterTranslations("esES", function() return {
 	--["respawntimers"] = "respawntimers",
@@ -250,6 +197,54 @@ L:RegisterTranslations("deDE", function() return {
 	-- BWL Messages
 	["Death Talon"] = "Brutwächter",
 	["Taskmaster"] = "Zuchtmeister",
+} end )
+
+L:RegisterTranslations("zhCN", function() return {
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+	-- ["respawntimers"] = "复活计时器",
+	["Respawn Timers"] = "复活计时器",
+	["Respawn timer bars and warnings for trash mobs."] = "小怪复活计时条和警告。",
+	-- ["bars"] = "计时条",
+	["Bars"] = "计时条",
+	["Toggles showing bars for respawn times."] = "切换显示小怪复活时间的计时条。",
+	-- ["messages"] = "信息",
+	["Messages"] = "信息",
+	["Toggles showing messages for respawn times."] = "切换显示小怪复活时间的信息。",
+
+	["%s %d respawns in %d sec"] = "%s %d将在%d秒后复活",
+	["%s %d respawned!"] = "%s %d已复活！",
+	["Respawn: %s %d"] = "复活：%s %d",
+
+	-- Molten Core Triggers
+	["Ancient Core Hound"] = "上古熔火恶犬",
+	["Lava Annihilator"] = "熔岩歼灭者",
+	["Lava Surger"] = "熔岩奔腾者",
+	["Firelord"] = "火焰之王",
+	["Firewalker"] = "火焰行者", -- Lava Pack
+	["%s collapses and begins to smolder."] = "%s倒下并开始闪烁。", -- Hound Pack, emote.
+	-- Molten Core Messages
+	["Corehound"] = "\231\134\148\231\129\171\230\129\182\231\138\172",
+	["Annihilator"] = "\230\173\188\231\129\173\232\128\133",
+	["Surger"] = "\229\165\148\232\133\190\232\128\133",
+	-- Firelord == Firelord.
+	["Lavapack"] = "\231\134\148\229\178\169\231\190\164",
+	["Houndpack"] = "\230\129\182\231\138\172\231\190\164",
+
+	-- AQ Triggers
+	["Obsidian Eradicator"] = "黑曜石清除者",
+	["Anubisath Sentinel"] = "阿努比萨斯哨兵",
+	-- AQ Messages
+	["Eradicator"] = "清除者",
+	["Sentinel"] = "哨兵",
+
+	-- BWL Triggers
+	["Death Talon Hatcher"] = "死爪地卜师",
+	["Blackwing Taskmaster"] = "黑翼工头",
+	-- BWL Messages
+	["Death Talon"] = "死爪",
+	["Taskmaster"] = "工头",
+
 } end )
 
 -- The death table and emote table are basically the meat of this addon. The

@@ -23,31 +23,14 @@ local c = {
 ----------------------------
 
 L:RegisterTranslations("enUS", function() return {
-        --汉显端汉化，wind
+
 		statusRequest_cmd = "statusRequest",
-	        statusRequest_name = "状态请求",
-	        statusRequest_desc = "允许查询BOSS状态",
+		statusRequest_name = "状态请求",
+		statusRequest_desc = "允许查询Boss状态",
 
 		healthStatus_cmd = "healthStatus",
 		healthStatus_name = "生命值状态",
-		healthStatus_desc = "允许玩家了解当前首领的生命值",
-
-		playersAlive_cmd = "playersAlive",
-		playersAlive_name = "存活的玩家",
-		playersAlive_desc = "允许玩家了解有多少团队成员存活",
-
-} end )
-
-
-L:RegisterTranslations("zhCN", function() return {
-        --中文端汉化，wind
-		statusRequest_cmd = "statusRequest",
-	        statusRequest_name = "状态请求",
-	        statusRequest_desc = "允许查询BOSS状态",
-
-		healthStatus_cmd = "healthStatus",
-		healthStatus_name = "生命值状态",
-		healthStatus_desc = "允许玩家了解当前首领的生命值",
+		healthStatus_desc = "允许玩家了解当前Boss的生命值",
 
 		playersAlive_cmd = "playersAlive",
 		playersAlive_name = "存活的玩家",
@@ -68,6 +51,24 @@ L:RegisterTranslations("esES", function() return {
 		--playersAlive_cmd = "playersAlive",
 		playersAlive_name = "Jugadores Vivos",
 		playersAlive_desc = "Permitir a los jugadores saber cuantos miembros de la banda están vivos",
+
+} end )
+
+L:RegisterTranslations("zhCN", function() return {
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+
+		statusRequest_cmd = "statusRequest",
+		statusRequest_name = "状态请求",
+		statusRequest_desc = "允许查询Boss状态",
+
+		healthStatus_cmd = "healthStatus",
+		healthStatus_name = "生命值状态",
+		healthStatus_desc = "允许玩家了解当前Boss的生命值",
+
+		playersAlive_cmd = "playersAlive",
+		playersAlive_name = "存活的玩家",
+		playersAlive_desc = "允许玩家了解有多少团队成员存活",
 
 } end )
 

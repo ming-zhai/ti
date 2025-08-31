@@ -12,7 +12,6 @@ local FrostblastTargets = {}
 
 local hexColors = {}
 
-
 for k, v in pairs(RAID_CLASS_COLORS) do
 	hexColors[k] = string.format("|cff%02x%02x%02x ", v.r * 255, v.g * 255, v.b * 255)
 end
@@ -62,17 +61,17 @@ L:RegisterTranslations("enUS", function() return {
 	["Offline"] = true,
 	["Dead"] = true,
 
-	--汉显端汉化，wind
-	["FrostBlast"] = "冰霜冲击",
+	-- 英文端汉化，wind
+	-- ["FrostBlast"] = "冰霜冲击",
 	["Frost Blast"] = "冰霜冲击",
 	["Options for the Frost Blast frame."] = "冰霜冲击框架设置",
 	["Lock frame"] = "锁定框架",
 	["Lock the frost blast frame."] = "锁定冰霜冲击的框架",
 
 	["Disabled"] = "禁用",
-	["Disable the frost blast display."] = "禁用显示冰霜冲击模块",
+	["Disable the frost blast display."] = "禁用冰霜冲击模块",
 
-	font = "Fonts\\FZXHLJW.TTF",
+	-- font = "Fonts\\FZXHLJW.TTF",
 
 	["Color Names"] = "彩色名字",
 	["Class colored names."] = "职业色彩的名字",
@@ -85,38 +84,8 @@ L:RegisterTranslations("enUS", function() return {
 	["Reset position"] = "重置位置",
 	["Reset the anchor position, moving it to the center of your screen."] = "复位固定的位置，移动到屏幕的中心",
 
-	["Offline"] = "离线",
-	["Dead"] = "死亡",
-
-} end)
-
-
-L:RegisterTranslations("zhCN", function() return {
-    --中文端汉化，wind
-	["FrostBlast"] = "冰霜冲击",
-	["Frost Blast"] = "冰霜冲击",
-	["Options for the Frost Blast frame."] = "冰霜冲击框架设置",
-	["Lock frame"] = "锁定框架",
-	["Lock the frost blast frame."] = "锁定冰霜冲击的框架",
-
-	["Disabled"] = "禁用",
-	["Disable the frost blast display."] = "禁用显示冰霜冲击模块",
-
-	font = "Fonts\\FZXHLJW.TTF",
-
-	["Color Names"] = "彩色名字",
-	["Class colored names."] = "职业色彩的名字",
-	["Color Bars"] = "彩色条",
-	["Class colored bars."] ="职业色彩条",
-
-	["Test"] = "测试",
-	["Perform a Frost Blast test."] = "测试施展一个冰霜冲击",
-
-	["Reset position"] = "重置位置",
-	["Reset the anchor position, moving it to the center of your screen."] = "复位固定的位置，移动到屏幕的中心",
-
-	["Offline"] = "离线",
-	["Dead"] = "死亡",
+	-- ["Offline"] = "离线",
+	-- ["Dead"] = "死亡",
 
 } end)
 
@@ -146,6 +115,37 @@ L:RegisterTranslations("esES", function() return {
 	["Offline"] = "Desconectado",
 	["Dead"] = "Muerto",
 } end)
+
+L:RegisterTranslations("zhCN", function() return {
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+	["FrostBlast"] = "冰霜冲击",
+	["Frost Blast"] = "冰霜冲击",
+	["Options for the Frost Blast frame."] = "冰霜冲击框架设置",
+	["Lock frame"] = "锁定框架",
+	["Lock the frost blast frame."] = "锁定冰霜冲击的框架",
+
+	["Disabled"] = "禁用",
+	["Disable the frost blast display."] = "禁用冰霜冲击模块",
+
+	font = "Fonts\\FZXHLJW.TTF",
+
+	["Color Names"] = "彩色名字",
+	["Class colored names."] = "职业色彩的名字",
+	["Color Bars"] = "彩色条",
+	["Class colored bars."] ="职业色彩条",
+
+	["Test"] = "测试",
+	["Perform a Frost Blast test."] = "测试施展一个冰霜冲击",
+
+	["Reset position"] = "重置位置",
+	["Reset the anchor position, moving it to the center of your screen."] = "复位固定的位置，移动到屏幕的中心",
+
+	["Offline"] = "离线",
+	["Dead"] = "死亡",
+
+} end)
+
 -----------------------------------------------------------------------
 --      Module Declaration
 -----------------------------------------------------------------------
@@ -305,7 +305,7 @@ end
 function BigWigsFrostBlast:TestFBFrame()
 	if not anchor then self:SetupFrames() end
 	anchor:Show()
-	for i=1,5 do
+	for i=1,10 do
 		anchor.bar[i].unit="player"
 		anchor.bar[i].status:SetScript("OnUpdate", self.OnUpdate)
 		anchor.bar[i]:Show()
@@ -351,7 +351,7 @@ function BigWigsFrostBlast:FrostBlastUpdate()
 	if not BigWigsFrostBlast.db.profile.disabled then
 		if not anchor then self:SetupFrames() anchor:Show() end
 		local numEntries = getn(FrostblastTargets)
-		for i=1,5 do
+		for i=1,10 do
 			if i<=numEntries then
 				anchor.bar[i].unit=FrostblastTargets[i];
 				anchor.bar[i].status:SetScript("OnUpdate", self.OnUpdate)
@@ -367,7 +367,7 @@ end
 
 function BigWigsFrostBlast:StopFrostBlastUpdate()
 	if anchor then
-		for i=1,5 do
+		for i=1,10 do
 			anchor.bar[i].unit=nil;
 			anchor.bar[i].status:SetScript("OnUpdate", nil)
 			anchor.bar[i]:Hide()
@@ -450,14 +450,14 @@ function BigWigsFrostBlast:SetupFrames()
 	cheader:SetPoint("TOP", frame, "TOP", 0, -14)
 	cheader:SetFont(L["font"], 12)
 	cheader:SetJustifyH("LEFT")
-	cheader:SetText("Frost Blast")
+	cheader:SetText(L["Frost Blast"])
 	cheader:SetShadowOffset(.8, -.8)
 	cheader:SetShadowColor(0, 0, 0, 1)
 	frame.cheader = cheader
 
 	--Bar1
 	frame.bar = {}
-	for i=1, 5 do
+	for i=1, 10 do
 		local bar = CreateFrame("Button", "FBTargetBar_"..i, UIParent)
 		bar:ClearAllPoints()
 		if i==1 then

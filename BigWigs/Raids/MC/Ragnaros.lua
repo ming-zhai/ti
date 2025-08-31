@@ -1,523 +1,601 @@
 
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("Ragnaros", "Molten Core")
+local BC = AceLibrary("Babble-Class-2.2")
+local bzragnaroslair = AceLibrary("Babble-Zone-2.2")["Ragnaros' Lair"]
 
-module.revision = 20008 -- To be overridden by the module!
-module.enabletrigger = module.translatedName -- string or table {boss, add1, add2}
-module.toggleoptions = {"start", "aoeknock", "submerge", "emerge", "adds", "bosskill"}
-
+module.revision = 30078
+module.enabletrigger = module.translatedName
+module.toggleoptions = {"emerge", "wrathofragnaros", "lava", "adds", "melt", "elementalfire", "bosskill"}
+module.wipemobs = {"Son of Flame"}
 module.defaultDB = {
 	adds = false,
 }
 
--- Proximity Plugin
--- module.proximityCheck = function(unit) return CheckInteractDistance(unit, 2) end
--- module.proximitySilent = false
-
----------------------------------
---      Module specific Locals --
----------------------------------
-
-local timer = {
-	emerge_soon1 = 78,
-	emerge_soon2 = 47.5,
-	emerge_soon3 = 29,
-	hammer_of_ragnaros = 11,
-	emerge = 90,
-	submerge = 180,
-	earliestKnockback = 25,
-	latestKnockback = 30,
-}
-local icon = {
-	emerge_soon = "Inv_Hammer_Unique_Sulfuras",
-	hammer_of_ragnaros = "Spell_Fire_Incinerate",
-	emerge = "Spell_Fire_Volcano",
-	submerge = "Spell_Fire_SelfDestruct",
-	knockback = "Spell_Fire_SoulBurn",
-	knockbackWarn = "Ability_Rogue_Sprint",
-}
-local syncName = {
-	knockback = "RagnarosKnockback"..module.revision,
-	sons = "RagnarosSonDead"..module.revision,
-	submerge = "RagnarosSubmerge"..module.revision,
-	emerge = "RagnarosEmerge"..module.revision,
-}
-
-local firstKnockback = true
-local sonsdead = 0
-local phase = nil
-
-----------------------------
---      Localization      --
-----------------------------
-
 L:RegisterTranslations("enUS", function() return {
-	--[[
-	knockback_trigger = "^TASTE",
-	submerge_trigger = "^COME FORTH,",
-	submerge_trigger2 = "^YOU CANNOT DEFEAT THE LIVING FLAME,",
-	engage_trigger = "^NOW FOR YOU",
-	engage_soon_trigger1 = "Imprudent whelps!",
-	engage_soon_trigger2 = "TOO SOON! YOU HAVE AWAKENED ME TOO SOON",
-	engage_soon_trigger3 = "YOU ALLOWED THESE INSECTS",
-	hammer_trigger = "^BY FIRE BE PURGED!",
-
-	knockback_message = "Knockback!",
-	knockback_soon_message = "Knockback soon!",
-	submerge_message = "Ragnaros submerged. Incoming Sons of Flame!",
-	emerge_soon_message = "15 sec until Ragnaros emerges!",
-	emerge_message = "Ragnaros emerged, 3 minutes until submerge!",
-	submerge_60sec_message = "60 sec to submerge!",
-	submerge_30sec_message = "30 sec to submerge!",
-	submerge_10sec_message = "10 sec to submerge!",
-	submerge_5sec_message = "5 sec to submerge!",
-
-	knockback_bar = "AoE knockback",
-	emerge_bar = "Ragnaros emerge",
-	submerge_bar = "Ragnaros submerge",
-
-	sonofflame = "Son of Flame",
-	sonsdeadwarn = "%d/8 Sons of Flame dead!",
-
 	cmd = "Ragnaros",
-
-	start_cmd = "start",
-	start_name = "Start",
-	start_desc = "Starts a bar for estimating the beginning of the fight.",
 
 	emerge_cmd = "emerge",
-	emerge_name = "Emerge alert",
-	emerge_desc = "Warn for Ragnaros Emerge",
-
-	adds_cmd = "adds",
-	adds_name = "Son of Flame dies",
-	adds_desc = "Warn when a son dies",
-
-	submerge_cmd = "submerge",
-	submerge_name = "Submerge alert",
-	submerge_desc = "Warn for Ragnaros Submerge",
-
-	aoeknock_cmd = "aoeknock",
-	aoeknock_name = "Knockback alert",
-	aoeknock_desc = "Warn for Wrath of Ragnaros knockback",
-	]]
-
-	["Combat"] = true,
-
-	--汉显端汉化，wind
-	knockback_trigger = "^TASTE",
-	submerge_trigger = "^COME FORTH,",
-	submerge_trigger2 = "^YOU CANNOT DEFEAT THE LIVING FLAME,",
-	engage_trigger = "^NOW FOR YOU",
-	engage_soon_trigger1 = "Imprudent whelps!",
-	engage_soon_trigger2 = "TOO SOON! YOU HAVE AWAKENED ME TOO SOON",
-	engage_soon_trigger3 = "YOU ALLOWED THESE INSECTS",
-	hammer_trigger = "^BY FIRE BE PURGED!",
-
-	knockback_message = "击退!",
-	knockback_soon_message = "即将击退!",
-	submerge_message = "拉格纳罗斯下潜. 烈焰之子出现!",
-	emerge_soon_message = "15秒后拉格纳罗斯出现!",
-	emerge_message = "拉格纳罗斯出现, 3分钟后下潜!",
-	submerge_60sec_message = "60秒下潜!",
-	submerge_30sec_message = "30秒下潜!",
-	submerge_10sec_message = "10秒下潜!",
-	submerge_5sec_message = "5秒下潜!",
-
-	knockback_bar = "击退!(近战后退)",
-	emerge_bar = "拉格纳罗斯出现",
-	submerge_bar = "拉格纳罗斯下潜",
-
-	sonofflame = "Son of Flame",
-	sonsdeadwarn = "%d/8 烈焰之子死亡!",
-
-	cmd = "Ragnaros",
+    emerge_name = "出现/消失警报",
+    emerge_desc = "拉格纳罗斯出现/消失时进行警告",
 	
-	start_cmd = "start",
-	start_name = "战斗开始计时",
-	start_desc = "开始一个条统计战斗计时.",
-
-	emerge_cmd = "emerge",
-	emerge_name = "出现警报",
-	emerge_desc = "大螺丝出现警报",
-
+	wrathofragnaros_cmd = "wrathofragnaros",
+    wrathofragnaros_name = "拉格纳罗斯之怒（击退）警报",
+    wrathofragnaros_desc = "拉格纳罗斯之怒击退时进行警告",
+	
+	lava_cmd = "lava",
+    lava_name = "接触岩浆警报",
+    lava_desc = "接触岩浆时进行警告",
+	
 	adds_cmd = "adds",
-	adds_name = "烈焰之子",
-	adds_desc = "烈焰之子死亡警报",
+    adds_name = "烈焰之子死亡警报",
+    adds_desc = "烈焰之子死亡时进行警告",
+	
+	melt_cmd = "melt",
+    melt_name = "熔化武器警报",
+    melt_desc = "熔化武器时进行警告",
+	
+	elementalfire_cmd = "elementalfire",
+    elementalfire_name = "元素火焰警报",
+    elementalfire_desc = "元素火焰出现时进行警告",
+	
 
-	submerge_cmd = "submerge",
-	submerge_name = "下潜警报",
-	submerge_desc = "大螺丝下潜警报",
+		--74.137
+	trigger_domoStart1 = "Imprudent whelps! You've rushed headlong to your own deaths! See now, the master stirs!", --CHAT_MSG_MONSTER_YELL
+    bar_domoStart = "拉格纳罗斯战斗开始",
+    msg_domoStart = "拉格纳罗斯剧情已经开始 - 坦克们，装备你的火焰抗性装备！",
+		--58.792
+	trigger_domoStart2 = "Behold Ragnaros, the Firelord! He who was ancient when this world was young! Bow before him, mortals! Bow before your ending!", --CHAT_MSG_MONSTER_YELL
+		--45.457
+	trigger_domoStart3 = "TOO SOON! YOU HAVE AWAKENED ME TOO SOON, EXECUTUS! WHAT IS THE MEANING OF THIS INTRUSION???", --CHAT_MSG_MONSTER_YELL
+		--32.144
+	trigger_domoStart4 = "These mortal infidels, my lord! They have invaded your sanctum and seek to steal your secrets!", --CHAT_MSG_MONSTER_YELL
+		--23.9
+	trigger_domoStart5 = "FOOL! YOU ALLOWED THESE INSECTS TO RUN RAMPANT THROUGH THE HALLOWED CORE, AND NOW YOU LEAD THEM TO MY VERY LAIR? YOU HAVE FAILED ME, EXECUTUS! JUSTICE SHALL BE MET, INDEED!", --CHAT_MSG_MONSTER_YELL
+		--19:44:21.439
+	trigger_engage = "NOW FOR YOU, INSECTS! BOLDLY, YOU SOUGHT THE POWER OF RAGNAROS. NOW YOU SHALL SEE IT FIRSTHAND!", --CHAT_MSG_MONSTER_YELL
+	
+	trigger_submerge = "COME FORTH, MY SERVANTS! DEFEND YOUR MASTER!", --CHAT_MSG_MONSTER_YELL (to be confirmed)
+	trigger_submerge2 = "YOU CANNOT DEFEAT THE LIVING FLAME! COME YOU MINIONS OF FIRE! COME FORTH YOU CREATURES OF HATE! YOUR MASTER CALLS!", --CHAT_MSG_MONSTER_YELL (to be confirmed)
+    bar_nextEmerge = "出现",
+    msg_submerge = "拉格纳罗斯已消失 - 烈焰之子即将出现！",
+	
+    msg_emergeSoon = "10秒后出现！",
+    msg_emerge = "拉格纳罗斯已出现！",
+    bar_nextSubmerge = "消失",
+    msg_submergeSoon = "10秒后消失！",
+	
+		--melee knockback
+	trigger_knockback = "TASTE THE FLAMES OF SULFURON!", --CHAT_MSG_MONSTER_YELL
+    bar_knockbackCd = "击退冷却",
+    bar_knockbackSoon = "即将击退...",
+    msg_knockbackSoon = "即将击退 - 近战撤退！",
+    msg_knockback = "击退 - 近战进场！",
+	
+	trigger_lavaYou = "You lose (.+) health for swimming in lava.", --CHAT_MSG_COMBAT_SELF_HITS
+    msg_lavaYou = "你站在岩浆里！",
 
-	aoeknock_cmd = "aoeknock",
-	aoeknock_name = "击退警报",
-	aoeknock_desc = "大螺丝近战击退警报",
+    msg_addDead = "/8 烈焰之子死亡",
+	
+	trigger_meltWeapon = "Ragnaros casts Melt Weapon on you: (.+) damaged.", --CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE
+    bar_melt = "熔化伤害：",
+	
+	trigger_elementalFireYou = "You are afflicted by Elemental Fire.", --CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_elementalFireOther = "(.+) is afflicted by Elemental Fire.", --CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE //CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE
+	trigger_elementalFireFade = "Elemental Fire fades from (.+).", --CHAT_MSG_SPELL_AURA_GONE_SELF // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_OTHERà
+    bar_elementalFire = "元素火焰",
     
-    ["Combat"] = "开始战斗",
-    ["Majordomo Executus"] = "Majordomo Executus",
-
+    c_sonofflame = "Son of Flame",
+    c_majordomoexecutus = "Majordomo Executus",
+	you = "you",
 } end)
-
 
 L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
-	knockback_trigger = "^品尝",
-	submerge_trigger = "^现身吧,",
-	submerge_trigger2 = "^你们无法击败生命之焰,",
-	engage_trigger = "^现在轮到你们",
-	engage_soon_trigger1 = "狂妄的幼虫们！",
-	engage_soon_trigger2 = "太早了！你太早唤醒了我",
-	engage_soon_trigger3 = "你让这些虫子",
-	hammer_trigger = "^让火焰净化一切！",
-
-	knockback_message = "击退!",
-	knockback_soon_message = "即将击退!",
-	submerge_message = "拉格纳罗斯下潜. 烈焰之子出现!",
-	emerge_soon_message = "15秒后拉格纳罗斯出现!",
-	emerge_message = "拉格纳罗斯出现, 3分钟后下潜!",
-	submerge_60sec_message = "60秒下潜!",
-	submerge_30sec_message = "30秒下潜!",
-	submerge_10sec_message = "10秒下潜!",
-	submerge_5sec_message = "5秒下潜!",
-
-	knockback_bar = "击退!(近战后退)",
-	emerge_bar = "拉格纳罗斯出现",
-	submerge_bar = "拉格纳罗斯下潜",
-
-	sonofflame = "烈焰之子",
-	sonsdeadwarn = "%d/8 烈焰之子死亡!",
-
-	cmd = "Ragnaros",
-	
-	start_cmd = "start",
-	start_name = "战斗开始计时",
-	start_desc = "开始一个条统计战斗计时.",
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+    cmd = "Ragnaros",
 
 	emerge_cmd = "emerge",
-	emerge_name = "出现警报",
-	emerge_desc = "大螺丝出现警报",
-
+    emerge_name = "出现/消失警报",
+    emerge_desc = "拉格纳罗斯出现/消失时进行警告",
+	
+	wrathofragnaros_cmd = "wrathofragnaros",
+    wrathofragnaros_name = "拉格纳罗斯之怒（击退）警报",
+    wrathofragnaros_desc = "拉格纳罗斯之怒击退时进行警告",
+	
+	lava_cmd = "lava",
+    lava_name = "接触岩浆警报",
+    lava_desc = "接触岩浆时进行警告",
+	
 	adds_cmd = "adds",
-	adds_name = "烈焰之子",
-	adds_desc = "烈焰之子死亡警报",
+    adds_name = "烈焰之子死亡警报",
+    adds_desc = "烈焰之子死亡时进行警告",
+	
+	melt_cmd = "melt",
+    melt_name = "熔化武器警报",
+    melt_desc = "熔化武器时进行警告",
+	
+	elementalfire_cmd = "elementalfire",
+    elementalfire_name = "元素火焰警报",
+    elementalfire_desc = "元素火焰出现时进行警告",
+	
 
-	submerge_cmd = "submerge",
-	submerge_name = "下潜警报",
-	submerge_desc = "大螺丝下潜警报",
+		--74.137
+	trigger_domoStart1 = "不谨慎的小崽子们！你已经一头扎进了自己的死里逃生！瞧瞧，主人动起来了！", --CHAT_MSG_MONSTER_YELL
+    bar_domoStart = "拉格纳罗斯战斗开始",
+    msg_domoStart = "拉格纳罗斯剧情已经开始 - 坦克们，装备你的火焰抗性装备！",
+		--58.792
+	trigger_domoStart2 = "看哪，炎魔之王拉格纳罗斯！当这个世界还年轻的时候，他就已经远古了！凡人，在他面前鞠躬吧！在你的结局面前鞠躬！", --CHAT_MSG_MONSTER_YELL
+		--45.457
+	trigger_domoStart3 = "太快了！你太早把我吵醒了，长官！这次入侵的意义是什么？？？", --CHAT_MSG_MONSTER_YELL
+		--32.144
+	trigger_domoStart4 = "这些凡人的异教徒，陛下！他们入侵了你的圣所并试图窃取你的秘密！", --CHAT_MSG_MONSTER_YELL
+		--23.9
+	trigger_domoStart5 = "傻子！你让这些昆虫在神圣核心中肆虐", --CHAT_MSG_MONSTER_YELL
+		--19:44:21.439
+	trigger_engage = "现在，昆虫们！大胆地，你寻求拉格纳罗斯的力量。现在您将亲眼目睹！", --CHAT_MSG_MONSTER_YELL
+	
+	trigger_submerge = "出来吧，我的仆人们！保卫你的主人！", --CHAT_MSG_MONSTER_YELL (to be confirmed)
+	trigger_submerge2 = "^你们无法击败生命之焰", --CHAT_MSG_MONSTER_YELL (to be confirmed)
+    bar_nextEmerge = "出现",
+    msg_submerge = "拉格纳罗斯已消失 - 烈焰之子即将出现！",
+	
+    msg_emergeSoon = "10秒后出现！",
+    msg_emerge = "拉格纳罗斯已出现！",
+    bar_nextSubmerge = "消失",
+    msg_submergeSoon = "10秒后消失！",
+	
+		--melee knockback
+	trigger_knockback = "品尝萨弗隆的火焰！", --CHAT_MSG_MONSTER_YELL
+    bar_knockbackCd = "击退冷却",
+    bar_knockbackSoon = "即将击退...",
+    msg_knockbackSoon = "即将击退 - 近战撤退！",
+    msg_knockback = "击退 - 近战进场！",
+	
+	trigger_lavaYou = "你泡在岩浆中，损失了(.+)点生命值。", --CHAT_MSG_COMBAT_SELF_HITS
+    msg_lavaYou = "你站在岩浆里！",
 
-	aoeknock_cmd = "aoeknock",
-	aoeknock_name = "击退警报",
-	aoeknock_desc = "大螺丝近战击退警报",
+    msg_addDead = "/8 烈焰之子死亡",
+	
+	trigger_meltWeapon = "拉格纳罗斯对你施放了熔化武器，造成(.+)点伤害。", --CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE
+    bar_melt = "熔化伤害：",
+	
+	trigger_elementalFireYou = "你受到了元素火焰效果的影响。", --CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_elementalFireOther = "(.+)受到了元素火焰效果的影响。", --CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE //CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE
+	trigger_elementalFireFade = "元素火焰效果从(.+)身上消失了。", --CHAT_MSG_SPELL_AURA_GONE_SELF // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_OTHERà
+    bar_elementalFire = "元素火焰",
     
-    ["Combat"] = "开始战斗",
-    ["Majordomo Executus"] = "管理者埃克索图斯",
+    c_sonofflame = "烈焰之子",
+    c_majordomoexecutus = "管理者埃克索图斯",
+	you = "你",
 } end)
 
+local timer = {
+	domoStart1 = 74.137,
+	domoStart2 = 58.792,
+	domoStart3 = 45.457,
+	domoStart4 = 32.144,
+	domoStart5 = 23.9,
+	
+	nextEmerge = 90,
+	nextSubmerge = 180,
+	
+	knockbackCd = 25, --supposed to be 25,30
+	knockbackSoon = 8,
+	
+	elementalFire = 8,
+}
+local icon = {
+	domoStart = "inv_misc_pocketwatch_01",
+	
+	emerge = "ability_stealth",
+	submerge = "spell_fire_lavaspawn",
+	
+	knockback = "ability_smash",
+	
+	lava = "spell_fire_fire",
+	
+	elementalFire = "spell_fire_flametounge",
+	
+	melt = "inv_sword_36",
+}
+local color = {
+	domoStart = "White",
+	
+	emerge = "White",
+	
+	knockbackCd = "Black",
+	knockbackSoon = "Cyan",
+	
+	elementalFire = "Red",
+	
+	melt = "Yellow",
+}
+local syncName = {
+	submerge = "RagnarosSubmerge"..module.revision,
+	emerge = "RagnarosEmerge"..module.revision,
+	
+	knockback = "RagnarosKnockback"..module.revision,
+	
+	addDead = "RagnarosSonDead"..module.revision,
+	
+	elementalFire = "RagnarosElementalFire"..module.revision,
+	elementalFireFade = "RagnarosElementalFireFade"..module.revision,
+}
 
+local addDead = 0
 
-L:RegisterTranslations("esES", function() return {
-	knockback_trigger = "^PROBAR LAS LLAMAS DE SULFURON", -- /script PlaySoundFile("Sound\\Creature\\Ragnaros\\RagnarosSpecialAttack02.wav")
-	submerge_trigger = "^VENID INSECTOS,", -- /script PlaySoundFile("Sound\\Creature\\Ragnaros\\RagnarosSpecialAttack03.wav")
-	submerge_trigger2 = "^YOU CANNOT DEFEAT THE LIVING FLAME,",
-	engage_trigger = "^NOW FOR YOU",
-	engage_soon_trigger1 = "Imprudent whelps!",
-	engage_soon_trigger2 = "TOO SOON! YOU HAVE AWAKENED ME TOO SOON",
-	engage_soon_trigger3 = "YOU ALLOWED THESE INSECTS",
-	hammer_trigger = "^EL FUEGO TE PURIFIQUE!", -- /script PlaySoundFile("Sound\\Creature\\Ragnaros\\RagnarosSpecialAttack01.wav")
+local melt1 = nil
+local melt2 = nil
+local melt3 = nil
 
-	knockback_message = "¡Rechazar!",
-	knockback_soon_message = "¡Rechazar pronto!",
-	submerge_message = "¡Ragnaros se sumerge. Hijos de la llama entrantes!",
-	emerge_soon_message = "¡15 segundos hasta que se yerga Ragnaros!",
-	emerge_message = "¡Ragnaros se yerge, 3 minutos hasta que se sumerja!",
-	submerge_60sec_message = "¡60 segundos hasta que se sumerja Ragnaros!",
-	submerge_30sec_message = "¡30 segundos hasta que se sumerja Ragnaros!",
-	submerge_10sec_message = "¡10 segundos hasta que se sumerja Ragnaros!",
-	submerge_5sec_message = "¡5 segundos hasta que se sumerja Ragnaros!",
+local meltCount1 = 50
+local meltCount2 = 50
+local meltCount3 = 50
 
-	knockback_bar = "Cólera de Ragnaros",
-	emerge_bar = "Ragnaros se yerge",
-	submerge_bar = "Ragnaros se sumerja",
+local phase = nil
 
-	sonofflame = "Hijos de la llama",
-	sonsdeadwarn = "¡%d/8 Hijos de la llama muertos!",
+local lastKnockTime = 0
+local submergeTime = 0
+local emergeTime = 0
 
-	cmd = "Ragnaros",
+function module:OnRegister()
+	self:RegisterEvent("MINIMAP_ZONE_CHANGED")
+end
 
-	--start_cmd = "start",
-	start_name = "Empezar",
-	start_desc = "Empieza una barra para estimar el comienzo de la pelea.",
-
-	--emerge_cmd = "emerge",
-	emerge_name = "Alerta de Emersión",
-	emerge_desc = "Avisa para Emersión de Ragnaros",
-
-	--adds_cmd = "adds",
-	adds_name = "Hijo de la llama muerto",
-	adds_desc = "Avisa cuando muera un hijo de la llama",
-
-	--submerge_cmd = "submerge",
-	submerge_name = "Alerta de Sumersión",
-	submerge_desc = "Avisa cuando se sumerja Ragnaros",
-
-	--aoeknock_cmd = "aoeknock",
-	aoeknock_name = "Alerta de Cólera de Ragnaros",
-	aoeknock_desc = "Avisa para el rechazo de Cólera de Ragnaros",
-
-	["Combat"] = "Combate",
-} end)
-
-L:RegisterTranslations("deDE", function() return {
-	knockback_trigger = "DIE FLAMMEN VON SULFURON",
-	submerge_trigger = "^Kommt herbei, meine Diener!",
-	engage_trigger = "^NUN ZU EUCH,",
-	engage_soon_trigger = "ZU FRÜH!",
-	hammer_trigger = "^DAS FEUER WIRD EUCH!",
-
-	knockback_message = "Rücksto\195\159!",
-	knockback_soon_message = "3 Sekunden bis Rücksto\195\159!",
-	submerge_message = "Ragnaros ist untergetaucht! Söhne der Flamme kommen!",
-	emerge_soon_message = "15 Sekunden bis Ragnaros auftaucht",
-	emerge_message = "Ragnaros ist aufgetaucht, Untertauchen in 3 Minuten!",
-	submerge_60sec_message = "Auftauchen in 60 Sekunden!",
-	submerge_30sec_message = "Auftauchen in 30 Sekunden!",
-	submerge_10sec_message = "Auftauchen in 10 Sekunden!",
-	submerge_5sec_message = "Auftauchen in 5 Sekunden!",
-
-	knockback_bar = "AoE Rücksto\195\159",
-	emerge_bar = "Ragnaros taucht auf",
-	submerge_bar = "Ragnaros taucht unter",
-
-	sonofflame = "Sohn der Flamme",
-	sonsdeadwarn = "%d/8 Sohn der Flamme tot!",
-
-	--cmd = "Ragnaros",
-
-	start_cmd = "start",
-	start_name = "Start",
-	start_desc = "Startet eine Balken f\195\188r die Sch\195\164tzung der Beginn des Kampfes.",
-
-	--emerge_cmd = "emerge",
-	emerge_name = "Alarm für Abtauchen",
-	emerge_desc = "Warnen, wenn Ragnaros auftaucht",
-
-	--adds_cmd = "adds",
-	adds_name = "Zähler für tote Adds",
-	adds_desc = "Verkündet Sohn der Flamme Tod",
-
-	--submerge_cmd = "submerge",
-	submerge_name = "Alarm für Untertauchen",
-	submerge_desc = "Warnen, wenn Ragnaros untertaucht",
-
-	--aoeknock_cmd = "aoeknock",
-	aoeknock_name = "Alarm für Rücksto\195\159",
-	aoeknock_desc = "Warnen, wenn Zorn des Ragnaros zurückstö\195\159t",
-
-	["Combat"] = "Kampf beginnt",
-} end)
-
-local lastKnockback = nil
-
-------------------------------
---      Initialization      --
-------------------------------
-
-module.wipemobs = { L["sonofflame"] }
---module:RegisterYellEngage(L["start_trigger"])
-
--- called after module is enabled
 function module:OnEnable()
-	self:RegisterEvent("CHAT_MSG_MONSTER_YELL")
-
+	--self:RegisterEvent("CHAT_MSG_SAY", "Event") --Debug
+	
+	self:RegisterEvent("CHAT_MSG_MONSTER_YELL") --trigger_domoStart1, 2, 3, 4, 5, trigger_engage
+	
+	self:RegisterEvent("CHAT_MSG_COMBAT_SELF_HITS", "Event") --trigger_lavaYou
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE", "Event") --trigger_meltWeapon
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Event") --trigger_elementalFireYou
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "Event") --trigger_elementalFireOther
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "Event") --trigger_elementalFireOther
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF", "Event") --trigger_elementalFireFade
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_PARTY", "Event") --trigger_elementalFireFade
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_OTHER", "Event") --trigger_elementalFireFade
+	
+	
 	self:ThrottleSync(5, syncName.knockback)
+	self:ThrottleSync(5, syncName.submerge)
+	self:ThrottleSync(5, syncName.emerge)
+	self:ThrottleSync(0.5, syncName.addDead)
+	self:ThrottleSync(1, syncName.elementalFire)
+	self:ThrottleSync(0.1, syncName.elementalFireFade)
 end
 
--- called after module is enabled and after each wipe
 function module:OnSetup()
-	self:RegisterEvent("CHAT_MSG_COMBAT_HOSTILE_DEATH")
-
 	self.started = nil
-	lastKnockback = nil
-	self.barstarted = false
-	firstKnockback = true
-	sonsdead = 0
+	
+	self:RegisterEvent("CHAT_MSG_COMBAT_HOSTILE_DEATH")
 end
 
--- called after boss is engaged
 function module:OnEngage()
-	self:ScheduleRepeatingEvent("bwragnarosemergecheck", self.EmergeCheck, 1, self)
-	self:EmergeCheck()
+	self:RemoveBar(L["bar_domoStart"])
+	
+	addDead = 0
+	
+	melt1 = nil
+	melt2 = nil
+	melt3 = nil
+
+	meltCount1 = 50
+	meltCount2 = 50
+	meltCount3 = 50
+	
+	phase = "emerged"
+	
+	lastKnockTime = 0
+	submergeTime = 0
+	emergeTime = 0
 end
 
--- called after boss is disengaged (wipe(retreat) or victory)
 function module:OnDisengage()
 end
 
-
-------------------------------
---      Event Handlers      --
-------------------------------
+function module:MINIMAP_ZONE_CHANGED(msg)
+	if GetMinimapZoneText() ~= bzragnaroslair or self.core:IsModuleActive(module.translatedName) then
+		return
+	end
+	
+	self.core:EnableModule(module.translatedName)
+end
 
 function module:CHAT_MSG_COMBAT_HOSTILE_DEATH(msg)
 	BigWigs:CheckForBossDeath(msg, self)
 
-	if string.find(msg, L["sonofflame"]) then
-		self:Sync(syncName.sons .. " " .. tostring(sonsdead + 1))
+	if (msg == string.format(UNITDIESOTHER, L["c_sonofflame"])) then
+		addDead = addDead + 1
+		if addDead <= 8 then
+			self:Sync(syncName.addDead .. " " .. addDead)
+		end
 	end
 end
 
 function module:CHAT_MSG_MONSTER_YELL(msg)
-	if string.find(msg, L["knockback_trigger"]) and self.db.profile.aoeknock then
+	if msg == L["trigger_domoStart1"] then
+		self:DomoStart1()
+	elseif msg == L["trigger_domoStart2"] then
+		self:DomoStart2()
+	elseif msg == L["trigger_domoStart3"] then
+		self:DomoStart3()
+	elseif msg == L["trigger_domoStart4"] then
+		self:DomoStart4()
+	elseif msg == L["trigger_domoStart5"] then
+		self:DomoStart5()
+	
+	elseif msg == L["trigger_knockback"] then
 		self:Sync(syncName.knockback)
-	elseif string.find(msg, L["submerge_trigger"]) or string.find(msg, L["submerge_trigger2"]) then
+	
+	elseif msg == L["trigger_submerge"] or msg == L["trigger_submerge2"] then
 		self:Sync(syncName.submerge)
-	elseif string.find(msg, L["engage_trigger"]) then
+	
+	elseif string.find(msg, L["trigger_engage"]) then
 		self:SendEngageSync()
-	elseif string.find(msg, L["engage_soon_trigger1"]) and self.db.profile.start then
-		self:Bar(L["Combat"], timer.emerge_soon1, icon.emerge_soon)
-		self.barstarted = true
-	elseif string.find(msg, L["engage_soon_trigger2"]) and self.db.profile.start and not self.barstarted then
-		self:Bar(L["Combat"], timer.emerge_soon2, icon.emerge_soon)
-		self.barstarted = true
-	elseif string.find(msg, L["engage_soon_trigger3"]) and self.db.profile.start and not self.barstarted then
-		self:Bar(L["Combat"], timer.emerge_soon3, icon.emerge_soon)
-	elseif string.find(msg ,L["hammer_trigger"]) then
-	--self:Bar("Hammer of Ragnaros", timer.hammer_of_ragnaros, icon.hammer_of_ragnaros) -- doesn't do anything on nefarian
+		
+			--old (bad) BigWigs will send bad engage syncs, this is the fix for it
+		self:TrueEngage()
 	end
 end
 
-------------------------------
---      Synchronization	    --
-------------------------------
+function module:TrueEngage()
+	if self.db.profile.wrathofragnaros then
+		self:Bar(L["bar_knockbackCd"], timer.knockbackCd, icon.knockback, true, color.knockbackCd)
+		self:DelayedBar(timer.knockbackCd, L["bar_knockbackSoon"], timer.knockbackSoon, icon.knockback, true, color.knockbackSoon)
+		
+		if not (UnitClass("Player") == BC["Mage"] or UnitClass("Player") == BC["Priest"] or UnitClass("Player") == BC["Warlock"]) then
+			self:DelayedWarningSign(timer.knockbackCd - 3, icon.knockback, 10)
+			self:DelayedMessage(timer.knockbackCd - 3, L["msg_knockbackSoon"], "Urgent", false, nil, false)
+			self:DelayedSound(timer.knockbackCd - 3, "RunAway")
+		end
+	end
+	
+	if self.db.profile.emerge then
+		self:Bar(L["bar_nextSubmerge"], timer.nextSubmerge, icon.submerge, true, color.emerge)
+		self:DelayedMessage(timer.nextSubmerge - 10, L["msg_submergeSoon"], "Attention", false, nil, false)
+	end
+end
+
+function module:Event(msg)
+	if string.find(msg, L["trigger_lavaYou"]) and self.db.profile.lava then
+		self:LavaYou()
+		
+	elseif string.find(msg, L["trigger_meltWeapon"]) and self.db.profile.melt then
+		local _,_, meltWeapon, _ = string.find(msg, L["trigger_meltWeapon"])
+		self:MeltWeapon(meltWeapon)
+		
+		
+	elseif msg == L["trigger_elementalFireYou"] then
+		self:Sync(syncName.elementalFire .. " " .. UnitName("Player"))
+	
+	elseif string.find(msg, L["trigger_elementalFireOther"]) then
+		local _,_, elementalFirePerson, _ = string.find(msg, L["trigger_elementalFireOther"])
+		self:Sync(syncName.elementalFire .. " " .. elementalFirePerson)
+	
+	elseif string.find(msg, L["trigger_elementalFireFade"]) then
+		local _,_, elementalFireFadePerson, _ = string.find(msg, L["trigger_elementalFireFade"])
+		if elementalFireFadePerson == L["you"] then elementalFireFadePerson = UnitName("Player") end
+		self:Sync(syncName.elementalFireFade .. " " .. elementalFireFadePerson)
+	end
+end
+
 
 function module:BigWigs_RecvSync(sync, rest, nick)
-	if sync == syncName.sons and rest and rest ~= "" then
-		rest = tonumber(rest)
-		if rest <= 8 and sonsdead < rest then
-			sonsdead = rest
-			if self.db.profile.adds then
-				self:Message(string.format(L["sonsdeadwarn"], sonsdead), "Positive")
-			end
-			if sonsdead == 8 then
-			end
-			--self:TriggerEvent("BigWigs_SetCounterBar", self, "Sons dead", (8 - sonsdead))
-		end
-	elseif sync == syncName.knockback then
+	if sync == syncName.knockback and self.db.profile.wrathofragnaros then
 		self:Knockback()
+
 	elseif sync == syncName.submerge then
 		self:Submerge()
 	elseif sync == syncName.emerge then
 		self:Emerge()
+	elseif sync == syncName.addDead and rest and self.db.profile.adds then
+		self:AddDead(rest)
+		
+	elseif sync == syncName.elementalFire and rest and self.db.profile.elementalfire then
+		self:ElementalFire(rest)
+	elseif sync == syncName.elementalFireFade and rest and self.db.profile.elementalfire then
+		self:ElementalFireFade(rest)
 	end
 end
 
-------------------------------
---      Sync Handlers	    --
-------------------------------
+
+function module:DomoStart1()
+	self:Bar(L["bar_domoStart"], timer.domoStart1, icon.domoStart, true, color.domoStart)
+	self:Message(L["msg_domoStart"])
+end
+
+function module:DomoStart2()
+	self:Bar(L["bar_domoStart"], timer.domoStart2, icon.domoStart, true, color.domoStart)
+end
+
+function module:DomoStart3()
+	self:Bar(L["bar_domoStart"], timer.domoStart3, icon.domoStart, true, color.domoStart)
+end
+
+function module:DomoStart4()
+	self:Bar(L["bar_domoStart"], timer.domoStart4, icon.domoStart, true, color.domoStart)
+end
+
+function module:DomoStart5()
+	self:Bar(L["bar_domoStart"], timer.domoStart5, icon.domoStart, true, color.domoStart)
+end
+
+
+function module:Knockback()
+	self:RemoveBar(L["bar_knockbackCd"])
+	self:CancelDelayedBar(L["bar_knockbackSoon"])
+	self:RemoveBar(L["bar_knockbackSoon"])
+	self:CancelDelayedWarningSign(icon.knockback)
+	self:RemoveWarningSign(icon.knockback)
+	self:CancelDelayedMessage(L["msg_knockbackSoon"])
+	self:CancelDelayedSound("RunAway")
+	
+	self:Message(L["msg_knockback"], "Important", false, nil, false)
+	
+	self:Bar(L["bar_knockbackCd"], timer.knockbackCd, icon.knockback, true, color.knockbackCd)
+	self:DelayedBar(timer.knockbackCd, L["bar_knockbackSoon"], timer.knockbackSoon, icon.knockback, true, color.knockbackSoon)
+	
+	if not (UnitClass("Player") == BC["Mage"] or UnitClass("Player") == BC["Priest"] or UnitClass("Player") == BC["Warlock"]) then
+		self:DelayedWarningSign(timer.knockbackCd - 3, icon.knockback, 12)
+		self:DelayedMessage(timer.knockbackCd - 3, L["msg_knockbackSoon"], "Urgent", false, nil, false)
+		self:DelayedSound(timer.knockbackCd - 3, "RunAway")
+	end
+	
+	lastKnockTime = GetTime()
+end
 
 function module:Submerge()
+	if UnitName("Player") == "Dreadsome" or UnitName("Player") == "Relar" then
+		DEFAULT_CHAT_FRAME:AddMessage("   BigWigs_Ragnaros:Debug -- Submerge")
+	end
+	
 	phase = "submerged"
-	self:CancelScheduledEvent("bwragnarosaekbwarn")
-	_, _, lastKnockback = self:BarStatus(L["knockback_bar"])
-	self:RemoveBar(L["knockback_bar"])
-	self:CancelDelayedMessage(L["knockback_soon_message"])
-	self:CancelDelayedWarningSign(icon.knockbackWarn)
-	self:RemoveWarningSign(icon.knockbackWarn, true)
+	
+		--knockback stuff
+	self:RemoveBar(L["bar_knockbackCd"])
+	self:CancelDelayedBar(L["bar_knockbackSoon"])
+	self:RemoveBar(L["bar_knockbackSoon"])
+	self:CancelDelayedWarningSign(icon.knockback)
+	self:RemoveWarningSign(icon.knockback)
+	self:CancelDelayedMessage(L["msg_knockbackSoon"])
+	self:CancelDelayedSound("RunAway")
+	
+		--submerge stuff
+	self:RemoveBar(L["bar_nextSubmerge"])
+	self:CancelDelayedMessage(L["msg_submergeSoon"])
+	
+	submergeTime = GetTime()
 
-	if self.db.profile.submerge then
-		self:Message(L["submerge_message"], "Important")
-	end
 	if self.db.profile.emerge then
-		self:Bar(L["emerge_bar"], timer.emerge, icon.emerge)
-		self:DelayedMessage(timer.emerge - 15, L["emerge_soon_message"], "Urgent", nil, nil, true)
+		self:Message(L["msg_submerge"], "Attention", false, nil, false)
+
+		self:Bar(L["bar_nextEmerge"], timer.nextEmerge, icon.emerge, true, color.emerge)
+		self:DelayedMessage(timer.nextEmerge - 10, L["msg_emergeSoon"], "Attention", false, nil, false)
 	end
-	self:ScheduleRepeatingEvent("bwragnarosemergecheck", self.EmergeCheck, 1, self)
-	self:DelayedSync(timer.emerge, syncName.emerge)
-	--self:TriggerEvent("BigWigs_StartCounterBar", self, "Sons dead", 8, "Interface\\Icons\\spell_fire_fire")
-	--self:TriggerEvent("BigWigs_SetCounterBar", self, "Sons dead", (8 - 0.1))
+	
+	self:ScheduleRepeatingEvent("CheckForEmerge", self.CheckForEmerge, 1, self)
 end
 
 function module:Emerge()
+	if UnitName("Player") == "Dreadsome" or UnitName("Player") == "Relar" then
+		DEFAULT_CHAT_FRAME:AddMessage("   BigWigs_Ragnaros:Debug -- Emerge")
+	end
+	
+	self:CancelScheduledEvent("CheckForEmerge")
+	
 	phase = "emerged"
-	firstKnockback = true
-	sonsdead = 0 -- reset counter
-
-	self:CancelDelayedSync(syncName.emerge)
-	self:CancelScheduledEvent("bwragnarosemergecheck")
-	self:CancelDelayedMessage(L["emerge_soon_message"])
-	self:RemoveBar(L["emerge_bar"])
-
+	addDead = 0
+	emergeTime = GetTime()
+	
+	self:RemoveBar(L["bar_nextEmerge"])
+	self:CancelDelayedMessage(L["msg_emergeSoon"])
+	
 	if self.db.profile.emerge then
-		self:Message(L["emerge_message"], "Attention")
+		self:Message(L["msg_emerge"], "Attention", false, nil, false)
+		
+		self:Bar(L["bar_nextSubmerge"], timer.nextSubmerge, icon.submerge, true, color.emerge)
+		self:DelayedMessage(timer.nextSubmerge - 10, L["msg_submergeSoon"], "Attention", false, nil, false)
 	end
-
-	if lastKnockback then
-		local knocktimer = timer.earliestKnockback-lastKnockback
-		local latestKnocktimer = timer.latestKnockback-lastKnockback
-		if knocktimer > 0 then
-			self:IntervalBar(L["knockback_bar"], knocktimer, latestKnocktimer, icon.knockback)
-		end
-		if knocktimer > 3 then
-			self:DelayedMessage(knocktimer - 3, L["knockback_soon_message"], "Urgent", true, "Alarm", nil, nil, true)
-			self:DelayedWarningSign(knocktimer - 3, icon.knockbackWarn, 8)
+	
+	
+	if self.db.profile.wrathofragnaros then
+			--possibleTime - elapsedTime = timeLeft
+		local knockbackTimeLeft = (timer.knockbackCd + timer.knockbackSoon) - (submergeTime - lastKnockTime)
+		
+			--if timeLeft is before warn, regular bars with remaining time
+		if knockbackTimeLeft > timer.knockbackSoon + 3 then
+			self:Bar(L["bar_knockbackCd"], knockbackTimeLeft - timer.knockbackSoon, icon.knockback, true, color.knockbackCd)
+			self:DelayedBar(knockbackTimeLeft - timer.knockbackSoon, L["bar_knockbackSoon"], timer.knockbackSoon, icon.knockback, true, color.knockbackSoon)
+			
+			if not (UnitClass("Player") == BC["Mage"] or UnitClass("Player") == BC["Priest"] or UnitClass("Player") == BC["Warlock"]) then
+				self:DelayedWarningSign(knockbackTimeLeft - timer.knockbackSoon - 3, icon.knockback, 12)
+				self:DelayedMessage(knockbackTimeLeft - timer.knockbackSoon - 3, L["msg_knockbackSoon"], "Urgent", false, nil, false)
+				self:DelayedSound(knockbackTimeLeft - timer.knockbackSoon - 3, "RunAway")
+			end			
+			
+			--if timeLeft is 0, expect knockback right the hell now
+		elseif knockbackTimeLeft <= 0 then
+			if not (UnitClass("Player") == BC["Mage"] or UnitClass("Player") == BC["Priest"] or UnitClass("Player") == BC["Warlock"]) then
+				self:WarningSign(icon.knockback, 12)
+				self:Message(L["msg_knockbackSoon"], "Urgent", false, nil, false)
+				self:Sound("RunAway")
+			end			
+			
+			--if timeLeft is after warn, warn and only start bar soon
 		else
-			self:Message(L["knockback_soon_message"], "Urgent", true, "Alarm", nil, nil, true)
-			self:WarningSign(icon.knockbackWarn, 8)
+			self:Bar(L["bar_knockbackSoon"], knockbackTimeLeft, icon.knockback, true, color.knockbackSoon)
+			
+			if not (UnitClass("Player") == BC["Mage"] or UnitClass("Player") == BC["Priest"] or UnitClass("Player") == BC["Warlock"]) then
+				self:WarningSign(icon.knockback, knockbackTimeLeft + 1)
+				self:Message(L["msg_knockbackSoon"], "Urgent", false, nil, false)
+				self:Sound("RunAway")
+			end
 		end
-		firstKnockback = false
-	else
-		self:Knockback()
-	end
-
-	if self.db.profile.submerge then
-		self:Bar(L["submerge_bar"], timer.submerge, icon.submerge)
-
-		self:DelayedMessage(timer.submerge - 60, L["submerge_60sec_message"], "Attention", nil, nil, true)
-		self:DelayedMessage(timer.submerge - 30, L["submerge_30sec_message"], "Attention", nil, nil, true)
-		self:DelayedMessage(timer.submerge - 10, L["submerge_10sec_message"], "Attention", nil, nil, true)
-		self:DelayedMessage(timer.submerge - 5, L["submerge_5sec_message"], "Attention", nil, nil, true)
-
-		--self:DelayedSync(timer.submerge, syncName.submerge)
-	end
-	--self:TriggerEvent("BigWigs_StopCounterBar", self, "Sons dead")
-end
-
-function module:Knockback()
-	if phase == "submerged" then
-		self:Emerge()
-	end
-	if self.db.profile.aoeknock then
-		if not firstKnockback then
-			self:Message(L["knockback_message"], "Important")
-		end
-		firstKnockback = false
-		self:RemoveWarningSign(icon.knockbackWarn, true)
-		self:IntervalBar(L["knockback_bar"], timer.earliestKnockback, timer.latestKnockback, icon.knockback)
-		self:DelayedMessage(timer.earliestKnockback - 3, L["knockback_soon_message"], "Urgent", true, "Alarm", nil, nil, true)
-		self:DelayedWarningSign(timer.earliestKnockback - 3, icon.knockbackWarn, 8)
 	end
 end
 
-
-------------------------------
---      Utility	Functions   --
-------------------------------
-
-function module:EmergeCheck()
-	if UnitExists("target") and UnitName("target") == module.translatedName and UnitExists("targettarget") and UnitName("targettarget") ~= "Majordomo Executus" then
+function module:CheckForEmerge()
+	if UnitExists("Target") and UnitName("Target") == module.translatedName and UnitExists("TargetTarget") and UnitName("TargetTarget") ~= L["c_majordomoexecutus"] then
 		self:Sync(syncName.emerge)
-		return
-	end
-
-	local num = GetNumRaidMembers()
-	for i = 1, num do
-		local raidUnit = string.format("raid%starget", i)
-		if UnitExists(raidUnit) and UnitName(raidUnit) == module.translatedName and UnitExists(raidUnit .. "target") and UnitName(raidUnit .. "target") ~= "Majordomo Executus" then
-			self:Sync(syncName.emerge)
-			return
+	else
+		for i=1,GetNumRaidMembers() do
+			if UnitExists("raid"..i.."Target") and UnitName("raid"..i.."Target") == module.translatedName and UnitExists("raid"..i.."TargetTarget") and UnitName("raid"..i.."TargetTarget") ~= L["c_majordomoexecutus"] then
+				self:Sync(syncName.emerge)
+				break
+			end
 		end
 	end
+end
+
+function module:LavaYou()
+	self:Message(L["msg_lavaYou"])
+	self:WarningSign(icon.lava, 0.7)
+	self:Sound("Info")
+end
+
+function module:AddDead(rest)
+	self:Message(rest..L["msg_addDead"], "Positive", false, nil, false)
+	
+	if tonumber(rest) == 8 and phase == "submerged" then
+		self:Sync(syncName.emerge)
+	end
+end
+
+function module:MeltWeapon(rest)
+	if melt1 == nil then
+		self:TriggerEvent("BigWigs_StartCounterBar", self, L["bar_melt"]..rest, 50, "Interface\\Icons\\"..icon.melt, true, color.melt)
+		self:TriggerEvent("BigWigs_SetCounterBar", self, L["bar_melt"]..rest, (50 - 0.1))
+		melt1 = rest
+	elseif rest ~= melt1 and melt2 == nil then
+		self:TriggerEvent("BigWigs_StartCounterBar", self, L["bar_melt"]..rest, 50, "Interface\\Icons\\"..icon.melt, true, color.melt)
+		self:TriggerEvent("BigWigs_SetCounterBar", self, L["bar_melt"]..rest, (50 - 0.1))
+		melt2 = rest
+	elseif rest ~= melt1 and rest ~= melt2 and melt3 == nil then
+		self:TriggerEvent("BigWigs_StartCounterBar", self, L["bar_melt"]..rest, 50, "Interface\\Icons\\"..icon.melt, true, color.melt)
+		self:TriggerEvent("BigWigs_SetCounterBar", self, L["bar_melt"]..rest, (50 - 0.1))
+		melt3 = rest
+	end
+		
+	if rest == melt1 then
+		meltCount1 = meltCount1 - 1
+		self:TriggerEvent("BigWigs_SetCounterBar", self, L["bar_melt"]..melt1, meltCount1)
+	elseif rest == melt2 then
+		meltCount2 = meltCount2 - 1
+		self:TriggerEvent("BigWigs_SetCounterBar", self, L["bar_melt"]..melt2, meltCount2)
+	elseif rest == melt3 then
+		meltCount3 = meltCount3 - 1
+		self:TriggerEvent("BigWigs_SetCounterBar", self, L["bar_melt"]..melt3, meltCount3)
+	end
+end
+
+function module:ElementalFire(rest)
+	self:Bar(rest..L["bar_elementalFire"], timer.elementalFire, icon.elementalFire, true, color.elementalFire)
+end
+
+function module:ElementalFireFade(rest)
+	self:RemoveBar(rest..L["bar_elementalFire"])
 end

@@ -1,201 +1,133 @@
 
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("Gluth", "Naxxramas")
+local BC = AceLibrary("Babble-Class-2.2")
 
-
-----------------------------
---      Localization      --
-----------------------------
+module.revision = 30069
+module.enabletrigger = module.translatedName
+module.toggleoptions = {"frenzy", "fear", "decimate", "enrage", "zombies", "wound", -1, "bosskill"}
 
 L:RegisterTranslations("enUS", function() return {
-	--汉显端汉化，wind
 	cmd = "Gluth",
 
 	fear_cmd = "fear",
-	fear_name = "群体恐惧警报",
-	fear_desc = "群体恐惧术的警报",
+    fear_name = "恐惧警报",
+    fear_desc = "恐惧出现时进行警告",
 
-	frenzy_cmd = "frenzy",
-	frenzy_name = "疯狂警报(只有猎人可见)",
-	frenzy_desc = "疯狂的警报",
+    frenzy_cmd = "frenzy",
+    frenzy_name = "狂乱警报",
+    frenzy_desc = "狂乱出现时进行警告",
 
-	enrage_cmd = "enrage",
-	enrage_name = "激怒计时",
-	enrage_desc = "激怒的警报",
+    enrage_cmd = "enrage",
+    enrage_name = "激怒计时器",
+    enrage_desc = "激怒出现时进行警告",
 
-	decimate_cmd = "decimate",
-	decimate_name = "残杀警报",
-	decimate_desc = "残杀的警报",
-
-	frenzy_trigger = "%s goes into a frenzy!",
-	berserk_trigger = "gains Berserk",
-	fear_trigger = "by Terrifying Roar.",
-	starttrigger = "devours all nearby zombies!",
-
-	frenzy_warn = "疯狂警报 - 猎人立刻使用宁神射击！",
-	fear_warn_5 = "5秒后发动群体恐惧！",
-	fear_warn = "群体恐惧 - 20秒后再次发动!",
-
-	enragewarn = "激怒!",
-	enragebartext = "激怒(伤害,攻速提高)",
-	enrage_warn_90 = "激怒 90 秒",
-	enrage_warn_30 = "激怒 30 秒",
-	enrage_warn_10 = "激怒 10 秒",
-
-	startwarn = "格拉斯已激活! 大约1分45秒后实施残杀僵尸!",
-	decimatesoonwarn = "马上残杀!",
-	decimatebar = "残杀僵尸(集火僵尸)",
-
-	zombies_cmd = "zombies",
-	zombies_name = "僵尸刷新",
-	zombies_desc = "显示僵尸的计时条",
-	zombiebar = "下一次僵尸 - %d",
-
-	bar1text = "群体恐惧",
-
-	testtrigger = "testtrigger";
-
-	frenzygain_trigger = "Gluth gains Frenzy.",
-	frenzygain_trigger2 = "Gluth goes into a frenzy!",
-	frenzyend_trigger = "Frenzy fades from Gluth.",
-	frenzy_message = "疯狂! 现在宁神!",
-	frenzy_bar = "疯狂(立刻宁神)",
-	frenzy_Nextbar = "下次疯狂(准备宁神)",
+    decimate_cmd = "decimate",
+    decimate_name = "屠杀警报",
+    decimate_desc = "屠杀出现时进行警告",
+    
+    zombies_cmd = "zombies",
+    zombies_name = "僵尸刷新",
+    zombies_desc = "显示僵尸刷新计时器",
+    
+    wound_cmd = "wound",
+    wound_name = "重伤警报",
+    wound_desc = "重伤出现时进行警告",
+	
+	
+	trigger_frenzyGain = "Gluth gains Frenzy.", --CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+	trigger_frenzyFade = "Frenzy fades from Gluth.",--CHAT_MSG_SPELL_AURA_GONE_OTHER
+    msg_frenzy = "狂乱 - 使用宁神射击！",
+    bar_frenzyGain = "狂乱 - 宁神射击！",
+    bar_frenzyCD = "狂乱 CD",
+	
+	trigger_enrage = "Gluth gains Berserk.",--to be confirmed
+    msg_enrage60 = "60秒后激怒",
+    msg_enrage10 = "10秒后激怒",
+    msg_enrage = "激怒！",
+    bar_enrage = "激怒",
+		
+	trigger_decimate = "Decimate hits",--CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE
+    msg_decimate = "屠杀！",
+    msg_decimate5 = "5秒后屠杀",
+    bar_decimate = "屠杀",
+	
+    bar_zombies = "下一个僵尸 - %d",
+		
+	trigger_fear = "Terrifying Roar",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+    bar_fearCD = "恐惧 CD",
+    msg_fear = "恐惧！",
+	
+	trigger_woundYou = "You are afflicted by Mortal Wound %((.+)%).",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_woundOther = "(.+) is afflicted by Mortal Wound %((.+)%).",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE
+    bar_wound = " 重伤",
 } end )
-
 
 L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
 	cmd = "Gluth",
 
 	fear_cmd = "fear",
-	fear_name = "群体恐惧警报",
-	fear_desc = "群体恐惧术的警报",
+    fear_name = "恐惧警报",
+    fear_desc = "恐惧出现时进行警告",
 
-	frenzy_cmd = "frenzy",
-	frenzy_name = "疯狂警报(只有猎人可见)",
-	frenzy_desc = "疯狂的警报",
+    frenzy_cmd = "frenzy",
+    frenzy_name = "疯狂警报",
+    frenzy_desc = "疯狂出现时进行警告",
 
-	enrage_cmd = "enrage",
-	enrage_name = "激怒计时",
-	enrage_desc = "激怒的警报",
+    enrage_cmd = "enrage",
+    enrage_name = "狂暴计时器",
+    enrage_desc = "狂暴出现时进行警告",
 
-	decimate_cmd = "decimate",
-	decimate_name = "残杀警报",
-	decimate_desc = "残杀的警报",
-
-	frenzy_trigger = "%s 陷入疯狂！",
-	berserk_trigger = "获得了疯狂的效果",
-	fear_trigger = "受到了恐惧怒吼效果的影响。",
-	starttrigger = "吞吃了周围所有的僵尸！",
-
-	frenzy_warn = "疯狂警报 - 猎人立刻使用宁神射击！",
-	fear_warn_5 = "5秒后发动群体恐惧！",
-	fear_warn = "群体恐惧 - 20秒后再次发动!",
-
-	enragewarn = "激怒!",
-	enragebartext = "激怒(伤害,攻速提高)",
-	enrage_warn_90 = "激怒 90 秒",
-	enrage_warn_30 = "激怒 30 秒",
-	enrage_warn_10 = "激怒 10 秒",
-
-	startwarn = "格拉斯已激活! 大约1分45秒后实施残杀僵尸!",
-	decimatesoonwarn = "马上残杀!",
-	decimatebar = "残杀僵尸(集火僵尸)",
-
-	zombies_cmd = "zombies",
-	zombies_name = "僵尸刷新",
-	zombies_desc = "显示僵尸的计时条",
-	zombiebar = "下一次僵尸 - %d",
-
-	bar1text = "群体恐惧",
-
-	testtrigger = "testtrigger";
-
-	frenzygain_trigger = "格拉斯获得了疯狂的效果。",
-	frenzygain_trigger2 = "格拉斯陷入疯狂！",
-	frenzyend_trigger = "疯狂效果从古鲁斯身上消失。",
-	frenzy_message = "疯狂! 现在宁神!",
-	frenzy_bar = "疯狂(立刻宁神)",
-	frenzy_Nextbar = "下次疯狂(准备宁神)",
+    decimate_cmd = "decimate",
+    decimate_name = "屠杀警报",
+    decimate_desc = "屠杀出现时进行警告",
+    
+    zombies_cmd = "zombies",
+    zombies_name = "僵尸刷新",
+    zombies_desc = "显示僵尸刷新计时器",
+    
+    wound_cmd = "wound",
+    wound_name = "重伤警报",
+    wound_desc = "重伤出现时进行警告",
+	
+	
+	trigger_frenzyGain = "格拉斯获得了疯狂的效果。", --CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+	trigger_frenzyFade = "疯狂效果从格拉斯身上消失。",--CHAT_MSG_SPELL_AURA_GONE_OTHER
+    msg_frenzy = "疯狂 - 使用宁神射击！",
+    bar_frenzyGain = "疯狂 - 宁神射击！",
+    bar_frenzyCD = "疯狂 CD",
+	
+	trigger_enrage = "格拉斯获得了狂暴的效果。",--to be confirmed
+    msg_enrage60 = "60秒后狂暴",
+    msg_enrage10 = "10秒后狂暴",
+    msg_enrage = "狂暴！",
+    bar_enrage = "狂暴",
+		
+	trigger_decimate = "残杀击中",--CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE
+    msg_decimate = "残杀！",
+    msg_decimate5 = "5秒后残杀",
+    bar_decimate = "残杀",
+	
+    bar_zombies = "下一个僵尸 - %d",
+		
+	trigger_fear = "恐惧怒吼效果的影响",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE // CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE
+    bar_fearCD = "恐惧 CD",
+    msg_fear = "恐惧！",
+	
+	trigger_woundYou = "你受到了重伤效果的影响%（(.+)%）。",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_woundOther = "(.+)受到了重伤效果的影响%（(.+)%）。",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE
+    bar_wound = " 重伤",
 } end )
 
-L:RegisterTranslations("esES", function() return {
-	--cmd = "Gluth",
-
-	--fear_cmd = "fear",
-	fear_name = "Alerta de Miedo",
-	fear_desc = "Avisa para Miedo",
-
-	--frenzy_cmd = "frenzy",
-	frenzy_name = "Alerta de Frenesí",
-	frenzy_desc = "Avisa para Frenesí",
-
-	--enrage_cmd = "enrage",
-	enrage_name = "Temporizador de Enfurecer",
-	enrage_desc = "Avisa para Enfurecer",
-
-	--decimate_cmd = "decimate",
-	decimate_name = "Alerta de Diezmar",
-	decimate_desc = "Avisa para Diezmar",
-
-	frenzy_trigger = "¡%s entra frenesí!",
-	berserk_trigger = "gana Rabia",
-	fear_trigger = "de Clamor aterrorizador.",
-	starttrigger = "¡devora todos los zombis cercanos!",
-
-	frenzy_warn = "¡Alerta de Frenesí!",
-	fear_warn_5 = "5 segundos hasta Miedo!",
-	fear_warn = "¡Alerta de Miedo - 20 segundos hasta el próximo!",
-
-	enragewarn = "¡ENFURECER!",
-	enragebartext = "Enfurecer",
-	enrage_warn_90 = "Enfurecer en 90 segundos",
-	enrage_warn_30 = "Enfurecer en 30 segundos",
-	enrage_warn_10 = "Enfurecer en 10 segundos",
-
-	startwarn = "¡Entrando en combate con Gluth! ~1:45 hasta Diezmar!",
-	decimatesoonwarn = "¡Diezmar Pronto!",
-	decimatebar = "Diezmar Zombi",
-
-	--zombies_cmd = "zombies",
-	zombies_name = "Zombi",
-	zombies_desc = "Muestra temporizador para zombis",
-	zombiebar = "Próximo Zombi - %d",
-
-	bar1text = "Miedo",
-
-	testtrigger = "testtrigger";
-
-	frenzygain_trigger = "Gluth gana Frenesí.",
-	frenzygain_trigger2 = "Gluth entra frenzy!",
-	frenzyend_trigger = "Frenesí desaparece de Gluth.",
-	frenzy_message = "¡Frensí! Disparo tranquilizante ahora!",
-	frenzy_bar = "Frenesí",
-	frenzy_Nextbar = "Próximo Frenesí",
-} end )
----------------------------------
---      	Variables 		   --
----------------------------------
-
--- module variables
-module.revision = 20007 -- To be overridden by the module!
-module.enabletrigger = module.translatedName -- string or table {boss, add1, add2}
---module.wipemobs = { L["add_name"] } -- adds which will be considered in CheckForEngage
-module.toggleoptions = {"frenzy", "fear", "decimate", "enrage", "bosskill", "zombies"}
-
-
--- locals
 local timer = {
-	decimateInterval = 105,
+	decimate = 105,
 	zombie = 6,
 	enrage = 330,
-	fear = 20,
+	firstfear = 20,
+	fear = 15,
 	frenzy = 10,
-	firstFrenzy = 10,
+	wound = 15,
 }
 local icon = {
 	zombie = "Ability_Seal",
@@ -204,161 +136,218 @@ local icon = {
 	decimate = "INV_Shield_01",
 	tranquil = "Spell_Nature_Drowsy",
 	frenzy = "Ability_Druid_ChallangingRoar",
+	wound = "ability_criticalstrike",
+}
+local color = {
+	zombie = "Green",
+	enrage = "Cyan",
+	fear = "Blue",
+	decimate = "Black",
+	frenzyGain = "Red",
+	frenzyCd = "White",
+	wound = "Magenta",
 }
 local syncName = {
 	frenzy = "GluthFrenzyStart"..module.revision,
 	frenzyOver = "GluthFrenzyEnd"..module.revision,
+	
+	enrage = "GluthEnrage"..module.revision,
+	decimate = "GluthDecimate"..module.revision,
+	fear = "GluthFear"..module.revision,
+	wound = "GluthWound"..module.revision,
 }
 
 local lastFrenzy = 0
-local _, playerClass = UnitClass("player")
 
-------------------------------
---      Initialization      --
-------------------------------
-
-module:RegisterYellEngage(L["starttrigger"])
-
--- called after module is enabled
 function module:OnEnable()
-	self:RegisterEvent("BigWigs_Message")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS", "Frenzy")
-	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_OTHER", "Frenzy")
-	self:RegisterEvent("CHAT_MSG_MONSTER_EMOTE", "Frenzy")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS", "Enrage")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "Fear")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Fear")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "Fear")
-
-	--self:ThrottleSync(10, syncName.berserk)
+	--self:RegisterEvent("CHAT_MSG_SAY", "Event")--Debug
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS", "Event") --trigger_frenzyGain
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_OTHER", "Event") --trigger_frenzyFade
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE", "Event") --trigger_decimate, trigger_fear
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE", "Event") --trigger_decimate
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE", "Event") --trigger_decimate
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "Event") --trigger_fear, trigger_woundOther
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "Event") --trigger_fear, trigger_woundOther
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Event") --trigger_fear, trigger_woundYou
+	
+	
 	self:ThrottleSync(5, syncName.frenzy)
+	self:ThrottleSync(1, syncName.frenzyOver)
+	self:ThrottleSync(5, syncName.enrage)
+	self:ThrottleSync(5, syncName.decimate)
+	self:ThrottleSync(5, syncName.fear)
+	self:ThrottleSync(3, syncName.wound)
 end
 
--- called after module is enabled and after each wipe
 function module:OnSetup()
 	self.started = nil
-	self.prior = nil
 	self.zomnum = 1
 	lastFrenzy = 0
 end
 
--- called after boss is engaged
 function module:OnEngage()
-	if self.db.profile.decimate then
-		self:Message(L["startwarn"], "Attention")
-		self:Decimate()
-		self:ScheduleRepeatingEvent( "bwgluthdecimate", self.Decimate, timer.decimateInterval, self )
+	if self.db.profile.frenzy then
+		self:Bar(L["bar_frenzyCD"], timer.frenzy, icon.frenzy, true, color.frenzyCd)
 	end
+	
+	if self.db.profile.enrage then
+		self:Bar(L["bar_enrage"], timer.enrage, icon.enrage, true, color.enrage)
+		self:DelayedMessage(timer.enrage - 60, L["msg_enrage60"], "Important", false, nil, false)
+		self:DelayedMessage(timer.enrage - 10, L["msg_enrage10"], "Important", false, nil, false)
+	end
+	
+	if self.db.profile.decimate then
+		self:Bar(L["bar_decimate"], timer.decimate, icon.decimate, true, color.decimate)
+		self:DelayedMessage(timer.decimate - 5, L["msg_decimate5"], "Urgent", false, nil, false)
+	end
+	
+	if self.db.profile.fear then
+		self:Bar(L["bar_fearCD"], timer.firstfear, icon.fear, true, color.fear)
+	end
+	
 	if self.db.profile.zombies then
 		self.zomnum = 1
-		self:Bar(string.format(L["zombiebar"],self.zomnum), timer.zombie, icon.zombie)
+		self:Bar(string.format(L["bar_zombies"],self.zomnum), timer.zombie, icon.zombie, true, color.zombie)
 		self.zomnum = self.zomnum + 1
 		self:Zombie()
 	end
-	if self.db.profile.enrage then
-		self:Bar(L["enragebartext"], timer.enrage, icon.enrage)
-		self:DelayedMessage(timer.enrage - 90, L["enrage_warn_90"], "Attention")
-		self:DelayedMessage(timer.enrage - 30, L["enrage_warn_30"], "Attention")
-		self:DelayedMessage(timer.enrage - 10, L["enrage_warn_10"], "Urgent")
-	end
-	if self.db.profile.frenzy then
-		self:Bar(L["frenzy_Nextbar"], timer.firstFrenzy, icon.frenzy, true, "white")
-	end
-	if self.db.profile.fear then
-		self:Bar(L["bar1text"], timer.fear, icon.fear)
-	end
 end
 
--- called after boss is disengaged (wipe(retreat) or victory)
 function module:OnDisengage()
 end
 
-
-------------------------------
---      Initialization      --
-------------------------------
-
-function module:Zombies()
-	self:Bar(string.format(L["zombiebar"],self.zomnum), timer.zombie, icon.zombie)
-
-	if self.zomnum <= 10 then
-		self.zomnum = self.zomnum + 1
-	elseif self.zomnum > 10 then
-		self:CancelScheduledEvent("bwgluthzbrepop")
-		self:RemoveBar(string.format(L["zombiebar"], self.zomnum ))
-		self.zomnum = 1
-	end
-end
-function module:Zombie()
-	self:ScheduleRepeatingEvent("bwgluthzbrepop", self.Zombies, timer.zombie, self)
-end
-
-function module:Frenzy( msg )
-	if msg == L["frenzygain_trigger"] or msg == L["frenzygain_trigger2"] then
+function module:Event(msg)
+	if msg == L["trigger_frenzyGain"] then
 		self:Sync(syncName.frenzy)
-	elseif msg == L["frenzyend_trigger"] then
+	
+	elseif msg == L["trigger_frenzyFade"] then
 		self:Sync(syncName.frenzyOver)
+	
+	elseif msg == L["trigger_enrage"] then
+		self:Sync(syncName.enrage)
+	
+	elseif string.find(msg, L["trigger_decimate"]) then
+		self:Sync(syncName.decimate)
+	
+	elseif string.find(msg, L["trigger_fear"]) then
+		self:Sync(syncName.fear)
+		
+	elseif string.find(msg, L["trigger_woundYou"]) then
+		local _,_,woundQty,_ = string.find(msg, L["trigger_woundYou"])
+		local woundPlayer = UnitName("Player")
+		local woundPlayerAndWoundQty = woundPlayer .. " " .. woundQty
+		self:Sync(syncName.wound.." "..woundPlayerAndWoundQty)
+		
+	elseif string.find(msg, L["trigger_woundOther"]) then
+		local _,_,woundPlayer,woundQty = string.find(msg, L["trigger_woundOther"])
+		local woundPlayerAndWoundQty = woundPlayer .. " " .. woundQty
+		self:Sync(syncName.wound.." "..woundPlayerAndWoundQty)
 	end
 end
 
-function module:Fear( msg )
-	if self.db.profile.fear and not self.prior and string.find(msg, L["fear_trigger"]) then
-		self:Message(L["fear_warn"], "Important")
-		self:Bar(L["bar1text"], timer.fear, icon.fear)
-		self:DelayedMessage(timer.fear - 5, L["fear_warn_5"], "Urgent")
-		self.prior = true
+
+function module:BigWigs_RecvSync(sync, rest, nick)
+	if sync == syncName.frenzy and self.db.profile.frenzy then
+		self:Frenzy()
+	elseif sync == syncName.frenzyOver and self.db.profile.frenzy then
+		self:FrenzyOver()
+	elseif sync == syncName.enrage and self.db.profile.enrage then
+		self:Enrage()
+	elseif sync == syncName.decimate then
+		self:Decimate()
+	elseif sync == syncName.fear and self.db.profile.fear then
+		self:Fear()
+	elseif sync == syncName.wound and rest and self.db.profile.wound then
+		self:Wound(rest)
 	end
+end
+
+
+function module:Frenzy()
+	self:Message(L["msg_frenzy"], "Attention", false, nil, false)
+	self:Sound("Alert")
+	self:Bar(L["bar_frenzyGain"], timer.frenzy, icon.frenzy, true, color.frenzyGain)
+	lastFrenzy = GetTime()
+	
+	if UnitClass("Player") == BC["Hunter"] then
+		self:WarningSign(icon.tranquil, timer.frenzy)
+	end
+end
+
+function module:FrenzyOver()
+	self:RemoveBar(L["bar_frenzyGain"])
+	self:RemoveWarningSign(icon.tranquil)
+	
+	if lastFrenzy ~= 0 then
+		local NextTime = (lastFrenzy + timer.frenzy) - GetTime()
+		self:Bar(L["bar_frenzyCD"], NextTime, icon.frenzy, true, color.frenzyCd)
+	end
+end
+
+function module:Enrage()
+	self:RemoveBar(L["bar_enrage"])
+	self:CancelDelayedMessage(L["msg_enrage60"])
+	self:CancelDelayedMessage(L["msg_enrage10"])
+	
+	self:Message(L["msg_enrage"], "Important", false, nil, false)
+	self:WarningSign(icon.enrage, 0.7)
+	self:Sound("Info")
 end
 
 function module:Decimate()
 	if self.db.profile.decimate then
-		self:Bar(L["decimatebar"], timer.decimateInterval, icon.decimate)
-		self:DelayedMessage(timer.decimateInterval - 5, L["decimatesoonwarn"], "Urgent")
+		self:RemoveBar(L["bar_decimate"])
+		self:Bar(L["bar_decimate"], timer.decimate, icon.decimate, true, color.decimate)
+		self:DelayedMessage(timer.decimate - 5, L["msg_decimate5"], "Urgent", false, nil, false)
+		self:Sound("Beware")
 	end
+	
 	if self.db.profile.zombies then
 		self.zomnum = 1
-		self:Bar(string.format(L["zombiebar"],self.zomnum), timer.zombie, icon.zombie)
+		self:Bar(string.format(L["bar_zombies"],self.zomnum), timer.zombie, icon.zombie, true, color.zombie)
 		self.zomnum = self.zomnum + 1
 		self:Zombie()
 	end
 end
 
-function module:Enrage( msg )
-	if string.find(msg, L["berserk_trigger"]) then
-		if self.db.profile.enrage then
-			self:Message(L["enragewarn"], "Important")
-		end
-		--[[self:CancelScheduledEvent("bwgluthdecimate")
-		self:CancelScheduledEvent("bwgluthdecimatewarn")
-		self:CancelScheduledEvent("bwgluthfrenzy_warn")
-		self:CancelScheduledEvent("bwgluthfear_warn_5")
-		self:CancelScheduledEvent("bwgluthfear_warn")]]
+function module:Fear()
+	self:Bar(L["bar_fearCD"], timer.fear, icon.fear, true, color.fear)
+end
+
+function module:Zombies()
+	self:Bar(string.format(L["bar_zombies"],self.zomnum), timer.zombie, icon.zombie, true, color.zombie)
+
+	if self.zomnum <= 10 then
+		self.zomnum = self.zomnum + 1
+	elseif self.zomnum > 10 then
+		self:CancelScheduledEvent("Zombies")
+		self:RemoveBar(string.format(L["bar_zombies"], self.zomnum ))
+		self.zomnum = 1
 	end
 end
 
-function module:BigWigs_Message(text)
-	if text == L["fear_warn_5"] then self.prior = nil end
+function module:Zombie()
+	self:ScheduleRepeatingEvent("Zombies", self.Zombies, timer.zombie, self)
 end
 
+function module:Wound(rest)
+	local woundPlayer = strsub(rest,0,strfind(rest," ") - 1)
+	local woundQty = tonumber(strsub(rest,strfind(rest," "),strlen(rest)))
+	
+	self:RemoveBar(woundPlayer.." ".."1"..L["bar_wound"])
+	self:RemoveBar(woundPlayer.." ".."2"..L["bar_wound"])
+	self:RemoveBar(woundPlayer.." ".."3"..L["bar_wound"])
+	self:RemoveBar(woundPlayer.." ".."4"..L["bar_wound"])
+	self:RemoveBar(woundPlayer.." ".."5"..L["bar_wound"])
+	self:RemoveBar(woundPlayer.." ".."6"..L["bar_wound"])
+	self:RemoveBar(woundPlayer.." ".."7"..L["bar_wound"])
+	self:RemoveBar(woundPlayer.." ".."8"..L["bar_wound"])
+	self:RemoveBar(woundPlayer.." ".."9"..L["bar_wound"])
+	self:RemoveBar(woundPlayer.." ".."10"..L["bar_wound"])
 
-------------------------------
---      Synchronization	    --
-------------------------------
-
-function module:BigWigs_RecvSync(sync, rest, nick)
-	if sync == syncName.frenzy and self.db.profile.frenzy then
-		self:Message(L["frenzy_message"], "Important", nil, true, "Alert")
-		self:Bar(L["frenzy_bar"], timer.frenzy, icon.frenzy, true, "red")
-		if playerClass == "HUNTER" then
-			self:WarningSign(icon.tranquil, timer.frenzy, true)
-		end
-		lastFrenzy = GetTime()
-	elseif sync == syncName.frenzyOver and self.db.profile.frenzy then
-		self:RemoveBar(L["frenzy_bar"])
-		self:RemoveWarningSign(icon.tranquil, true)
-		if lastFrenzy ~= 0 then
-			local NextTime = (lastFrenzy + timer.frenzy) - GetTime()
-			self:Bar(L["frenzy_Nextbar"], NextTime, icon.frenzy, true, "white")
-		end
-	end
+	self:Bar(woundPlayer.." "..woundQty..L["bar_wound"], timer.wound, icon.wound, true, color.wound)
 end

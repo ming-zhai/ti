@@ -1,117 +1,179 @@
 
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("Ayamiss the Hunter", "Ruins of Ahn'Qiraj")
+local BC = AceLibrary("Babble-Class-2.2")
 
-
-----------------------------
---      Localization      --
-----------------------------
+module.revision = 30069
+module.enabletrigger = module.translatedName
+module.toggleoptions = {"bigicon", "sacrifice", "bosskill"}
 
 L:RegisterTranslations("enUS", function() return {
-	--汉显端汉化，wind
 	cmd = "Ayamiss",
+
 	sacrifice_cmd = "sacrifice",
 	sacrifice_name = "祭品警报",
-	sacrifice_desc = "被作为祭品时发出警报",
+	sacrifice_desc = "被作为祭品时进行警告",
+	
+	bigicon_cmd = "bigicons",
+	bigicon_name = "击杀幼虫时显示图标警报",
+	bigicon_desc = "当幼虫产生时显示大图标警告",
+	
+	
+	sacrificeother_trigger = "(.*) is afflicted by Paralyze.",
+	sacrificeyou_trigger = "(.*) are afflicted by Paralyze.",
+	sacrificeend_trigger = "Paralyze fades from",
+	
+	larva_bar = "幼虫 >点我!<",
+	nextlarva_bar = "幼虫/牺牲冷却",
+	
+	msg_sacrifice = " 牺牲，击杀幼虫!",
+	
+	p2_msg = "第二阶段",
 
-	sacrificetrigger = "^([^%s]+) ([^%s]+) afflicted by Paralyze",
-	sacrificewarn = " 成为祭品了！",
-	you = "你",
-	are = "受到了",	
+	larvaname = "Hive'Zara Larva",	
 } end )
-
 
 L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
 	cmd = "Ayamiss",
+
 	sacrifice_cmd = "sacrifice",
 	sacrifice_name = "祭品警报",
-	sacrifice_desc = "被作为祭品时发出警报",
+	sacrifice_desc = "被作为祭品时进行警告",
+	
+	bigicon_cmd = "bigicons",
+	bigicon_name = "击杀幼虫时显示图标警报",
+	bigicon_desc = "当幼虫产生时显示大图标警告",
+	
+	
+	sacrificeother_trigger = "(.*) is afflicted by Paralyze.",
+	sacrificeyou_trigger = "(.*) are afflicted by Paralyze.",
+	sacrificeend_trigger = "Paralyze fades from",
+	
+	larva_bar = "幼虫 >点我!<",
+	nextlarva_bar = "幼虫/牺牲冷却",
+	
+	msg_sacrifice = " 牺牲，击杀幼虫!",
+	
+	p2_msg = "第二阶段",
 
-	sacrificetrigger = "^([^%s]+)([^%s]+)麻痹效果的影响",
-	sacrificewarn = " 成为祭品了！",
-	you = "你",
-	are = "受到了",	
+	larvaname = "札拉幼虫",	
 } end )
 
-L:RegisterTranslations("deDE", function() return {
-	sacrifice_name = "Opferung",
-	sacrifice_desc = "Warnung, wenn ein Spieler geopfert wird.",
+local timer = {
+	sacrifice = 10,
+	larvacd = 14,
+}
 
-	sacrificetrigger = "^([^%s]+) ([^%s]+) von Paralisieren betroffen.",
-	sacrificewarn = " wird geopfert!",
-	you = "Ihr",
-	are = "seid",
-} end )
+local icon = {
+	sacrifice = "ability_creature_poison_05",
+}
 
-L:RegisterTranslations("esES", function() return {
-	--cmd = "Ayamiss",
-	--sacrifice_cmd = "sacrifice",
-	sacrifice_name = "Alerta de Sacrificio",
-	sacrifice_desc = "Avisa para Sacrificio",
+local syncName = {
+	sacrifice = "AyamissSacrifice"..module.revision,
+	p2 = "AyamissP2"..module.revision,
+	larvaend = "AyamissLarvaEnd"..module.revision,
+}
 
-	sacrificetrigger = "^([^%s]+) ([^%s]+) sufre de Paralizar",
-	sacrificewarn = " está siendo sacrificado!",
-	you = "Tu",
-	are = "eres",
-} end )
----------------------------------
---      	Variables 		   --
----------------------------------
-
--- module variables
-module.revision = 20004 -- To be overridden by the module!
-module.enabletrigger = module.translatedName -- string or table {boss, add1, add2}
-module.toggleoptions = {"sacrifice", "bosskill"}
-
--- locals
-local timer = {}
-local icon = {}
-local syncName = {}
-
-
-------------------------------
---      Initialization      --
-------------------------------
-
---module:RegisterYellEngage(L["start_trigger"])
-
--- called after module is enabled
 function module:OnEnable()
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "CheckSacrifice")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "CheckSacrifice")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "CheckSacrifice")
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Event")
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "Event")
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "Event")
+	self:RegisterEvent("CHAT_MSG_SPELL_FRIENDLYPLAYER_DAMAGE", "Event")
+	self:RegisterEvent("UNIT_HEALTH")
+	
+	self:ThrottleSync(5, syncName.sacrifice)
+	self:ThrottleSync(5, syncName.p2)
+	self:ThrottleSync(3, syncName.larvaend)
 end
 
--- called after module is enabled and after each wipe
 function module:OnSetup()
+self:RegisterEvent("CHAT_MSG_COMBAT_HOSTILE_DEATH")
 end
 
--- called after boss is engaged
 function module:OnEngage()
+	local p2 = nil
+	self:Bar(L["nextlarva_bar"], timer.larvacd, icon.sacrifice, true, "white")
 end
 
--- called after boss is disengaged (wipe(retreat) or victory)
 function module:OnDisengage()
 end
 
+function module:CHAT_MSG_COMBAT_HOSTILE_DEATH(msg)
+	BigWigs:CheckForBossDeath(msg, self)
+	if msg == string.format(UNITDIESOTHER, L["larvaname"]) then
+		self:Sync(syncName.larvaend)
+	end
+end
 
-------------------------------
---      Event Handlers	    --
-------------------------------
-
-function module:CheckSacrifice( msg )
-	local _, _, player, type = string.find(msg, L["sacrificetrigger"])
-	if (player and type) then
-		if (player == L["you"] and type == L["are"]) then
-			player = UnitName("player")
-		end
-
-		if self.db.profile.sacrifice then
-			self:Message(player .. L["sacrificewarn"], "Important")
+function module:UNIT_HEALTH(arg1)
+	if UnitName(arg1) == module.translatedName then
+		local health = UnitHealth(arg1)
+		local maxHealth = UnitHealthMax(arg1)
+		if math.ceil(100*health/maxHealth) > 65 and math.ceil(100*health/maxHealth) <= 70 and not p2 then
+			self:Sync(syncName.p2)
+			p2 = true
+		elseif math.ceil(100*health/maxHealth) > 70 and p2 then
+			p2 = nil
 		end
 	end
+end
+
+function module:Event(msg)
+	local _,_,sacrificeother = string.find(msg, L["sacrificeother_trigger"])
+	if string.find(msg, L["sacrificeyou_trigger"]) then
+		self:Sync(syncName.sacrifice.." "..UnitName("player"))
+	elseif sacrificeother then
+		self:Sync(syncName.sacrifice.." "..sacrificeother)
+	end
+	if string.find(msg, L["sacrificeend_trigger"]) then
+		self:Sync(syncName.larvaend)
+	end
+end
+
+function module:BigWigs_RecvSync(sync, rest, nick)
+	if sync == syncName.sacrifice and rest and self.db.profile.sacrifice then
+		self:Sacrifice(rest)
+	elseif sync == syncName.p2 then
+		self:Phase2()
+	elseif sync == syncName.larvaend and self.db.profile.sacrifice then
+		self:LarvaEnd()
+	end
+end
+
+function module:Sacrifice(rest)
+	self:Message(rest..L["msg_sacrifice"], "Urgent", false, "Beware")
+	self:Bar(L["larva_bar"], timer.larva, icon.sacrifice, true, "red")
+	self:SetCandyBarOnClick("BigWigsBar "..L["larva_bar"], function(name, button, extra) TargetByName(L["larvaname"], true) end, rest)
+	
+	if self.db.profile.bigicon then
+		self:WarningSign(icon.sacrifice, 0.7)
+	end
+	
+	bwPlayerIsAttacking = nil
+	if IsRaidLeader() or IsRaidOfficer() then
+		if UnitClass("Player") ~= BC["Rogue"] and UnitClass("Player") ~= BC["Druid"] then
+			if PlayerFrame.inCombat then
+				bwPlayerIsAttacking = true
+			end
+			
+			TargetByName(rest,true)
+			SetRaidTarget("target",8)
+			TargetLastTarget()
+			if bwPlayerIsAttacking then
+				AttackTarget()
+			end
+		end
+	end
+	
+	self:Bar(L["nextlarva_bar"], timer.larvacd, icon.sacrifice, true, "white")
+end
+
+function module:Phase2()
+	self:Message(L["p2_msg"], "Attention")
+	p2 = true
+end
+
+function module:LarvaEnd()
+	self:RemoveBar(L["larva_bar"])
 end

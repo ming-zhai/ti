@@ -1,5 +1,3 @@
-BigWigs TurtleWoW-zhCN Edition（BigWigs 乌龟魔兽-zhCN版本）
-
 # BigWigs
 BigWigs is a World of Warcraft AddOn to predict certain AI behaviour to improve the players performance.<br>
 This Modification is built for Patch 1.12.1 and its content for use on the <b>Turtle WoW</b> private Server.
@@ -16,5 +14,6 @@ Currently, only english clients are supported. In general, the Addon can work wi
 ## License
 The adjustments were originally made by <a href="https://github.com/MOUZU"><b>LYQ</b></a> and <a href="https://github.com/xorann/BigWigs"><b>Dorann</b></a><br>
 Adjustments for Elysium made by <b>Hosq</b>.<br>
-Adjustments for Turtle-WoW made by <b>CosminPOP</b>.
-<br>
+Adjustments for Turtle-WoW made by <b>CosminPOP</b>.<br>
+Modifications for Turtle-WoW made by <b>Relar</b>.<br>
+Translated and modified by Wind&sunelegy for the zhCN version of Bigwigs Turtle-WoW.

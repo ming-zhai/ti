@@ -121,7 +121,10 @@ f:SetScript("OnEvent", function()
                 Meeting.Message.OnRecv(arg2, arg1)
             else
                 local lowname = string.lower(name)
-                if lowname == "world" or lowname == "china" then
+                if lowname == "world" or lowname == "china" or lowname == "世界频道" or lowname == "寻求组队" then
+                    if lowname == "世界频道" or lowname == "寻求组队" then
+                        lowname = "world"
+                    end
                     Meeting.Message.OnRecvFormChat(lowname, arg2, arg1)
                 end
             end
@@ -274,7 +277,7 @@ local titleFrame = Meeting.GUI.CreateText({
 
 Meeting.GUI.CreateText({
     parent = headerFrame,
-    text = "问题和建议前往龟壳KOOK",
+    text = "问题和建议前往乌龟服KOOK插件交流频道",
     fontSize = 10,
     anchor = {
         point = "TOPLEFT",

@@ -1,61 +1,26 @@
 
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("Patchwerk", "Naxxramas")
 
-
-----------------------------
---      Localization      --
-----------------------------
+module.revision = 30012
+module.enabletrigger = module.translatedName
+module.toggleoptions = {"enrage", "bosskill"}
 
 L:RegisterTranslations("enUS", function() return {
-	--汉显端汉化，wind
-	cmd = "Patchwerk",
+    cmd = "Patchwerk",
 
-	enrage_cmd = "enrage",
-	enrage_name = "激怒警报",
-	enrage_desc = "激怒的警报",
-
-	enragetrigger = "%s goes into a berserker rage!",
-
-	enragewarn = "狂暴！",
-	starttrigger1 = "Patchwerk want to play!",
-	starttrigger2 = "Kel'Thuzad make Patchwerk his Avatar of War!",
-	startwarn = "帕奇维克来陪你玩儿! 7分钟后狂暴!",
-	enragebartext = "狂暴(秒杀任何人)",
-	warn5m = "狂暴 5 分钟",
-	warn3m = "狂暴 3 分钟",
-	warn90 = "狂暴 90 秒",
-	warn60 = "狂暴 60 秒",
-	warn30 = "狂暴 30 秒",
-	warn10 = "狂暴 10 秒",
-} end )
-
-
-
-L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
-	cmd = "Patchwerk",
-
-	enrage_cmd = "enrage",
-	enrage_name = "激怒警报",
-	enrage_desc = "激怒的警报",
-
-	enragetrigger = "%s 变得愤怒了!",
-
-	enragewarn = "狂暴！",
-	starttrigger1 = "帕奇维克要跟你玩！",
-	starttrigger2 = "帕奇维克是克尔苏加德的战神！",
-	startwarn = "帕奇维克来陪你玩儿! 7分钟后狂暴!",
-	enragebartext = "狂暴(秒杀任何人)",
-	warn5m = "狂暴 5 分钟",
-	warn3m = "狂暴 3 分钟",
-	warn90 = "狂暴 90 秒",
-	warn60 = "狂暴 60 秒",
-	warn30 = "狂暴 30 秒",
-	warn10 = "狂暴 10 秒",
+    enrage_cmd = "enrage",
+    enrage_name = "激怒警报",
+    enrage_desc = "激怒时进行警告",
+	
+	trigger_start1 = "Patchwerk want to play!",
+	trigger_start2 = "Kel'Thuzad make Patchwerk his Avatar of War!",
+	
+	trigger_enrage = "%s becomes enraged!",--CHAT_MSG_MONSTER_EMOTE
+	
+    bar_enrage = "激怒",
+    msg_enrage60 = "60秒后激怒",
+    msg_enrage10 = "10秒后激怒",
+    msg_enrage = "激怒！",
 } end )
 
 L:RegisterTranslations("esES", function() return {
@@ -79,17 +44,27 @@ L:RegisterTranslations("esES", function() return {
 	warn30 = "Enfurecer en 30 segundos",
 	warn10 = "Enfurecer en 10 segundos",
 } end )
----------------------------------
---      	Variables 		   --
----------------------------------
 
--- module variables
-module.revision = 20003 -- To be overridden by the module!
-module.enabletrigger = module.translatedName -- string or table {boss, add1, add2}
---module.wipemobs = { L["add_name"] } -- adds which will be considered in CheckForEngage
-module.toggleoptions = {"enrage", "bosskill"}
+L:RegisterTranslations("zhCN", function() return {
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+    cmd = "Patchwerk",
 
--- locals
+    enrage_cmd = "enrage",
+    enrage_name = "激怒警报",
+    enrage_desc = "激怒时进行警告",
+	
+	trigger_start1 = "帕奇维克想玩！",
+	trigger_start2 = "克尔苏加德让帕奇维克成为他的战争化身！",
+	
+	trigger_enrage = "陷入狂暴状态！",--CHAT_MSG_MONSTER_EMOTE
+	
+    bar_enrage = "激怒",
+    msg_enrage60 = "60秒后激怒",
+    msg_enrage10 = "10秒后激怒",
+    msg_enrage = "激怒！",
+} end )
+
 local timer = {
 	enrage = 420,
 }
@@ -100,82 +75,48 @@ local syncName = {
 	enrage = "PatchwerkEnrage"..module.revision,
 }
 
-local berserkannounced = nil
+module:RegisterYellEngage(L["trigger_start1"])
+module:RegisterYellEngage(L["trigger_start2"])
 
-
-------------------------------
---      Initialization      --
-------------------------------
-
-module:RegisterYellEngage(L["starttrigger1"])
-module:RegisterYellEngage(L["starttrigger2"])
-
--- called after module is enabled
 function module:OnEnable()
+	self:RegisterEvent("CHAT_MSG_MONSTER_EMOTE", "Event")--enrage
+	--self:RegisterEvent("CHAT_MSG_EMOTE", "Event")--test
+	
 	self:ThrottleSync(10, syncName.enrage)
 end
 
--- called after module is enabled and after each wipe
 function module:OnSetup()
 	self.started = false
-	berserkannounced = false
 end
 
--- called after boss is engaged
 function module:OnEngage()
 	if self.db.profile.enrage then
-		self:Message(L["startwarn"], "Important")
-		self:Bar(L["enragebartext"], timer.enrage, icon.enrage)
-		self:DelayedMessage(timer.enrage - 5 * 60, L["warn5m"], "Attention")
-		self:DelayedMessage(timer.enrage - 3 * 60, L["warn3m"], "Attention")
-		self:DelayedMessage(timer.enrage - 90, L["warn90"], "Urgent")
-		self:DelayedMessage(timer.enrage - 60, L["warn60"], "Urgent")
-		self:DelayedMessage(timer.enrage - 30, L["warn30"], "Important")
-		self:DelayedMessage(timer.enrage - 10, L["warn10"], "Important")
+		self:Bar(L["bar_enrage"], timer.enrage, icon.enrage, true, "White")
+		self:DelayedMessage(timer.enrage - 60, L["msg_enrage60"], "Urgent")
+		self:DelayedMessage(timer.enrage - 10, L["msg_enrage10"], "Important")
 	end
 end
 
--- called after boss is disengaged (wipe(retreat) or victory)
 function module:OnDisengage()
 end
 
-
-------------------------------
---      Event Handlers	    --
-------------------------------
-
-function module:CHAT_MSG_MONSTER_EMOTE( msg )
-	if msg == L["enragetrigger"] then
+function module:Event(msg)
+	if msg == L["trigger_enrage"] then
 		self:Sync(syncName.enrage)
 	end
 end
 
-
-------------------------------
---      Synchronization	    --
-------------------------------
-
 function module:BigWigs_RecvSync(sync, rest, nick)
-	if sync == syncName.enrage then
+	if sync == syncName.enrage and self.db.profile.enrage then
 		self:Enrage()
 	end
 end
 
-------------------------------
---      Sync Handlers	    --
-------------------------------
-
 function module:Enrage()
-	if self.db.profile.enrage then
-		self:Message(L["enragewarn"], "Important", nil, "Beware")
-
-		self:RemoveBar(L["enragebartext"])
-
-		self:CancelDelayedMessage(L["warn5m"])
-		self:CancelDelayedMessage(L["warn3m"])
-		self:CancelDelayedMessage(L["warn90"])
-		self:CancelDelayedMessage(L["warn60"])
-		self:CancelDelayedMessage(L["warn30"])
-		self:CancelDelayedMessage(L["warn10"])
-	end
+	self:RemoveBar(L["bar_enrage"])
+	self:CancelDelayedMessage(L["msg_enrage60"])
+	self:CancelDelayedMessage(L["msg_enrage10"])
+	
+	self:Message(L["msg_enrage"], "Important", nil, "Beware")
+	self:WarningSign(icon.enrage, 0.7)
 end

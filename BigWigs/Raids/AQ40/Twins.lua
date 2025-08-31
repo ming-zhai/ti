@@ -1,312 +1,153 @@
 
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("The Twin Emperors", "Ahn'Qiraj")
+local bbanubisathdefender = AceLibrary("Babble-Boss-2.2")["Anubisath Defender"]
 
-------------------------------
---      Are you local?      --
-------------------------------
-
+module.revision = 30075
 local veklor = AceLibrary("Babble-Boss-2.2")["Emperor Vek'lor"]
 local veknilash = AceLibrary("Babble-Boss-2.2")["Emperor Vek'nilash"]
 local boss = AceLibrary("Babble-Boss-2.2")["The Twin Emperors"]
 local L = AceLibrary("AceLocale-2.2"):new("BigWigs" .. boss)
-local twinstarted = nil
-
-----------------------------
---      Localization      --
-----------------------------
+module.enabletrigger = {veklor, veknilash}
+module.toggleoptions = {"teleport", "enrage", "blizzard", "heal", "targeticon", "bosskill"}
 
 L:RegisterTranslations("enUS", function() return {
-	--汉显端汉化，wind
-	cmd = "Twins",
-
-	bug_cmd = "bug",
-	bug_name = "爆炸虫警报",
-	bug_desc = "爆炸虫警报",
-
-	teleport_cmd = "teleport",
-	teleport_name = "传送警报",
-	teleport_desc = "传送警报",
-
-	enrage_cmd = "enrage",
-	enrage_name = "激怒警报",
-	enrage_desc = "激怒警报",
-
-	heal_cmd = "heal",
-	heal_name = "治疗警报",
-	heal_desc = "双子皇帝互相治疗时发出警报",
-            
+    cmd = "Twins",
+    
+    teleport_cmd = "teleport",
+    teleport_name = "传送警报",
+    teleport_desc = "传送出现时进行警告",
+    
+    enrage_cmd = "enrage",
+    enrage_name = "激怒警报",
+    enrage_desc = "激怒出现时进行警告",
+    
     blizzard_cmd = "blizzard",
     blizzard_name = "暴风雪警报",
-    blizzard_desc = "显示图标如果你中暴风雪警报",
+    blizzard_desc = "暴风雪出现时进行警告",
 
-	porttrigger = "gains Twin Teleport.",
-	portwarn = "传送!",
-	portdelaywarn = "传送 5 秒!",
-	portdelaywarn10 = "传送 10 秒!",
-	bartext = "双子传送(近战跑位)",
-	explodebugtrigger = "gains Explode Bug",
-	explodebugwarn = "爆炸虫即将出现！",
-	enragetrigger = "becomes enraged.",
-	--trigger = "Blizzard",
-	enragewarn = "双子皇帝获得了激怒的效果！",
-	healtrigger1 = "'s Heal Brother heals",
-	healtrigger2 = " Heal Brother heals",
-	healwarn = "正在施放治疗兄弟 - 快将他们分开！",
-	startwarn = "双子皇帝开始! 15分钟后激怒!",
-	enragebartext = "激怒",
-	warn1 = "激怒 10 分钟",
-	warn2 = "激怒 5 分钟",
-	warn3 = "激怒 3 分钟",
-	warn4 = "激怒 90 秒",
-	warn5 = "激怒 60 秒",
-	warn6 = "激怒 30 秒",
-	warn7 = "激怒 10 秒",
+    heal_cmd = "heal",
+    heal_name = "治疗警报",
+    heal_desc = "双子治疗时进行警告",
+    
+    targeticon_cmd = "targeticon",
+    targeticon_name = "双子目标团队标志",
+    targeticon_desc = "给施法的双子目标标一个星星，给近战的双子目标标一个骷髅",
+    
+    
+    trigger_tp = "gains Twin Teleport.",--CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+    bar_tpCd = "传送冷却",
+    bar_tpOffCd = "传送准备...",
+    msg_tpOffCd = "10秒内传送！",
+    
+    trigger_enrage = "Emperor Vek'nilash becomes enraged.",--??
+    trigger_enrage2 = "Emperor Vek'lor becomes enraged.",--??
+    bar_enrage = "激怒",
+    msg_enrage60 = "60秒后激怒",
+    msg_enrage10 = "10秒后激怒",
+    msg_enrage = "双子激怒了",
+    
+    trigger_blizzard = "You are afflicted by Blizzard.",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    trigger_blizzardFade = "Blizzard fades from you.",--CHAT_MSG_SPELL_AURA_GONE_SELF
+    msg_blizzard = "远离暴风雪！",
+    
+    trigger_heal = "Heal Brother heals",--??
+    msg_heal = "双子在治疗，快分开他们！",
 
-	blizzard_trigger = "You are afflicted by Blizzard.",
-	blizzard_gone_trigger = "Blizzard fades from you",
-	blizzard_warn = "离开暴风雪!",
+    pull_trigger1 = "Ah, lambs to the slaughter.",
+    pull_trigger2 = "Prepare to embrace oblivion!",
+    pull_trigger3 = "Join me brother, there is blood to be shed.",
+    pull_trigger4 = "To decorate our halls.",
+    pull_trigger5 = "Let none survive!",
+    pull_trigger6 = "It's too late to turn away.",
+    pull_trigger7 = "Look brother, fresh blood.",
+    pull_trigger8 = "Like a fly in a web.",
+    pull_trigger9 = "Shall be your undoing!",
+    pull_trigger10 = "Your brash arrogance",
 
-
-	pull_trigger1 = "Ah, lambs to the slaughter.",
-	pull_trigger2 = "Prepare to embrace oblivion!",
-	pull_trigger3 = "Join me brother, there is blood to be shed.",
-	pull_trigger4 = "To decorate our halls.",
-	pull_trigger5 = "Let none survive!",
-	pull_trigger6 = "It's too late to turn away.",
-	pull_trigger7 = "Look brother, fresh blood.",
-	pull_trigger8 = "Like a fly in a web.",
-	pull_trigger9 = "Shall be your undoing!",
-	pull_trigger10 = "Your brash arrogance",
-
-	kill_trigger = "My brother...NO!",
+    kill_trigger = "My brother...NO!",
 } end )
-
 
 L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
-	cmd = "Twins",
-
-	bug_cmd = "bug",
-	bug_name = "爆炸虫警报",
-	bug_desc = "爆炸虫警报",
-
-	teleport_cmd = "teleport",
-	teleport_name = "传送警报",
-	teleport_desc = "传送警报",
-
-	enrage_cmd = "enrage",
-	enrage_name = "激怒警报",
-	enrage_desc = "激怒警报",
-
-	heal_cmd = "heal",
-	heal_name = "治疗警报",
-	heal_desc = "双子皇帝互相治疗时发出警报",
-            
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+    cmd = "Twins",
+    
+    teleport_cmd = "teleport",
+    teleport_name = "传送警报",
+    teleport_desc = "传送出现时进行警告",
+    
+    enrage_cmd = "enrage",
+    enrage_name = "激怒警报",
+    enrage_desc = "激怒出现时进行警告",
+    
     blizzard_cmd = "blizzard",
     blizzard_name = "暴风雪警报",
-    blizzard_desc = "显示图标如果你中暴风雪警报",
+    blizzard_desc = "暴风雪出现时进行警告",
 
-	porttrigger = "获得了双子传送的效果。",
-	portwarn = "传送!",
-	portdelaywarn = "传送 5 秒!",
-	portdelaywarn10 = "传送 10 秒!",
-	bartext = "双子传送(近战跑位)",
-	explodebugtrigger = "获得了爆炸虫",
-	explodebugwarn = "爆炸虫即将出现！",
-	enragetrigger = "变得愤怒.",
-	--trigger = "Blizzard",
-	enragewarn = "双子皇帝获得了激怒的效果！",
-	healtrigger1 = "的治疗兄弟为",
-	healtrigger2 = "的治疗兄弟为",
-	healwarn = "正在施放治疗兄弟 - 快将他们分开！",
-	startwarn = "双子皇帝开始! 15分钟后激怒!",
-	enragebartext = "激怒",
-	warn1 = "激怒 10 分钟",
-	warn2 = "激怒 5 分钟",
-	warn3 = "激怒 3 分钟",
-	warn4 = "激怒 90 秒",
-	warn5 = "激怒 60 秒",
-	warn6 = "激怒 30 秒",
-	warn7 = "激怒 10 秒",
+    heal_cmd = "heal",
+    heal_name = "治疗警报",
+    heal_desc = "双子治疗时进行警告",
+    
+    targeticon_cmd = "targeticon",
+    targeticon_name = "双子目标团队标志",
+    targeticon_desc = "给施法的双子目标标一个星星，给近战的双子目标标一个骷髅",
+    
+    
+    trigger_tp = "获得了双子传送的效果。",--CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS
+    bar_tpCd = "传送冷却",
+    bar_tpOffCd = "传送准备...",
+    msg_tpOffCd = "10秒内传送！",
+    
+    trigger_enrage = "Emperor Vek'nilash becomes enraged.",--??
+    trigger_enrage2 = "Emperor Vek'lor becomes enraged.",--??
+    bar_enrage = "狂暴",
+    msg_enrage60 = "60秒后狂暴",
+    msg_enrage10 = "10秒后狂暴",
+    msg_enrage = "双子狂暴了",
+    
+    trigger_blizzard = "你受到了暴风雪效果的影响。",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+    trigger_blizzardFade = "暴风雪效果从你身上消失。",--CHAT_MSG_SPELL_AURA_GONE_SELF
+    msg_blizzard = "远离暴风雪！",
+    
+    trigger_heal = "治疗兄弟",--??
+    msg_heal = "两个BOSS距离太近，快分开他们！",
 
-    blizzard_trigger = "你受到了暴风雪效果的影响。",
-    blizzard_gone_trigger = "暴风雪效果从你身上",
-	blizzard_warn = "离开暴风雪!",
+    pull_trigger1 = "啊，待宰的羔羊！",
+    pull_trigger2 = "Prepare to embrace oblivion!",
+    pull_trigger3 = "兄弟，跟我一起，流血吧！",
+    pull_trigger4 = "To decorate our halls.",
+    pull_trigger5 = "不让任何人活下来！",
+    pull_trigger6 = "转身离开已经太晚了。",
+    pull_trigger7 = "看兄弟，新鲜血液！",
+    pull_trigger8 = "Like a fly in a web.",
+    pull_trigger9 = "Shall be your undoing!",
+    pull_trigger10 = "Your brash arrogance",
 
-
-	pull_trigger1 = "啊，待宰的羔羊.",
-	pull_trigger2 = "准备迎接湮灭吧！",
-	pull_trigger3 = "和我一起吧，兄弟，有血要流.",
-	pull_trigger4 = "为了装饰我们的大厅.",
-	pull_trigger5 = "无一幸存！",
-	pull_trigger6 = "现在想退是来不及了.",
-	pull_trigger7 = "看啊，兄弟，新鲜的血液.",
-	pull_trigger8 = "就像蜘蛛网中的苍蝇.",
-	pull_trigger9 = "这将是你的毁灭！",
-	pull_trigger10 = "你的狂妄自大",
-
-	kill_trigger = "我的兄弟...不！",
+    kill_trigger = "我的兄弟...不！",
 } end )
 
-
-L:RegisterTranslations("esES", function() return {
-	--cmd = "Twins",
-
-	--bug_cmd = "bug",
-	bug_name = "Alerta de Explotar insecto",
-	bug_desc = "Avisa para Explotar insecto",
-
-	--teleport_cmd = "teleport",
-	teleport_name = "Alerta de Teletransporte",
-	teleport_desc = "Avisa para Teletransporte",
-
-	--enrage_cmd = "enrage",
-	enrage_name = "Alerta de Enfurecer",
-	enrage_desc = "Avisa para Enfurecer",
-
-	--heal_cmd = "heal",
-	heal_name = "Alerta de Curación",
-	heal_desc = "Avisa para Curación de los Gemelos",
-
-	--blizzard_cmd = "blizzard",
-	blizzard_name = "Alerta de Gélido",
-	blizzard_desc = "Muestra un icono si estás en Gélido",
-
-	porttrigger = "gana Teletransporte gemelo.",
-	portwarn = "¡Teletransporte!",
-	portdelaywarn = "¡Teletransporte en 5 segundos!",
-	portdelaywarn10 = "¡Teletransporte en 10 segundos!",
-	bartext = "Teletransporte",
-	explodebugtrigger = "gana Explotar insecto",
-	explodebugwarn = "¡Insecto explotando cercano!",
-	enragetrigger = "enfurecido.",
-	--trigger = "Blizzard",
-	enragewarn = "Gemelos están enfurecidos",
-	healtrigger1 = "Curar a hermano cura",
-	healtrigger2 = " Curar a hermano cura",
-	healwarn = "¡Curando",
-	startwarn = "¡Entrando en combate con Los Emperadores Gemelos! Enfurecer en 15 minutos!",
-	enragebartext = "Enrage",
-	warn1 = "Enfurecer en 10 minutos",
-	warn2 = "Enfurecer en 5 minutos",
-	warn3 = "Enfurecer en 3 minutos",
-	warn4 = "Enfurecer en 90 segundos",
-	warn5 = "Enfurecer en 60 segundos",
-	warn6 = "Enfurecer en 30 segundos",
-	warn7 = "Enfurecer en 10 segundos",
-
-	blizzard_trigger = "Sufres de Gélido.",
-	blizzard_gone_trigger = "Gélido acaba de disiparse",
-	blizzard_warn = "¡Váyate del Gélido!",
-
-
-	pull_trigger1 = "Ah, lambs to the slaughter.",
-	pull_trigger2 = "Prepare to embrace oblivion!",
-	pull_trigger3 = "Join me brother, there is blood to be shed.",
-	pull_trigger4 = "To decorate our halls.",
-	pull_trigger5 = "Let none survive!",
-	pull_trigger6 = "It's too late to turn away.",
-	pull_trigger7 = "Look brother, fresh blood.",
-	pull_trigger8 = "Like a fly in a web.",
-	pull_trigger9 = "Shall be your undoing!",
-	pull_trigger10 = "Your brash arrogance",
-
-	kill_trigger = "My brother...NO!",
-} end )
-
-L:RegisterTranslations("deDE", function() return {
-
-		bug_name = "Explodierende K\195\164fer",
-		bug_desc = "Warnung vor explodierenden K\195\164fern.",
-
-		teleport_name = "Teleport",
-		teleport_desc = "Warnung, wenn die Zwillings Imperatoren sich teleportieren.",
-
-		enrage_name = "Wutanfall",
-		enrage_desc = "Warnung, wenn die Zwillings Imperatoren w\195\188tend werden.",
-
-		heal_name = "Heilung",
-		heal_desc = "Warnung, wenn die Zwillings Imperatoren sich heilen.",
-
-		blizzard_name = "Blizzard Warnung",
-		blizzard_desc = "Zeigt ein Icon wenn du im Blizzard stehst",
-
-		porttrigger = "wirkt Zwillingsteleport.",
-		portwarn = "Teleport!",
-		portdelaywarn = "Teleport in ~5 Sekunden!",
-		portdelaywarn10 = "Teleport in ~10 Sekunden!",
-		bartext = "Teleport",
-		explodebugtrigger = "bekommt 'Käfer explodieren lassen'",
-		explodebugwarn = "K\195\164fer explodiert!",
-		enragetrigger = "wird w\195\188tend.", -- ? "bekommt 'Wutanfall'"
-		enragewarn = "Zwillings Imperatoren sind w\195\188tend!",
-		healtrigger1 = "'s Bruder heilen heilt",
-		healtrigger2 = " Bruder heilen heilt",
-		healwarn = "Heilung gewirkt!",
-		startwarn = "Zwillings Imperatoren angegriffen! Wutanfall in 15 Minuten!",
-		enragebartext = "Wutanfall",
-		warn1 = "Wutanfall in 10 Minuten",
-		warn2 = "Wutanfall in 5 Minuten",
-		warn3 = "Wutanfall in 3 Minuten",
-		warn4 = "Wutanfall in 90 Sekunden",
-		warn5 = "Wutanfall in 60 Sekunden",
-		warn6 = "Wutanfall in 30 Sekunden",
-		warn7 = "Wutanfall in 10 Sekunden",
-
-		blizzard_trigger = "Ihr seid von Blizzard betroffen.",
-		blizzard_gone_trigger = "'Blizzard' schwindet von Euch.",
-		blizzard_warn = "Lauf aus Blizzard!",
-
-		pull_trigger1 = "Ihr seid nichts weiter als",
-		pull_trigger2 = "Seid bereit in die",
-		pull_trigger3 = "Komm Bruder",
-		pull_trigger4 = "Um unsere Hallen",
-		pull_trigger5 = "Niemand wird",
-		pull_trigger6 = "Nun gibt es kein",
-		pull_trigger7 = "Sieh Bruder",
-		pull_trigger8 = "Wie eine Fliege",
-		pull_trigger9 = "Wird euer Untergang",
-		pull_trigger10 = "Eure unversch",
-
-		kill_trigger = "Mein Bruder...",
-} end )
-
-
--- module variables
-module.revision = 20008 -- To be overridden by the module!
-local veklor = AceLibrary("Babble-Boss-2.2")["Emperor Vek'lor"]
-local veknilash = AceLibrary("Babble-Boss-2.2")["Emperor Vek'nilash"]
-module.enabletrigger = {veklor, veknilash} -- string or table {boss, add1, add2}
---module.wipemobs = { L["add_name"] } -- adds which will be considered in CheckForEngage
-module.toggleoptions = {"bug", "teleport", "enrage", "heal", "blizzard", "bosskill"}
-
--- locals
 local timer = {
-	earliestTeleport = 30,
-	latestTeleport = 40,
+	tpInterval = {30,40},
+	tpReady = 10,
 	enrage = 900,
 	blizzard = 10,
 }
 local icon = {
-	teleport = "Spell_Arcane_Blink",
+	tp = "Spell_Arcane_Blink",
 	enrage = "Spell_Shadow_UnholyFrenzy",
 	blizzard = "Spell_Frost_IceStorm",
+	heal = "spell_nature_healingwavegreater",
+}
+local color = {
+	tpCd = "White",
+	tpReady = "Cyan",
+	enrage = "Black",
 }
 local syncName = {
-	teleport = "TwinsTeleport"..module.revision,
-	teleport_old = "TwinsTeleport"..module.revision,
+	tp = "TwinsTeleport"..module.revision,
+	enrage = "TwinsEnrage"..module.revision,
+	heal = "TwinsHeal"..module.revision,
 }
-
-local berserkannounced = nil
-
-
-------------------------------
---      Initialization      --
-------------------------------
 
 module:RegisterYellEngage(L["pull_trigger1"])
 module:RegisterYellEngage(L["pull_trigger2"])
@@ -319,52 +160,70 @@ module:RegisterYellEngage(L["pull_trigger8"])
 module:RegisterYellEngage(L["pull_trigger9"])
 module:RegisterYellEngage(L["pull_trigger10"])
 
--- called after module is enabled
 function module:OnEnable()
-	self:RegisterEvent("CHAT_MSG_MONSTER_YELL")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE")
-	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_BUFF")
+	--self:RegisterEvent("CHAT_MSG_SAY", "Event") --Debug
+	
+	self:RegisterEvent("CHAT_MSG_MONSTER_YELL") --pull trigger, kill trigger
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Event")--trigger_blizzard
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF", "Event")--trigger_blizzardFade
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS", "Event")--trigger_tp
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_BUFF", "Event") --probably enrage
 
-	self:ThrottleSync(28, syncName.teleport)
+
+	self:ThrottleSync(28, syncName.tp)
+	self:ThrottleSync(10, syncName.enrage)
+	self:ThrottleSync(10, syncName.heal)
 end
 
--- called after module is enabled and after each wipe
 function module:OnSetup()
 	self.started = nil
 end
 
--- called after boss is engaged
 function module:OnEngage()
-	self:Sync(syncName.teleport)
+	if self.core:IsModuleActive(bbanubisathdefender, "Ahn'Qiraj") then self:TriggerEvent("BigWigs_RebootModule", bbanubisathdefender, "Ahn'Qiraj") end
+		
+	self:Sync(syncName.tp)
 
 	if self.db.profile.enrage then
-		self:Message(L["startwarn"], "Important")
-		self:Bar(L["enragebartext"], timer.enrage, icon.enrage)
-
-		self:DelayedMessage(timer.enrage - 10 * 60, L["warn1"], "Attention", nil, nil, true)
-		self:DelayedMessage(timer.enrage - 5 * 60, L["warn2"], "Attention", nil, nil, true)
-		self:DelayedMessage(timer.enrage - 3 * 60, L["warn3"], "Attention", nil, nil, true)
-		self:DelayedMessage(timer.enrage - 90, L["warn4"], "Urgent", nil, nil, true)
-		self:DelayedMessage(timer.enrage - 60, L["warn5"], "Urgent", nil, nil, true)
-		self:DelayedMessage(timer.enrage - 30, L["warn6"], "Important", nil, nil, true)
-		self:DelayedMessage(timer.enrage - 10, L["warn7"], "Important", nil, nil, true)
+		self:DelayedBar(timer.enrage - 60, L["bar_enrage"], 60, icon.enrage, true, color.enrage)
+		self:DelayedMessage(timer.enrage - 60, L["msg_enrage60"], "Urgent", false, nil, false)
+		self:DelayedMessage(timer.enrage - 10, L["msg_enrage10"], "Urgent", false, nil, false)
+	end
+	
+	if self.db.profile.targetIcon then
+		self:ScheduleRepeatingEvent("veklorTargetCheck", self.VeklorTarget, 0.5, self)
+		self:ScheduleRepeatingEvent("veknilashTargetCheck", self.VeknilashTarget, 0.5, self)
 	end
 end
 
--- called after boss is disengaged (wipe(retreat) or victory)
 function module:OnDisengage()
+	self:CancelScheduledEvent("veklorTargetCheck")
+	self:CancelScheduledEvent("veknilashTargetCheck")
 end
-
-
-------------------------------
---      Event Handlers      --
-------------------------------
 
 function module:CheckForBossDeath(msg)
 	if msg == string.format(UNITDIESOTHER, veklor) or msg == string.format(UNITDIESOTHER, veknilash) then
 		self:SendBossDeathSync()
+	end
+end
+
+function module:VeklorTarget()
+	if UnitName("target") ~= nil and UnitName("targettarget") ~= nil and (IsRaidLeader() or IsRaidOfficer()) then
+		if UnitName("target") == veklor then
+			SetRaidTarget("targettarget",1)
+		end
+	end
+end
+
+function module:VeknilashTarget()
+	if UnitName("target") ~= nil and UnitName("targettarget") ~= nil and (IsRaidLeader() or IsRaidOfficer()) then
+		if UnitName("target") == veknilash then
+			SetRaidTarget("targettarget",8)
+		end
 	end
 end
 
@@ -374,72 +233,74 @@ function module:CHAT_MSG_MONSTER_YELL(msg)
 	end
 end
 
-function module:CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE(msg)
-	if string.find(msg, L["blizzard_trigger"]) then
-		if self.db.profile.blizzard then
-			self:Message(L["blizzard_warn"], "Personal", true, "Alarm")
-			self:WarningSign(icon.blizzard, timer.blizzard)
-		end
+function module:Event(msg)
+	if string.find(msg, L["trigger_tp"]) then
+		self:Sync(syncName.tp)
+		
+	elseif string.find(msg, L["trigger_enrage"]) or string.find(msg, L["trigger_enrage2"]) then
+		self:Sync(syncName.enrage)
+		
+	elseif msg == L["trigger_blizzard"] and self.db.profile.blizzard then
+		self:Blizzard()
+	elseif msg == L["trigger_blizzardFade"] and self.db.profile.blizzard then
+		self:BlizzardFade()
+	
+	elseif string.find(msg, L["trigger_heal"]) then
+		self:Sync(syncName.heal)
 	end
 end
 
-function module:CHAT_MSG_SPELL_AURA_GONE_SELF(msg)
-	if string.find(msg, L["blizzard_gone_trigger"]) then
-		self:RemoveWarningSign(icon.blizzard)
-	end
-end
-
-function module:CHAT_MSG_SPELL_PERIODIC_CREATURE_BUFFS(msg)
-	if (string.find(msg, L["porttrigger"])) then
-		self:Sync(syncName.teleport_old)
-		self:Sync(syncName.teleport)
-		self:DebugMessage("real port trigger")
-	end
-	if (string.find(msg, L["explodebugtrigger"]) and self.db.profile.bug) then
-		self:Message(L["explodebugwarn"], "Personal", true)
-	end
-end
-
-function module:CHAT_MSG_SPELL_CREATURE_VS_CREATURE_BUFF(msg)
-	if (not self.prior and (string.find(msg, L["healtrigger1"]) or string.find(msg, L["healtrigger2"])) and self.db.profile.heal) then
-		self:Message(L["healwarn"], "Important")
-		self.prior = true
-		self:ScheduleEvent(function() module.prior = nil end, 10)
-	end
-end
-
-function module:CHAT_MSG_MONSTER_EMOTE(msg)
-	if (string.find(msg, L["enragetrigger"]) and self.db.profile.enrage) then
-		self:Message(L["enragewarn"], "Important")
-	end
-end
-
-
-------------------------------
---      Synchronization	    --
-------------------------------
 
 function module:BigWigs_RecvSync(sync, rest, nick)
-	if sync == syncName.teleport then
-		self:Teleport()
+	if sync == syncName.tp and self.db.profile.teleport then
+		self:TP()
+	elseif sync == syncName.enrage and self.db.profile.enrage then
+		self:Enrage()
+	elseif sync == syncName.heal and self.db.profile.heal then
+		self:Heal()
 	end
 end
 
-------------------------------
---      Sync Handlers	    --
-------------------------------
 
-function module:Teleport()
-	if self.db.profile.teleport then
-		self:IntervalBar(L["bartext"], timer.earliestTeleport, timer.latestTeleport, icon.teleport)
+function module:TP()
+	self:CancelDelayedBar(L["bar_tpOffCd"])
+	self:CancelDelayedSound("One")
+	self:CancelDelayedMessage(L["msg_tpOffCd"])
+	self:CancelDelayedBar(L["bar_tpOffCd"])
+	self:RemoveBar(L["bar_tpOffCd"])
+	
+	self:IntervalBar(L["bar_tpCd"], timer.tpInterval[1], timer.tpInterval[2], icon.tp, true, color.tpCd)
+	
+	self:DelayedSound(timer.tpInterval[1] - 10, "Ten")
+	self:DelayedSound(timer.tpInterval[1] - 3, "Three")
+	self:DelayedSound(timer.tpInterval[1] - 2, "Two")
+	self:DelayedSound(timer.tpInterval[1] - 1, "One")
+	self:DelayedMessage(timer.tpInterval[1] - 0.1, L["msg_tpOffCd"], "Attention", false, nil, false)
 
-		--self:DelayedSync(timer.teleport, syncName.teleport_old)
-		--self:DelayedSync(timer.teleport, syncName.teleport)
+	self:DelayedBar(timer.tpInterval[1], L["bar_tpOffCd"], timer.tpReady, icon.tp, true, color.tpReady)
+end
 
-		self:DelayedSound(timer.earliestTeleport - 10, "Ten")
-		self:DelayedSound(timer.earliestTeleport - 3, "Three")
-		self:DelayedSound(timer.earliestTeleport - 2, "Two")
-		self:DelayedSound(timer.earliestTeleport - 1, "One")
-		self:DelayedMessage(timer.earliestTeleport - 0.1, L["portwarn"], "Attention", false, "Alarm")
-	end
+function module:Enrage()
+	self:CancelDelayedBar(L["bar_enrage"])
+	self:CancelDelayedMessage(L["msg_enrage60"])
+	self:CancelDelayedMessage(L["msg_enrage10"])
+	
+	self:Message(L["msg_enrage"], "Important", false, nil, false)
+	self:WarningSign(icon.enrage, 0.7)
+	self:Sound("Beware")
+end
+
+function module:Blizzard()
+	self:Message(L["msg_blizzard"], "Personal", false, nil, false)
+	self:WarningSign(icon.blizzard, timer.blizzard)
+	self:Sound("Info")
+end
+
+function module:BlizzardFade()
+	self:RemoveWarningSign(icon.blizzard)
+end
+
+function module:Heal()
+	self:Message(L["msg_heal"], "Important", false, nil, false)
+	self:WarningSign(icon.heal, 2)
 end

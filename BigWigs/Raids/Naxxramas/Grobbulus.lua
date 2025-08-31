@@ -1,329 +1,311 @@
 
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("Grobbulus", "Naxxramas")
 
-
-----------------------------
---      Localization      --
-----------------------------
+module.revision = 30090
+module.enabletrigger = module.translatedName
+module.toggleoptions = {"slimespray", "inject", "cloud", "icon",  -1, "enrage", "bosskill"}
 
 L:RegisterTranslations("enUS", function() return {
-	--汉显端汉化，wind
 	cmd = "Grobbulus",
 
 	enrage_cmd = "enrage",
-	enrage_name = "激怒警报",
-	enrage_desc = "激怒的警报",
-
-	youinjected_cmd = "youinjected",
-	youinjected_name = "玩家变异注射警报",
-	youinjected_desc = "警报当你中变异注射时",
-
-	otherinjected_cmd = "otherinjected",
-	otherinjected_name = "队友是变异注射警报",
-	otherinjected_desc = "警报当队友中变异注射时",
-
-	icon_cmd = "icon",
-	icon_name = "放置团队标志",
-	icon_desc = "中变异注射的人标记骷髅图标. (需要助理或领袖权限)",
-
-	cloud_cmd = "cloud",
-	cloud_name = "毒性云雾",
-	cloud_desc = "毒性云雾警报",
-
-	inject_trigger = "^([^%s]+) ([^%s]+) afflicted by Mutating Injection",
-	inject_fade = "Mutating Injection fades from you",
-
-	you = "你",
-	are = "受到了",
-
-	startwarn = "格罗布鲁斯来势汹汹, 12分钟后进入激怒!",
-	enragebar = "激怒(伤害,攻速提高)",
-	enrage10min = "激怒 10分钟",
-	enrage5min = "激怒 5分钟",
-	enrage1min = "激怒 1分钟",
-	enrage30sec = "激怒 30秒",
-	enrage10sec = "激怒 10秒",
-	bomb_message_you = "你中了变异注射!",
-	bomb_message_other = "%s 变异注射!",
-	bomb_bar = "%s 变异注射",
-
-	cloud_trigger = "Grobbulus casts Poison Cloud.",
-	cloud_warn = "下个毒性云雾大约 15 秒!",
-	cloud_bar = "毒性云雾(近战走位)",
-
+    enrage_name = "激怒警报",
+    enrage_desc = "激怒出现时进行警告",
+	
 	slimespray_cmd = "slimespray",
-	slimespray_name = "软泥喷射",
-	slimespray_desc = "显示软泥喷射计时",
+    slimespray_name = "软泥喷射",
+    slimespray_desc = "显示软泥喷射的计时条",
+	
+	inject_cmd = "inject",
+    inject_name = "变异注射警报",
+    inject_desc = "当有人被注射时进行警告",
 
-	slimeSpray_bar = "可能软泥喷射(锥形AOE自然)",
-	slimeSpray_trigger = "Slime Spray",
+    icon_cmd = "icon",
+    icon_name = "标记图标",
+    icon_desc = "在被注射的人员身上放置一个骷髅图标。(需要是助理或更高权限)",
 
+    cloud_cmd = "cloud",
+    cloud_name = "毒云术",
+    cloud_desc = "毒云术出现时进行警告",
+		
+		
+	trigger_enrage = "%s becomes enraged!",--to be confirmed
+    bar_enrage = "激怒",
+    msg_enrage60 = "1分钟后激怒",
+    msg_enrage10 = "10秒后激怒",
+    msg_enrage = "激怒！",
+	
+	trigger_slimeSpray = "Slime Spray",--CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE
+    bar_slimeSprayCD = "毒液喷射冷却",
+	
+	trigger_injectYou = "You are afflicted by Mutating Injection.",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_injectOther = "(.+) is afflicted by Mutating Injection.",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE
+	trigger_injectFade = "Mutating Injection fades from (.+).",--CHAT_MSG_SPELL_AURA_GONE_SELF // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_OTHER
+    bar_injected = " 注射",
+    msg_inject = " 注射",
+	
+	trigger_cloudCast = "Grobbulus casts Poison Cloud.",--CHAT_MSG_SPELL_CREATURE_VS_CREATURE_BUFF
+    bar_cloudCD = "毒云术冷却",
+    msg_cloudCast = "毒云术 -- 移动格罗布鲁斯！",
+	trigger_cloudHitsYou = "Grobbulus Cloud's Poison hits you",--CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE
+	
+    msg_lowHp = "格罗布鲁斯生命值低于30% - 更频繁注射",
+	you = "you",
 } end )
-
 
 L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
-	cmd = "Grobbulus",
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+    cmd = "Grobbulus",
 
 	enrage_cmd = "enrage",
-	enrage_name = "激怒警报",
-	enrage_desc = "激怒的警报",
-
-	youinjected_cmd = "youinjected",
-	youinjected_name = "玩家变异注射警报",
-	youinjected_desc = "警报当你中变异注射时",
-
-	otherinjected_cmd = "otherinjected",
-	otherinjected_name = "队友是变异注射警报",
-	otherinjected_desc = "警报当队友中变异注射时",
-
-	icon_cmd = "icon",
-	icon_name = "放置团队标志",
-	icon_desc = "中变异注射的人标记骷髅图标. (需要助理或领袖权限)",
-
-	cloud_cmd = "cloud",
-	cloud_name = "毒性云雾",
-	cloud_desc = "毒性云雾警报",
-
-	inject_trigger = "^([^%s]+)([^%s]+)变异注射效果的影响",
-	inject_fade = "变异注射效果从你身上消失了。",
-
-	you = "你",
-	are = "受到了",
-
-	startwarn = "格罗布鲁斯来势汹汹, 12分钟后进入激怒!",
-	enragebar = "激怒(伤害,攻速提高)",
-	enrage10min = "激怒 10分钟",
-	enrage5min = "激怒 5分钟",
-	enrage1min = "激怒 1分钟",
-	enrage30sec = "激怒 30秒",
-	enrage10sec = "激怒 10秒",
-	bomb_message_you = "你中了变异注射!",
-	bomb_message_other = "%s 变异注射!",
-	bomb_bar = "%s 变异注射",
-
-	cloud_trigger = "格罗布鲁斯施放了毒性云雾。",
-	cloud_warn = "下个毒性云雾大约 15 秒!",
-	cloud_bar = "毒性云雾(近战走位)",
-
+    enrage_name = "激怒警报",
+    enrage_desc = "激怒出现时进行警告",
+	
 	slimespray_cmd = "slimespray",
-	slimespray_name = "软泥喷射",
-	slimespray_desc = "显示软泥喷射计时",
+    slimespray_name = "软泥喷射",
+    slimespray_desc = "显示软泥喷射的计时条",
+	
+	inject_cmd = "inject",
+    inject_name = "变异注射警报",
+    inject_desc = "当有人被注射时进行警告",
 
-	slimeSpray_bar = "可能软泥喷射(锥形AOE自然)",
-	slimeSpray_trigger = "软泥喷射",
+    icon_cmd = "icon",
+    icon_name = "标记图标",
+    icon_desc = "在被注射的人员身上放置一个骷髅图标。(需要是助理或更高权限)",
 
+    cloud_cmd = "cloud",
+    cloud_name = "毒云",
+    cloud_desc = "毒云出现时进行警告",
+		
+		
+	trigger_enrage = "格罗布鲁斯陷入狂暴状态！",--to be confirmed
+    bar_enrage = "激怒",
+    msg_enrage60 = "1分钟后激怒",
+    msg_enrage10 = "10秒后激怒",
+    msg_enrage = "激怒！",
+	
+	trigger_slimeSpray = "软泥喷射",--CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE // CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE
+    bar_slimeSprayCD = "软泥喷射冷却",
+	
+	trigger_injectYou = "你受到了变异注射效果的影响。",--CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE
+	trigger_injectOther = "(.+)受到了变异注射效果的影响。",--CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE // CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE
+	trigger_injectFade = "变异注射效果从(.+)身上消失了。",--CHAT_MSG_SPELL_AURA_GONE_SELF // CHAT_MSG_SPELL_AURA_GONE_PARTY // CHAT_MSG_SPELL_AURA_GONE_OTHER
+    bar_injected = " 注射",
+    msg_inject = " 注射",
+	
+	trigger_cloudCast = "格罗布鲁斯施放了毒性云雾。",--CHAT_MSG_SPELL_CREATURE_VS_CREATURE_BUFF
+    bar_cloudCD = "毒云冷却",
+    msg_cloudCast = "毒云 -- 移动格罗布鲁斯！",
+	trigger_cloudHitsYou = "瘟疫毒云的中毒击中你",--CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE
+	
+    msg_lowHp = "格罗布鲁斯生命值低于30% - 更频繁注射",
+	you = "你",
 } end )
 
-
-L:RegisterTranslations("esES", function() return {
-	--cmd = "Grobbulus",
-
-	--enrage_cmd = "enrage",
-	enrage_name = "Alerta de Enfurecer",
-	enrage_desc = "Avisa para Enfurecer",
-
-	--youinjected_cmd = "youinjected",
-	youinjected_name = "Alerta Personal de Inyección",
-	youinjected_desc = "Avisa cuando estés inyectado",
-
-	--otherinjected_cmd = "otherinjected",
-	otherinjected_name = "Alerta de Inyección",
-	otherinjected_desc = "Avisa cuando otros jugadores están inyectados",
-
-	--icon_cmd = "icon",
-	icon_name = "Marcar para Inyección",
-	icon_desc = "Marca con un icono el jugador inyectado. (Require asistente o líder)",
-
-	--cloud_cmd = "cloud",
-	cloud_name = "Nube de veneno",
-	cloud_desc = "Avisa para Nube de veneno",
-
-	inject_trigger = "^([^%s]+) ([^%s]+) sufre de Inyección mutante",
-
-	you = "Tu",
-	are = "estás",
-
-	startwarn = "¡Entrando en combate con Grobbulus, 12 minutos hasta Enfurecer!",
-	enragebar = "Enfurecer",
-	enrage10min = "Enfurecer en 10 minutos",
-	enrage5min = "Enfurecer en 5 minutos",
-	enrage1min = "Enfurecer en 1 minuto",
-	enrage30sec = "Enfurecer en 30 segundos",
-	enrage10sec = "Enfurecer en 10 segundos",
-	bomb_message_you = "¡Estás inyectado!",
-	bomb_message_other = "¡%s está inyectado!",
-	bomb_bar = "%s inyectado",
-
-	cloud_trigger = "Grobbulus lanza Nube de veneno.",
-	cloud_warn = "¡Próximo Nube de veneno en ~15 segundos!",
-	cloud_bar = "Nube de veneno",
-
-} end )
----------------------------------
---      	Variables 		   --
----------------------------------
-
--- module variables
-module.revision = 20003 -- To be overridden by the module!
-module.enabletrigger = module.translatedName -- string or table {boss, add1, add2}
---module.wipemobs = { L["add_name"] } -- adds which will be considered in CheckForEngage
-module.toggleoptions = {"youinjected", "otherinjected", "slimespray",  "icon", "cloud", -1, "enrage", "bosskill"}
-
--- Proximity Plugin
--- module.proximityCheck = function(unit) return CheckInteractDistance(unit, 2) end
--- module.proximitySilent = false
-
-
--- locals
 local timer = {
 	enrage = 720,
-	inject = 10,
-	cloud = 15,
-	firstSlimeSpray = {20, 30},
-	slimeSpray = {30, 35},
+	firstSlimeSpray = {20, 30},--25
+	slimeSprayCD = {30, 35},--confirmed
+	injectDuration = 10,
+	cloudCD = 16,
 }
 local icon = {
-	enrage = "INV_Shield_01",
+	enrage = "Spell_Shadow_UnholyFrenzy",
+	slimeSpray = "INV_Misc_Slime_01",
 	inject = "Spell_Shadow_CallofBone",
 	cloud = "Ability_Creature_Disease_02",
-	slimeSpray = "INV_Misc_Slime_01",
+	cleanse = "spell_holy_renew",
+}
+local color = {
+	enrage = "White",
+	slimeSpray = "Green",
+	inject = "Red",
+	cloud = "Blue",
 }
 local syncName = {
-	inject = "GrobbulusInject"..module.revision,
-	cloud = "GrobbulusCloud"..module.revision,
+	enrage = "GrobbulusEnrage"..module.revision,
 	slimeSpray = "GrobbulusSlimeSpray"..module.revision,
+	inject = "GrobbulusInject"..module.revision,
+	injectFade = "GrobbulusInjectFade2"..module.revision,
+	cloud = "GrobbulusCloud"..module.revision,
+	lowHp = "GrobbulusLowHp"..module.revision,
 }
 
-local berserkannounced = nil
+local lowHp = nil
+local amInjected = nil
 
-
-------------------------------
---      Initialization      --
-------------------------------
-
--- called after module is enabled
 function module:OnEnable()
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "InjectEvent")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "InjectEvent")
-	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "InjectEvent")
-	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF")
-
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE", "CheckSpray")
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE", "CheckSpray")
-
-	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_BUFF")
-
-	self:ThrottleSync(3, syncName.inject)
-	self:ThrottleSync(5, syncName.cloud)
+	self:RegisterEvent("UNIT_HEALTH")
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "Event")--inject
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_PARTY_DAMAGE", "Event")--inject
+	self:RegisterEvent("CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_DAMAGE", "Event")--inject
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE", "Event")--slimeSpray, cloudHitsYou
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_PARTY_DAMAGE", "Event")--slimeSpray
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_DAMAGE", "Event")--slimeSpray
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_CREATURE_VS_CREATURE_BUFF", "Event")--cloudCast
+	
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_SELF", "Event")--trigger_injectFade
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_PARTY", "Event")--trigger_injectFade
+	self:RegisterEvent("CHAT_MSG_SPELL_AURA_GONE_OTHER", "Event")--trigger_injectFade
+	
+	self:ThrottleSync(10, syncName.enrage)
 	self:ThrottleSync(10, syncName.slimeSpray)
+	self:ThrottleSync(3, syncName.inject)
+	self:ThrottleSync(0.1, syncName.injectFade)
+	self:ThrottleSync(5, syncName.cloud)
+	self:ThrottleSync(10, syncName.lowHp)
 end
 
--- called after module is enabled and after each wipe
 function module:OnSetup()
 	self.started = nil
 end
 
--- called after boss is engaged
 function module:OnEngage()
+	lowHp = nil
+	amInjected = nil
+	
 	if self.db.profile.enrage then
-		self:Message(L["startwarn"], "Attention")
-		self:Bar(L["enragebar"], timer.enrage, icon.enrage)
-		self:DelayedMessage(timer.enrage - 10 * 60, L["enrage10min"], "Attention")
-		self:DelayedMessage(timer.enrage - 5 * 60, L["enrage5min"], "Urgent")
-		self:DelayedMessage(timer.enrage - 1 * 50, L["enrage1min"], "Important")
-		self:DelayedMessage(timer.enrage - 30, L["enrage30sec"], "Important")
-		self:DelayedMessage(timer.enrage - 10, L["enrage10sec"], "Important")
+		self:Bar(L["bar_enrage"], timer.enrage, icon.enrage, true, color.enrage)
+		self:DelayedMessage(timer.enrage - 60, L["msg_enrage60"], "Important", false, nil, false)
+		self:DelayedMessage(timer.enrage - 10, L["msg_enrage10"], "Important", false, nil, false)
 	end
+	
 	if self.db.profile.slimespray then
-		self:IntervalBar(L["slimeSpray_bar"], timer.firstSlimeSpray[1], timer.firstSlimeSpray[2], icon.slimeSpray)
+		self:IntervalBar(L["bar_slimeSprayCD"], timer.firstSlimeSpray[1], timer.firstSlimeSpray[2], icon.slimeSpray, true, color.slimeSpray)
+	end
+	
+	if self.db.profile.cloud then
+		self:Bar(L["bar_cloudCD"], timer.cloudCD, icon.cloud, true, color.cloud)
 	end
 end
 
--- called after boss is disengaged (wipe(retreat) or victory)
 function module:OnDisengage()
 end
 
-
-------------------------------
---      Event Handlers      --
-------------------------------
-
-function module:CHAT_MSG_SPELL_CREATURE_VS_CREATURE_BUFF( msg )
-	if string.find( msg, L["cloud_trigger"] ) then
-		self:Sync(syncName.cloud)
-	end
-end
-
-function module:InjectEvent( msg )
-	local _, _, eplayer, etype = string.find(msg, L["inject_trigger"])
-	if eplayer and etype then
-		if eplayer == L["you"] and etype == L["are"] then
-			eplayer = UnitName("player")
+function module:UNIT_HEALTH(msg)
+	if UnitName(msg) == module.translatedName then
+		local healthPct = UnitHealth(msg) * 100 / UnitHealthMax(msg)
+		if healthPct >= 30 and lowHp ~= nil then
+			lowHp = nil
+		elseif healthPct < 30 and lowHp == nil then
+			self:Sync(syncName.lowHp)
 		end
-		self:Sync(syncName.inject .. " " .. eplayer)
 	end
 end
 
-function module:CheckSpray( msg )
-	if string.find( msg, L["slimeSpray_trigger"]) then
+function module:Event(msg)
+	if msg == L["trigger_enrage"] then
+		self:Sync(syncName.enrage)
+	
+	elseif string.find(msg, L["trigger_slimeSpray"]) then
 		self:Sync(syncName.slimeSpray)
+	
+	
+	elseif msg == L["trigger_injectYou"] then
+		self:Sync(syncName.inject.." "..UnitName("Player"))
+	
+	elseif string.find(msg, L["trigger_injectOther"]) then
+		local _,_, injectPerson, _ = string.find(msg, L["trigger_injectOther"])
+		self:Sync(syncName.inject.." "..injectPerson)
+	
+	elseif string.find(msg, L["trigger_injectFade"]) then
+		local _,_, injectFadePerson, _ = string.find(msg, L["trigger_injectFade"])
+		if injectFadePerson == L["you"] then injectFadePerson = UnitName("Player") end
+		self:Sync(syncName.injectFade.." "..injectFadePerson)
+	
+	elseif msg == L["trigger_cloudCast"] then
+		self:Sync(syncName.cloud)
+		
+	elseif string.find(msg, L["trigger_cloudHitsYou"]) then
+		self:WarningSign(icon.cloud, 0.7)
+		self:Sound("Info")
 	end
 end
 
-
-------------------------------
---      Synchronization	    --
-------------------------------
 
 function module:BigWigs_RecvSync( sync, rest, nick )
-	if sync == syncName.inject and rest then
+	if sync == syncName.enrage and self.db.profile.enrage then
+		self:Enrage()
+	elseif sync == syncName.slimeSpray and self.db.profile.slimespray then
+		self:SlimeSpray()
+	elseif sync == syncName.inject and rest and self.db.profile.inject then
 		self:Inject(rest)
-	elseif sync == syncName.cloud then
+	elseif sync == syncName.injectFade and rest and self.db.profile.inject then
+		self:InjectFade(rest)
+	elseif sync == syncName.cloud and self.db.profile.cloud then
 		self:Cloud()
-	elseif sync == syncName.slimeSpray then
-		if self.db.profile.slimespray then
-			self:RemoveBar(L["slimeSpray_bar"])
-			self:IntervalBar(L["slimeSpray_bar"], timer.slimeSpray[1], timer.slimeSpray[2], icon.slimeSpray)
-		end
+	elseif sync == syncName.lowHp and self.db.profile.inject then
+		self:LowHp()
 	end
 end
 
-------------------------------
---      Sync Handlers	    --
-------------------------------
-function module:CHAT_MSG_SPELL_AURA_GONE_SELF(msg)
-	if string.find(msg, L["inject_fade"]) then
+
+function module:Enrage()
+	self:RemoveBar(L["bar_enrage"])
+	self:CancelDelayedMessage(L["msg_enrage60"])
+	self:CancelDelayedMessage(L["msg_enrage10"])
+	
+	self:WarningSign(icon.enrage, 0.7)
+	self:Message(L["msg_enrage"], "Important", false, nil, false)
+	self:Sound("RunAway")
+end
+
+function module:SlimeSpray()
+	self:RemoveBar(L["bar_slimeSprayCD"])
+	self:IntervalBar(L["bar_slimeSprayCD"], timer.slimeSprayCD[1], timer.slimeSprayCD[2], icon.slimeSpray, true, color.slimeSpray)
+end
+
+function module:Inject(rest)
+	self:Bar(rest..L["bar_injected"], timer.injectDuration, icon.inject, true, color.inject)
+	self:Message(rest..L["msg_inject"], "Urgent", false, nil, false)
+	
+	if (IsRaidLeader() or IsRaidOfficer()) and self.db.profile.icon then
+		for i=1,GetNumRaidMembers() do
+			if UnitName("raid"..i) == rest then
+				SetRaidTarget("raid"..i, 8)
+			end
+		end
+	end
+	
+	if rest == UnitName("Player") then
+		SendChatMessage(""..UnitName("Player").." 中了变异注射!","SAY")
+		self:Sound("Beware")
+		self:WarningSign(icon.inject, 3)
+		amInjected = true
+	end
+end
+
+function module:InjectFade(rest)
+	self:RemoveBar(rest..L["bar_injected"])
+	
+	if (IsRaidLeader() or IsRaidOfficer()) and self.db.profile.icon then
+		for i=1,GetNumRaidMembers() do
+			if UnitName("raid"..i) == rest then
+				SetRaidTarget("raid"..i, 0)
+			end
+		end
+	end
+	
+	if rest == UnitName("Player") and amInjected then
 		self:RemoveWarningSign(icon.inject)
-	end
-end
-
-function module:Inject(player)
-	if player then
-		if self.db.profile.youinjected and player == UnitName("player") then
-			self:Message(L["bomb_message_you"], "Personal", true, "Beware")
-			self:WarningSign(icon.inject, timer.inject)
-
-			self:Message(string.format(L["bomb_message_other"], player), "Attention", nil, nil, true)
-			self:Bar(string.format(L["bomb_bar"], player), timer.inject, icon.inject)
-		elseif self.db.profile.otherinjected then
-			self:Message(string.format(L["bomb_message_other"], player), "Attention")
-			--self:TriggerEvent("BigWigs_SendTell", player, L["bomb_message_you"]) -- can cause whisper bug on nefarian
-			self:Bar(string.format(L["bomb_bar"], player), timer.inject, icon.inject)
-		end
-		if self.db.profile.icon then
-			self:Icon(player)
-		end
+		SendChatMessage("我脚下有毒云！","SAY")
+		self:WarningSign(icon.cleanse, 1)
+		self:Sound("Long")
+		amInjected = nil
 	end
 end
 
 function module:Cloud()
-	if self.db.profile.cloud then
-		self:Message(L["cloud_warn"], "Urgent")
-		self:Bar(L["cloud_bar"], timer.cloud, icon.cloud)
-	end
+	self:Message(L["msg_cloudCast"], "Important", false, nil, false)
+	self:Bar(L["bar_cloudCD"], timer.cloudCD, icon.cloud, true, color.cloud)
+end
+
+function module:LowHp()
+	lowHp = true
+	
+	self:Message(L["msg_lowHp"], "Important", false, nil, false)
 end

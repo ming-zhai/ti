@@ -1,39 +1,20 @@
 
-----------------------------------
---      Module Declaration      --
-----------------------------------
-
 local module, L = BigWigs:ModuleDeclaration("Gargoyle", "Naxxramas")
+local bbStoneskinGargoyle = AceLibrary("Babble-Boss-2.2")["Stoneskin Gargoyle"]
+local bbPlaguedGargoyle = AceLibrary("Babble-Boss-2.2")["Plagued Gargoyle"]
 
-
-----------------------------
---      Localization      --
-----------------------------
+module.revision = 20004
+module.enabletrigger = { bbStoneskinGargoyle, bbPlaguedGargoyle }
 
 L:RegisterTranslations("enUS", function() return {
-	--汉显端汉化，wind
-	cmd = "Stoneskin",
+    cmd = "Stoneskin",
 
-	stoneskin_cmd = "stoneskin",
-	stoneskin_name = "石肤警报",
-	stoneskin_desc = "石肤术警报",
+    stoneskin_cmd = "stoneskin",
+    stoneskin_name = "石肤术警报",
+    stoneskin_desc = "石肤术出现时进行警告",
 
-	stoneskintrigger = "%s emits a strange noise.",
-	stoneskinwarn = "正在施放石肤术！",
-} end )
-
-
-L:RegisterTranslations("zhCN", function() return {
-	--中文端汉化，wind
-	cmd = "Stoneskin",
-
-	stoneskin_cmd = "stoneskin",
-	stoneskin_name = "石肤警报",
-	stoneskin_desc = "石肤术警报",
-
-	stoneskintrigger = "%s释放了奇怪的咒语。",
-	stoneskinwarn = "正在施放石肤术！",
-
+    stoneskintrigger = "%s emits a strange noise.",
+    stoneskinwarn = "正在施放石肤术！",
 } end )
 
 L:RegisterTranslations("esES", function() return {
@@ -56,21 +37,23 @@ L:RegisterTranslations("deDE", function() return {
 	stoneskinwarn = "Casting Stoneskin!",
 } end )
 
----------------------------------
---      	Variables 		   --
----------------------------------
+L:RegisterTranslations("zhCN", function() return {
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
+    cmd = "Stoneskin",
 
--- module variables
-module.revision = 20004 -- To be overridden by the module!
-module.enabletrigger = { "Stoneskin Gargoyle", "Plagued Gargoyle" }
---module.wipemobs = { L["add_name"] } -- adds which will be considered in CheckForEngage
---module.toggleoptions = {"plagueyou", "plagueother", "icon", -1, "thunderclap", "explode", "enrage"--[[, "bosskill"]]}
+    stoneskin_cmd = "stoneskin",
+    stoneskin_name = "石肤术警报",
+    stoneskin_desc = "石肤术出现时进行警告",
+
+    stoneskintrigger = "%s发出奇怪的声音。",
+    stoneskinwarn = "正在施放石肤术！",
+} end )
 
 module.defaultDB = {
 	bosskill = nil,
 }
 
--- locals
 local timer = {
 	stoneskin = 6,
 }
@@ -81,34 +64,20 @@ local syncName = {
 	stoneskin = "StoneskinGargoyleStoneskin"..module.revision,
 }
 
-
-------------------------------
---      Initialization      --
-------------------------------
-
--- called after module is enabled
 function module:OnEnable()
 	self:RegisterEvent("CHAT_MSG_MONSTER_EMOTE", "checkStoneskin")
 
 	self:ThrottleSync(6, syncName.stoneskin)
 end
 
--- called after module is enabled and after each wipe
 function module:OnSetup()
 end
 
--- called after boss is engaged
 function module:OnEngage()
 end
 
--- called after boss is disengaged (wipe(retreat) or victory)
 function module:OnDisengage()
 end
-
-
-------------------------------
---      Event Handlers      --
-------------------------------
 
 function module:BigWigs_RecvSync(sync, rest, nick)
 	if sync == syncName.stoneskin then

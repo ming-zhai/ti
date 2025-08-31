@@ -18,13 +18,13 @@ L:RegisterTranslations("enUS", function() return {
 
 } end)
 
-
 L:RegisterTranslations("zhCN", function() return {
+	-- Sunelegy，Wind汉化修复Turtle-WOW中文数据
+	-- Last update: 2024-06-22
 	["Resist Fire"] = "抵抗火焰",
 	["phase shift"] = "相位变换",
 
 } end)
-
 
 local function FR_FindBuff(obuff, unit)
 	local buff=strlower(obuff);
@@ -51,7 +51,7 @@ end
 local function BuffFireResist()
 	for i=1, GetNumRaidMembers() do
 		if UnitExists("raidpet"..i) then
-			if not FR_FindBuff("Resist Fire","raidpet"..i) and not FR_FindBuff("phase shift","raidpet"..i) then
+			if not FR_FindBuff(L["Resist Fire"],"raidpet"..i) and not FR_FindBuff(L["phase shift"],"raidpet"..i) then
 				if CheckInteractDistance("raidpet"..i, 4) then
 					TargetUnit("raidpet"..i)
 					CastPetAction(3)
@@ -62,7 +62,7 @@ local function BuffFireResist()
 	end
 
 	for i=1, GetNumRaidMembers() do
-		if not FR_FindBuff("Resist Fire", "raid"..i) then
+		if not FR_FindBuff(L["Resist Fire"], "raid"..i) then
 			if CheckInteractDistance("raid"..i, 4) then
 				TargetUnit("raid"..i)
 				CastPetAction(3)
