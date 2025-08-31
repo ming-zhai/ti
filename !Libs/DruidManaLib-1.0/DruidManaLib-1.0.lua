@@ -301,11 +301,14 @@ function DruidManaLib_OnUpdate()
 end
 
 function DruidManaLib:GetMana()
---增加SuperWow兼容，SuperWow自带德鲁伊人形法力值反馈
-    if CheckSuperWow() then
-        _,curMana=UnitMana("player")
-    end
-	return curMana, maxMana
+	--增加SuperWow、乌龟服兼容，SuperWow自带德鲁伊人形法力值反馈
+    if CheckSuperWow() or TURTLE_WOW_VERSION then
+        local _, casterMana = UnitMana("player")
+        local _, casterMaxMana = UnitManaMax("player")
+        
+        return casterMana, casterMaxMana
+    end    
+    return curMana, maxMana
 end
 
 AceLibrary:Register(DruidManaLib, MAJOR_VERSION, MINOR_VERSION, activate, nil, external)

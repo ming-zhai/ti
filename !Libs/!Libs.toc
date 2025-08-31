@@ -1,11 +1,11 @@
 ## Interface: 11200
-## Title:|CFFFF0000[不可禁用]|RLibs函数库|cffff1450[2.19]|R
+## Title:|CFFFF0000[不可禁用]|RLibs函数库|cffff1450[2.21]|R
 ## Notes:大部分插件依赖的基本函数库，为开发者提供很多方便的接口
-## Title-zhCN:|CFFFF0000[不可禁用]|RLibs函数库|cffff1450[2.19]|R
+## Title-zhCN:|CFFFF0000[不可禁用]|RLibs函数库|cffff1450[2.21]|R
 ## Notes-zhCN:大部分插件依赖的基本函数库，为开发者提供很多方便的接口
 ## X-Repple: 核心
 ## Author: Various，VE，凡人，Wind，Sunelegy，Crazydru
-## Version: 2.20
+## Version: 2.21
 # SE\SpecialEvents-Mail-2: bigfix in ruRU (1.0.1); Babble-Item-2.0 added (1.0.2) by CFM; Babble-Spell-2.2 added more neutral and bosses spells (1.0.3)
 ## OptionalDeps: Warmup, BugGrabber
 ## X-Category: Library
